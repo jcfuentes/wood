@@ -1,0 +1,34 @@
+"""Shared formatting and document helpers for woodworking guides."""
+
+from xml.sax.saxutils import escape
+
+
+def fmt(value, nd=1):
+    """Format a number without unnecessary trailing zeroes."""
+    result = f"{value:.{nd}f}"
+    if "." in result:
+        result = result.rstrip("0").rstrip(".")
+    return "0" if result in ("", "-0") else result
+
+
+def markdown_table(headers, rows):
+    lines = ["| " + " | ".join(map(str, headers)) + " |",
+             "|" + "|".join("---" for _ in headers) + "|"]
+    lines.extend("| " + " | ".join(map(str, row)) + " |" for row in rows)
+    return "\n".join(lines)
+
+
+def svg_document(width, height, content, *, title="", desc="", definitions="",
+                 font_family="Arial, Helvetica, sans-serif", header=True, attrs=""):
+    """Wrap SVG body markup in a consistent, accessible SVG document."""
+    xml = '<?xml version="1.0" encoding="UTF-8"?>\n' if header else ""
+    metadata = ""
+    if title:
+        metadata += f"<title>{escape(title)}</title>\n"
+    if desc:
+        metadata += f"<desc>{escape(desc)}</desc>\n"
+    defs = f"<defs>{definitions}</defs>\n" if definitions else ""
+    extra_attrs = f" {attrs}" if attrs else ""
+    return (f'{xml}<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
+            f'width="{width}" height="{height}" font-family="{font_family}"{extra_attrs}>\n'
+            f'{metadata}{defs}{content}\n</svg>')

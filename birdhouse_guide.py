@@ -22,6 +22,8 @@ import sys
 from dataclasses import dataclass, field
 from xml.sax.saxutils import escape
 
+from guide_common import fmt as f, markdown_table, svg_document
+
 S2 = math.sqrt(0.5)          # sin/cos of 45 degrees
 FLOOR_RECESS = 1.0           # cm: floor sits this far above the bottom edge of the walls
 ROOF_OVERHANG = 2.0          # cm: roof overhang beyond the front and back walls
@@ -30,12 +32,6 @@ MIN_FLOOR = 12.0             # cm: smallest inside floor side for tits
 MIN_HOLE_ABOVE_FLOOR = 12.0  # cm: entrance bottom edge above the floor (12-15 recommended)
 
 WALL, FLOOR_COL, ROOF_A, ROOF_B = "#e8c98f", "#d2ac6a", "#c9a56a", "#b38a4d"
-
-
-def f(x: float, nd: int = 1) -> str:
-    """Format a number without useless trailing zeros."""
-    s = f"{x:.{nd}f}".rstrip("0").rstrip(".")
-    return "0" if s in ("", "-0") else s
 
 
 # --------------------------------------------------------------------------
@@ -179,14 +175,11 @@ class Design:
 # --------------------------------------------------------------------------
 # SVG helpers
 # --------------------------------------------------------------------------
-XML_HEAD = '<?xml version="1.0" encoding="UTF-8"?>\n'
 DEFS = (
-    "<defs>"
     '<pattern id="waste" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
     '<line x1="0" y1="0" x2="0" y2="8" stroke="#c0392b" stroke-width="1.5"/></pattern>'
     '<pattern id="scrap" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
     '<line x1="0" y1="0" x2="0" y2="8" stroke="#999" stroke-width="1.5"/></pattern>'
-    "</defs>"
 )
 
 
@@ -245,11 +238,7 @@ def svg_cut_plan(d: Design) -> str:
     n = len(d.boards)
     width, height = 820, int(top + n * block + 110)
 
-    o = [XML_HEAD,
-         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
-         f'width="{width}" height="{height}" font-family="Arial, Helvetica, sans-serif">',
-         DEFS,
-         f'<rect width="{width}" height="{height}" fill="#ffffff"/>',
+    o = [f'<rect width="{width}" height="{height}" fill="#ffffff"/>',
          f'<text x="{width/2:.0f}" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#222">'
          f'Cutting plan: boards {f(d.W)} × {f(d.T)} cm, length {f(d.L)} cm</text>',
          f'<text x="{width/2:.0f}" y="50" text-anchor="middle" font-size="12" fill="#555">'
@@ -330,8 +319,9 @@ def svg_cut_plan(d: Design) -> str:
     o.append(f'<text x="38" y="56">trim (squares the board end, {f(d.trim)} cm) and leftover scrap</text>')
     o.append('<circle cx="15" cy="74" r="5" fill="#fff" stroke="#222"/>')
     o.append('<text x="38" y="78">drilled holes (entrance, hanging, vent, drain)</text>')
-    o.append('</g></svg>')
-    return "\n".join(o)
+    o.append('</g>')
+    return svg_document(width, height, "\n".join(o), definitions=DEFS,
+                        font_family="Arial, Helvetica, sans-serif")
 
 
 # --------------------------------------------------------------------------
@@ -347,11 +337,7 @@ def svg_views(d: Design) -> str:
     top_front = H + apex
     top_back = H + (apex if d.gable else d.rise)
 
-    o = [XML_HEAD,
-         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
-         f'width="{width}" height="{height}" font-family="Arial, Helvetica, sans-serif">',
-         DEFS,
-         f'<rect width="{width}" height="{height}" fill="#ffffff"/>',
+    o = [f'<rect width="{width}" height="{height}" fill="#ffffff"/>',
          f'<text x="{width/2:.0f}" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#222">'
          f'Assembled box ({"45° gable roof" if d.gable else "flat roof, slightly tilted"})</text>']
 
@@ -440,8 +426,8 @@ def svg_views(d: Design) -> str:
     o.append(f'<text x="60" y="{height-12}" font-size="12" fill="#444">'
              f'Inside floor {f(d.floor_len)} × {f(d.inside_depth)} cm. The floor sits {f(FLOOR_RECESS)} cm above the '
              f'bottom edge of the walls. Dashed line (left) = floor hidden behind the front panel.</text>')
-    o.append('</svg>')
-    return "\n".join(o)
+    return svg_document(width, height, "\n".join(o), definitions=DEFS,
+                        font_family="Arial, Helvetica, sans-serif")
 
 
 # --------------------------------------------------------------------------
@@ -471,18 +457,19 @@ def markdown(d: Design, cut_svg: str, views_svg: str) -> str:
         f"Only crosscuts are needed, so every piece keeps the full {f(W)} cm width. "
         f"You need **{n_boards} board{'s' if n_boards != 1 else ''}**.\n")
     add("> Keep the `.md` file and the two `.svg` files in the same folder so the images show up.\n")
-    add("| | |")
-    add("|---|---|")
-    add(f"| Outside size | {f(W)} cm wide × {f(d.outer_d)} cm deep |")
-    add(f"| Wall height | {f(H)} cm" + (f" ({f(H + d.apex)} cm to the peak) |" if d.gable else " (back wall " + f(H + d.rise) + " cm) |"))
-    add(f"| Inside floor | {f(F)} × {f(d.inside_depth)} cm |")
-    add(f"| Entrance | Ø{f(d.entrance)} mm, {f(d.hole_center)} cm from the bottom of the front |")
-    add(f"| Floor to bottom of entrance | {f(d.hole_above_floor)} cm |")
-    add(f"| Roof | " + ("45° gable, two boards, one removable" if d.gable else f"flat, tilted back by {f(d.rise)} cm, one removable board") + " |\n")
+    summary_rows = [
+        ("Outside size", f"{f(W)} cm wide × {f(d.outer_d)} cm deep"),
+        ("Wall height", f"{f(H)} cm" + (f" ({f(H + d.apex)} cm to the peak)" if d.gable else f" (back wall {f(H + d.rise)} cm)")),
+        ("Inside floor", f"{f(F)} × {f(d.inside_depth)} cm"),
+        ("Entrance", f"Ø{f(d.entrance)} mm, {f(d.hole_center)} cm from the bottom of the front"),
+        ("Floor to bottom of entrance", f"{f(d.hole_above_floor)} cm"),
+        ("Roof", "45° gable, two boards, one removable" if d.gable else f"flat, tilted back by {f(d.rise)} cm, one removable board"),
+    ]
+    add(markdown_table(["", ""], summary_rows) + "\n")
 
     add("## Drawings\n")
-    add("![Cutting plan](" + CUT_NAME + ")\n")
-    add("![Assembled views](" + VIEWS_NAME + ")\n")
+    add(f"![Cutting plan]({cut_svg})\n")
+    add(f"![Assembled views]({views_svg})\n")
 
     add("## 1. What you need\n")
     add(f"- **Wood:** {n_boards} board{'s' if n_boards != 1 else ''}, {f(W)} × {f(T)} × {f(L)} cm, untreated. No preservative or paint inside.")
@@ -493,11 +480,11 @@ def markdown(d: Design, cut_svg: str, views_svg: str) -> str:
         f"(the build uses {screws}, the rest is spare) and 2 longer screws (5 × 60 mm) for hanging.\n")
 
     add("## 2. Cut list\n")
-    add("| Piece | Qty | Length (cm) | Width (cm) | Board |")
-    add("|---|---|---|---|---|")
-    for key, g in groups.items():
-        boards = ", ".join(str(b) for b in sorted(g["boards"]))
-        add(f"| {names[key]} | {g['qty']} | {f(g['len'])} | {f(W)} | {boards} |")
+    cut_rows = []
+    for key, group in groups.items():
+        boards = ", ".join(str(board) for board in sorted(group["boards"]))
+        cut_rows.append((names[key], group["qty"], f(group["len"]), f(W), boards))
+    add(markdown_table(["Piece", "Qty", "Length (cm)", "Width (cm)", "Board"], cut_rows))
     add("")
     for i, b in enumerate(d.boards):
         used = sum(p.length for p in b.items)
@@ -579,15 +566,10 @@ def markdown(d: Design, cut_svg: str, views_svg: str) -> str:
     return "\n".join(m)
 
 
-CUT_NAME = "birdhouse-cut-plan.svg"
-VIEWS_NAME = "birdhouse-views.svg"
-
-
 # --------------------------------------------------------------------------
 # CLI
 # --------------------------------------------------------------------------
 def main(argv=None) -> int:
-    global CUT_NAME, VIEWS_NAME
     ap = argparse.ArgumentParser(
         description="Generate a Markdown build guide with SVG drawings for a tit nest box.")
     ap.add_argument("-w", "--width", type=float, default=18.0, help="board width in cm (default 18)")
@@ -599,7 +581,7 @@ def main(argv=None) -> int:
     ap.add_argument("--kerf", type=float, default=3.0, help="saw blade width in mm (default 3)")
     ap.add_argument("--trim", type=float, default=1.0, help="cm cut off each board end first (default 1)")
     ap.add_argument("--name", default="birdhouse", help="file name prefix (default birdhouse)")
-    ap.add_argument("-o", "--out", default="birdhouse_guide", help="output folder (default birdhouse_guide)")
+    ap.add_argument("-o", "--out", default=".artifacts", help="output folder (default .artifacts)")
     a = ap.parse_args(argv)
 
     for label, v in (("width", a.width), ("length", a.length), ("thickness", a.thickness), ("height", a.height)):
@@ -612,12 +594,12 @@ def main(argv=None) -> int:
         print("Cannot build this design:\n" + str(e), file=sys.stderr)
         return 1
 
-    CUT_NAME, VIEWS_NAME = f"{a.name}-cut-plan.svg", f"{a.name}-views.svg"
+    cut_name, views_name = f"{a.name}-cut-plan.svg", f"{a.name}-views.svg"
     os.makedirs(a.out, exist_ok=True)
     files = {
-        CUT_NAME: svg_cut_plan(d),
-        VIEWS_NAME: svg_views(d),
-        f"{a.name}-guide.md": markdown(d, CUT_NAME, VIEWS_NAME),
+        cut_name: svg_cut_plan(d),
+        views_name: svg_views(d),
+        f"{a.name}-guide.md": markdown(d, cut_name, views_name),
     }
     for name, content in files.items():
         path = os.path.join(a.out, name)
