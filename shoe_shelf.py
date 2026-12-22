@@ -7,8 +7,8 @@ Examples:
     python3 shoe_shelf.py --height 80
     python3 shoe_shelf.py -o my_shelf --inline
 
-The generated Markdown guide and SVG drawings are written to shoe_shelf_guide
-by default. All dimensions are in centimetres.
+The generated Markdown guide and SVG drawings are written to .artifacts by
+default. All dimensions are in centimetres.
 """
 
 import argparse
@@ -40,7 +40,7 @@ def main(argv=None):
     ap.add_argument("--diagonal", action="store_true", help="diagonal back brace (3 levels or more)")
     ap.add_argument("--no-brace", action="store_true", help="leave out the back brace")
     ap.add_argument("--name", default="shoe-shelf", help="file name prefix (default shoe-shelf)")
-    ap.add_argument("-o", "--out", default="shoe_shelf_guide", help="output folder (default shoe_shelf_guide)")
+    ap.add_argument("-o", "--out", default=".artifacts", help="output folder (default .artifacts)")
     ap.add_argument("--inline", action="store_true", help="embed the SVGs in the markdown instead of separate files")
     a = ap.parse_args(argv)
 

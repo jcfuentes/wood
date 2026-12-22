@@ -1,5 +1,6 @@
 import contextlib
 import io
+import os
 import tempfile
 import unittest
 import xml.etree.ElementTree as ET
@@ -80,6 +81,26 @@ class BirdhouseGuideTests(unittest.TestCase):
                 for svg_name in (f"{name}-cut-plan.svg", f"{name}-views.svg"):
                     root = ET.parse(files[svg_name]).getroot()
                     self.assertEqual(root.tag, "{http://www.w3.org/2000/svg}svg")
+
+
+class DefaultOutputDirectoryTests(unittest.TestCase):
+    def test_both_generators_default_to_artifacts_directory(self):
+        with tempfile.TemporaryDirectory() as working_dir:
+            original_dir = os.getcwd()
+            try:
+                os.chdir(working_dir)
+                with contextlib.redirect_stdout(io.StringIO()):
+                    self.assertEqual(shoe_shelf.main(["--name", "shelf"]), 0)
+                    self.assertEqual(birdhouse_guide.main(["--name", "house"]), 0)
+
+                artifacts = Path(".artifacts")
+                self.assertTrue((artifacts / "shelf-guide.md").is_file())
+                self.assertTrue((artifacts / "shelf-01_front.svg").is_file())
+                self.assertTrue((artifacts / "house-guide.md").is_file())
+                self.assertTrue((artifacts / "house-cut-plan.svg").is_file())
+                self.assertTrue((artifacts / "house-views.svg").is_file())
+            finally:
+                os.chdir(original_dir)
 
 
 if __name__ == "__main__":

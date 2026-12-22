@@ -34,7 +34,7 @@ and output are separated by responsibility:
 | `shoe_shelf_markdown.py` | Builds the Markdown guide and associates its illustrations with generated SVGs |
 
 By default, the shelf writes `shoe-shelf-guide.md` and numbered SVGs into
-`shoe_shelf_guide/`. Use `--name` and `--out` to change the filename prefix and
+`.artifacts/`. Use `--name` and `--out` to change the filename prefix and
 directory. `--inline` embeds the SVG markup in the Markdown instead of writing
 separate SVG files.
 
@@ -46,7 +46,8 @@ pieces, holes, and board cut plan. The SVG functions render the cutting plan
 and assembled views; `markdown` combines those filenames with the cut list,
 assembly instructions, and maintenance guide. The CLI writes
 `<name>-guide.md`, `<name>-cut-plan.svg`, and `<name>-views.svg` into
-`birdhouse_guide/` by default.
+`.artifacts/` by default. Both generators accept `--out` to select another
+directory. Generated artifacts are ignored by Git.
 
 ### Shared code
 

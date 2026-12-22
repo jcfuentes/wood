@@ -581,7 +581,7 @@ def main(argv=None) -> int:
     ap.add_argument("--kerf", type=float, default=3.0, help="saw blade width in mm (default 3)")
     ap.add_argument("--trim", type=float, default=1.0, help="cm cut off each board end first (default 1)")
     ap.add_argument("--name", default="birdhouse", help="file name prefix (default birdhouse)")
-    ap.add_argument("-o", "--out", default="birdhouse_guide", help="output folder (default birdhouse_guide)")
+    ap.add_argument("-o", "--out", default=".artifacts", help="output folder (default .artifacts)")
     a = ap.parse_args(argv)
 
     for label, v in (("width", a.width), ("length", a.length), ("thickness", a.thickness), ("height", a.height)):
