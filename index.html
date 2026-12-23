@@ -258,6 +258,12 @@
       });
     }));
 
+    // A shelf has either a diagonal brace or no brace, never both.
+    const braceChoices = [...document.querySelectorAll('input[name="diagonal"], input[name="no_brace"]')];
+    braceChoices.forEach((choice) => choice.addEventListener("change", () => {
+      if (choice.checked) braceChoices.forEach((other) => { if (other !== choice) other.checked = false; });
+    }));
+
     document.querySelectorAll("form").forEach((form) => {
       form.addEventListener("submit", async (event) => {
         event.preventDefault();
@@ -290,6 +296,7 @@
           resultBox.classList.add(data.ok ? "success" : "failure");
           title.textContent = data.ok ? "Guide generated" : (data.error || "Generation failed");
           output.textContent = details || (data.error ? "" : "The generator completed without output.");
+          if (data.ok) refreshConfigurations();
         } catch (error) {
           resultBox.classList.add("failure");
           title.textContent = "Could not reach the local generator";

@@ -10,6 +10,7 @@ import birdhouse_guide
 import shoe_shelf
 from guide_common import fmt, markdown_table
 from shoe_shelf_model import Params, Shelf
+from shoe_shelf_views import exploded_boxes, paint_order
 
 
 class SharedHelperTests(unittest.TestCase):
@@ -61,10 +62,83 @@ class ShoeShelfGuideTests(unittest.TestCase):
             self.assertFalse(list(Path(output).glob("*.svg")))
 
 
+    def test_exploded_parts_do_not_intersect_and_are_drawn_back_to_front(self):
+        for options in ({}, {"levels": 1}, {"levels": 5, "clear": 6}, {"width": 50, "no_brace": True},
+                        {"width": 200, "depth": 60, "diagonal": True}, {"t": 4.0, "w": 7.0, "depth": 40}):
+            with self.subTest(options=options):
+                boxes = exploded_boxes(Shelf(Params(**options)))
+                for i, a in enumerate(boxes):
+                    for b in boxes[i + 1:]:
+                        self.assertTrue(any(a[k + 1] <= b[k] + 1e-6 or b[k + 1] <= a[k] + 1e-6
+                                            for k in (0, 2, 4)), (a, b))
+                order = paint_order(boxes)
+                self.assertCountEqual(order, boxes)
+
+                def depth_range(a, b):
+                    """Ray offsets (1, -1, 1) from a that reach b, sampled over a grid of a's points."""
+                    for u in (.05, .35, .65, .95):
+                        for v in (.05, .35, .65, .95):
+                            for q in (.05, .35, .65, .95):
+                                x, y, z = (a[0] + u * (a[1] - a[0]), a[2] + v * (a[3] - a[2]),
+                                           a[4] + q * (a[5] - a[4]))
+                                lo = max(b[0] - x, y - b[3], b[4] - z)
+                                hi = min(b[1] - x, y - b[2], b[5] - z)
+                                if lo < hi - 1e-6:
+                                    yield lo
+                for i, a in enumerate(order):
+                    for b in order[i + 1:]:
+                        self.assertTrue(all(d >= -1e-6 for d in depth_range(a, b)), (a, b))
+
+    def test_rejects_impossible_values(self):
+        for options in ({"max_span": 0}, {"max_span": 4}, {"slat_gap": -5}, {"kerf": -1},
+                        {"fit": 40}, {"width": float("nan")}):
+            with self.subTest(options=options), self.assertRaises(ValueError):
+                Shelf(Params(**options))
+
+    def test_brace_options_are_mutually_exclusive(self):
+        with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+            shoe_shelf.main(["--diagonal", "--no-brace"])
+
+    def test_guide_repeats_exact_inputs_and_hides_the_output_folder(self):
+        with tempfile.TemporaryDirectory() as output:
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(shoe_shelf.main(["-t", "1.85", "--inline", "--name", "exact", "--out", output]), 0)
+                self.assertEqual(birdhouse_guide.main(["-t", "1.85", "--name", "house", "--out", output]), 0)
+            shelf = (Path(output) / "exact-guide.md").read_text()
+            house = (Path(output) / "house-guide.md").read_text()
+            self.assertIn("--thickness 1.85 ", shelf)
+            self.assertIn("--inline --name exact", shelf)
+            self.assertIn("| Board thickness | 1.85 cm |", house)
+            self.assertNotIn(output, shelf + house)
+
+    def test_warns_when_screws_are_longer_than_the_stack(self):
+        self.assertFalse(any("4x35" in w for w in Shelf(Params()).warn))
+        self.assertTrue(any("4x35" in w for w in Shelf(Params(t=1.5)).warn))
+
+
 class BirdhouseGuideTests(unittest.TestCase):
+    def test_rejects_impossible_values(self):
+        for args in ((18, 120, 2, 24, "gable", -1, 1, 28), (18, 120, 2, 24, "gable", 3, -1, 28),
+                     (18, 120, 2, 24, "gable", 3, 1, -5), (18, 200, 2, 60, "gable", 3, 1, 200)):
+            with self.subTest(args=args), self.assertRaises(ValueError):
+                birdhouse_guide.Design(*args)
+
     def test_design_rejects_entrance_too_close_to_floor(self):
         with self.assertRaisesRegex(ValueError, "entrance would be only"):
             birdhouse_guide.Design(18, 120, 2, 20, "gable", 3, 1, 28)
+
+    def test_flat_roof_front_panel_is_bevelled_to_the_side_slope(self):
+        flat = birdhouse_guide.Design(16, 150, 2, 24, "flat", 3, 1, 28)
+        self.assertAlmostEqual(flat.bevel, 0.375)
+        self.assertAlmostEqual(flat.roof_angle, 10.62, places=2)
+        guide = birdhouse_guide.markdown(flat, "cut.svg", "views.svg", name="flat")
+        self.assertIn("**Bevelled top edge (front panel):**", guide)
+        self.assertIn("**10.6°**", guide)
+        self.assertEqual([p.length for p in flat.pieces if p.key == "front"], [24])
+
+        gable = birdhouse_guide.Design(18, 120, 2, 24, "gable", 3, 1, 28)
+        self.assertEqual(gable.bevel, 0)
+        self.assertNotIn("Bevelled", birdhouse_guide.markdown(gable, "cut.svg", "views.svg", name="gable"))
 
     def test_both_roofs_render_valid_svg_and_markdown_table(self):
         for roof, name in (("gable", "gable-house"), ("flat", "flat-house")):

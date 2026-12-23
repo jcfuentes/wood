@@ -1,0 +1,43 @@
+# Shoe shelf
+
+`shoe_shelf.py` generates a build guide for a slatted shoe shelf with laminated
+legs, built from a single stock profile (2 x 5 cm by default).
+
+```sh
+python3 shoe_shelf.py
+python3 shoe_shelf.py --width 50 --levels 4 --out my-shelf
+python3 shoe_shelf.py --inline
+```
+
+All dimensions are in centimetres.
+
+## Output
+
+- `<name>-guide.md`: parameters, cut list, hardware, checks, and assembly
+- `<name>-01_front.svg` to `<name>-14_cutting_plan.svg`: the drawings
+
+`--inline` embeds the drawings in the Markdown instead of writing separate SVG
+files.
+
+## Useful options
+
+- `--height` sets the total height and overrides `--clear`, the space between
+  levels.
+- `--diagonal` uses a diagonal back brace (3 levels or more) and `--no-brace`
+  leaves the brace out. They cannot be combined.
+- `--robot-height` sets the robot vacuum height used by the clearance warning.
+
+The guide warns about designs that can be built but may cause trouble, such as
+too much slat sag, or stock so thin that the 4x35 screws would come through.
+
+## Code
+
+| File | Responsibility |
+|---|---|
+| `shoe_shelf.py` | CLI options, input validation, and writing generated files |
+| `shoe_shelf_model.py` | Shelf geometry, parts and cut lists, board packing, hardware counts, and design checks |
+| `shoe_shelf_views.py` | SVG primitives and the shelf views, assembly drawings, and cutting plan |
+| `shoe_shelf_markdown.py` | Builds the Markdown guide and associates its illustrations with generated SVGs |
+
+In the exploded view, `exploded_boxes` sets how far the parts are pulled apart
+and `paint_order` decides which part is drawn in front.

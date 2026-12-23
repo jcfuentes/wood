@@ -1,8 +1,9 @@
 """Markdown assembly for the shoe shelf build guide."""
 
 import math
+import shlex
 
-from guide_common import fmt, markdown_table
+from guide_common import exact, fmt, markdown_table
 from shoe_shelf_model import block_screws
 from shoe_shelf_views import (clamp_end_view, cutting_plan, flow_view, front_view, frame_view,
                               glue_guide, gauge_view, iso_view, leg_detail, leg_marking,
@@ -62,37 +63,37 @@ def build(sh, args):
     A("## 1. Parameters and derived dimensions\n")
     A("**Parameters given to the script**\n")
     if p.height is not None:
-        height_row = ("Total height", f"{fmt(p.height)} (given; the clear height is derived)")
+        height_row = ("Total height", f"{exact(p.height)} (given; the clear height is derived)")
     else:
-        height_row = ("Clear height between levels", f"{fmt(p.clear)} (the total height is derived)")
+        height_row = ("Clear height between levels", f"{exact(p.clear)} (the total height is derived)")
     prow = [
-        ("Width (left to right)", fmt(sh.W)),
-        ("Depth (front to back)", fmt(sh.D)),
+        ("Width (left to right)", exact(p.width)),
+        ("Depth (front to back)", exact(p.depth)),
         ("Levels", sh.n),
         height_row,
-        ("Robot clearance (floor to rail underside)", fmt(p.robot)),
-        ("Robot vacuum height", fmt(p.robot_height)),
-        ("Stock profile (thickness x width)", f"{fmt(p.t)} x {fmt(p.w)}"),
-        ("Minimum gap between slats", fmt(p.slat_gap)),
-        ("Maximum span between rails", fmt(p.max_span)),
-        ("Stock board length", fmt(p.stock)),
-        ("Saw kerf", fmt(p.kerf, 2)),
-        ("Rail fit tolerance", fmt(p.fit, 2)),
-        ("Load for the sag check (kg per level)", fmt(p.load)),
+        ("Robot clearance (floor to rail underside)", exact(p.robot)),
+        ("Robot vacuum height", exact(p.robot_height)),
+        ("Stock profile (thickness x width)", f"{exact(p.t)} x {exact(p.w)}"),
+        ("Minimum gap between slats", exact(p.slat_gap)),
+        ("Maximum span between rails", exact(p.max_span)),
+        ("Stock board length", exact(p.stock)),
+        ("Saw kerf", exact(p.kerf)),
+        ("Rail fit tolerance", exact(p.fit)),
+        ("Load for the sag check (kg per level)", exact(p.load)),
         ("Back brace", "none" if p.no_brace else ("diagonal" if p.diagonal else "horizontal")),
         ("File name prefix", args.name),
-        ("Output folder", args.out),
         ("SVG output", "embedded in Markdown" if args.inline else "separate files"),
     ]
     A(markdown_table(["Parameter", "Value (cm unless noted)"], prow))
     A("")
-    cmd = (f"python3 shoe_shelf.py -w {fmt(sh.W)} -d {fmt(sh.D)} -n {sh.n} "
-           + (f"--height {fmt(p.height)}" if p.height is not None else f"--clear {fmt(p.clear)}")
-           + f" --robot {fmt(p.robot)} --thickness {fmt(p.t)} --stock-width {fmt(p.w)}"
-           + f" --robot-height {fmt(p.robot_height)}"
-           + f" --slat-gap {fmt(p.slat_gap)} --max-span {fmt(p.max_span)} --stock {fmt(p.stock)}"
-           + f" --kerf {fmt(p.kerf, 2)} --fit {fmt(p.fit, 2)} --load {fmt(p.load)}"
-           + (" --no-brace" if p.no_brace else (" --diagonal" if p.diagonal else "")))
+    cmd = (f"python3 shoe_shelf.py -w {exact(p.width)} -d {exact(p.depth)} -n {sh.n} "
+           + (f"--height {exact(p.height)}" if p.height is not None else f"--clear {exact(p.clear)}")
+           + f" --robot {exact(p.robot)} --thickness {exact(p.t)} --stock-width {exact(p.w)}"
+           + f" --robot-height {exact(p.robot_height)}"
+           + f" --slat-gap {exact(p.slat_gap)} --max-span {exact(p.max_span)} --stock {exact(p.stock)}"
+           + f" --kerf {exact(p.kerf)} --fit {exact(p.fit)} --load {exact(p.load)}"
+           + (" --no-brace" if p.no_brace else (" --diagonal" if p.diagonal else ""))
+           + (" --inline" if args.inline else "") + f" --name {shlex.quote(args.name)}")
     A("To generate this guide again, or to change a value:\n")
     A("```")
     A(cmd)
@@ -230,7 +231,7 @@ def build(sh, args):
     A("8. **Check.** A rail offcut must slide into every pocket with light friction. If it is tight, take off "
       "0.2 mm with a scraper or sandpaper; do not force it.\n")
     A("**Common mistakes**: glue in the pockets, blocks not tight to the spacers, screws too long (a 4x35 screw "
-      "must not come out of a 4 cm stack), and blocks put on the wrong face of the long piece.\n")
+      f"must not come out of a {fmt(2 * sh.t, 2)} cm stack), and blocks put on the wrong face of the long piece.\n")
 
     A("## 8. Mounting strategy\n")
     A(img("13_flow", "Assembly sequence"))

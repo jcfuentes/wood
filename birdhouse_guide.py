@@ -22,7 +22,7 @@ import sys
 from dataclasses import dataclass, field
 from xml.sax.saxutils import escape
 
-from guide_common import fmt as f, markdown_table, svg_document
+from guide_common import exact, fmt as f, markdown_table, svg_document
 
 S2 = math.sqrt(0.5)          # sin/cos of 45 degrees
 FLOOR_RECESS = 1.0           # cm: floor sits this far above the bottom edge of the walls
@@ -64,6 +64,12 @@ class Board:
 
 class Design:
     def __init__(self, width, length, thickness, height, roof, kerf_mm, trim, entrance_mm):
+        for label, v in (("width", width), ("length", length), ("thickness", thickness), ("height", height),
+                         ("entrance", entrance_mm), ("kerf", kerf_mm), ("trim", trim)):
+            if not math.isfinite(v):
+                raise ValueError(f"{label} must be a finite number")
+            if v < 0 or (v == 0 and label not in ("kerf", "trim")):
+                raise ValueError(f"{label} must be positive")
         self.W, self.L, self.T, self.H = width, length, thickness, height
         self.roof = roof
         self.kerf = kerf_mm / 10.0
@@ -73,6 +79,10 @@ class Design:
         self.gable = roof == "gable"
         self.apex = self.W / 2 if self.gable else 0.0      # extra height of the 45 degree gable
         self.rise = 0.0 if self.gable else FLAT_RISE        # back is higher than front (flat roof)
+        # The sides fit between front and back, so the flat roof climbs `rise` over their width W.
+        self.slope = self.rise / self.W
+        self.roof_angle = math.degrees(math.atan(self.slope))
+        self.bevel = self.T * self.slope                    # cm taken off the outer top edge of the front
         self.floor_len = self.W - 2 * self.T                # inside width = floor length
         self.inside_depth = self.W
         self.outer_d = self.W + 2 * self.T
@@ -98,6 +108,8 @@ class Design:
                 f"The entrance would be only {f(self.hole_above_floor)} cm above the floor "
                 f"(minimum {f(MIN_HOLE_ABOVE_FLOOR)} cm). Increase --height."
             )
+        if self.hole_center + self.hole_r >= self.H or 2 * self.hole_r >= self.floor_len:
+            errs.append(f"The entrance (Ø{f(self.entrance)} mm) is too large for the front panel.")
         if errs:
             raise ValueError("\n".join(errs))
 
@@ -109,7 +121,8 @@ class Design:
         out.append(Piece(
             "front", "FRONT", H + self.apex, shape_fb,
             [Hole(self.hole_center, W / 2, self.entrance)],
-            [f"entrance Ø{f(self.entrance)} mm", f"{f(self.hole_center)} cm from bottom"],
+            [f"entrance Ø{f(self.entrance)} mm", f"{f(self.hole_center)} cm from bottom"]
+            + ([] if self.gable else [f"bevel top {f(self.roof_angle)}°"]),
         ))
         back_len = H + (self.apex if self.gable else self.rise)
         out.append(Piece(
@@ -275,12 +288,15 @@ def svg_cut_plan(d: Design) -> str:
                 r = max(2.5, h.d_mm / 20.0 * s)
                 o.append(f'<circle cx="{x0 + h.x*s:.1f}" cy="{h.y*s:.1f}" r="{r:.1f}" fill="#fff" stroke="#222" stroke-width="1.2"/>')
             body = ln if p.shape == "rect" else hp
+            if p.key == "front":                 # keep the text clear of the entrance hole
+                body = (d.hole_center - d.hole_r) * s
+            ty, ny = (0.52, 0.64) if p.key == "floor" else (0.40, 0.58)   # between the drain holes
             cx = x0 + body / 2
-            o.append(f'<text x="{cx:.1f}" y="{bh*0.40:.1f}" text-anchor="middle" font-size="14" '
+            o.append(f'<text x="{cx:.1f}" y="{bh*ty:.1f}" text-anchor="middle" font-size="14" '
                      f'font-weight="bold" fill="#222">{p.label}</text>')
             if body > 80:
                 for i, note in enumerate(p.notes):
-                    o.append(f'<text x="{cx:.1f}" y="{bh*0.58 + i*12:.1f}" text-anchor="middle" '
+                    o.append(f'<text x="{cx:.1f}" y="{bh*ny + i*12:.1f}" text-anchor="middle" '
                              f'font-size="10" fill="#222">{escape(note)}</text>')
             if p.key in ("front", "back", "side"):
                 o.append(f'<text x="{x0+4:.1f}" y="12" font-size="9" fill="#555">bottom</text>')
@@ -379,8 +395,11 @@ def svg_views(d: Design) -> str:
         o.append(label_at(cf, cb[0], cb[1], "roof B (lid)", 45, 10))
         min_x, max_x = a1[0], b1[0]
     else:
-        o.append(poly(cf, [(0, H), (W, H), (W, H + T), (0, H + T)], ROOF_B))
-        o.append(label_at(cf, W / 2, H + T / 2 - 0.2, "roof (lid)", 0, 10))
+        edge = H - (T + ROOF_OVERHANG) * d.slope          # underside of the roof at its front edge
+        rear = H + d.rise + (T + ROOF_OVERHANG) * d.slope + T
+        o.append(poly(cf, [(0, edge + T), (W, edge + T), (W, rear), (0, rear)], ROOF_A))
+        o.append(poly(cf, [(0, edge), (W, edge), (W, edge + T), (0, edge + T)], ROOF_B))
+        o.append(label_at(cf, W / 2, edge + T / 2, "roof (lid)", 0, 10))
         min_x, max_x = 0.0, W
 
     o.append(hdim(cf, 0, W, cf.Y(0) + 30, f"{f(W)} cm"))
@@ -393,7 +412,7 @@ def svg_views(d: Design) -> str:
     cs = Canvas(530, oy, s)
     o.append(f'<text x="{cs.X(D/2):.1f}" y="68" text-anchor="middle" font-size="15" font-weight="bold" fill="#222">'
              f'Side view, cut through the middle (side wall removed)</text>')
-    o.append(poly(cs, [(0, 0), (T, 0), (T, top_front), (0, top_front)], WALL))
+    o.append(poly(cs, [(0, 0), (T, 0), (T, top_front), (0, top_front - d.bevel)], WALL))
     o.append(poly(cs, [(D - T, 0), (D, 0), (D, top_back), (D - T, top_back)], WALL))
     o.append(poly(cs, [(T, FLOOR_RECESS), (D - T, FLOOR_RECESS), (D - T, FLOOR_RECESS + T), (T, FLOOR_RECESS + T)],
                   FLOOR_COL))
@@ -410,18 +429,22 @@ def svg_views(d: Design) -> str:
                       "#222", 'fill-opacity="0.55"'))
         o.append(label_at(cs, D / 2, (low + high) / 2 - 0.3, "roof boards (seen from the side)", 0, 11))
     else:
-        k = d.rise * (D + 2 * ROOF_OVERHANG) / D
-        o.append(poly(cs, [(-ROOF_OVERHANG, H), (D + ROOF_OVERHANG, H + k),
-                           (D + ROOF_OVERHANG, H + k + T), (-ROOF_OVERHANG, H + T)], ROOF_B))
-        o.append(label_at(cs, D / 2, H + k / 2 + T + 1.2, "roof (tilted back)", 0, 11))
+        def under(x):                                    # underside of the roof
+            return H + (x - T) * d.slope
+        xa, xb = -ROOF_OVERHANG, D + ROOF_OVERHANG
+        o.append(poly(cs, [(xa, under(xa)), (xb, under(xb)), (xb, under(xb) + T), (xa, under(xa) + T)], ROOF_B))
+        o.append(label_at(cs, D / 2, under(D / 2) + T + 2.4,
+                          f"roof slopes {f(d.roof_angle)}° to the front", 0, 11))
+        o.append(label_at(cs, D / 2, H - 2.2, f"front top edge: {f(d.roof_angle)}° bevel", 0, 10))
 
     o.append(vdim(cs, FLOOR_RECESS + T, d.hole_center - d.hole_r, cs.X(D / 2),
                   f"{f(d.hole_above_floor)} cm floor to entrance"))
     o.append(hdim(cs, T, D - T, cs.Y(0) + 30, f"inside depth {f(d.inside_depth)} cm"))
     o.append(hdim(cs, 0, D, cs.Y(0) + 58, f"outside depth {f(D)} cm"))
-    o.append(vdim(cs, 0, H, cs.X(D + ROOF_OVERHANG) + 26, f"{f(H)} cm"))
-    o.append(label_at(cs, T / 2, -3.0, "front", 0, 11))
-    o.append(label_at(cs, D - T / 2, -3.0, "back", 0, 11))
+    back_h = H + d.rise
+    o.append(vdim(cs, 0, back_h, cs.X(D + ROOF_OVERHANG) + 26, f"{f(back_h)} cm"))
+    o.append(label_at(cs, T / 2, -1.3, "front", 0, 11))
+    o.append(label_at(cs, D - T / 2, -1.3, "back", 0, 11))
 
     o.append(f'<text x="60" y="{height-12}" font-size="12" fill="#444">'
              f'Inside floor {f(d.floor_len)} × {f(d.inside_depth)} cm. The floor sits {f(FLOOR_RECESS)} cm above the '
@@ -433,7 +456,7 @@ def svg_views(d: Design) -> str:
 # --------------------------------------------------------------------------
 # Markdown
 # --------------------------------------------------------------------------
-def markdown(d: Design, cut_svg: str, views_svg: str, *, name: str, out: str) -> str:
+def markdown(d: Design, cut_svg: str, views_svg: str, *, name: str) -> str:
     W, T, H, L = d.W, d.T, d.H, d.L
     F = d.floor_len
     screws = d.screws_total
@@ -459,16 +482,15 @@ def markdown(d: Design, cut_svg: str, views_svg: str, *, name: str, out: str) ->
     add("> Keep the `.md` file and the two `.svg` files in the same folder so the images show up.\n")
     add("**Parameters given to the script**\n")
     parameter_rows = [
-        ("Board width", f"{f(W)} cm"),
-        ("Board length", f"{f(L)} cm"),
-        ("Board thickness", f"{f(T)} cm"),
-        ("Wall height", f"{f(H)} cm"),
+        ("Board width", f"{exact(W)} cm"),
+        ("Board length", f"{exact(L)} cm"),
+        ("Board thickness", f"{exact(T)} cm"),
+        ("Wall height", f"{exact(H)} cm"),
         ("Roof", d.roof),
-        ("Entrance diameter", f"{f(d.entrance)} mm"),
-        ("Saw kerf", f"{f(d.kerf * 10)} mm"),
-        ("End trim", f"{f(d.trim)} cm"),
+        ("Entrance diameter", f"{exact(d.entrance)} mm"),
+        ("Saw kerf", f"{exact(d.kerf * 10)} mm"),
+        ("End trim", f"{exact(d.trim)} cm"),
         ("File name prefix", name),
-        ("Output folder", out),
     ]
     add(markdown_table(["Parameter", "Value"], parameter_rows) + "\n")
     summary_rows = [
@@ -477,7 +499,7 @@ def markdown(d: Design, cut_svg: str, views_svg: str, *, name: str, out: str) ->
         ("Inside floor", f"{f(F)} × {f(d.inside_depth)} cm"),
         ("Entrance", f"Ø{f(d.entrance)} mm, {f(d.hole_center)} cm from the bottom of the front"),
         ("Floor to bottom of entrance", f"{f(d.hole_above_floor)} cm"),
-        ("Roof", "45° gable, two boards, one removable" if d.gable else f"flat, tilted back by {f(d.rise)} cm, one removable board"),
+        ("Roof", "45° gable, two boards, one removable" if d.gable else f"flat, back {f(d.rise)} cm higher than the front, one removable board"),
     ]
     add(markdown_table(["", ""], summary_rows) + "\n")
 
@@ -529,7 +551,16 @@ def markdown(d: Design, cut_svg: str, views_svg: str, *, name: str, out: str) ->
     else:
         add("**Slanted tops (side panels):**\n")
         add(f"1. Mark {f(H)} cm from the bottom end on one long edge and {f(H + d.rise)} cm on the other long edge.")
-        add("2. Join the two marks and cut off the corner. Flip the board over for the second side so you get a mirror image.\n")
+        add("2. Join the two marks and cut off the corner. Flip the board over for the second side so you get a mirror image. "
+            f"The cut is {f(d.roof_angle)}° off square.\n")
+        add("**Bevelled top edge (front panel):**\n")
+        add(f"The roof slopes, so a square top edge would hold it up at the outside by about {f(d.bevel * 10)} mm.\n")
+        add("1. Choose the outside face. On it, draw a line across the full width, "
+            f"**{f(d.bevel * 10)} mm** below the top edge.")
+        add(f"2. Plane or sand the top edge down to that line, or saw it with the blade tilted to **{f(d.roof_angle)}°**. "
+            f"The inside edge must stay at {f(H)} cm; only the outside edge gets lower.")
+        add("3. Leave the top of the back panel square. The roof rests on its inside edge, "
+            "and the thin gap that opens towards the outside is normal.\n")
 
     add("**Holes:**\n")
     add(f"- Front: entrance hole Ø{f(d.entrance)} mm, centered across the width, {f(d.hole_center)} cm from the bottom end. "
@@ -546,7 +577,8 @@ def markdown(d: Design, cut_svg: str, views_svg: str, *, name: str, out: str) ->
         "flush with the outer edges of the back. Screw through the back into each side edge, 3 screws per side.")
     add(f"2. Slide the floor between the sides, {f(FLOOR_RECESS)} cm up from the bottom edges, so the walls overhang and water cannot "
         "wick in. Screw through the back (2 screws) and through each side (1 screw).")
-    add("3. Fit the front panel the same way: 3 screws into each side edge and 2 into the floor.")
+    add("3. Fit the front panel the same way: 3 screws into each side edge and 2 into the floor."
+        + ("" if d.gable else " The low side of the bevel faces out, in line with the slanted tops of the sides."))
     if d.gable:
         add(f"4. **Roof A (fixed):** lay it on one slope with its top edge exactly at the peak. It overhangs the eave "
             f"by about {f(eave_run)} cm and the front and back by {f(ROOF_OVERHANG)} cm. Screw it down into the sloped edges of the front and "
@@ -613,7 +645,7 @@ def main(argv=None) -> int:
     files = {
         cut_name: svg_cut_plan(d),
         views_name: svg_views(d),
-        f"{a.name}-guide.md": markdown(d, cut_name, views_name, name=a.name, out=a.out),
+        f"{a.name}-guide.md": markdown(d, cut_name, views_name, name=a.name),
     }
     for name, content in files.items():
         path = os.path.join(a.out, name)

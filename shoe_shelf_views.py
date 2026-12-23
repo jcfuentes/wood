@@ -178,8 +178,7 @@ def side_view(sh):
     # wall + anchor
     svg.line(X(wall_d), 44, X(wall_d), Y(0), MUTED, 2)
     za = sh.anchor_z
-    svg.rect(X(D + (t if sh.brace else 0)), Y(za + 0.75), (wall_d - D - (t if sh.brace else 0)) * s, 1.5 * s,
-             "gray", 0.6)
+    svg.rect(X(D), Y(za + 0.75), (wall_d - D) * s, 1.5 * s, "gray", 0.6)
     svg.text(X(wall_d) + 10, Y(za), "wall anchor", 12)
     svg.text(X(wall_d) + 10, Y(H * 0.35), "wall", 12, fill=MUTED)
     # screws
@@ -342,40 +341,78 @@ def top_view(sh):
 
 
 # ---- isometric exploded view -------------------------------------------------
+def explode_offsets(sh):
+    """Distances the parts are pulled apart: legs (front/back), slats (up), brace (back)."""
+    legs = sh.t + 12.0                            # > t, so the blocks clear the rail ends
+    slats = 0.45 * sh.clear if sh.n > 1 else 10.0  # < clear, so slats stay below the next rails
+    return legs, slats, legs + 12.0
+
+
+def exploded_boxes(sh):
+    """Boxes (x0, x1, y0, y1, z0, z1, kind) of the exploded view; none of them intersect."""
+    W, D, t, w = sh.W, sh.D, sh.t, sh.w
+    ey_l, ez_s, ey_k = explode_offsets(sh)
+    boxes = []
+    for lg in sh.legs:
+        front = lg["row"] == "F"
+        y0 = -ey_l if front else D - t + ey_l
+        by0 = y0 + t if front else y0 - t
+        boxes.append((lg["x"], lg["x"] + w, y0, y0 + t, 0, sh.H, "leg"))
+        for _, z0, z1 in sh.blocks:
+            boxes.append((lg["x"], lg["x"] + w, by0, by0 + t, z0, z1, "leg"))
+    for k in range(sh.n):
+        for x in sh.xs:
+            boxes.append((x, x + w, t, D - t, sh.pocket_lo[k], sh.pocket_hi[k], "rail"))
+        for d in sh.slat_d:
+            boxes.append((0, W, d, d + w, sh.surf[k] - t + ez_s, sh.surf[k] + ez_s, "slat"))
+    if sh.brace and sh.diag is None:
+        z0, z1 = sh.brace_zone(0)
+        boxes.append((0, W, D + ey_k, D + ey_k + t, z0, z1, "gray"))
+    return boxes
+
+
+def paint_order(boxes):
+    """Sort disjoint boxes back to front for the isometric view.
+
+    The viewer looks from +x, -y, +z. Sorting by box centre is wrong for long parts, so every
+    pair that overlaps on the drawing is compared along an axis that separates it.
+    """
+    eps = 1e-6
+
+    def overlaps(a, b):
+        def meet(a0, a1, b0, b1):
+            return a0 < b1 - eps and b0 < a1 - eps
+        return (meet(a[0] + a[2], a[1] + a[3], b[0] + b[2], b[1] + b[3])        # x + y
+                and meet(a[2] + a[4], a[3] + a[5], b[2] + b[4], b[3] + b[5])    # y + z
+                and meet(a[0] - a[5], a[1] - a[4], b[0] - b[5], b[1] - b[4]))   # x - z
+
+    def behind(a, b):
+        return a[1] <= b[0] + eps or a[2] >= b[3] - eps or a[5] <= b[4] + eps
+
+    rest = sorted(boxes, key=lambda b: b[0] + b[1] - b[2] - b[3] + b[4] + b[5])
+    hidden_by = [[j for j, b in enumerate(rest) if j != i and overlaps(a, b) and behind(b, a)]
+                 for i, a in enumerate(rest)]
+    order, done = [], set()
+    while len(order) < len(rest):
+        ready = next((i for i in range(len(rest))
+                      if i not in done and all(j in done for j in hidden_by[i])), None)
+        if ready is None:
+            raise ValueError("the parts of the exploded view cannot be put in drawing order")
+        done.add(ready)
+        order.append(rest[ready])
+    return order
+
+
 def iso_view(sh):
-    W, D, H, t, w, n = sh.W, sh.D, sh.H, sh.t, sh.w, sh.n
+    W, D, t, w, n = sh.W, sh.D, sh.t, sh.w, sh.n
     c = math.cos(math.radians(30))
-    ez_s = 0.45 * sh.pitch if n > 1 else 12.0
-    ez_r = 0.2 * sh.pitch if n > 1 else 5.0
-    ey_k = 12.0
+    ey_l, ez_s, ey_k = explode_offsets(sh)
 
     def P(x, y, z):
         return ((x + y - D) * c, (x + D - y) / 2.0 - z)
 
-    boxes = []
-
-    def box(x0, x1, y0, y1, z0, z1, kind):
-        boxes.append((x0, x1, y0, y1, z0, z1, kind))
-
-    for lg in sh.legs:
-        y0 = 0 if lg["row"] == "F" else D - t
-        box(lg["x"], lg["x"] + w, y0, y0 + t, 0, sh.H, "leg")
-        by0 = t if lg["row"] == "F" else D - 2 * t
-        for _, z0, z1 in sh.blocks:
-            box(lg["x"], lg["x"] + w, by0, by0 + t, z0, z1, "leg")
-    for k in range(n):
-        for x in sh.xs:
-            box(x, x + w, t, D - t, sh.pocket_lo[k] + ez_r, sh.pocket_hi[k] + ez_r, "rail")
-    for k in range(n):
-        for d in sh.slat_d:
-            box(0, W, d, d + w, sh.surf[k] - t + ez_s, sh.surf[k] + ez_s, "slat")
-    diag_poly = None
-    if sh.brace:
-        if sh.diag is None:
-            z0, z1 = sh.brace_zone(0)
-            box(0, W, D + ey_k, D + ey_k + t, z0, z1, "gray")
-        else:
-            diag_poly = (sh.brace_zone(0), sh.brace_zone(W))
+    boxes = exploded_boxes(sh)
+    diag_poly = (sh.brace_zone(0), sh.brace_zone(W)) if sh.diag else None
 
     # bounds
     pts = []
@@ -399,8 +436,8 @@ def iso_view(sh):
     cw = padl + (maxx - minx) * sc + right_col
     ch = padt + (maxy - miny) * sc + 30
     svg = Svg(cw, ch, "Exploded view with part IDs",
-              "Exploded isometric view: legs stay assembled, rails lifted above their pockets, slats lifted above "
-              "the rails, back brace pulled backwards. Part IDs match the cut list.")
+              "Exploded isometric view: glued legs pulled to the front and to the back, rails level with their "
+              "pockets, slats lifted above the rails, back brace pulled backwards. Part IDs match the cut list.")
     svg.text(padl + (maxx - minx) * sc / 2, 26, "Exploded view with part IDs", 15, "middle", "bold")
 
     def T(x, y, z):
@@ -416,8 +453,7 @@ def iso_view(sh):
         svg.poly(right, "gray", 0.5, fill=mix(KIND["gray"][0], -0.12))
         svg.poly(front, "gray", 0.5)
 
-    order = sorted(boxes, key=lambda b: (b[0] + b[1]) / 2 - (b[2] + b[3]) / 2 + (b[4] + b[5]) / 2)
-    for x0, x1, y0, y1, z0, z1, kind in order:
+    for x0, x1, y0, y1, z0, z1, kind in paint_order(boxes):
         base, edge = KIND[kind]
         top = [T(x0, y0, z1), T(x1, y0, z1), T(x1, y1, z1), T(x0, y1, z1)]
         front = [T(x0, y0, z0), T(x1, y0, z0), T(x1, y0, z1), T(x0, y0, z1)]
@@ -426,31 +462,30 @@ def iso_view(sh):
         svg.poly(front, kind, 0.5, fill=base, stroke=edge)
         svg.poly(top, kind, 0.5, fill=mix(base, 0.45), stroke=edge)
 
-    # dashed guides
-    for k in range(n):
-        for xi in (sh.xs[0], sh.xs[-1]):
-            xx = xi + w / 2
-            a = T(xx, D / 2, sh.pocket_lo[k] + ez_r)
-            b = T(xx, D / 2, sh.pocket_lo[k])
-            svg.line(a[0], a[1], b[0], b[1], MUTED, 0.8, dash="3 3")
-            a = T(xx, D / 2, sh.surf[k] - t + ez_s)
-            b = T(xx, D / 2, sh.surf[k] - t)
-            svg.line(a[0], a[1], b[0], b[1], MUTED, 0.8, dash="3 3")
-    if sh.brace:
-        xg = w / 2 if sh.diag is None else W - w / 2
-        zg = sh.zc if sh.diag is None else sum(sh.brace_zone(xg)) / 2
-        a, b = T(xg, D + ey_k, zg), T(xg, D, zg)
+    # dashed guides on the right-hand end, which no other part covers
+    def guide(p, q):
+        a, b = T(*p), T(*q)
         svg.line(a[0], a[1], b[0], b[1], MUTED, 0.8, dash="3 3")
+
+    for k in range(n):
+        z = (sh.pocket_lo[k] + sh.pocket_hi[k]) / 2
+        guide((W, t, z), (W, t - ey_l, z))
+        guide((W, D - t, z), (W, D - t + ey_l, z))
+        for d in (sh.slat_d[0], sh.slat_d[-1]):
+            guide((W, d + w / 2, sh.surf[k] - t + ez_s), (W, d + w / 2, sh.pocket_hi[k]))
+    if sh.brace:
+        zg = sum(sh.brace_zone(W)) / 2
+        guide((W, D + ey_k, zg), (W, D + ey_l, zg))
 
     # labels in a right column
     labels = []
     xr = sh.xs[-1] + w
-    labels.append((f"L1 ... L{len(sh.legs)}  legs", T(xr, t / 2, sh.H * 0.55)))
+    labels.append((f"L1 ... L{len(sh.legs)}  legs", T(xr, t / 2 - ey_l, sh.H * 0.55)))
     blk_mid = (sh.blocks[-1][1] + sh.blocks[-1][2]) / 2
-    labels.append(("BL ledge / BM middle blocks", T(xr, 1.5 * t, blk_mid)))
+    labels.append(("BL ledge / BM middle blocks", T(xr, 1.5 * t - ey_l, blk_mid)))
     for k in range(n):
         labels.append((f"R{k + 1}.1 ... R{k + 1}.{sh.ncol}  rails",
-                       T(xr, D / 2, (sh.pocket_lo[k] + sh.pocket_hi[k]) / 2 + ez_r)))
+                       T(xr, D / 2, (sh.pocket_lo[k] + sh.pocket_hi[k]) / 2)))
         labels.append((f"S{k + 1}.1 ... S{k + 1}.{sh.ns}  slats",
                        T(W, sh.slat_d[0] + w / 2, sh.surf[k] - t / 2 + ez_s)))
     if sh.brace:
@@ -659,9 +694,9 @@ def clamp_end_view(sh):
     svg.rect(lx0, 110 - t * k, w * k, t * k, "leg", 0.8)
     svg.rect(lx0, 110 - 2 * t * k, w * k, t * k, "leg", 0.8)
     svg.line(lx0, 110 - t * k, lx0 + w * k, 110 - t * k, CORAL, 2.5)
-    svg.text(lx0 - 10, 72, "block", 12, "end")
-    svg.text(lx0 - 10, 90, "glue line", 11, "end", fill=CORAL)
-    svg.text(lx0 - 10, 105, "long piece", 12, "end")
+    svg.text(lx0 - 10, 70, "block", 12, "end")
+    svg.text(lx0 - 10, 86, "glue line", 11, "end", fill=CORAL)
+    svg.text(lx0 - 10, 102, "long piece", 12, "end")
     cx = ex + 3 * k + 30
     top = 110 - 2 * t * k
     svg.path(f"M{ex + 2:.0f} {top - 8}H{cx}V{110 + 28}H{ex + 2:.0f}", INK, 5)
@@ -670,9 +705,9 @@ def clamp_end_view(sh):
     svg.rect(ex + 6, top - 8, 3 * k - 6, 6, "gray", 0.8, fill="#B4B2A9")
     svg.rect(ex + 6, 110 + 4, 3 * k - 6, 6, "gray", 0.8, fill="#B4B2A9")
     svg.text(cx + 12, 110 - t * k, "G / F clamp", 12)
-    svg.dim_h(lx0, ex, 190, "3 cm overhang", below=True)
-    svg.line(lx0, 110, lx0, 196, MUTED, 0.5, dash="3 3")
+    svg.dim_h(ex, ex + 3 * k, 190, "3 cm overhang", below=True)
     svg.line(ex, 146, ex, 196, MUTED, 0.5, dash="3 3")
+    svg.line(ex + 3 * k, 110, ex + 3 * k, 196, MUTED, 0.5, dash="3 3")
     return svg
 
 
@@ -720,12 +755,12 @@ def stand_view(sh):
               "highest level are screwed on first.")
     svg.text(X(W / 2), 26, "Stage 3: frames standing, spacer stick, end slats first", 15, "middle", "bold")
     svg.line(40, Y(0), X(W) + 30, Y(0), MUTED, 1)
+    for k in sorted({0, n - 1}):
+        svg.rect(X(0), Y(sh.surf[k]), W * s, t * s, "slat", 0.8)
+        svg.text(X(w + sh.bay / 2), Y(sh.surf[k]) - 10,
+                 "front slat first" if k == 0 else "front slat first (top level)", 11, "middle", fill=MUTED)
     for lg in [l for l in sh.legs if l["row"] == "F"]:
         svg.rect(X(lg["x"]), Y(H), w * s, H * s, "leg", 0.6)
-    for k in (0, n - 1):
-        svg.rect(X(0), Y(sh.surf[k]), W * s, t * s, "slat", 0.8)
-        svg.text(X(W / 2), Y(sh.surf[k]) - 10, "front slat first" if k == 0 else "front slat first (top level)",
-                 11, "middle", fill=MUTED)
     zst = sh.surf[0] + 0.5 * (sh.surf[-1] - sh.surf[0]) if n > 1 else H / 2
     for i in range(sh.m + 1):
         x0 = sh.xs[i] + w

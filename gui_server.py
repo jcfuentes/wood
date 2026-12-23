@@ -210,7 +210,7 @@ def configuration_summary(directory=ARTIFACTS):
         return "\n".join(summary)
 
     for path in guides:
-        text = path.read_text(encoding="utf-8")
+        text = path.read_text(encoding="utf-8", errors="replace")
         heading = next(
             (line.lstrip("# ").strip() for line in text.splitlines() if line.startswith("# ")),
             path.stem,

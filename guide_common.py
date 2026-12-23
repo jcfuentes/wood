@@ -11,6 +11,11 @@ def fmt(value, nd=1):
     return "0" if result in ("", "-0") else result
 
 
+def exact(value):
+    """Format an input value without rounding, so a design can be reproduced."""
+    return f"{value:.10g}"
+
+
 def markdown_table(headers, rows):
     lines = ["| " + " | ".join(map(str, headers)) + " |",
              "|" + "|".join("---" for _ in headers) + "|"]

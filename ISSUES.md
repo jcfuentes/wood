@@ -36,6 +36,9 @@ visual resources.
 
 ## ISSUE-005: Show roof cut angles and suggest a cutting jig
 
+**Status: partly done.** The flat-roof drawings and guide now give the slope and
+the front panel's bevel. The gable angles and the jig hint are still open.
+
 The birdhouse drawings do not make the roof cuts and their angles clear. Show
 the relevant cut angle and orientation for both roof styles: the 45° gable
 and the sloped flat roof. Add a practical hint in the guide to use a suitable
@@ -71,11 +74,15 @@ to `.artifacts/`.
 
 ## ISSUE-007: Refresh saved configurations after generating a guide
 
+**Status: fixed.**
+
 The saved-configuration summary is loaded at page startup and only refreshed
 when its refresh button is clicked. Refresh it automatically after successful
 guide generation so the displayed summary does not remain stale.
 
 ## ISSUE-008: Avoid recording absolute output paths in shared guides
+
+**Status: fixed.**
 
 The generated configuration tables include the output folder selected in the
 GUI or CLI. An absolute path can disclose a local username and filesystem
@@ -83,6 +90,8 @@ layout when a guide is shared. Omit this value or store a safe, normalized
 path that does not reveal machine-specific directories.
 
 ## ISSUE-009: Make shoe-shelf brace controls mutually exclusive
+
+**Status: fixed.**
 
 The GUI allows both "Diagonal back brace" and "Omit the back brace" to be
 selected at once. The model silently omits the brace, ignoring the diagonal

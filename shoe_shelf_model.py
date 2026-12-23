@@ -39,6 +39,7 @@ class Params:
 class Shelf:
     def __init__(self, p: Params):
         self.p = p
+        self.validate(p)
         self.t, self.w = p.t, p.w
         self.W, self.D, self.n = p.width, p.depth, p.levels
         t, w, W, D, n = self.t, self.w, self.W, self.D, self.n
@@ -82,6 +83,8 @@ class Shelf:
         self.xs = [i * (W - w) / (self.m + 1) for i in range(self.ncol)]
         self.span = (W - w) / (self.m + 1)
         self.bay = self.span - w
+        if self.bay <= 0:
+            raise ValueError("maximum span too small: the legs would overlap")
 
         # slats
         zone = D - 4 * t
@@ -92,6 +95,8 @@ class Shelf:
         self.slat_d = [2 * t + i * (w + self.gap) for i in range(self.ns)]
         self.rail_nom = D - 2 * t
         self.rail_len = self.rail_nom - p.fit
+        if self.rail_len <= 0:
+            raise ValueError("rail fit tolerance is larger than the rail")
 
         # legs
         self.legs = []
@@ -135,6 +140,21 @@ class Shelf:
         else:
             self.anchor_z = self.H - 8
         self.check()
+
+    @staticmethod
+    def validate(p):
+        values = {k: v for k, v in vars(p).items() if isinstance(v, (int, float)) and not isinstance(v, bool)}
+        for name, v in values.items():
+            if not math.isfinite(v):
+                raise ValueError(f"{name} must be a finite number")
+        for name, v in (("width", p.width), ("depth", p.depth), ("thickness", p.t), ("stock width", p.w),
+                        ("maximum span", p.max_span), ("stock length", p.stock)):
+            if v <= 0:
+                raise ValueError(f"{name} must be positive")
+        for name, v in (("slat gap", p.slat_gap), ("saw kerf", p.kerf), ("rail fit tolerance", p.fit),
+                        ("load", p.load), ("robot height", p.robot_height)):
+            if v < 0:
+                raise ValueError(f"{name} must not be negative")
 
     # --- geometry helpers --------------------------------------------------
     def brace_zone(self, xc):
@@ -251,6 +271,9 @@ class Shelf:
         p = self.p
         if self.n > 1 and self.clear < 15:
             self.warn.append(f"Clear height between levels is only {fmt(self.clear)} cm: low shoes only.")
+        if 2 * self.t <= 3.5:
+            self.warn.append(f"The 4x35 screws would come out of two stacked pieces ({fmt(2 * self.t, 2)} cm): "
+                             "use shorter screws for the blocks and the slats.")
         if self.bay < 35:
             self.warn.append(f"Gap between legs is {fmt(self.bay)} cm: a robot vacuum (about 33 cm) may not pass.")
         if self.robot < p.robot_height + 1:
