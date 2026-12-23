@@ -13,6 +13,8 @@ calculations, derived dimensions, and generated documentation.
 
 ## ISSUE-002: Make guide content work in HTML and Markdown
 
+**Status: fixed.** Guides are described once and written as both formats.
+
 The Markdown guide text does not render well when shown in the HTML interface.
 Find a representation and rendering approach that supports both HTML and
 Markdown cleanly, without making the guide content dependent on either format.

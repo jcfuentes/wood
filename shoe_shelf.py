@@ -7,7 +7,7 @@ Examples:
     python3 shoe_shelf.py --height 800
     python3 shoe_shelf.py -o my_shelf --inline
 
-The generated Markdown guide and SVG drawings are written to
+The generated guide (Markdown and HTML) and SVG drawings are written to
 .artifacts/shoe-shelf/<name>/ by default. All dimensions are in millimetres.
 """
 
@@ -15,14 +15,15 @@ import argparse
 import sys
 
 from guide_common import design_folder, design_name, fmt, write_files
+from guide_document import to_markdown, to_page
 from guide_settings import SUFFIX, settings_file
-from shoe_shelf_markdown import build, design_settings, guide_title
+from shoe_shelf_guide import build, design_settings, guide_title
 from shoe_shelf_model import Params, Shelf
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(
-        description="Generate a Markdown build guide with SVG drawings for a shoe shelf with laminated legs.")
+        description="Generate a build guide in Markdown and HTML with SVG drawings for a shoe shelf with laminated legs.")
     ap.add_argument("-w", "--width", type=float, default=1000.0, help="outer width in mm (default 1000)")
     ap.add_argument("-d", "--depth", type=float, default=320.0, help="outer depth in mm (default 320)")
     ap.add_argument("-n", "--levels", type=int, default=3, help="number of levels (default 3)")
@@ -43,7 +44,7 @@ def main(argv=None):
     brace.add_argument("--no-brace", action="store_true", help="leave out the back brace")
     ap.add_argument("--name", type=design_name, default="shoe-shelf", help="design name, used for its folder and files (default shoe-shelf)")
     ap.add_argument("-o", "--out", default=".artifacts", help="output folder; files go to <folder>/shoe-shelf/<name>/ (default .artifacts)")
-    ap.add_argument("--inline", action="store_true", help="embed the SVGs in the markdown instead of separate files")
+    ap.add_argument("--inline", action="store_true", help="embed the SVGs in the Markdown guide instead of writing separate files (the HTML guide always embeds them)")
     a = ap.parse_args(argv)
 
     for label, v in (("width", a.width), ("depth", a.depth), ("thickness", a.thickness),
@@ -59,12 +60,13 @@ def main(argv=None):
                stock=a.stock, kerf=a.kerf, fit=a.fit, load=a.load, diagonal=a.diagonal, no_brace=a.no_brace)
     try:
         sh = Shelf(p)
-        md, figs = build(sh, a)
+        guide, figs = build(sh, a)
     except ValueError as e:
         print("Cannot build this design:\n" + str(e), file=sys.stderr)
         return 1
 
-    files = {f"{a.name}-guide.md": md,
+    files = {f"{a.name}-guide.md": to_markdown(guide, embed=a.inline),
+             f"{a.name}-guide.html": to_page(guide, guide_title(sh)),
              a.name + SUFFIX: settings_file("shoe-shelf", guide_title(sh), a, design_settings(sh, a))}
     if not a.inline:
         for key, fig in figs.items():

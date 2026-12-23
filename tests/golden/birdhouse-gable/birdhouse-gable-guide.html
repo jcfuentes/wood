@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Birdhouse for tits: build and maintenance guide</title>
+<style>
+:root { color: #20271f; background: #f3f3ed; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+body { max-width: 860px; margin: 0 auto; padding: 32px 24px 64px; background: #fff; }
+h1, h2, h3 { line-height: 1.25; text-wrap: balance; break-after: avoid; }
+h1 { font-size: 30px; } h2 { margin-top: 40px; padding-top: 16px; border-top: 1px solid #e1e4dc; font-size: 22px; }
+h3 { margin-top: 28px; font-size: 17px; }
+.table { margin: 16px 0; overflow-x: auto; } table { border-collapse: collapse; font-size: 14px; }
+th, td { padding: 7px 12px; border: 1px solid #d7dcd2; text-align: left; vertical-align: top; }
+th { background: #f2f5ef; } tr { break-inside: avoid; }
+figure { margin: 20px 0; overflow-x: auto; break-inside: avoid; } figure svg { max-width: 100%; height: auto; }
+pre { overflow-x: auto; padding: 14px; border-radius: 8px; background: #f3f5f0; font-size: 13px; }
+aside { margin: 20px 0; padding: 12px 18px; border-left: 4px solid #c9803a; background: #fdf6ec; }
+aside p { margin: 0; } aside ul { margin: 6px 0 0; padding-left: 20px; }
+.checklist { padding-left: 0; list-style: none; } .checklist input { margin-right: 10px; }
+@media print { :root, body { background: none; } body { max-width: none; padding: 0; font-size: 12px; } }
+</style>
+</head>
+<body>
+<h1>Birdhouse for tits: build and maintenance guide</h1>
+<p>Generated for boards <strong>180 mm wide, 20 mm thick and 1200 mm long</strong>. Only crosscuts are needed, so every piece keeps the full 180 mm width. You need <strong>2 boards</strong>.</p>
+<p><strong>Parameters given to the script</strong></p>
+<div class="table"><table><thead><tr><th>Parameter</th><th>Value</th></tr></thead><tbody>
+<tr><td>Board width</td><td>180 mm</td></tr>
+<tr><td>Board length</td><td>1200 mm</td></tr>
+<tr><td>Board thickness</td><td>20 mm</td></tr>
+<tr><td>Wall height</td><td>240 mm</td></tr>
+<tr><td>Roof</td><td>gable</td></tr>
+<tr><td>Entrance diameter</td><td>28 mm</td></tr>
+<tr><td>Saw kerf</td><td>3 mm</td></tr>
+<tr><td>End trim</td><td>10 mm</td></tr>
+<tr><td>Design name</td><td>birdhouse-gable</td></tr>
+</tbody></table></div>
+<div class="table"><table><tbody>
+<tr><td>Outside size</td><td>180 mm wide × 220 mm deep</td></tr>
+<tr><td>Wall height</td><td>240 mm (330 mm to the peak)</td></tr>
+<tr><td>Inside floor</td><td>140 × 180 mm</td></tr>
+<tr><td>Entrance</td><td>Ø28 mm, 200 mm from the bottom of the front</td></tr>
+<tr><td>Floor to bottom of entrance</td><td>156 mm</td></tr>
+<tr><td>Roof</td><td>45° gable, two boards, one removable</td></tr>
+</tbody></table></div>
+<h2>Drawings</h2>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 606" width="820" height="606" font-family="Arial, Helvetica, sans-serif">
+<defs><pattern id="waste" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#c0392b" stroke-width="1.5"/></pattern><pattern id="scrap" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#999" stroke-width="1.5"/></pattern></defs>
+<rect width="820" height="606" fill="#ffffff"/>
+<text x="410" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#222">Cutting plan: boards 180 × 20 mm, length 1200 mm</text>
+<text x="410" y="50" text-anchor="middle" font-size="12" fill="#555">Scale: 10 mm = 6.0 px. Red strips are the saw kerf (3 mm).</text>
+<g transform="translate(60,120.0)">
+<text x="0" y="-42" font-size="14" font-weight="bold" fill="#222">Board 1 (1200 × 180 × 20 mm)</text>
+<rect x="0" y="0" width="720.0" height="108.0" fill="#f3e3c3" stroke="#5a3e1b" stroke-width="2"/>
+<rect x="0" y="0" width="6.0" height="108.0" fill="url(#scrap)" stroke="#999"/>
+<rect x="6.0" y="0" width="1.8" height="108.0" fill="#c0392b"/>
+<polygon points="7.8,0.0 151.8,0.0 205.8,54.0 151.8,108.0 7.8,108.0" fill="#e8c98f" stroke="#222" stroke-width="1.5"/>
+<polygon points="151.8,0.0 205.8,0.0 205.8,54.0" fill="url(#waste)" stroke="#c0392b" stroke-dasharray="5 3"/>
+<polygon points="151.8,108.0 205.8,108.0 205.8,54.0" fill="url(#waste)" stroke="#c0392b" stroke-dasharray="5 3"/>
+<circle cx="127.8" cy="54.0" r="8.4" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<text x="63.6" y="43.2" text-anchor="middle" font-size="14" font-weight="bold" fill="#222">FRONT</text>
+<text x="63.6" y="62.6" text-anchor="middle" font-size="10" fill="#222">entrance Ø28 mm</text>
+<text x="63.6" y="74.6" text-anchor="middle" font-size="10" fill="#222">200 mm from bottom</text>
+<text x="11.8" y="12" font-size="9" fill="#555">bottom</text>
+<rect x="205.8" y="0" width="1.8" height="108.0" fill="#c0392b"/>
+<line x1="205.8" y1="-8" x2="205.8" y2="116.0" stroke="#c0392b" stroke-width="1.2" stroke-dasharray="6 4"/>
+<g stroke="#222" stroke-width="1" fill="#222" font-size="12" text-anchor="middle"><line x1="7.8" y1="-16" x2="205.8" y2="-16"/><line x1="7.8" y1="-21" x2="7.8" y2="-11"/><line x1="205.8" y1="-21" x2="205.8" y2="-11"/><text x="106.8" y="-22" stroke="none">330 mm</text></g>
+<polygon points="207.6,0.0 351.6,0.0 405.6,54.0 351.6,108.0 207.6,108.0" fill="#e8c98f" stroke="#222" stroke-width="1.5"/>
+<polygon points="351.6,0.0 405.6,0.0 405.6,54.0" fill="url(#waste)" stroke="#c0392b" stroke-dasharray="5 3"/>
+<polygon points="351.6,108.0 405.6,108.0 405.6,54.0" fill="url(#waste)" stroke="#c0392b" stroke-dasharray="5 3"/>
+<circle cx="339.6" cy="30.2" r="2.5" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<circle cx="339.6" cy="77.8" r="2.5" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<text x="279.6" y="43.2" text-anchor="middle" font-size="14" font-weight="bold" fill="#222">BACK</text>
+<text x="279.6" y="62.6" text-anchor="middle" font-size="10" fill="#222">2 hanging holes</text>
+<text x="211.6" y="12" font-size="9" fill="#555">bottom</text>
+<rect x="405.6" y="0" width="1.8" height="108.0" fill="#c0392b"/>
+<line x1="405.6" y1="-8" x2="405.6" y2="116.0" stroke="#c0392b" stroke-width="1.2" stroke-dasharray="6 4"/>
+<g stroke="#222" stroke-width="1" fill="#222" font-size="12" text-anchor="middle"><line x1="207.6" y1="-16" x2="405.6" y2="-16"/><line x1="207.6" y1="-21" x2="207.6" y2="-11"/><line x1="405.6" y1="-21" x2="405.6" y2="-11"/><text x="306.6" y="-22" stroke="none">330 mm</text></g>
+<polygon points="407.4,0.0 563.4,0.0 563.4,108.0 407.4,108.0" fill="#e8c98f" stroke="#222" stroke-width="1.5"/>
+<text x="485.4" y="43.2" text-anchor="middle" font-size="14" font-weight="bold" fill="#222">ROOF A</text>
+<text x="485.4" y="62.6" text-anchor="middle" font-size="10" fill="#222">fixed, top edge at peak</text>
+<rect x="563.4" y="0" width="1.8" height="108.0" fill="#c0392b"/>
+<line x1="563.4" y1="-8" x2="563.4" y2="116.0" stroke="#c0392b" stroke-width="1.2" stroke-dasharray="6 4"/>
+<g stroke="#222" stroke-width="1" fill="#222" font-size="12" text-anchor="middle"><line x1="407.4" y1="-16" x2="563.4" y2="-16"/><line x1="407.4" y1="-21" x2="407.4" y2="-11"/><line x1="563.4" y1="-21" x2="563.4" y2="-11"/><text x="485.4" y="-22" stroke="none">260 mm</text></g>
+<polygon points="565.2,0.0 709.2,0.0 709.2,108.0 565.2,108.0" fill="#e8c98f" stroke="#222" stroke-width="1.5"/>
+<circle cx="691.2" cy="27.0" r="2.5" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<circle cx="691.2" cy="81.0" r="2.5" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<text x="637.2" y="43.2" text-anchor="middle" font-size="14" font-weight="bold" fill="#222">SIDE</text>
+<text x="637.2" y="62.6" text-anchor="middle" font-size="10" fill="#222">2 vent holes Ø6</text>
+<text x="569.2" y="12" font-size="9" fill="#555">bottom</text>
+<rect x="709.2" y="0" width="1.8" height="108.0" fill="#c0392b"/>
+<line x1="709.2" y1="-8" x2="709.2" y2="116.0" stroke="#c0392b" stroke-width="1.2" stroke-dasharray="6 4"/>
+<g stroke="#222" stroke-width="1" fill="#222" font-size="12" text-anchor="middle"><line x1="565.2" y1="-16" x2="709.2" y2="-16"/><line x1="565.2" y1="-21" x2="565.2" y2="-11"/><line x1="709.2" y1="-21" x2="709.2" y2="-11"/><text x="637.2" y="-22" stroke="none">240 mm</text></g>
+<rect x="711.0" y="0" width="9.0" height="108.0" fill="url(#scrap)" stroke="#999"/>
+<g stroke="#222" stroke-width="1" fill="#222" font-size="12"><line x1="-14" y1="0" x2="-14" y2="108.0"/><line x1="-19" y1="0" x2="-9" y2="0"/><line x1="-19" y1="108.0" x2="-9" y2="108.0"/><text x="-22" y="54.0" stroke="none" text-anchor="middle" transform="rotate(-90 -22 54.0)">180 mm</text></g>
+</g>
+<g transform="translate(60,328.0)">
+<text x="0" y="-42" font-size="14" font-weight="bold" fill="#222">Board 2 (1200 × 180 × 20 mm)</text>
+<rect x="0" y="0" width="720.0" height="108.0" fill="#f3e3c3" stroke="#5a3e1b" stroke-width="2"/>
+<rect x="0" y="0" width="6.0" height="108.0" fill="url(#scrap)" stroke="#999"/>
+<rect x="6.0" y="0" width="1.8" height="108.0" fill="#c0392b"/>
+<polygon points="7.8,0.0 163.8,0.0 163.8,108.0 7.8,108.0" fill="#e8c98f" stroke="#222" stroke-width="1.5"/>
+<text x="85.8" y="43.2" text-anchor="middle" font-size="14" font-weight="bold" fill="#222">ROOF B</text>
+<text x="85.8" y="62.6" text-anchor="middle" font-size="10" fill="#222">lid, overlaps A</text>
+<rect x="163.8" y="0" width="1.8" height="108.0" fill="#c0392b"/>
+<line x1="163.8" y1="-8" x2="163.8" y2="116.0" stroke="#c0392b" stroke-width="1.2" stroke-dasharray="6 4"/>
+<g stroke="#222" stroke-width="1" fill="#222" font-size="12" text-anchor="middle"><line x1="7.8" y1="-16" x2="163.8" y2="-16"/><line x1="7.8" y1="-21" x2="7.8" y2="-11"/><line x1="163.8" y1="-21" x2="163.8" y2="-11"/><text x="85.8" y="-22" stroke="none">260 mm</text></g>
+<polygon points="165.6,0.0 309.6,0.0 309.6,108.0 165.6,108.0" fill="#e8c98f" stroke="#222" stroke-width="1.5"/>
+<circle cx="291.6" cy="27.0" r="2.5" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<circle cx="291.6" cy="81.0" r="2.5" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<text x="237.6" y="43.2" text-anchor="middle" font-size="14" font-weight="bold" fill="#222">SIDE</text>
+<text x="237.6" y="62.6" text-anchor="middle" font-size="10" fill="#222">2 vent holes Ø6</text>
+<text x="169.6" y="12" font-size="9" fill="#555">bottom</text>
+<rect x="309.6" y="0" width="1.8" height="108.0" fill="#c0392b"/>
+<line x1="309.6" y1="-8" x2="309.6" y2="116.0" stroke="#c0392b" stroke-width="1.2" stroke-dasharray="6 4"/>
+<g stroke="#222" stroke-width="1" fill="#222" font-size="12" text-anchor="middle"><line x1="165.6" y1="-16" x2="309.6" y2="-16"/><line x1="165.6" y1="-21" x2="165.6" y2="-11"/><line x1="309.6" y1="-21" x2="309.6" y2="-11"/><text x="237.6" y="-22" stroke="none">240 mm</text></g>
+<polygon points="311.4,0.0 395.4,0.0 395.4,108.0 311.4,108.0" fill="#e8c98f" stroke="#222" stroke-width="1.5"/>
+<circle cx="335.4" cy="27.0" r="2.5" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<circle cx="335.4" cy="81.0" r="2.5" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<circle cx="371.4" cy="27.0" r="2.5" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<circle cx="371.4" cy="81.0" r="2.5" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<text x="353.4" y="56.2" text-anchor="middle" font-size="14" font-weight="bold" fill="#222">FLOOR</text>
+<text x="353.4" y="69.1" text-anchor="middle" font-size="10" fill="#222">4 drain holes Ø5</text>
+<rect x="395.4" y="0" width="1.8" height="108.0" fill="#c0392b"/>
+<line x1="395.4" y1="-8" x2="395.4" y2="116.0" stroke="#c0392b" stroke-width="1.2" stroke-dasharray="6 4"/>
+<g stroke="#222" stroke-width="1" fill="#222" font-size="12" text-anchor="middle"><line x1="311.4" y1="-16" x2="395.4" y2="-16"/><line x1="311.4" y1="-21" x2="311.4" y2="-11"/><line x1="395.4" y1="-21" x2="395.4" y2="-11"/><text x="353.4" y="-22" stroke="none">140 mm</text></g>
+<rect x="397.2" y="0" width="322.8" height="108.0" fill="url(#scrap)" stroke="#999"/>
+<text x="558.6" y="58.0" text-anchor="middle" font-size="12" fill="#666">scrap 538 mm</text>
+<g stroke="#222" stroke-width="1" fill="#222" font-size="12"><line x1="-14" y1="0" x2="-14" y2="108.0"/><line x1="-19" y1="0" x2="-9" y2="0"/><line x1="-19" y1="108.0" x2="-9" y2="108.0"/><text x="-22" y="54.0" stroke="none" text-anchor="middle" transform="rotate(-90 -22 54.0)">180 mm</text></g>
+</g>
+<g transform="translate(60,501.0)" font-size="12" fill="#222">
+<line x1="0" y1="8" x2="30" y2="8" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="38" y="12">saw cut: put the blade just outside this line, on the waste side; the line stays on your piece</text>
+<rect x="0" y="22" width="30" height="14" fill="url(#waste)" stroke="#c0392b"/>
+<text x="38" y="34">waste from the angled cuts</text>
+<rect x="0" y="44" width="30" height="14" fill="url(#scrap)" stroke="#999"/>
+<text x="38" y="56">trim (squares the board end, 10 mm) and leftover scrap</text>
+<circle cx="15" cy="74" r="5" fill="#fff" stroke="#222"/>
+<text x="38" y="78">drilled holes (entrance, hanging, vent, drain)</text>
+</g>
+</svg>
+</figure>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 483" width="820" height="483" font-family="Arial, Helvetica, sans-serif">
+<rect width="820" height="483" fill="#ffffff"/>
+<text x="410" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#222">Assembled box (45° gable roof)</text>
+<text x="192.0" y="68" text-anchor="middle" font-size="15" font-weight="bold" fill="#222">Front view</text>
+<polygon points="120.0,383.0 264.0,383.0 264.0,191.0 192.0,119.0 120.0,191.0" fill="#e8c98f" stroke="#222" stroke-width="1.5" />
+<polygon points="136.0,375.0 248.0,375.0 248.0,359.0 136.0,359.0" fill="none" stroke="#777" stroke-width="1.5" stroke-dasharray="4 3"/>
+<circle cx="192.0" cy="223.0" r="11.2" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<text transform="translate(192.0 247.8) rotate(0)" text-anchor="middle" font-size="11" fill="#222">Ø28 mm</text>
+<polygon points="192.0,119.0 90.2,220.8 78.9,209.5 180.7,107.7" fill="#c9a56a" stroke="#222" stroke-width="1.5" />
+<polygon points="180.7,107.7 282.5,209.5 293.8,198.2 192.0,96.4" fill="#b38a4d" stroke="#222" stroke-width="1.5" />
+<text transform="translate(135.4 168.3) rotate(-45)" text-anchor="middle" font-size="10" fill="#222">roof A</text>
+<text transform="translate(237.3 156.9) rotate(45)" text-anchor="middle" font-size="10" fill="#222">roof B (lid)</text>
+<g stroke="#222" stroke-width="1" fill="#222" font-size="12" text-anchor="middle"><line x1="120.0" y1="413.0" x2="264.0" y2="413.0"/><line x1="120.0" y1="408.0" x2="120.0" y2="418.0"/><line x1="264.0" y1="408.0" x2="264.0" y2="418.0"/><text x="192.0" y="406.0" stroke="none">180 mm</text></g>
+<g stroke="#222" stroke-width="1" fill="#222" font-size="12" text-anchor="middle"><line x1="70.2" y1="383.0" x2="70.2" y2="191.0"/><line x1="65.2" y1="383.0" x2="75.2" y2="383.0"/><line x1="65.2" y1="191.0" x2="75.2" y2="191.0"/><text x="63.2" y="287.0" stroke="none" transform="rotate(-90 63.2 287.0)">240 mm</text></g>
+<g stroke="#222" stroke-width="1" fill="#222" font-size="12" text-anchor="middle"><line x1="304.5" y1="383.0" x2="304.5" y2="119.0"/><line x1="299.5" y1="383.0" x2="309.5" y2="383.0"/><line x1="299.5" y1="119.0" x2="309.5" y2="119.0"/><text x="297.5" y="251.0" stroke="none" transform="rotate(-90 297.5 251.0)">330 mm to the peak</text></g>
+<g stroke="#222" stroke-width="1" fill="#222" font-size="12" text-anchor="middle"><line x1="238.1" y1="383.0" x2="238.1" y2="223.0"/><line x1="233.1" y1="383.0" x2="243.1" y2="383.0"/><line x1="233.1" y1="223.0" x2="243.1" y2="223.0"/><text x="231.1" y="303.0" stroke="none" transform="rotate(-90 231.1 303.0)">200 mm</text></g>
+<text x="618.0" y="68" text-anchor="middle" font-size="15" font-weight="bold" fill="#222">Side view, cut through the middle (side wall removed)</text>
+<polygon points="530.0,383.0 546.0,383.0 546.0,119.0 530.0,119.0" fill="#e8c98f" stroke="#222" stroke-width="1.5" />
+<polygon points="690.0,383.0 706.0,383.0 706.0,119.0 690.0,119.0" fill="#e8c98f" stroke="#222" stroke-width="1.5" />
+<polygon points="546.0,375.0 690.0,375.0 690.0,359.0 546.0,359.0" fill="#d2ac6a" stroke="#222" stroke-width="1.5" />
+<polygon points="530.0,234.2 546.0,234.2 546.0,211.8 530.0,211.8" fill="#fff" stroke="#222" stroke-width="1.5" stroke-dasharray="3 2"/>
+<polygon points="514.0,220.8 722.0,220.8 722.0,96.4 514.0,96.4" fill="#c9a56a" stroke="#222" stroke-width="1.5" fill-opacity="0.55"/>
+<text transform="translate(618.0 165.0) rotate(0)" text-anchor="middle" font-size="11" fill="#222">roof boards (seen from the side)</text>
+<g stroke="#222" stroke-width="1" fill="#222" font-size="12" text-anchor="middle"><line x1="618.0" y1="359.0" x2="618.0" y2="234.2"/><line x1="613.0" y1="359.0" x2="623.0" y2="359.0"/><line x1="613.0" y1="234.2" x2="623.0" y2="234.2"/><text x="611.0" y="296.6" stroke="none" transform="rotate(-90 611.0 296.6)">156 mm floor to entrance</text></g>
+<g stroke="#222" stroke-width="1" fill="#222" font-size="12" text-anchor="middle"><line x1="546.0" y1="413.0" x2="690.0" y2="413.0"/><line x1="546.0" y1="408.0" x2="546.0" y2="418.0"/><line x1="690.0" y1="408.0" x2="690.0" y2="418.0"/><text x="618.0" y="406.0" stroke="none">inside depth 180 mm</text></g>
+<g stroke="#222" stroke-width="1" fill="#222" font-size="12" text-anchor="middle"><line x1="530.0" y1="441.0" x2="706.0" y2="441.0"/><line x1="530.0" y1="436.0" x2="530.0" y2="446.0"/><line x1="706.0" y1="436.0" x2="706.0" y2="446.0"/><text x="618.0" y="434.0" stroke="none">outside depth 220 mm</text></g>
+<g stroke="#222" stroke-width="1" fill="#222" font-size="12" text-anchor="middle"><line x1="748.0" y1="383.0" x2="748.0" y2="191.0"/><line x1="743.0" y1="383.0" x2="753.0" y2="383.0"/><line x1="743.0" y1="191.0" x2="753.0" y2="191.0"/><text x="741.0" y="287.0" stroke="none" transform="rotate(-90 741.0 287.0)">240 mm</text></g>
+<text transform="translate(538.0 397.4) rotate(0)" text-anchor="middle" font-size="11" fill="#222">front</text>
+<text transform="translate(698.0 397.4) rotate(0)" text-anchor="middle" font-size="11" fill="#222">back</text>
+<text x="60" y="471" font-size="12" fill="#444">Inside floor 140 × 180 mm. The floor sits 10 mm above the bottom edge of the walls. Dashed line (left) = floor hidden behind the front panel.</text>
+</svg>
+</figure>
+<h2>1. What you need</h2>
+<ul>
+<li><strong>Wood:</strong> 2 boards, 180 × 20 × 1200 mm, untreated. No preservative or paint inside.</li>
+<li><strong>Tools:</strong> hand circular saw, drill, hole saw or Forstner bit (28 mm), 3 mm bit (pilot holes), 5 and 6 mm bits, tape measure, square, pencil, clamps, a straightedge to guide the saw, a handsaw to finish the peak cuts.</li>
+<li><strong>Hardware:</strong> about 32 exterior or stainless screws 4 × 40 mm (the build uses 28, the rest is spare) and 2 longer screws (5 × 60 mm) for hanging.</li>
+</ul>
+<h2>2. Cut list</h2>
+<div class="table"><table><thead><tr><th>Piece</th><th>Qty</th><th>Length (mm)</th><th>Width (mm)</th><th>Board</th></tr></thead><tbody>
+<tr><td>Front</td><td>1</td><td>330</td><td>180</td><td>1</td></tr>
+<tr><td>Back</td><td>1</td><td>330</td><td>180</td><td>1</td></tr>
+<tr><td>Side</td><td>2</td><td>240</td><td>180</td><td>1, 2</td></tr>
+<tr><td>Floor</td><td>1</td><td>140</td><td>180</td><td>2</td></tr>
+<tr><td>Roof A (fixed)</td><td>1</td><td>260</td><td>180</td><td>1</td></tr>
+<tr><td>Roof B (removable lid)</td><td>1</td><td>260</td><td>180</td><td>2</td></tr>
+</tbody></table></div>
+<p>Board 1 uses 1160 mm of 1200 mm; about 15 mm is left as scrap (after the saw kerf and the 10 mm trim).</p>
+<p>Board 2 uses 640 mm of 1200 mm; about 538 mm is left as scrap (after the saw kerf and the 10 mm trim).</p>
+<h2>3. How to cut</h2>
+<p>The saw blade turns about <strong>3 mm</strong> of wood into sawdust at every cut. This is already counted in the plan, so you only have to place the blade correctly:</p>
+<ol>
+<li>Draw each cut line with the square.</li>
+<li>Clamp the straightedge so the blade runs just <strong>outside</strong> the line, on the side of the waste or of the next piece. The pencil line must stay on the piece you are keeping.</li>
+<li>After each cut the board has a fresh, square end. Measure the next piece from that new end, never from an old line, so the kerf does not add up.</li>
+</ol>
+<p><strong>Board 1:</strong> first cut 10 mm off the end to get a clean square end. Then cut, in this order (mm): Front 330, Back 330, Roof A 260, Side 240.</p>
+<p><strong>Board 2:</strong> first cut 10 mm off the end to get a clean square end. Then cut, in this order (mm): Roof B 260, Side 240, Floor 140.</p>
+<p><strong>Gable peaks (front and back panels):</strong></p>
+<ol>
+<li>On each of these two pieces, mark 240 mm from the bottom end on both long edges.</li>
+<li>Mark the center of the top end (90 mm from each edge).</li>
+<li>Join the two 240 mm marks to the center point and cut both slopes. The round blade overcuts on the underside near the peak, so stop just short and finish with a handsaw.</li>
+</ol>
+<p><strong>Holes:</strong></p>
+<ul>
+<li>Front: entrance hole Ø28 mm, centered across the width, 200 mm from the bottom end. 28 mm suits blue and coal tits; 32 mm suits great tits but also lets in sparrows.</li>
+<li>Floor: four 5 mm drainage holes.</li>
+<li>Sides: two 6 mm ventilation holes near the top of each side.</li>
+<li>Back: two 5 mm holes near the top for the hanging screws.</li>
+<li>No perch. Optional: scratch a few horizontal grooves below the entrance on the inside of the front, so fledglings can climb out.</li>
+</ul>
+<h2>4. Assembly</h2>
+<p>Always drill 3 mm pilot holes first so the wood does not split. Use 40 mm screws.</p>
+<ol>
+<li>Lay the back panel flat (hanging holes at the top). Stand the two side panels on their long edges against it, flush with the outer edges of the back. Screw through the back into each side edge, 3 screws per side.</li>
+<li>Slide the floor between the sides, 10 mm up from the bottom edges, so the walls overhang and water cannot wick in. Screw through the back (2 screws) and through each side (1 screw).</li>
+<li>Fit the front panel the same way: 3 screws into each side edge and 2 into the floor.</li>
+<li><strong>Roof A (fixed):</strong> lay it on one slope with its top edge exactly at the peak. It overhangs the eave by about 37.3 mm and the front and back by 20 mm. Screw it down into the sloped edges of the front and back panels (2 screws at each end).</li>
+<li><strong>Roof B (lid):</strong> lay it on the other slope so its inner end rests on the top end of roof A and covers the seam. Screw it into the sloped edges of the front and back (2 screws at each end). These are the 4 screws you remove to open the house.</li>
+</ol>
+<h2>5. Mounting</h2>
+<ul>
+<li>Height of 2–4 m, on a tree trunk, wall or post.</li>
+<li>Entrance facing north-east to south-east, away from the prevailing wind and the strong afternoon sun.</li>
+<li>Tilt it slightly forward so the rain runs off the front.</li>
+<li>Fix it with screws through the hanging holes in the back. Avoid wire around a growing tree.</li>
+<li>Keep it out of reach of cats and away from feeders.</li>
+</ul>
+<h2>6. Maintenance</h2>
+<p><strong>When to clean:</strong> once a year, after the breeding season (late autumn to the end of winter). Do not open the house from spring to summer while birds may be nesting.</p>
+<p><strong>How to clean:</strong></p>
+<ol>
+<li>Unscrew the 4 screws of roof board B and lift it off.</li>
+<li>Remove the old nest and droppings, with gloves (and a mask if it is dusty).</li>
+<li>Scrape the corners with a small brush or scraper. For more hygiene, wipe with hot water. Do not use chemicals or insecticide.</li>
+<li>Let it dry completely, then screw roof board B back on.</li>
+<li>Leave it empty, since tits sometimes use it as a winter shelter.</li>
+</ol>
+<p><strong>Check each year:</strong> loose or rusty screws, cracks or rot, blocked drain or vent holes, and the hanging screws.</p>
+</body>
+</html>

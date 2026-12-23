@@ -1,8 +1,8 @@
 # Birdhouse for tits: build and maintenance guide
 
-Generated for boards **160 mm wide, 20 mm thick and 1500 mm long**. Only crosscuts are needed, so every piece keeps the full 160 mm width. You need **1 board**.
+> Keep this file and the `.svg` files in the same folder so the images show up.
 
-> Keep the `.md` file and the two `.svg` files in the same folder so the images show up.
+Generated for boards **160 mm wide, 20 mm thick and 1500 mm long**. Only crosscuts are needed, so every piece keeps the full 160 mm width. You need **1 board**.
 
 **Parameters given to the script**
 

@@ -58,10 +58,11 @@ class GoldenTests(unittest.TestCase):
     def test_embedded_drawings_have_unique_ids(self):
         with tempfile.TemporaryDirectory() as folder, contextlib.redirect_stdout(io.StringIO()):
             shoe_shelf.main(["--inline", "--out", folder])
-            text = "".join(read(folder).values())
-        ids = re.findall(r'<marker id="([^"]+)"', text)
-        self.assertEqual(len(ids), 14)
-        self.assertEqual(len(set(ids)), 14)
+            files = read(folder)
+        for suffix in ("-guide.md", "-guide.html"):
+            text, = (text for name, text in files.items() if name.endswith(suffix))
+            ids = re.findall(r'<marker id="([^"]+)"', text)
+            self.assertEqual((len(ids), len(set(ids))), (14, 14), suffix)
 
 
 def update():

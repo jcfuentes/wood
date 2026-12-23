@@ -176,14 +176,14 @@ class BirdhouseGuideTests(unittest.TestCase):
         flat = birdhouse_guide.Design(160, 1500, 20, 240, "flat", 3, 10, 28)
         self.assertAlmostEqual(flat.bevel, 3.75)
         self.assertAlmostEqual(flat.roof_angle, 10.62, places=2)
-        guide = birdhouse_guide.markdown(flat, "cut.svg", "views.svg", name="flat")
+        guide = birdhouse_guide.to_markdown(birdhouse_guide.guide_content(flat, "flat"))
         self.assertIn("**Bevelled top edge (front panel):**", guide)
         self.assertIn("**10.6°**", guide)
         self.assertEqual([p.length for p in flat.pieces if p.key == "front"], [240])
 
         gable = birdhouse_guide.Design(180, 1200, 20, 240, "gable", 3, 10, 28)
         self.assertEqual(gable.bevel, 0)
-        self.assertNotIn("Bevelled", birdhouse_guide.markdown(gable, "cut.svg", "views.svg", name="gable"))
+        self.assertNotIn("Bevelled", birdhouse_guide.to_markdown(birdhouse_guide.guide_content(gable, "gable")))
 
     def test_both_roofs_render_valid_svg_and_markdown_table(self):
         for roof, name in (("gable", "gable-house"), ("flat", "flat-house")):

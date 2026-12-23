@@ -15,7 +15,8 @@ All dimensions are in millimetres.
 
 In `.artifacts/shoe-shelf/<name>/`:
 
-- `<name>-guide.md`: parameters, cut list, hardware, checks, and assembly
+- `<name>-guide.html`: the whole guide with its drawings in one file, to open or print
+- `<name>-guide.md`: the same guide for Markdown readers: parameters, cut list, hardware, checks, and assembly
 - `<name>-settings.json`: the settings, for the browser summary
 - `<name>-01_front.svg` to `<name>-14_cutting_plan.svg`: the drawings
 
@@ -43,7 +44,7 @@ Screw lengths follow the stock thickness: block and slat screws keep at least
 | `shoe_shelf.py` | CLI options, input validation, and writing generated files |
 | `shoe_shelf_model.py` | Shelf geometry, parts and cut lists, board packing, hardware counts, and design checks |
 | `shoe_shelf_views.py` | SVG primitives and the shelf views, assembly drawings, and cutting plan |
-| `shoe_shelf_markdown.py` | Builds the Markdown guide and associates its illustrations with generated SVGs |
+| `shoe_shelf_guide.py` | Describes the guide: its text, tables and which drawing goes where |
 
 In the exploded view, `exploded_boxes` sets how far the parts are pulled apart
 and `paint_order` decides which part is drawn in front.

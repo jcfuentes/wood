@@ -1,7 +1,7 @@
 # wood
 
-Two Python generators that write woodworking build guides as Markdown, with SVG
-drawings:
+Two Python generators that write woodworking build guides, as a web page and as
+Markdown with SVG drawings:
 
 | Project | Run | Details |
 |---|---|---|
@@ -30,8 +30,8 @@ Open <http://127.0.0.1:8765> and choose Birdhouse or Shoe shelf. The forms
 include all the generators' options. The server only listens on the local
 computer; stop it with Ctrl+C.
 
-The page also shows a Markdown summary of the guides saved in `.artifacts/`,
-which you can copy or download, and a placeholder section for retailer links.
+The page also lists the settings of the designs saved in `.artifacts/`, opens
+their guides, and offers the list as Markdown to copy or download. There is also a placeholder section for retailer links.
 
 ## Shared code
 
@@ -44,6 +44,11 @@ which you can copy or download, and a placeholder section for retailer links.
 - `svg_document` wraps each generator's drawing markup in an SVG document,
   including the shared root element, metadata, definitions, and optional XML
   header.
+
+`guide_document.py` holds a guide's content as a list of headings, text, tables
+and figures, and writes that list as Markdown or HTML. To change a guide's
+wording, edit `guide_content` in `birdhouse_guide.py` or `build` in
+`shoe_shelf_guide.py`; both formats follow.
 
 `guide_settings.py` describes a design's settings. Each guide is saved with a
 `<name>-settings.json` file; the guide's settings table and the browser summary

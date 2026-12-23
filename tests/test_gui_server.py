@@ -17,7 +17,7 @@ class GuiServerTests(unittest.TestCase):
         self.assertIn('id="wood-logo-title"', html)
         self.assertIn('id="wood-sources-title"', html)
         self.assertEqual(html.count("Retailer links coming soon"), 3)
-        self.assertIn('id="configurations-markdown"', html)
+        self.assertIn('id="configurations-summary"', html)
         self.assertIn('href="/configurations.md"', html)
 
     def test_configuration_summary_includes_saved_generator_parameters(self):

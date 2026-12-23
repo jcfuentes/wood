@@ -1,0 +1,1094 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shoe shelf with laminated 20x50 legs: build guide</title>
+<style>
+:root { color: #20271f; background: #f3f3ed; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+body { max-width: 860px; margin: 0 auto; padding: 32px 24px 64px; background: #fff; }
+h1, h2, h3 { line-height: 1.25; text-wrap: balance; break-after: avoid; }
+h1 { font-size: 30px; } h2 { margin-top: 40px; padding-top: 16px; border-top: 1px solid #e1e4dc; font-size: 22px; }
+h3 { margin-top: 28px; font-size: 17px; }
+.table { margin: 16px 0; overflow-x: auto; } table { border-collapse: collapse; font-size: 14px; }
+th, td { padding: 7px 12px; border: 1px solid #d7dcd2; text-align: left; vertical-align: top; }
+th { background: #f2f5ef; } tr { break-inside: avoid; }
+figure { margin: 20px 0; overflow-x: auto; break-inside: avoid; } figure svg { max-width: 100%; height: auto; }
+pre { overflow-x: auto; padding: 14px; border-radius: 8px; background: #f3f5f0; font-size: 13px; }
+aside { margin: 20px 0; padding: 12px 18px; border-left: 4px solid #c9803a; background: #fdf6ec; }
+aside p { margin: 0; } aside ul { margin: 6px 0 0; padding-left: 20px; }
+.checklist { padding-left: 0; list-style: none; } .checklist input { margin-right: 10px; }
+@media print { :root, body { background: none; } body { max-width: none; padding: 0; font-size: 12px; } }
+</style>
+</head>
+<body>
+<h1>Shoe shelf with laminated 20x50 legs: build guide</h1>
+<p>Generated for a shelf of <strong>1000 mm wide, 320 mm deep and 740 mm high</strong> with <strong>3 levels</strong>, built from one stock profile of <strong>20 x 50 mm</strong> (boards of 2400 mm). You need <strong>11 boards</strong>. All dimensions in mm.</p>
+<h2>1. Parameters and derived dimensions</h2>
+<p><strong>Parameters given to the script</strong></p>
+<div class="table"><table><thead><tr><th>Parameter</th><th>Value</th></tr></thead><tbody>
+<tr><td>Width (left to right)</td><td>1000 mm</td></tr>
+<tr><td>Depth (front to back)</td><td>320 mm</td></tr>
+<tr><td>Levels</td><td>3</td></tr>
+<tr><td>Clear height between levels</td><td>250 mm (the total height is derived)</td></tr>
+<tr><td>Robot clearance (floor to rail underside)</td><td>120 mm</td></tr>
+<tr><td>Robot vacuum height</td><td>100 mm</td></tr>
+<tr><td>Stock thickness</td><td>20 mm</td></tr>
+<tr><td>Stock width</td><td>50 mm</td></tr>
+<tr><td>Minimum gap between slats</td><td>10 mm</td></tr>
+<tr><td>Maximum span between rails</td><td>600 mm</td></tr>
+<tr><td>Stock board length</td><td>2400 mm</td></tr>
+<tr><td>Saw kerf</td><td>3 mm</td></tr>
+<tr><td>Rail fit tolerance</td><td>1 mm</td></tr>
+<tr><td>Load for the sag check</td><td>15 kg per level</td></tr>
+<tr><td>Back brace</td><td>horizontal</td></tr>
+<tr><td>Design name</td><td>shelf-default</td></tr>
+<tr><td>Drawings</td><td>separate files</td></tr>
+</tbody></table></div>
+<p>To generate this guide again, or to change a value:</p>
+<pre>python3 shoe_shelf.py -w 1000 -d 320 -n 3 --clear 250 --robot 120 --thickness 20 --stock-width 50 --robot-height 100 --slat-gap 10 --max-span 600 --stock 2400 --kerf 3 --fit 1 --load 15 --name shelf-default</pre>
+<p><strong>Derived dimensions</strong></p>
+<div class="table"><table><thead><tr><th>Item</th><th>Value</th></tr></thead><tbody>
+<tr><td>Outside size (width x depth x height)</td><td>1000 x 320 x 740</td></tr>
+<tr><td>Clear height between levels</td><td>250</td></tr>
+<tr><td>Level surface heights</td><td>160, 450, 740</td></tr>
+<tr><td>Rail pockets (underside to top)</td><td>120-140; 410-430; 700-720</td></tr>
+<tr><td>Leg columns (front and back)</td><td>3 (1 centre pair(s)), rail span 475</td></tr>
+<tr><td>Free gap between legs</td><td>425</td></tr>
+<tr><td>Slats per level</td><td>4, real gap 13.33</td></tr>
+<tr><td>Edge strips (no slats)</td><td>40 each, front and back</td></tr>
+<tr><td>Rail length</td><td>279 (pocket 280 minus fit)</td></tr>
+</tbody></table></div>
+<h2>2. Part names</h2>
+<div class="table"><table><thead><tr><th>Name</th><th>What it is</th></tr></thead><tbody>
+<tr><td>Leg (L)</td><td>one long 20x50 piece, full height, plus glued blocks</td></tr>
+<tr><td>Ledge block (BL)</td><td>block from the floor up to the lowest pocket; it carries the lowest rail</td></tr>
+<tr><td>Block between rails (BM)</td><td>block between two pockets</td></tr>
+<tr><td>Pocket</td><td>the 20 mm gap between two blocks, sized by a rail offcut</td></tr>
+<tr><td>Rail (R)</td><td>flat piece in the pockets running front to back; it carries the slats</td></tr>
+<tr><td>Slat (S)</td><td>flat piece on the rails running left to right; this is where shoes stand</td></tr>
+<tr><td>Back brace (K)</td><td>piece on edge, screwed to the outside of the back legs</td></tr>
+<tr><td>Edge strip</td><td>the 40 mm at front and back that stays free of slats</td></tr>
+</tbody></table></div>
+<h2>3. Cut list</h2>
+<div class="table"><table><thead><tr><th>Code</th><th>Part</th><th>Length (mm)</th><th>Qty</th><th>IDs</th></tr></thead><tbody>
+<tr><td>L</td><td>Leg, long piece</td><td>740</td><td>6</td><td>L1 ... L6</td></tr>
+<tr><td>BL</td><td>Ledge block (floor to lowest pocket)</td><td>120</td><td>6</td><td>L1.0 ... L6.0</td></tr>
+<tr><td>BM</td><td>Block between rails</td><td>270</td><td>12</td><td>L1.1 ... L6.2</td></tr>
+<tr><td>R</td><td>Rail</td><td>279</td><td>9</td><td>R1.1 ... R3.3</td></tr>
+<tr><td>S</td><td>Slat</td><td>1000</td><td>12</td><td>S1.1 ... S3.4</td></tr>
+<tr><td>K</td><td>Back brace (on edge)</td><td>1000</td><td>1</td><td>K</td></tr>
+</tbody></table></div>
+<ul>
+<li>Total length of all parts: <strong>23.91 m</strong>.</li>
+<li>Boards to buy (2400 mm each): <strong>11</strong> (26.4 m), offcut and kerf about 2.49 m.</li>
+<li>Rails are cut 1 mm shorter than the pocket (280 mm) so they slide in.</li>
+</ul>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 636" width="680" height="636" font-family="Helvetica, Arial, sans-serif" role="img" style="max-width:100%;height:auto">
+<title>Cutting plan</title>
+<desc>One bar per stock board with the parts to cut from it, in order, with part IDs and lengths.</desc>
+<defs><marker id="arrow-cutting-plan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="680" height="636" fill="#FFFFFF"/>
+<text x="340.0" y="24.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#2C2C2A" dominant-baseline="central">Cutting plan: 11 boards of 2400 mm</text>
+<text x="10.0" y="61.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">Board 1</text>
+<rect x="80.00" y="50.00" width="233.33" height="22.00" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text x="196.7" y="61.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">S1.1</text>
+<rect x="314.03" y="50.00" width="233.33" height="22.00" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text x="430.7" y="61.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">S1.2</text>
+<rect x="548.07" y="50.00" width="65.10" height="22.00" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
+<text x="580.6" y="61.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">R1.1</text>
+<text x="644.0" y="84.0" font-size="11" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">free: 115 mm</text>
+<text x="10.0" y="107.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">Board 2</text>
+<rect x="80.00" y="96.00" width="233.33" height="22.00" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text x="196.7" y="107.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">S1.3</text>
+<rect x="314.03" y="96.00" width="233.33" height="22.00" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text x="430.7" y="107.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">S1.4</text>
+<rect x="548.07" y="96.00" width="65.10" height="22.00" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
+<text x="580.6" y="107.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">R1.2</text>
+<text x="644.0" y="130.0" font-size="11" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">free: 115 mm</text>
+<text x="10.0" y="153.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">Board 3</text>
+<rect x="80.00" y="142.00" width="233.33" height="22.00" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text x="196.7" y="153.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">S2.1</text>
+<rect x="314.03" y="142.00" width="233.33" height="22.00" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text x="430.7" y="153.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">S2.2</text>
+<rect x="548.07" y="142.00" width="65.10" height="22.00" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
+<text x="580.6" y="153.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">R1.3</text>
+<text x="644.0" y="176.0" font-size="11" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">free: 115 mm</text>
+<text x="10.0" y="199.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">Board 4</text>
+<rect x="80.00" y="188.00" width="233.33" height="22.00" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text x="196.7" y="199.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">S2.3</text>
+<rect x="314.03" y="188.00" width="233.33" height="22.00" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text x="430.7" y="199.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">S2.4</text>
+<rect x="548.07" y="188.00" width="65.10" height="22.00" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
+<text x="580.6" y="199.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">R2.1</text>
+<text x="644.0" y="222.0" font-size="11" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">free: 115 mm</text>
+<text x="10.0" y="245.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">Board 5</text>
+<rect x="80.00" y="234.00" width="233.33" height="22.00" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text x="196.7" y="245.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">S3.1</text>
+<rect x="314.03" y="234.00" width="233.33" height="22.00" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text x="430.7" y="245.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">S3.2</text>
+<rect x="548.07" y="234.00" width="65.10" height="22.00" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
+<text x="580.6" y="245.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">R2.2</text>
+<text x="644.0" y="268.0" font-size="11" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">free: 115 mm</text>
+<text x="10.0" y="291.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">Board 6</text>
+<rect x="80.00" y="280.00" width="233.33" height="22.00" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text x="196.7" y="291.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">S3.3</text>
+<rect x="314.03" y="280.00" width="233.33" height="22.00" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text x="430.7" y="291.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">S3.4</text>
+<rect x="548.07" y="280.00" width="65.10" height="22.00" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
+<text x="580.6" y="291.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">R2.3</text>
+<text x="644.0" y="314.0" font-size="11" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">free: 115 mm</text>
+<text x="10.0" y="337.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">Board 7</text>
+<rect x="80.00" y="326.00" width="233.33" height="22.00" rx="0" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.8"/>
+<text x="196.7" y="337.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">K</text>
+<rect x="314.03" y="326.00" width="172.67" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="400.4" y="337.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L1</text>
+<rect x="487.40" y="326.00" width="65.10" height="22.00" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
+<text x="519.9" y="337.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">R3.1</text>
+<rect x="553.20" y="326.00" width="65.10" height="22.00" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
+<text x="585.7" y="337.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">R3.2</text>
+<text x="644.0" y="360.0" font-size="11" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">free: 93 mm</text>
+<text x="10.0" y="383.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">Board 8</text>
+<rect x="80.00" y="372.00" width="172.67" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="166.3" y="383.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L2</text>
+<rect x="253.37" y="372.00" width="172.67" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="339.7" y="383.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L3</text>
+<rect x="426.73" y="372.00" width="172.67" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="513.1" y="383.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L4</text>
+<rect x="600.10" y="372.00" width="28.00" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="614.1" y="383.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L1.0</text>
+<text x="644.0" y="406.0" font-size="11" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">free: 51 mm</text>
+<text x="10.0" y="429.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">Board 9</text>
+<rect x="80.00" y="418.00" width="172.67" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="166.3" y="429.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L5</text>
+<rect x="253.37" y="418.00" width="172.67" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="339.7" y="429.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L6</text>
+<rect x="426.73" y="418.00" width="65.10" height="22.00" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
+<text x="459.3" y="429.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">R3.3</text>
+<rect x="492.53" y="418.00" width="63.00" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="524.0" y="429.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L1.1</text>
+<rect x="556.23" y="418.00" width="63.00" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="587.7" y="429.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L1.2</text>
+<text x="644.0" y="452.0" font-size="11" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">free: 89 mm</text>
+<text x="10.0" y="475.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">Board 10</text>
+<rect x="80.00" y="464.00" width="63.00" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="111.5" y="475.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L2.1</text>
+<rect x="143.70" y="464.00" width="63.00" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="175.2" y="475.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L2.2</text>
+<rect x="207.40" y="464.00" width="63.00" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="238.9" y="475.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L3.1</text>
+<rect x="271.10" y="464.00" width="63.00" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="302.6" y="475.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L3.2</text>
+<rect x="334.80" y="464.00" width="63.00" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="366.3" y="475.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L4.1</text>
+<rect x="398.50" y="464.00" width="63.00" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="430.0" y="475.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L4.2</text>
+<rect x="462.20" y="464.00" width="63.00" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="493.7" y="475.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L5.1</text>
+<rect x="525.90" y="464.00" width="63.00" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="557.4" y="475.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L5.2</text>
+<rect x="589.60" y="464.00" width="28.00" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="603.6" y="475.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L2.0</text>
+<text x="644.0" y="498.0" font-size="11" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">free: 96 mm</text>
+<text x="10.0" y="521.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">Board 11</text>
+<rect x="80.00" y="510.00" width="63.00" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="111.5" y="521.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L6.1</text>
+<rect x="143.70" y="510.00" width="63.00" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="175.2" y="521.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L6.2</text>
+<rect x="207.40" y="510.00" width="28.00" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="221.4" y="521.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L3.0</text>
+<rect x="236.10" y="510.00" width="28.00" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="250.1" y="521.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L4.0</text>
+<rect x="264.80" y="510.00" width="28.00" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="278.8" y="521.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L5.0</text>
+<rect x="293.50" y="510.00" width="28.00" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="307.5" y="521.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L6.0</text>
+<text x="644.0" y="544.0" font-size="11" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">free: 1365 mm</text>
+<rect x="80.00" y="562.00" width="12.00" height="12.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="100.0" y="568.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L legs, BL/BM blocks</text>
+<rect x="260.00" y="562.00" width="12.00" height="12.00" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
+<text x="280.0" y="568.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">R rails</text>
+<rect x="349.00" y="562.00" width="12.00" height="12.00" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text x="369.0" y="568.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">S slats</text>
+<rect x="438.00" y="562.00" width="12.00" height="12.00" rx="0" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.8"/>
+<text x="458.0" y="568.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">K brace</text>
+</svg>
+</figure>
+<h2>4. Hardware and glue</h2>
+<div class="table"><table><thead><tr><th>Item</th><th>Qty</th><th>Used for</th></tr></thead><tbody>
+<tr><td>Wood screw 4 x 35 mm, countersunk</td><td>117</td><td>45 block-to-leg, 72 slat-to-rail (2 per crossing)</td></tr>
+<tr><td>Wood screw 4 x 50 mm, countersunk</td><td>24</td><td>18 rail ends, 6 back brace</td></tr>
+<tr><td>Wall anchor (tip-over protection)</td><td>2</td><td>top of the outer back legs</td></tr>
+<tr><td>PVA wood glue, D3</td><td>about 53 g</td><td>legs and rail pockets (one small bottle)</td></tr>
+<tr><td>Packing tape</td><td>1 roll</td><td>wrap the spacers so they do not stick</td></tr>
+<tr><td>Clamps (G or F, opening 60 mm or more)</td><td>4</td><td>move them along; two per block end</td></tr>
+</tbody></table></div>
+<p>Pilot holes 2.5 to 3 mm for every screw, countersink the heads. Slats are screwed, never glued, so the wood can move.</p>
+<h2>5. Checks</h2>
+<ul>
+<li><strong>Slat sag</strong>, 15 kg per level, span 475 mm: about 0.08 mm, after years of creep about 0.16 mm (limit L/300 = 1.6 mm).</li>
+<li>Without the centre legs the span would be 950 mm: 1.3 mm, 2.6 mm after creep.</li>
+<li><strong>Tipping</strong>: with the load centred, the shelf tips at about 23 degrees. Fix it to the wall anyway.</li>
+<li><strong>Robot</strong>: clearance 120 mm under the rails, free gap between legs 425 mm.</li>
+</ul>
+<h2>6. Views</h2>
+<h3>6.1 Front view</h3>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 427" width="520" height="427" font-family="Helvetica, Arial, sans-serif" role="img" style="max-width:100%;height:auto">
+<title>Front view</title>
+<desc>Front view: front legs with part IDs, slat edges at every level, level heights and the robot vacuum.</desc>
+<defs><marker id="arrow-front-view" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="520" height="427" fill="#FFFFFF"/>
+<text x="280.0" y="26.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#2C2C2A" dominant-baseline="central">Front view</text>
+<line x1="40.00" y1="336.40" x2="490.00" y2="336.40" stroke="#5F5E5A" stroke-width="1"/>
+<rect x="100.00" y="278.80" width="360.00" height="7.20" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.6"/>
+<rect x="100.00" y="174.40" width="360.00" height="7.20" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.6"/>
+<rect x="100.00" y="70.00" width="360.00" height="7.20" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.6"/>
+<rect x="100.00" y="70.00" width="18.00" height="266.40" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.6"/>
+<text x="109.0" y="58.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#2C2C2A" dominant-baseline="central">L1</text>
+<circle cx="112.60" cy="327.40" r="2.0" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<circle cx="105.40" cy="302.20" r="2.0" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<circle cx="112.60" cy="277.00" r="2.0" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<circle cx="105.40" cy="237.40" r="2.0" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<circle cx="112.60" cy="197.80" r="2.0" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<circle cx="105.40" cy="172.60" r="2.0" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<circle cx="112.60" cy="133.00" r="2.0" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<circle cx="105.40" cy="93.40" r="2.0" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<circle cx="109.00" cy="289.60" r="2.0" fill="#D85A30" stroke="none" stroke-width="1.0"/>
+<circle cx="109.00" cy="185.20" r="2.0" fill="#D85A30" stroke="none" stroke-width="1.0"/>
+<circle cx="109.00" cy="80.80" r="2.0" fill="#D85A30" stroke="none" stroke-width="1.0"/>
+<rect x="271.00" y="70.00" width="18.00" height="266.40" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.6"/>
+<text x="280.0" y="58.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#2C2C2A" dominant-baseline="central">L2</text>
+<circle cx="283.60" cy="327.40" r="2.0" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<circle cx="276.40" cy="302.20" r="2.0" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<circle cx="283.60" cy="277.00" r="2.0" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<circle cx="276.40" cy="237.40" r="2.0" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<circle cx="283.60" cy="197.80" r="2.0" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<circle cx="276.40" cy="172.60" r="2.0" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<circle cx="283.60" cy="133.00" r="2.0" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<circle cx="276.40" cy="93.40" r="2.0" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<circle cx="280.00" cy="289.60" r="2.0" fill="#D85A30" stroke="none" stroke-width="1.0"/>
+<circle cx="280.00" cy="185.20" r="2.0" fill="#D85A30" stroke="none" stroke-width="1.0"/>
+<circle cx="280.00" cy="80.80" r="2.0" fill="#D85A30" stroke="none" stroke-width="1.0"/>
+<rect x="442.00" y="70.00" width="18.00" height="266.40" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.6"/>
+<text x="451.0" y="58.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#2C2C2A" dominant-baseline="central">L3</text>
+<circle cx="454.60" cy="327.40" r="2.0" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<circle cx="447.40" cy="302.20" r="2.0" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<circle cx="454.60" cy="277.00" r="2.0" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<circle cx="447.40" cy="237.40" r="2.0" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<circle cx="454.60" cy="197.80" r="2.0" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<circle cx="447.40" cy="172.60" r="2.0" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<circle cx="454.60" cy="133.00" r="2.0" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<circle cx="447.40" cy="93.40" r="2.0" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<circle cx="451.00" cy="289.60" r="2.0" fill="#D85A30" stroke="none" stroke-width="1.0"/>
+<circle cx="451.00" cy="185.20" r="2.0" fill="#D85A30" stroke="none" stroke-width="1.0"/>
+<circle cx="451.00" cy="80.80" r="2.0" fill="#D85A30" stroke="none" stroke-width="1.0"/>
+<rect x="135.10" y="300.40" width="118.80" height="36.00" rx="6" fill="none" stroke="#5F5E5A" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="194.5" y="318.4" font-size="11" text-anchor="middle" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">robot</text>
+<text x="86.0" y="282.4" font-size="12" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">160</text>
+<line x1="90.00" y1="282.40" x2="100.00" y2="282.40" stroke="#5F5E5A" stroke-width="0.6"/>
+<text x="86.0" y="178.0" font-size="12" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">450</text>
+<line x1="90.00" y1="178.00" x2="100.00" y2="178.00" stroke="#5F5E5A" stroke-width="0.6"/>
+<text x="86.0" y="73.6" font-size="12" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">740</text>
+<line x1="90.00" y1="73.60" x2="100.00" y2="73.60" stroke="#5F5E5A" stroke-width="0.6"/>
+<line x1="100.00" y1="362.40" x2="460.00" y2="362.40" stroke="#5F5E5A" stroke-width="1" marker-start="url(#arrow-front-view)" marker-end="url(#arrow-front-view)"/>
+<text x="280.0" y="377.4" font-size="12" text-anchor="middle" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">width 1000 mm</text>
+<line x1="109.00" y1="388.40" x2="280.00" y2="388.40" stroke="#5F5E5A" stroke-width="1" marker-start="url(#arrow-front-view)" marker-end="url(#arrow-front-view)"/>
+<text x="194.5" y="403.4" font-size="12" text-anchor="middle" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">rail span 475 mm</text>
+</svg>
+</figure>
+<h3>6.2 Side view</h3>
+<p>Dark screws are 4x35, coral screws 4x50, dashed lines are hidden slat screws.</p>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 477 436" width="477" height="436" font-family="Helvetica, Arial, sans-serif" role="img" style="max-width:100%;height:auto">
+<title>Side view</title>
+<desc>Side view of the shelf: legs with blocks, rails in the pockets, slats, back brace, wall anchor and screw positions.</desc>
+<defs><marker id="arrow-side-view" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="477" height="436" fill="#FFFFFF"/>
+<text x="229.0" y="26.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#2C2C2A" dominant-baseline="central">Side view</text>
+<line x1="30.00" y1="356.00" x2="327.00" y2="356.00" stroke="#5F5E5A" stroke-width="1"/>
+<rect x="173.00" y="300.00" width="112.00" height="8.00" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.6"/>
+<rect x="173.00" y="184.00" width="112.00" height="8.00" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.6"/>
+<rect x="173.00" y="68.00" width="112.00" height="8.00" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.6"/>
+<rect x="181.00" y="292.00" width="20.00" height="8.00" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.6"/>
+<rect x="206.33" y="292.00" width="20.00" height="8.00" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.6"/>
+<rect x="231.67" y="292.00" width="20.00" height="8.00" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.6"/>
+<rect x="257.00" y="292.00" width="20.00" height="8.00" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.6"/>
+<rect x="181.00" y="176.00" width="20.00" height="8.00" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.6"/>
+<rect x="206.33" y="176.00" width="20.00" height="8.00" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.6"/>
+<rect x="231.67" y="176.00" width="20.00" height="8.00" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.6"/>
+<rect x="257.00" y="176.00" width="20.00" height="8.00" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.6"/>
+<rect x="181.00" y="60.00" width="20.00" height="8.00" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.6"/>
+<rect x="206.33" y="60.00" width="20.00" height="8.00" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.6"/>
+<rect x="231.67" y="60.00" width="20.00" height="8.00" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.6"/>
+<rect x="257.00" y="60.00" width="20.00" height="8.00" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.6"/>
+<rect x="165.00" y="60.00" width="8.00" height="296.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.6"/>
+<rect x="285.00" y="60.00" width="8.00" height="296.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.6"/>
+<rect x="173.00" y="308.00" width="8.00" height="48.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.6"/>
+<rect x="277.00" y="308.00" width="8.00" height="48.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.6"/>
+<rect x="173.00" y="192.00" width="8.00" height="108.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.6"/>
+<rect x="277.00" y="192.00" width="8.00" height="108.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.6"/>
+<rect x="173.00" y="76.00" width="8.00" height="108.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.6"/>
+<rect x="277.00" y="76.00" width="8.00" height="108.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.6"/>
+<rect x="237.00" y="260.00" width="40.00" height="32.00" rx="0" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.6"/>
+<text x="257.0" y="251.0" font-size="11" text-anchor="middle" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">rear weight</text>
+<rect x="293.00" y="120.00" width="8.00" height="20.00" rx="0" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.6"/>
+<text x="317.0" y="130.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">back brace</text>
+<line x1="307.00" y1="44.00" x2="307.00" y2="356.00" stroke="#5F5E5A" stroke-width="2"/>
+<rect x="293.00" y="99.00" width="14.00" height="6.00" rx="0" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.6"/>
+<text x="317.0" y="102.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">wall anchor</text>
+<text x="317.0" y="252.4" font-size="12" text-anchor="start" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">wall</text>
+<line x1="165.00" y1="346.00" x2="179.00" y2="346.00" stroke="#2C2C2A" stroke-width="1.3"/>
+<rect x="163.40" y="343.60" width="1.6" height="4.8" fill="#2C2C2A"/>
+<line x1="165.00" y1="318.00" x2="179.00" y2="318.00" stroke="#2C2C2A" stroke-width="1.3"/>
+<rect x="163.40" y="315.60" width="1.6" height="4.8" fill="#2C2C2A"/>
+<line x1="165.00" y1="290.00" x2="179.00" y2="290.00" stroke="#2C2C2A" stroke-width="1.3"/>
+<rect x="163.40" y="287.60" width="1.6" height="4.8" fill="#2C2C2A"/>
+<line x1="165.00" y1="246.00" x2="179.00" y2="246.00" stroke="#2C2C2A" stroke-width="1.3"/>
+<rect x="163.40" y="243.60" width="1.6" height="4.8" fill="#2C2C2A"/>
+<line x1="165.00" y1="202.00" x2="179.00" y2="202.00" stroke="#2C2C2A" stroke-width="1.3"/>
+<rect x="163.40" y="199.60" width="1.6" height="4.8" fill="#2C2C2A"/>
+<line x1="165.00" y1="174.00" x2="179.00" y2="174.00" stroke="#2C2C2A" stroke-width="1.3"/>
+<rect x="163.40" y="171.60" width="1.6" height="4.8" fill="#2C2C2A"/>
+<line x1="165.00" y1="130.00" x2="179.00" y2="130.00" stroke="#2C2C2A" stroke-width="1.3"/>
+<rect x="163.40" y="127.60" width="1.6" height="4.8" fill="#2C2C2A"/>
+<line x1="165.00" y1="86.00" x2="179.00" y2="86.00" stroke="#2C2C2A" stroke-width="1.3"/>
+<rect x="163.40" y="83.60" width="1.6" height="4.8" fill="#2C2C2A"/>
+<line x1="293.00" y1="346.00" x2="279.00" y2="346.00" stroke="#2C2C2A" stroke-width="1.3"/>
+<rect x="293.00" y="343.60" width="1.6" height="4.8" fill="#2C2C2A"/>
+<line x1="293.00" y1="318.00" x2="279.00" y2="318.00" stroke="#2C2C2A" stroke-width="1.3"/>
+<rect x="293.00" y="315.60" width="1.6" height="4.8" fill="#2C2C2A"/>
+<line x1="293.00" y1="290.00" x2="279.00" y2="290.00" stroke="#2C2C2A" stroke-width="1.3"/>
+<rect x="293.00" y="287.60" width="1.6" height="4.8" fill="#2C2C2A"/>
+<line x1="293.00" y1="246.00" x2="279.00" y2="246.00" stroke="#2C2C2A" stroke-width="1.3"/>
+<rect x="293.00" y="243.60" width="1.6" height="4.8" fill="#2C2C2A"/>
+<line x1="293.00" y1="202.00" x2="279.00" y2="202.00" stroke="#2C2C2A" stroke-width="1.3"/>
+<rect x="293.00" y="199.60" width="1.6" height="4.8" fill="#2C2C2A"/>
+<line x1="293.00" y1="174.00" x2="279.00" y2="174.00" stroke="#2C2C2A" stroke-width="1.3"/>
+<rect x="293.00" y="171.60" width="1.6" height="4.8" fill="#2C2C2A"/>
+<line x1="293.00" y1="86.00" x2="279.00" y2="86.00" stroke="#2C2C2A" stroke-width="1.3"/>
+<rect x="293.00" y="83.60" width="1.6" height="4.8" fill="#2C2C2A"/>
+<line x1="165.00" y1="304.00" x2="185.00" y2="304.00" stroke="#D85A30" stroke-width="1.3"/>
+<rect x="163.40" y="301.60" width="1.6" height="4.8" fill="#D85A30"/>
+<line x1="293.00" y1="304.00" x2="273.00" y2="304.00" stroke="#D85A30" stroke-width="1.3"/>
+<rect x="293.00" y="301.60" width="1.6" height="4.8" fill="#D85A30"/>
+<line x1="165.00" y1="188.00" x2="185.00" y2="188.00" stroke="#D85A30" stroke-width="1.3"/>
+<rect x="163.40" y="185.60" width="1.6" height="4.8" fill="#D85A30"/>
+<line x1="293.00" y1="188.00" x2="273.00" y2="188.00" stroke="#D85A30" stroke-width="1.3"/>
+<rect x="293.00" y="185.60" width="1.6" height="4.8" fill="#D85A30"/>
+<line x1="165.00" y1="72.00" x2="185.00" y2="72.00" stroke="#D85A30" stroke-width="1.3"/>
+<rect x="163.40" y="69.60" width="1.6" height="4.8" fill="#D85A30"/>
+<line x1="293.00" y1="72.00" x2="273.00" y2="72.00" stroke="#D85A30" stroke-width="1.3"/>
+<rect x="293.00" y="69.60" width="1.6" height="4.8" fill="#D85A30"/>
+<line x1="301.00" y1="135.00" x2="281.00" y2="135.00" stroke="#D85A30" stroke-width="1.3"/>
+<rect x="301.00" y="132.60" width="1.6" height="4.8" fill="#D85A30"/>
+<line x1="301.00" y1="125.00" x2="281.00" y2="125.00" stroke="#D85A30" stroke-width="1.3"/>
+<rect x="301.00" y="122.60" width="1.6" height="4.8" fill="#D85A30"/>
+<line x1="191.00" y1="292.00" x2="191.00" y2="306.00" stroke="#2C2C2A" stroke-width="1.1" stroke-dasharray="2 1.5"/>
+<line x1="216.33" y1="292.00" x2="216.33" y2="306.00" stroke="#2C2C2A" stroke-width="1.1" stroke-dasharray="2 1.5"/>
+<line x1="241.67" y1="292.00" x2="241.67" y2="306.00" stroke="#2C2C2A" stroke-width="1.1" stroke-dasharray="2 1.5"/>
+<line x1="267.00" y1="292.00" x2="267.00" y2="306.00" stroke="#2C2C2A" stroke-width="1.1" stroke-dasharray="2 1.5"/>
+<line x1="191.00" y1="176.00" x2="191.00" y2="190.00" stroke="#2C2C2A" stroke-width="1.1" stroke-dasharray="2 1.5"/>
+<line x1="216.33" y1="176.00" x2="216.33" y2="190.00" stroke="#2C2C2A" stroke-width="1.1" stroke-dasharray="2 1.5"/>
+<line x1="241.67" y1="176.00" x2="241.67" y2="190.00" stroke="#2C2C2A" stroke-width="1.1" stroke-dasharray="2 1.5"/>
+<line x1="267.00" y1="176.00" x2="267.00" y2="190.00" stroke="#2C2C2A" stroke-width="1.1" stroke-dasharray="2 1.5"/>
+<line x1="191.00" y1="60.00" x2="191.00" y2="74.00" stroke="#2C2C2A" stroke-width="1.1" stroke-dasharray="2 1.5"/>
+<line x1="216.33" y1="60.00" x2="216.33" y2="74.00" stroke="#2C2C2A" stroke-width="1.1" stroke-dasharray="2 1.5"/>
+<line x1="241.67" y1="60.00" x2="241.67" y2="74.00" stroke="#2C2C2A" stroke-width="1.1" stroke-dasharray="2 1.5"/>
+<line x1="267.00" y1="60.00" x2="267.00" y2="74.00" stroke="#2C2C2A" stroke-width="1.1" stroke-dasharray="2 1.5"/>
+<line x1="165.00" y1="382.00" x2="293.00" y2="382.00" stroke="#5F5E5A" stroke-width="1" marker-start="url(#arrow-side-view)" marker-end="url(#arrow-side-view)"/>
+<text x="229.0" y="397.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">depth 320 mm</text>
+<line x1="65.00" y1="60.00" x2="65.00" y2="356.00" stroke="#5F5E5A" stroke-width="1" marker-start="url(#arrow-side-view)" marker-end="url(#arrow-side-view)"/>
+<text x="59.0" y="208.0" font-size="12" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">740 mm</text>
+<line x1="103.00" y1="308.00" x2="103.00" y2="356.00" stroke="#5F5E5A" stroke-width="1" marker-start="url(#arrow-side-view)" marker-end="url(#arrow-side-view)"/>
+<text x="109.0" y="332.0" font-size="12" text-anchor="start" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">120 mm</text>
+<text x="157.0" y="292.0" font-size="11" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">160</text>
+<text x="157.0" y="176.0" font-size="11" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">450</text>
+<text x="157.0" y="60.0" font-size="11" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">740</text>
+</svg>
+</figure>
+<h3>6.3 Rear view</h3>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 447" width="580" height="447" font-family="Helvetica, Arial, sans-serif" role="img" style="max-width:100%;height:auto">
+<title>Rear view</title>
+<desc>Rear view, mirrored left to right: back legs, back brace with screws, wall anchors and block screws.</desc>
+<defs><marker id="arrow-rear-view" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="580" height="447" fill="#FFFFFF"/>
+<text x="280.0" y="26.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#2C2C2A" dominant-baseline="central">Rear view (looking at the back, the shelf stands against the wall)</text>
+<line x1="40.00" y1="336.40" x2="490.00" y2="336.40" stroke="#5F5E5A" stroke-width="1"/>
+<rect x="442.00" y="70.00" width="18.00" height="266.40" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.6"/>
+<text x="451.0" y="58.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#2C2C2A" dominant-baseline="central">L4</text>
+<circle cx="454.60" cy="327.40" r="2.0" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<circle cx="447.40" cy="302.20" r="2.0" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<circle cx="454.60" cy="277.00" r="2.0" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<circle cx="447.40" cy="237.40" r="2.0" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<circle cx="454.60" cy="197.80" r="2.0" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<circle cx="447.40" cy="172.60" r="2.0" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<circle cx="454.60" cy="93.40" r="2.0" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<circle cx="451.00" cy="289.60" r="2.0" fill="#D85A30" stroke="none" stroke-width="1.0"/>
+<circle cx="451.00" cy="185.20" r="2.0" fill="#D85A30" stroke="none" stroke-width="1.0"/>
+<circle cx="451.00" cy="80.80" r="2.0" fill="#D85A30" stroke="none" stroke-width="1.0"/>
+<rect x="271.00" y="70.00" width="18.00" height="266.40" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.6"/>
+<text x="280.0" y="58.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#2C2C2A" dominant-baseline="central">L5</text>
+<circle cx="283.60" cy="327.40" r="2.0" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<circle cx="276.40" cy="302.20" r="2.0" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<circle cx="283.60" cy="277.00" r="2.0" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<circle cx="276.40" cy="237.40" r="2.0" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<circle cx="283.60" cy="197.80" r="2.0" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<circle cx="276.40" cy="172.60" r="2.0" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<circle cx="283.60" cy="93.40" r="2.0" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<circle cx="280.00" cy="289.60" r="2.0" fill="#D85A30" stroke="none" stroke-width="1.0"/>
+<circle cx="280.00" cy="185.20" r="2.0" fill="#D85A30" stroke="none" stroke-width="1.0"/>
+<circle cx="280.00" cy="80.80" r="2.0" fill="#D85A30" stroke="none" stroke-width="1.0"/>
+<rect x="100.00" y="70.00" width="18.00" height="266.40" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.6"/>
+<text x="109.0" y="58.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#2C2C2A" dominant-baseline="central">L6</text>
+<circle cx="112.60" cy="327.40" r="2.0" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<circle cx="105.40" cy="302.20" r="2.0" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<circle cx="112.60" cy="277.00" r="2.0" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<circle cx="105.40" cy="237.40" r="2.0" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<circle cx="112.60" cy="197.80" r="2.0" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<circle cx="105.40" cy="172.60" r="2.0" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<circle cx="112.60" cy="93.40" r="2.0" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<circle cx="109.00" cy="289.60" r="2.0" fill="#D85A30" stroke="none" stroke-width="1.0"/>
+<circle cx="109.00" cy="185.20" r="2.0" fill="#D85A30" stroke="none" stroke-width="1.0"/>
+<circle cx="109.00" cy="80.80" r="2.0" fill="#D85A30" stroke="none" stroke-width="1.0"/>
+<rect x="100.00" y="124.00" width="360.00" height="18.00" rx="0" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.8"/>
+<circle cx="451.00" cy="137.50" r="2.2" fill="#D85A30" stroke="none" stroke-width="1.0"/>
+<circle cx="451.00" cy="128.50" r="2.2" fill="#D85A30" stroke="none" stroke-width="1.0"/>
+<circle cx="280.00" cy="137.50" r="2.2" fill="#D85A30" stroke="none" stroke-width="1.0"/>
+<circle cx="280.00" cy="128.50" r="2.2" fill="#D85A30" stroke="none" stroke-width="1.0"/>
+<circle cx="109.00" cy="137.50" r="2.2" fill="#D85A30" stroke="none" stroke-width="1.0"/>
+<circle cx="109.00" cy="128.50" r="2.2" fill="#D85A30" stroke="none" stroke-width="1.0"/>
+<text x="474.0" y="133.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">back brace</text>
+<circle cx="451.00" cy="107.80" r="6" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="1"/>
+<line x1="447.00" y1="107.80" x2="455.00" y2="107.80" stroke="#5F5E5A" stroke-width="1"/>
+<line x1="451.00" y1="103.80" x2="451.00" y2="111.80" stroke="#5F5E5A" stroke-width="1"/>
+<circle cx="109.00" cy="107.80" r="6" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="1"/>
+<line x1="105.00" y1="107.80" x2="113.00" y2="107.80" stroke="#5F5E5A" stroke-width="1"/>
+<line x1="109.00" y1="103.80" x2="109.00" y2="111.80" stroke="#5F5E5A" stroke-width="1"/>
+<text x="474.0" y="107.8" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">wall anchors</text>
+<text x="86.0" y="278.8" font-size="12" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">160</text>
+<text x="86.0" y="174.4" font-size="12" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">450</text>
+<text x="86.0" y="70.0" font-size="12" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">740</text>
+<line x1="100.00" y1="362.40" x2="460.00" y2="362.40" stroke="#5F5E5A" stroke-width="1" marker-start="url(#arrow-rear-view)" marker-end="url(#arrow-rear-view)"/>
+<text x="280.0" y="377.4" font-size="12" text-anchor="middle" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">width 1000 mm</text>
+<line x1="100.00" y1="391.40" x2="112.00" y2="391.40" stroke="#2C2C2A" stroke-width="2.2"/>
+<text x="120.0" y="392.4" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">screw 4x35 on the outside of the leg (not where the brace sits)</text>
+<line x1="100.00" y1="409.40" x2="112.00" y2="409.40" stroke="#D85A30" stroke-width="2.2"/>
+<text x="120.0" y="410.4" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">screw 4x50 (rail ends, brace)</text>
+</svg>
+</figure>
+<h3>6.4 Top view</h3>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 464" width="720" height="464" font-family="Helvetica, Arial, sans-serif" role="img" style="max-width:100%;height:auto">
+<title>Top view</title>
+<desc>Top view of one level. Left part without slats shows the rails and the legs, right part shows the slats and the edge strips at front and back.</desc>
+<defs><marker id="arrow-top-view" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="720" height="464" fill="#FFFFFF"/>
+<text x="340.0" y="26.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#2C2C2A" dominant-baseline="central">Top view of one level, left part without slats</text>
+<line x1="55.00" y1="56.00" x2="625.00" y2="56.00" stroke="#5F5E5A" stroke-width="2"/>
+<text x="632.0" y="56.0" font-size="12" text-anchor="start" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">wall</text>
+<rect x="70.00" y="80.00" width="540.00" height="10.80" rx="0" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.6"/>
+<rect x="70.00" y="101.60" width="27.00" height="151.20" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.6"/>
+<rect x="326.50" y="101.60" width="27.00" height="151.20" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.6"/>
+<rect x="583.00" y="101.60" width="27.00" height="151.20" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.6"/>
+<rect x="70.00" y="252.80" width="27.00" height="10.80" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.6"/>
+<text x="83.5" y="277.6" font-size="12" text-anchor="middle" font-weight="bold" fill="#2C2C2A" dominant-baseline="central">L1</text>
+<rect x="326.50" y="252.80" width="27.00" height="10.80" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.6"/>
+<text x="340.0" y="277.6" font-size="12" text-anchor="middle" font-weight="bold" fill="#2C2C2A" dominant-baseline="central">L2</text>
+<rect x="583.00" y="252.80" width="27.00" height="10.80" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.6"/>
+<text x="596.5" y="277.6" font-size="12" text-anchor="middle" font-weight="bold" fill="#2C2C2A" dominant-baseline="central">L3</text>
+<rect x="70.00" y="90.80" width="27.00" height="10.80" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.6"/>
+<text x="83.5" y="68.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#2C2C2A" dominant-baseline="central">L4</text>
+<rect x="326.50" y="90.80" width="27.00" height="10.80" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.6"/>
+<text x="340.0" y="68.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#2C2C2A" dominant-baseline="central">L5</text>
+<rect x="583.00" y="90.80" width="27.00" height="10.80" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.6"/>
+<text x="596.5" y="68.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#2C2C2A" dominant-baseline="central">L6</text>
+<rect x="375.10" y="215.00" width="234.90" height="27.00" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.6"/>
+<rect x="375.10" y="180.80" width="234.90" height="27.00" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.6"/>
+<rect x="375.10" y="146.60" width="234.90" height="27.00" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.6"/>
+<rect x="375.10" y="112.40" width="234.90" height="27.00" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.6"/>
+<line x1="375.10" y1="98.60" x2="375.10" y2="255.80" stroke="#2C2C2A" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="379.10" y="242.00" width="199.90" height="17.60" rx="0" fill="none" stroke="#5F5E5A" stroke-width="0.6" stroke-dasharray="3 3"/>
+<text x="479.1" y="252.8" font-size="11" text-anchor="middle" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">edge strip: no slats</text>
+<rect x="379.10" y="92.80" width="199.90" height="17.60" rx="0" fill="none" stroke="#5F5E5A" stroke-width="0.6" stroke-dasharray="3 3"/>
+<text x="479.1" y="101.6" font-size="11" text-anchor="middle" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">edge strip: no slats</text>
+<text x="24.0" y="255.6" font-size="12" text-anchor="middle" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">front</text>
+<text x="24.0" y="98.8" font-size="12" text-anchor="middle" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">back</text>
+<line x1="70.00" y1="297.60" x2="610.00" y2="297.60" stroke="#5F5E5A" stroke-width="1" marker-start="url(#arrow-top-view)" marker-end="url(#arrow-top-view)"/>
+<text x="340.0" y="312.6" font-size="12" text-anchor="middle" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">width 1000 mm</text>
+<line x1="622.00" y1="90.80" x2="622.00" y2="263.60" stroke="#5F5E5A" stroke-width="1" marker-start="url(#arrow-top-view)" marker-end="url(#arrow-top-view)"/>
+<text x="628.0" y="177.2" font-size="12" text-anchor="start" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">320 mm</text>
+<rect x="70.00" y="325.60" width="12.00" height="12.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="90.0" y="331.6" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">leg: long piece + glued blocks (here only the long piece shows), IDs L1..L6</text>
+<rect x="70.00" y="345.60" width="12.00" height="12.00" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
+<text x="90.0" y="351.6" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">rail: 20x50 flat in the pockets, front to back, 3 per level, IDs R&lt;level&gt;.&lt;column&gt;</text>
+<rect x="70.00" y="365.60" width="12.00" height="12.00" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text x="90.0" y="371.6" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">slat: 20x50 flat on the rails, left to right, 4 per level, IDs S&lt;level&gt;.&lt;number&gt;</text>
+<rect x="70.00" y="385.60" width="12.00" height="12.00" rx="0" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.8"/>
+<text x="90.0" y="391.6" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">back brace K: 20x50 on edge, screwed to the outside of the back legs</text>
+<rect x="70.00" y="405.60" width="12.00" height="12.00" rx="0" fill="none" stroke="#5F5E5A" stroke-width="0.8" stroke-dasharray="3 2"/>
+<text x="90.0" y="411.6" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">edge strip: the 40 mm at front and back that stays free of slats</text>
+</svg>
+</figure>
+<h3>6.5 Exploded view with part IDs</h3>
+<p>Write the ID of every part in pencil on the piece right after cutting it.</p>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 770 626" width="770" height="626" font-family="Helvetica, Arial, sans-serif" role="img" style="max-width:100%;height:auto">
+<title>Exploded view with part IDs</title>
+<desc>Exploded isometric view: glued legs pulled to the front and to the back, rails level with their pockets, slats lifted above the rails, back brace pulled backwards. Part IDs match the cut list.</desc>
+<defs><marker id="arrow-exploded-view-with-part-ids" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="770" height="626" fill="#FFFFFF"/>
+<text x="290.0" y="26.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#2C2C2A" dominant-baseline="central">Exploded view with part IDs</text>
+<polygon points="218.28,331.20 224.25,327.75 224.25,72.39 218.28,75.84" fill="#DCD1C0" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="203.33,322.58 218.28,331.20 218.28,75.84 203.33,67.22" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="203.33,67.22 218.28,75.84 224.25,72.39 209.31,63.76" fill="#FCF6EB" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="212.30,334.65 218.28,331.20 218.28,289.79 212.30,293.24" fill="#DCD1C0" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="197.36,326.03 212.30,334.65 212.30,293.24 197.36,284.62" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="197.36,284.62 212.30,293.24 218.28,289.79 203.33,281.17" fill="#FCF6EB" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="212.30,286.34 218.28,282.89 218.28,189.72 212.30,193.17" fill="#DCD1C0" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="197.36,277.72 212.30,286.34 212.30,193.17 197.36,184.54" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="197.36,184.54 212.30,193.17 218.28,189.72 203.33,181.09" fill="#FCF6EB" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="92.76,362.26 176.44,313.95 176.44,307.05 92.76,355.36" fill="#D1D1E0" stroke="#534AB7" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="77.82,353.63 92.76,362.26 92.76,355.36 77.82,346.73" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="77.82,346.73 92.76,355.36 176.44,307.05 161.49,298.42" fill="#F6F5FE" stroke="#534AB7" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="212.30,186.27 218.28,182.82 218.28,89.65 212.30,93.10" fill="#DCD1C0" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="197.36,177.64 212.30,186.27 212.30,93.10 197.36,84.47" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="197.36,84.47 212.30,93.10 218.28,89.65 203.33,81.02" fill="#FCF6EB" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="50.92,427.83 56.90,424.38 56.90,382.97 50.92,386.42" fill="#DCD1C0" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="35.98,419.20 50.92,427.83 50.92,386.42 35.98,377.79" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="35.98,377.79 50.92,386.42 56.90,382.97 41.95,374.34" fill="#FCF6EB" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="92.76,262.19 176.44,213.88 176.44,206.97 92.76,255.29" fill="#D1D1E0" stroke="#534AB7" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="77.82,253.56 92.76,262.19 92.76,255.29 77.82,246.66" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="77.82,246.66 92.76,255.29 176.44,206.97 161.49,198.35" fill="#F6F5FE" stroke="#534AB7" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="50.92,379.52 56.90,376.06 56.90,282.89 50.92,286.34" fill="#DCD1C0" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="35.98,370.89 50.92,379.52 50.92,286.34 35.98,277.72" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="35.98,277.72 50.92,286.34 56.90,282.89 41.95,274.26" fill="#FCF6EB" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="234.71,444.22 318.39,395.91 318.39,389.01 234.71,437.32" fill="#D1D1E0" stroke="#534AB7" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="219.77,435.59 234.71,444.22 234.71,437.32 219.77,428.69" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="219.77,428.69 234.71,437.32 318.39,389.01 303.45,380.38" fill="#F6F5FE" stroke="#534AB7" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="544.02,284.62 550.00,281.17 550.00,263.91 544.02,267.36" fill="#D4D2CC" stroke="#5F5E5A" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="245.17,112.08 544.02,284.62 544.02,267.36 245.17,94.82" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="245.17,94.82 544.02,267.36 550.00,263.91 251.15,91.37" fill="#F7F6F2" stroke="#5F5E5A" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="360.23,413.16 366.21,409.71 366.21,154.35 360.23,157.80" fill="#DCD1C0" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="345.29,404.53 360.23,413.16 360.23,157.80 345.29,149.17" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="345.29,149.17 360.23,157.80 366.21,154.35 351.26,145.72" fill="#FCF6EB" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="354.25,416.61 360.23,413.16 360.23,371.75 354.25,375.20" fill="#DCD1C0" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="339.31,407.98 354.25,416.61 354.25,375.20 339.31,366.57" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="339.31,366.57 354.25,375.20 360.23,371.75 345.29,363.12" fill="#FCF6EB" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="354.25,368.30 360.23,364.85 360.23,271.68 354.25,275.13" fill="#DCD1C0" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="339.31,359.67 354.25,368.30 354.25,275.13 339.31,266.50" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="339.31,266.50 354.25,275.13 360.23,271.68 345.29,263.05" fill="#FCF6EB" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="439.43,444.22 454.37,435.59 454.37,428.69 439.43,437.32" fill="#C6D8D1" stroke="#0F6E56" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="140.57,271.68 439.43,444.22 439.43,437.32 140.57,264.78" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="140.57,264.78 439.43,437.32 454.37,428.69 155.52,256.15" fill="#EEFAF6" stroke="#0F6E56" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="420.50,455.15 435.44,446.52 435.44,439.62 420.50,448.24" fill="#C6D8D1" stroke="#0F6E56" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="121.65,282.60 420.50,455.15 420.50,448.24 121.65,275.70" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="121.65,275.70 420.50,448.24 435.44,439.62 136.59,267.08" fill="#EEFAF6" stroke="#0F6E56" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="92.76,162.11 176.44,113.80 176.44,106.90 92.76,155.21" fill="#D1D1E0" stroke="#534AB7" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="77.82,153.49 92.76,162.11 92.76,155.21 77.82,146.58" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="77.82,146.58 92.76,155.21 176.44,106.90 161.49,98.27" fill="#F6F5FE" stroke="#534AB7" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="401.57,466.07 416.51,457.45 416.51,450.54 401.57,459.17" fill="#C6D8D1" stroke="#0F6E56" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="102.72,293.53 401.57,466.07 401.57,459.17 102.72,286.63" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="102.72,286.63 401.57,459.17 416.51,450.54 117.66,278.00" fill="#EEFAF6" stroke="#0F6E56" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="354.25,268.23 360.23,264.78 360.23,171.60 354.25,175.05" fill="#DCD1C0" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="339.31,259.60 354.25,268.23 354.25,175.05 339.31,166.43" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="339.31,166.43 354.25,175.05 360.23,171.60 345.29,162.98" fill="#FCF6EB" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="192.87,509.78 198.85,506.33 198.85,464.92 192.87,468.37" fill="#DCD1C0" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="177.93,501.16 192.87,509.78 192.87,468.37 177.93,459.75" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="177.93,459.75 192.87,468.37 198.85,464.92 183.91,456.30" fill="#FCF6EB" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="382.64,477.00 397.59,468.37 397.59,461.47 382.64,470.10" fill="#C6D8D1" stroke="#0F6E56" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="83.79,304.46 382.64,477.00 382.64,470.10 83.79,297.56" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="83.79,297.56 382.64,470.10 397.59,461.47 98.74,288.93" fill="#EEFAF6" stroke="#0F6E56" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="50.92,279.44 56.90,275.99 56.90,182.82 50.92,186.27" fill="#DCD1C0" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="35.98,270.81 50.92,279.44 50.92,186.27 35.98,177.64" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="35.98,177.64 50.92,186.27 56.90,182.82 41.95,174.19" fill="#FCF6EB" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="44.94,431.28 50.92,427.83 50.92,172.47 44.94,175.92" fill="#DCD1C0" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="30.00,422.65 44.94,431.28 44.94,175.92 30.00,167.29" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="30.00,167.29 44.94,175.92 50.92,172.47 35.98,163.84" fill="#FCF6EB" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="234.71,344.14 318.39,295.83 318.39,288.93 234.71,337.24" fill="#D1D1E0" stroke="#534AB7" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="219.77,335.52 234.71,344.14 234.71,337.24 219.77,328.62" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="219.77,328.62 234.71,337.24 318.39,288.93 303.45,280.30" fill="#F6F5FE" stroke="#534AB7" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="439.43,344.14 454.37,335.52 454.37,328.62 439.43,337.24" fill="#C6D8D1" stroke="#0F6E56" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="140.57,171.60 439.43,344.14 439.43,337.24 140.57,164.70" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="140.57,164.70 439.43,337.24 454.37,328.62 155.52,156.07" fill="#EEFAF6" stroke="#0F6E56" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="420.50,355.07 435.44,346.44 435.44,339.54 420.50,348.17" fill="#C6D8D1" stroke="#0F6E56" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="121.65,182.53 420.50,355.07 420.50,348.17 121.65,175.63" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="121.65,175.63 420.50,348.17 435.44,339.54 136.59,167.00" fill="#EEFAF6" stroke="#0F6E56" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="192.87,461.47 198.85,458.02 198.85,364.85 192.87,368.30" fill="#DCD1C0" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="177.93,452.85 192.87,461.47 192.87,368.30 177.93,359.67" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="177.93,359.67 192.87,368.30 198.85,364.85 183.91,356.22" fill="#FCF6EB" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="502.18,495.12 508.16,491.67 508.16,236.31 502.18,239.76" fill="#DCD1C0" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="487.24,486.49 502.18,495.12 502.18,239.76 487.24,231.13" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="487.24,231.13 502.18,239.76 508.16,236.31 493.22,227.68" fill="#FCF6EB" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="496.21,498.57 502.18,495.12 502.18,453.71 496.21,457.16" fill="#DCD1C0" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="481.26,489.94 496.21,498.57 496.21,457.16 481.26,448.53" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="481.26,448.53 496.21,457.16 502.18,453.71 487.24,445.08" fill="#FCF6EB" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="496.21,450.26 502.18,446.81 502.18,353.63 496.21,357.08" fill="#DCD1C0" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="481.26,441.63 496.21,450.26 496.21,357.08 481.26,348.46" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="481.26,348.46 496.21,357.08 502.18,353.63 487.24,345.01" fill="#FCF6EB" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="401.57,366.00 416.51,357.37 416.51,350.47 401.57,359.10" fill="#C6D8D1" stroke="#0F6E56" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="102.72,193.46 401.57,366.00 401.57,359.10 102.72,186.56" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="102.72,186.56 401.57,359.10 416.51,350.47 117.66,177.93" fill="#EEFAF6" stroke="#0F6E56" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="376.67,526.18 460.34,477.86 460.34,470.96 376.67,519.27" fill="#D1D1E0" stroke="#534AB7" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="361.72,517.55 376.67,526.18 376.67,519.27 361.72,510.65" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="361.72,510.65 376.67,519.27 460.34,470.96 445.40,462.34" fill="#F6F5FE" stroke="#534AB7" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="382.64,376.93 397.59,368.30 397.59,361.40 382.64,370.03" fill="#C6D8D1" stroke="#0F6E56" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="83.79,204.39 382.64,376.93 382.64,370.03 83.79,197.48" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="83.79,197.48 382.64,370.03 397.59,361.40 98.74,188.86" fill="#EEFAF6" stroke="#0F6E56" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="234.71,244.07 318.39,195.76 318.39,188.86 234.71,237.17" fill="#D1D1E0" stroke="#534AB7" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="219.77,235.44 234.71,244.07 234.71,237.17 219.77,228.54" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="219.77,228.54 234.71,237.17 318.39,188.86 303.45,180.23" fill="#F6F5FE" stroke="#534AB7" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="439.43,244.07 454.37,235.44 454.37,228.54 439.43,237.17" fill="#C6D8D1" stroke="#0F6E56" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="140.57,71.53 439.43,244.07 439.43,237.17 140.57,64.63" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="140.57,64.63 439.43,237.17 454.37,228.54 155.52,56.00" fill="#EEFAF6" stroke="#0F6E56" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="496.21,350.18 502.18,346.73 502.18,253.56 496.21,257.01" fill="#DCD1C0" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="481.26,341.56 496.21,350.18 496.21,257.01 481.26,248.38" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="481.26,248.38 496.21,257.01 502.18,253.56 487.24,244.93" fill="#FCF6EB" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="334.83,591.74 340.80,588.29 340.80,546.88 334.83,550.33" fill="#DCD1C0" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="319.89,583.11 334.83,591.74 334.83,550.33 319.89,541.70" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="319.89,541.70 334.83,550.33 340.80,546.88 325.86,538.25" fill="#FCF6EB" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="420.50,255.00 435.44,246.37 435.44,239.47 420.50,248.10" fill="#C6D8D1" stroke="#0F6E56" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="121.65,82.46 420.50,255.00 420.50,248.10 121.65,75.55" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="121.65,75.55 420.50,248.10 435.44,239.47 136.59,66.93" fill="#EEFAF6" stroke="#0F6E56" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="192.87,361.40 198.85,357.95 198.85,264.78 192.87,268.23" fill="#DCD1C0" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="177.93,352.77 192.87,361.40 192.87,268.23 177.93,259.60" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="177.93,259.60 192.87,268.23 198.85,264.78 183.91,256.15" fill="#FCF6EB" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="186.90,513.23 192.87,509.78 192.87,254.42 186.90,257.87" fill="#DCD1C0" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="171.95,504.61 186.90,513.23 186.90,257.87 171.95,249.25" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="171.95,249.25 186.90,257.87 192.87,254.42 177.93,245.80" fill="#FCF6EB" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="401.57,265.93 416.51,257.30 416.51,250.40 401.57,259.02" fill="#C6D8D1" stroke="#0F6E56" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="102.72,93.38 401.57,265.93 401.57,259.02 102.72,86.48" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="102.72,86.48 401.57,259.02 416.51,250.40 117.66,77.86" fill="#EEFAF6" stroke="#0F6E56" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="376.67,426.10 460.34,377.79 460.34,370.89 376.67,419.20" fill="#D1D1E0" stroke="#534AB7" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="361.72,417.47 376.67,426.10 376.67,419.20 361.72,410.57" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="361.72,410.57 376.67,419.20 460.34,370.89 445.40,362.26" fill="#F6F5FE" stroke="#534AB7" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="382.64,276.85 397.59,268.23 397.59,261.32 382.64,269.95" fill="#C6D8D1" stroke="#0F6E56" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="83.79,104.31 382.64,276.85 382.64,269.95 83.79,97.41" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="83.79,97.41 382.64,269.95 397.59,261.32 98.74,88.78" fill="#EEFAF6" stroke="#0F6E56" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="334.83,543.43 340.80,539.98 340.80,446.81 334.83,450.26" fill="#DCD1C0" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="319.89,534.80 334.83,543.43 334.83,450.26 319.89,441.63" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="319.89,441.63 334.83,450.26 340.80,446.81 325.86,438.18" fill="#FCF6EB" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="376.67,326.03 460.34,277.72 460.34,270.81 376.67,319.13" fill="#D1D1E0" stroke="#534AB7" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="361.72,317.40 376.67,326.03 376.67,319.13 361.72,310.50" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="361.72,310.50 376.67,319.13 460.34,270.81 445.40,262.19" fill="#F6F5FE" stroke="#534AB7" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="334.83,443.36 340.80,439.90 340.80,346.73 334.83,350.18" fill="#DCD1C0" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="319.89,434.73 334.83,443.36 334.83,350.18 319.89,341.56" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="319.89,341.56 334.83,350.18 340.80,346.73 325.86,338.11" fill="#FCF6EB" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="328.85,595.19 334.83,591.74 334.83,336.38 328.85,339.83" fill="#DCD1C0" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="313.91,586.56 328.85,595.19 328.85,339.83 313.91,331.20" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="313.91,331.20 328.85,339.83 334.83,336.38 319.89,327.75" fill="#FCF6EB" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
+<line x1="376.67" y1="522.72" x2="334.83" y2="546.88" stroke="#5F5E5A" stroke-width="0.8" stroke-dasharray="3 3"/>
+<line x1="460.34" y1="474.41" x2="502.18" y2="450.26" stroke="#5F5E5A" stroke-width="0.8" stroke-dasharray="3 3"/>
+<line x1="390.11" y1="472.69" x2="390.11" y2="511.51" stroke="#5F5E5A" stroke-width="0.8" stroke-dasharray="3 3"/>
+<line x1="446.90" y1="439.90" x2="446.90" y2="478.73" stroke="#5F5E5A" stroke-width="0.8" stroke-dasharray="3 3"/>
+<line x1="376.67" y1="422.65" x2="334.83" y2="446.81" stroke="#5F5E5A" stroke-width="0.8" stroke-dasharray="3 3"/>
+<line x1="460.34" y1="374.34" x2="502.18" y2="350.18" stroke="#5F5E5A" stroke-width="0.8" stroke-dasharray="3 3"/>
+<line x1="390.11" y1="372.61" x2="390.11" y2="411.44" stroke="#5F5E5A" stroke-width="0.8" stroke-dasharray="3 3"/>
+<line x1="446.90" y1="339.83" x2="446.90" y2="378.65" stroke="#5F5E5A" stroke-width="0.8" stroke-dasharray="3 3"/>
+<line x1="376.67" y1="322.58" x2="334.83" y2="346.73" stroke="#5F5E5A" stroke-width="0.8" stroke-dasharray="3 3"/>
+<line x1="460.34" y1="274.26" x2="502.18" y2="250.11" stroke="#5F5E5A" stroke-width="0.8" stroke-dasharray="3 3"/>
+<line x1="390.11" y1="272.54" x2="390.11" y2="311.36" stroke="#5F5E5A" stroke-width="0.8" stroke-dasharray="3 3"/>
+<line x1="446.90" y1="239.76" x2="446.90" y2="278.58" stroke="#5F5E5A" stroke-width="0.8" stroke-dasharray="3 3"/>
+<line x1="544.02" y1="275.99" x2="508.16" y2="296.70" stroke="#5F5E5A" stroke-width="0.8" stroke-dasharray="3 3"/>
+<line x1="390.11" y1="269.09" x2="572.00" y2="269.09" stroke="#5F5E5A" stroke-width="0.7"/>
+<circle cx="390.11" cy="269.09" r="2" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<text x="576.0" y="269.1" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">S3.1 ... S3.4  slats</text>
+<line x1="547.01" y1="274.26" x2="572.00" y2="288.09" stroke="#5F5E5A" stroke-width="0.7"/>
+<circle cx="547.01" cy="274.26" r="2" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<text x="576.0" y="288.1" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">K  back brace</text>
+<line x1="418.51" y1="298.42" x2="572.00" y2="307.09" stroke="#5F5E5A" stroke-width="0.7"/>
+<circle cx="418.51" cy="298.42" r="2" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<text x="576.0" y="307.1" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">R3.1 ... R3.3  rails</text>
+<line x1="390.11" y1="369.16" x2="572.00" y2="369.16" stroke="#5F5E5A" stroke-width="0.7"/>
+<circle cx="390.11" cy="369.16" r="2" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<text x="576.0" y="369.2" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">S2.1 ... S2.4  slats</text>
+<line x1="337.82" y1="395.04" x2="572.00" y2="395.04" stroke="#5F5E5A" stroke-width="0.7"/>
+<circle cx="337.82" cy="395.04" r="2" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<text x="576.0" y="395.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">BL ledge / BM middle blocks</text>
+<line x1="418.51" y1="398.49" x2="572.00" y2="414.04" stroke="#5F5E5A" stroke-width="0.7"/>
+<circle cx="418.51" cy="398.49" r="2" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<text x="576.0" y="414.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">R2.1 ... R2.3  rails</text>
+<line x1="331.84" y1="453.02" x2="572.00" y2="453.02" stroke="#5F5E5A" stroke-width="0.7"/>
+<circle cx="331.84" cy="453.02" r="2" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<text x="576.0" y="453.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L1 ... L6  legs</text>
+<line x1="390.11" y1="469.24" x2="572.00" y2="472.02" stroke="#5F5E5A" stroke-width="0.7"/>
+<circle cx="390.11" cy="469.24" r="2" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<text x="576.0" y="472.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">S1.1 ... S1.4  slats</text>
+<line x1="418.51" y1="498.57" x2="572.00" y2="498.57" stroke="#5F5E5A" stroke-width="0.7"/>
+<circle cx="418.51" cy="498.57" r="2" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<text x="576.0" y="498.6" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">R1.1 ... R1.3  rails</text>
+</svg>
+</figure>
+<h3>6.6 Leg detail</h3>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 377" width="680" height="377" font-family="Helvetica, Arial, sans-serif" role="img" style="max-width:100%;height:auto">
+<title>Leg, exploded, and screw sections</title>
+<desc>One leg pulled apart: the long piece, the blocks and the rail-offcut spacers, plus two sections showing the 4x35 block screw and the 4x50 rail end screw.</desc>
+<defs><marker id="arrow-leg-exploded-and-screw-sections" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="680" height="377" fill="#FFFFFF"/>
+<text x="170.0" y="26.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#2C2C2A" dominant-baseline="central">Leg, exploded</text>
+<text x="545.0" y="26.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#2C2C2A" dominant-baseline="central">Screw sections</text>
+<text x="128.0" y="50.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">long piece</text>
+<text x="198.0" y="50.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">blocks</text>
+<line x1="100.00" y1="306.80" x2="235.00" y2="306.80" stroke="#5F5E5A" stroke-width="1"/>
+<rect x="120.00" y="70.00" width="16.00" height="236.80" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.6"/>
+<rect x="190.00" y="268.40" width="16.00" height="38.40" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.6"/>
+<rect x="190.00" y="175.60" width="16.00" height="86.40" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.6"/>
+<rect x="190.00" y="82.80" width="16.00" height="86.40" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.6"/>
+<rect x="190.00" y="262.00" width="16.00" height="6.40" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.6"/>
+<rect x="190.00" y="169.20" width="16.00" height="6.40" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.6"/>
+<rect x="190.00" y="76.40" width="16.00" height="6.40" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.6"/>
+<line x1="136.00" y1="82.80" x2="190.00" y2="82.80" stroke="#5F5E5A" stroke-width="0.5" stroke-dasharray="3 3"/>
+<line x1="136.00" y1="169.20" x2="190.00" y2="169.20" stroke="#5F5E5A" stroke-width="0.5" stroke-dasharray="3 3"/>
+<line x1="136.00" y1="175.60" x2="190.00" y2="175.60" stroke="#5F5E5A" stroke-width="0.5" stroke-dasharray="3 3"/>
+<line x1="136.00" y1="262.00" x2="190.00" y2="262.00" stroke="#5F5E5A" stroke-width="0.5" stroke-dasharray="3 3"/>
+<line x1="136.00" y1="268.40" x2="190.00" y2="268.40" stroke="#5F5E5A" stroke-width="0.5" stroke-dasharray="3 3"/>
+<line x1="136.00" y1="306.80" x2="190.00" y2="306.80" stroke="#5F5E5A" stroke-width="0.5" stroke-dasharray="3 3"/>
+<line x1="106.00" y1="70.00" x2="106.00" y2="306.80" stroke="#5F5E5A" stroke-width="1" marker-start="url(#arrow-leg-exploded-and-screw-sections)" marker-end="url(#arrow-leg-exploded-and-screw-sections)"/>
+<text x="100.0" y="188.4" font-size="12" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">740 mm</text>
+<line x1="222.00" y1="268.40" x2="222.00" y2="306.80" stroke="#5F5E5A" stroke-width="1" marker-start="url(#arrow-leg-exploded-and-screw-sections)" marker-end="url(#arrow-leg-exploded-and-screw-sections)"/>
+<text x="228.0" y="287.6" font-size="12" text-anchor="start" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">120 mm</text>
+<line x1="222.00" y1="175.60" x2="222.00" y2="262.00" stroke="#5F5E5A" stroke-width="1" marker-start="url(#arrow-leg-exploded-and-screw-sections)" marker-end="url(#arrow-leg-exploded-and-screw-sections)"/>
+<text x="228.0" y="218.8" font-size="12" text-anchor="start" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">270 mm</text>
+<line x1="222.00" y1="82.80" x2="222.00" y2="169.20" stroke="#5F5E5A" stroke-width="1" marker-start="url(#arrow-leg-exploded-and-screw-sections)" marker-end="url(#arrow-leg-exploded-and-screw-sections)"/>
+<text x="228.0" y="126.0" font-size="12" text-anchor="start" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">270 mm</text>
+<line x1="206.00" y1="172.40" x2="306.00" y2="172.40" stroke="#5F5E5A" stroke-width="0.7"/>
+<text x="310.0" y="172.4" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">pocket, 20 mm</text>
+<text x="430.0" y="98.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">A: through a block</text>
+<rect x="430.00" y="112.00" width="45.00" height="18.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.6"/>
+<rect x="430.00" y="130.00" width="45.00" height="18.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.6"/>
+<text x="485.0" y="121.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">block</text>
+<text x="485.0" y="139.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">long piece (outside)</text>
+<path d="M452.5 151.0V116.5" fill="none" stroke="#2C2C2A" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M449.5 150.0H455.5" fill="none" stroke="#2C2C2A" stroke-width="3" stroke-linecap="butt" stroke-linejoin="round"/>
+<text x="485.0" y="166.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">4x35, tip stays in block</text>
+<text x="430.0" y="184.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">B: through a pocket</text>
+<rect x="430.00" y="200.00" width="45.00" height="70.00" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.6"/>
+<rect x="430.00" y="270.00" width="45.00" height="18.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.6"/>
+<text x="485.0" y="214.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">rail, 280 mm</text>
+<text x="485.0" y="279.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">long piece (outside)</text>
+<path d="M452.5 291.0V243.0" fill="none" stroke="#D85A30" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M449.5 290.0H455.5" fill="none" stroke="#D85A30" stroke-width="3" stroke-linecap="butt" stroke-linejoin="round"/>
+<text x="485.0" y="306.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">4x50 into the end grain</text>
+<rect x="60.00" y="334.80" width="12.00" height="12.00" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
+<text x="80.0" y="340.8" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">purple slivers: spacers = rail offcut, removed after clamping</text>
+</svg>
+</figure>
+<h3>6.7 Leg marking sheet</h3>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 407" width="680" height="407" font-family="Helvetica, Arial, sans-serif" role="img" style="max-width:100%;height:auto">
+<title>Leg marking sheet</title>
+<desc>Heights from the floor of every pocket, block and screw on one leg. Horizontal scale is exaggerated.</desc>
+<defs><marker id="arrow-leg-marking-sheet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="680" height="407" fill="#FFFFFF"/>
+<text x="340.0" y="26.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#2C2C2A" dominant-baseline="central">Leg marking sheet (heights from the floor end, in mm)</text>
+<rect x="300.00" y="70.00" width="44.00" height="236.80" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<rect x="354.00" y="268.40" width="16.00" height="38.40" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.6"/>
+<rect x="354.00" y="175.60" width="16.00" height="86.40" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.6"/>
+<rect x="354.00" y="82.80" width="16.00" height="86.40" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.6"/>
+<rect x="354.00" y="262.00" width="16.00" height="6.40" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.6"/>
+<line x1="230.00" y1="268.40" x2="384.00" y2="268.40" stroke="#5F5E5A" stroke-width="0.5" stroke-dasharray="3 3"/>
+<line x1="230.00" y1="262.00" x2="384.00" y2="262.00" stroke="#5F5E5A" stroke-width="0.5" stroke-dasharray="3 3"/>
+<text x="224.0" y="275.4" font-size="11" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">120</text>
+<text x="224.0" y="255.0" font-size="11" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">140</text>
+<text x="388.0" y="265.2" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">pocket 1: 120 to 140</text>
+<circle cx="322.00" cy="265.20" r="2.6" fill="#D85A30" stroke="none" stroke-width="1.0"/>
+<rect x="354.00" y="169.20" width="16.00" height="6.40" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.6"/>
+<line x1="230.00" y1="175.60" x2="384.00" y2="175.60" stroke="#5F5E5A" stroke-width="0.5" stroke-dasharray="3 3"/>
+<line x1="230.00" y1="169.20" x2="384.00" y2="169.20" stroke="#5F5E5A" stroke-width="0.5" stroke-dasharray="3 3"/>
+<text x="224.0" y="182.6" font-size="11" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">410</text>
+<text x="224.0" y="162.2" font-size="11" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">430</text>
+<text x="388.0" y="172.4" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">pocket 2: 410 to 430</text>
+<circle cx="322.00" cy="172.40" r="2.6" fill="#D85A30" stroke="none" stroke-width="1.0"/>
+<rect x="354.00" y="76.40" width="16.00" height="6.40" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.6"/>
+<line x1="230.00" y1="82.80" x2="384.00" y2="82.80" stroke="#5F5E5A" stroke-width="0.5" stroke-dasharray="3 3"/>
+<line x1="230.00" y1="76.40" x2="384.00" y2="76.40" stroke="#5F5E5A" stroke-width="0.5" stroke-dasharray="3 3"/>
+<text x="224.0" y="89.8" font-size="11" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">700</text>
+<text x="224.0" y="69.4" font-size="11" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">720</text>
+<text x="388.0" y="79.6" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">pocket 3: 700 to 720</text>
+<circle cx="322.00" cy="79.60" r="2.6" fill="#D85A30" stroke="none" stroke-width="1.0"/>
+<line x1="230.00" y1="306.80" x2="384.00" y2="306.80" stroke="#5F5E5A" stroke-width="1"/>
+<line x1="230.00" y1="70.00" x2="384.00" y2="70.00" stroke="#5F5E5A" stroke-width="0.5" stroke-dasharray="3 3"/>
+<text x="224.0" y="306.8" font-size="11" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">0</text>
+<text x="388.0" y="287.6" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">block ledge: 120 mm</text>
+<circle cx="331.00" cy="298.80" r="2.6" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<circle cx="313.00" cy="276.40" r="2.6" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<text x="388.0" y="218.8" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">block between 1-2: 270 mm</text>
+<circle cx="331.00" cy="254.00" r="2.6" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<circle cx="313.00" cy="218.80" r="2.6" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<circle cx="331.00" cy="183.60" r="2.6" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<text x="388.0" y="126.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">block between 2-3: 270 mm</text>
+<circle cx="331.00" cy="161.20" r="2.6" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<circle cx="313.00" cy="126.00" r="2.6" fill="#FFFFFF" stroke="#2C2C2A" stroke-width="1.2"/>
+<circle cx="331.00" cy="90.80" r="2.6" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<text x="322.0" y="56.0" font-size="11" text-anchor="middle" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">top end, z 740</text>
+<text x="322.0" y="320.8" font-size="11" text-anchor="middle" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">floor end</text>
+<line x1="60.00" y1="345.80" x2="72.00" y2="345.80" stroke="#2C2C2A" stroke-width="2.2"/>
+<text x="80.0" y="346.8" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">block screw 4x35 (zig-zag, drill from the outside)</text>
+<line x1="60.00" y1="365.80" x2="72.00" y2="365.80" stroke="#D85A30" stroke-width="2.2"/>
+<text x="80.0" y="366.8" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">rail end screw 4x50 at pocket centre</text>
+<circle cx="66.00" cy="387.80" r="2.6" fill="#FFFFFF" stroke="#2C2C2A" stroke-width="1.2"/>
+<text x="80.0" y="386.8" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">hollow: left out where the back brace sits (the guide lists the legs)</text>
+</svg>
+</figure>
+<div class="table"><table><thead><tr><th>Block</th><th>From z</th><th>To z</th><th>Length</th><th>Screw heights z</th></tr></thead><tbody>
+<tr><td>ledge</td><td>0</td><td>120</td><td>120</td><td>25, 95</td></tr>
+<tr><td>between 1-2</td><td>140</td><td>410</td><td>270</td><td>165, 275, 385</td></tr>
+<tr><td>between 2-3</td><td>430</td><td>700</td><td>270</td><td>455, 565, 675</td></tr>
+</tbody></table></div>
+<p><strong>Leave out where the back brace sits</strong>: z 565 on L4, L5, L6. The brace covers these spots and its own screws go there. The hardware list already leaves them out.</p>
+<p><strong>Story stick</strong>: mark all these heights once on a spare piece of 20x50 and transfer them to every leg with a square.</p>
+<h2>7. Glue and clamping guide for the legs</h2>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 470" width="680" height="470" font-family="Helvetica, Arial, sans-serif" role="img" style="max-width:100%;height:auto">
+<title>Glue-up of one leg in four steps</title>
+<desc>Top-down view of a leg lying flat on the bench: dry fit, glue, assemble with spacers, clamp and screw.</desc>
+<defs><marker id="arrow-glue-up-of-one-leg-in-four-steps" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="680" height="470" fill="#FFFFFF"/>
+<text x="340.0" y="24.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#2C2C2A" dominant-baseline="central">Glue-up of one leg, seen from above (glue face up)</text>
+<text x="50.0" y="56.0" font-size="12" text-anchor="start" font-weight="bold" fill="#2C2C2A" dominant-baseline="central">1  Dry fit: lay out the parts, spacers between the blocks</text>
+<rect x="50.00" y="74.00" width="81.08" height="33.78" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.6"/>
+<line x1="50.00" y1="107.78" x2="50.00" y2="141.78" stroke="#5F5E5A" stroke-width="0.5" stroke-dasharray="3 3"/>
+<line x1="131.08" y1="107.78" x2="131.08" y2="141.78" stroke="#5F5E5A" stroke-width="0.5" stroke-dasharray="3 3"/>
+<rect x="144.59" y="74.00" width="182.43" height="33.78" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.6"/>
+<line x1="144.59" y1="107.78" x2="144.59" y2="141.78" stroke="#5F5E5A" stroke-width="0.5" stroke-dasharray="3 3"/>
+<line x1="327.03" y1="107.78" x2="327.03" y2="141.78" stroke="#5F5E5A" stroke-width="0.5" stroke-dasharray="3 3"/>
+<rect x="340.54" y="74.00" width="182.43" height="33.78" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.6"/>
+<line x1="340.54" y1="107.78" x2="340.54" y2="141.78" stroke="#5F5E5A" stroke-width="0.5" stroke-dasharray="3 3"/>
+<line x1="522.97" y1="107.78" x2="522.97" y2="141.78" stroke="#5F5E5A" stroke-width="0.5" stroke-dasharray="3 3"/>
+<rect x="131.08" y="74.00" width="13.51" height="33.78" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.6"/>
+<rect x="327.03" y="74.00" width="13.51" height="33.78" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.6"/>
+<rect x="522.97" y="74.00" width="13.51" height="33.78" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.6"/>
+<rect x="50.00" y="141.78" width="500.00" height="33.78" rx="0" fill="#FFFFFF" stroke="#854F0B" stroke-width="0.6"/>
+<text x="556.0" y="158.7" font-size="11" text-anchor="start" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">long piece</text>
+<text x="50.0" y="201.6" font-size="12" text-anchor="start" font-weight="bold" fill="#2C2C2A" dominant-baseline="central">2  Glue: thin zig-zag bead on the block zones only, spread to the edges</text>
+<rect x="50.00" y="219.57" width="500.00" height="33.78" rx="0" fill="#FFFFFF" stroke="#854F0B" stroke-width="0.6"/>
+<path d="M52.0 223.6L59.0 249.4L66.0 223.6L73.0 249.4L80.0 223.6L87.0 249.4L94.0 223.6L101.0 249.4L108.0 223.6L115.0 249.4L122.0 223.6L129.0 249.4L129.1 223.6" fill="none" stroke="#D85A30" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M146.6 223.6L153.6 249.4L160.6 223.6L167.6 249.4L174.6 223.6L181.6 249.4L188.6 223.6L195.6 249.4L202.6 223.6L209.6 249.4L216.6 223.6L223.6 249.4L230.6 223.6L237.6 249.4L244.6 223.6L251.6 249.4L258.6 223.6L265.6 249.4L272.6 223.6L279.6 249.4L286.6 223.6L293.6 249.4L300.6 223.6L307.6 249.4L314.6 223.6L321.6 249.4L325.0 223.6" fill="none" stroke="#D85A30" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M342.5 223.6L349.5 249.4L356.5 223.6L363.5 249.4L370.5 223.6L377.5 249.4L384.5 223.6L391.5 249.4L398.5 223.6L405.5 249.4L412.5 223.6L419.5 249.4L426.5 223.6L433.5 249.4L440.5 223.6L447.5 249.4L454.5 223.6L461.5 249.4L468.5 223.6L475.5 249.4L482.5 223.6L489.5 249.4L496.5 223.6L503.5 249.4L510.5 223.6L517.5 249.4L521.0 223.6" fill="none" stroke="#D85A30" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="round"/>
+<line x1="131.08" y1="219.57" x2="131.08" y2="253.35" stroke="#5F5E5A" stroke-width="0.5" stroke-dasharray="2 2"/>
+<line x1="144.59" y1="219.57" x2="144.59" y2="253.35" stroke="#5F5E5A" stroke-width="0.5" stroke-dasharray="2 2"/>
+<line x1="327.03" y1="219.57" x2="327.03" y2="253.35" stroke="#5F5E5A" stroke-width="0.5" stroke-dasharray="2 2"/>
+<line x1="340.54" y1="219.57" x2="340.54" y2="253.35" stroke="#5F5E5A" stroke-width="0.5" stroke-dasharray="2 2"/>
+<line x1="522.97" y1="219.57" x2="522.97" y2="253.35" stroke="#5F5E5A" stroke-width="0.5" stroke-dasharray="2 2"/>
+<line x1="536.49" y1="219.57" x2="536.49" y2="253.35" stroke="#5F5E5A" stroke-width="0.5" stroke-dasharray="2 2"/>
+<text x="556.0" y="236.5" font-size="11" text-anchor="start" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">no glue in pockets</text>
+<text x="50.0" y="279.4" font-size="12" text-anchor="start" font-weight="bold" fill="#2C2C2A" dominant-baseline="central">3  Assemble: blocks tight against the spacers, flush with both edges</text>
+<rect x="50.00" y="297.35" width="500.00" height="33.78" rx="0" fill="#FFFFFF" stroke="#854F0B" stroke-width="0.6"/>
+<rect x="50.00" y="298.85" width="81.08" height="30.78" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.6"/>
+<rect x="144.59" y="298.85" width="182.43" height="30.78" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.6"/>
+<rect x="340.54" y="298.85" width="182.43" height="30.78" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.6"/>
+<rect x="131.08" y="298.85" width="13.51" height="30.78" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.6"/>
+<rect x="327.03" y="298.85" width="13.51" height="30.78" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.6"/>
+<rect x="522.97" y="298.85" width="13.51" height="30.78" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.6"/>
+<text x="556.0" y="314.2" font-size="11" text-anchor="start" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">spacer: rail offcut</text>
+<text x="50.0" y="357.1" font-size="12" text-anchor="start" font-weight="bold" fill="#2C2C2A" dominant-baseline="central">4  Clamp at both ends of every block, then drive the screws (zig-zag)</text>
+<rect x="50.00" y="379.14" width="500.00" height="33.78" rx="0" fill="#FFFFFF" stroke="#854F0B" stroke-width="0.6"/>
+<rect x="50.00" y="380.64" width="81.08" height="30.78" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.6"/>
+<rect x="144.59" y="380.64" width="182.43" height="30.78" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.6"/>
+<rect x="340.54" y="380.64" width="182.43" height="30.78" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.6"/>
+<rect x="131.08" y="380.64" width="13.51" height="30.78" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.6"/>
+<rect x="327.03" y="380.64" width="13.51" height="30.78" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.6"/>
+<rect x="522.97" y="380.64" width="13.51" height="30.78" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.6"/>
+<line x1="35.00" y1="392.65" x2="565.00" y2="392.65" stroke="#5F5E5A" stroke-width="1" stroke-dasharray="6 3"/>
+<text x="556.0" y="382.6" font-size="11" text-anchor="start" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">bench edge</text>
+<rect x="61.89" y="394.65" width="10.00" height="26.27" rx="0" fill="#B4B2A9" stroke="#5F5E5A" stroke-width="0.8"/>
+<line x1="66.89" y1="420.92" x2="66.89" y2="426.92" stroke="#5F5E5A" stroke-width="2"/>
+<rect x="109.19" y="394.65" width="10.00" height="26.27" rx="0" fill="#B4B2A9" stroke="#5F5E5A" stroke-width="0.8"/>
+<line x1="114.19" y1="420.92" x2="114.19" y2="426.92" stroke="#5F5E5A" stroke-width="2"/>
+<circle cx="66.89" cy="400.03" r="2.4" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<circle cx="114.19" cy="392.03" r="2.4" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<rect x="156.49" y="394.65" width="10.00" height="26.27" rx="0" fill="#B4B2A9" stroke="#5F5E5A" stroke-width="0.8"/>
+<line x1="161.49" y1="420.92" x2="161.49" y2="426.92" stroke="#5F5E5A" stroke-width="2"/>
+<rect x="305.14" y="394.65" width="10.00" height="26.27" rx="0" fill="#B4B2A9" stroke="#5F5E5A" stroke-width="0.8"/>
+<line x1="310.14" y1="420.92" x2="310.14" y2="426.92" stroke="#5F5E5A" stroke-width="2"/>
+<circle cx="161.49" cy="400.03" r="2.4" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<circle cx="235.81" cy="392.03" r="2.4" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<circle cx="310.14" cy="400.03" r="2.4" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<rect x="352.43" y="394.65" width="10.00" height="26.27" rx="0" fill="#B4B2A9" stroke="#5F5E5A" stroke-width="0.8"/>
+<line x1="357.43" y1="420.92" x2="357.43" y2="426.92" stroke="#5F5E5A" stroke-width="2"/>
+<rect x="501.08" y="394.65" width="10.00" height="26.27" rx="0" fill="#B4B2A9" stroke="#5F5E5A" stroke-width="0.8"/>
+<line x1="506.08" y1="420.92" x2="506.08" y2="426.92" stroke="#5F5E5A" stroke-width="2"/>
+<circle cx="357.43" cy="400.03" r="2.4" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<circle cx="431.76" cy="392.03" r="2.4" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<circle cx="506.08" cy="400.03" r="2.4" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<text x="556.0" y="422.9" font-size="11" text-anchor="start" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">clamp</text>
+</svg>
+</figure>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 250" width="560" height="250" font-family="Helvetica, Arial, sans-serif" role="img" style="max-width:100%;height:auto">
+<title>Clamping on the bench edge</title>
+<desc>End view: the leg lies along the bench edge with its width overhanging by 30 mm; a G or F clamp grips the long piece and the block on the overhang.</desc>
+<defs><marker id="arrow-clamping-on-the-bench-edge" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="560" height="250" fill="#FFFFFF"/>
+<text x="280.0" y="24.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#2C2C2A" dominant-baseline="central">End view: clamp on the bench edge</text>
+<rect x="40.00" y="110.00" width="160.00" height="36.00" rx="0" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.8"/>
+<text x="120.0" y="128.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">bench</text>
+<rect x="180.00" y="90.00" width="50.00" height="20.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<rect x="180.00" y="70.00" width="50.00" height="20.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<line x1="180.00" y1="90.00" x2="230.00" y2="90.00" stroke="#D85A30" stroke-width="2.5"/>
+<text x="170.0" y="70.0" font-size="12" text-anchor="end" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">block</text>
+<text x="170.0" y="86.0" font-size="11" text-anchor="end" font-weight="normal" fill="#D85A30" dominant-baseline="central">glue line</text>
+<text x="170.0" y="102.0" font-size="12" text-anchor="end" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">long piece</text>
+<path d="M202 62.0H260.0V138H202" fill="none" stroke="#2C2C2A" stroke-width="5" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M214 48.0V62.0" fill="none" stroke="#2C2C2A" stroke-width="3" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M206 46.0H222" fill="none" stroke="#2C2C2A" stroke-width="4" stroke-linecap="butt" stroke-linejoin="round"/>
+<rect x="206.00" y="62.00" width="24.00" height="6.00" rx="0" fill="#B4B2A9" stroke="#5F5E5A" stroke-width="0.8"/>
+<rect x="206.00" y="114.00" width="24.00" height="6.00" rx="0" fill="#B4B2A9" stroke="#5F5E5A" stroke-width="0.8"/>
+<text x="272.0" y="90.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">G / F clamp</text>
+<line x1="200.00" y1="190.00" x2="230.00" y2="190.00" stroke="#5F5E5A" stroke-width="1" marker-start="url(#arrow-clamping-on-the-bench-edge)" marker-end="url(#arrow-clamping-on-the-bench-edge)"/>
+<text x="215.0" y="205.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">30 mm overhang</text>
+<line x1="200.00" y1="146.00" x2="200.00" y2="196.00" stroke="#5F5E5A" stroke-width="0.5" stroke-dasharray="3 3"/>
+<line x1="230.00" y1="110.00" x2="230.00" y2="196.00" stroke="#5F5E5A" stroke-width="0.5" stroke-dasharray="3 3"/>
+</svg>
+</figure>
+<p><strong>Before you start</strong></p>
+<ol>
+<li>Sight along each long piece and pick the straight edge; put the best face up. All legs are identical.</li>
+<li>Mark the heights from the marking sheet on the long piece, one line at each block end.</li>
+<li>Wrap every spacer (a rail offcut) in packing tape, so glue does not bond it.</li>
+<li>Work at 10 degrees or warmer. Keep a damp cloth ready.</li>
+</ol>
+<p><strong>Steps</strong></p>
+<ol>
+<li><strong>Dry fit.</strong> Lay the long piece flat, put the blocks and the spacers on it. Nothing may be loose or stand proud. Fix problems now.</li>
+<li><strong>Glue.</strong> Run a thin zig-zag bead of PVA D3 on the long piece in the block zones only. Spread it with a stick to a thin even film up to the edges. No glue in the pockets. Work block by block; the open time is about 5 to 10 minutes.</li>
+<li><strong>Assemble.</strong> Put the blocks on, slide each one tight against its spacers, and align the edges flush with the long piece. Check with a square.</li>
+<li><strong>Clamp.</strong> Let the leg lie along the bench edge so its width overhangs by 30 mm; the clamps grip the overhang (see the end view). Two clamps per block, near the block ends, so 6 clamp positions per leg; with 4 clamps you move them along.</li>
+<li><strong>Screw.</strong> Drill 2.5 to 3 mm pilot holes from the outside of the long piece, countersink, and drive the 4x35 screws in a zig-zag, starting at the block ends, except where the marking sheet leaves one out for the back brace. The screws are a second clamp that stays in the wood.</li>
+<li><strong>Wipe.</strong> After about 10 minutes the squeeze-out turns into rubbery beads: scrape it off with a chisel or damp cloth. Dried glue in the pockets stops the rails from sliding in.</li>
+<li><strong>Wait.</strong> Keep the clamps on for at least 30 to 45 minutes. Pull the spacers while the glue is still soft or after the clamps come off. Leave the leg for 24 hours before it carries load.</li>
+<li><strong>Check.</strong> A rail offcut must slide into every pocket with light friction. If it is tight, take off 0.2 mm with a scraper or sandpaper; do not force it.</li>
+</ol>
+<p><strong>Common mistakes</strong>: glue in the pockets, blocks not tight to the spacers, screws too long (a 4x35 screw must not come out of a 40 mm stack), and blocks put on the wrong face of the long piece.</p>
+<h2>8. Mounting strategy</h2>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 110" width="680" height="110" font-family="Helvetica, Arial, sans-serif" role="img" style="max-width:100%;height:auto">
+<title>Assembly sequence</title>
+<desc>Four stages: glue legs, side frames, stand up, finish.</desc>
+<defs><marker id="arrow-assembly-sequence" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="680" height="110" fill="#FFFFFF"/>
+<rect x="24.00" y="24.00" width="146.00" height="56.00" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="97.0" y="44.0" font-size="14" text-anchor="middle" font-weight="bold" fill="#2C2C2A" dominant-baseline="central">1. Glue legs</text>
+<text x="97.0" y="63.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">legs flat, clamped</text>
+<line x1="172.00" y1="52.00" x2="184.00" y2="52.00" stroke="#5F5E5A" stroke-width="1.3"/>
+<path d="M178 47L184 52L178 57" fill="none" stroke="#5F5E5A" stroke-width="1.3" stroke-linecap="butt" stroke-linejoin="round"/>
+<rect x="186.00" y="24.00" width="146.00" height="56.00" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
+<text x="259.0" y="44.0" font-size="14" text-anchor="middle" font-weight="bold" fill="#2C2C2A" dominant-baseline="central">2. Side frames</text>
+<text x="259.0" y="63.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">check diagonals</text>
+<line x1="334.00" y1="52.00" x2="346.00" y2="52.00" stroke="#5F5E5A" stroke-width="1.3"/>
+<path d="M340 47L346 52L340 57" fill="none" stroke="#5F5E5A" stroke-width="1.3" stroke-linecap="butt" stroke-linejoin="round"/>
+<rect x="348.00" y="24.00" width="146.00" height="56.00" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text x="421.0" y="44.0" font-size="14" text-anchor="middle" font-weight="bold" fill="#2C2C2A" dominant-baseline="central">3. Stand up</text>
+<text x="421.0" y="63.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">tie with end slats</text>
+<line x1="496.00" y1="52.00" x2="508.00" y2="52.00" stroke="#5F5E5A" stroke-width="1.3"/>
+<path d="M502 47L508 52L502 57" fill="none" stroke="#5F5E5A" stroke-width="1.3" stroke-linecap="butt" stroke-linejoin="round"/>
+<rect x="510.00" y="24.00" width="146.00" height="56.00" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.8"/>
+<text x="583.0" y="44.0" font-size="14" text-anchor="middle" font-weight="bold" fill="#2C2C2A" dominant-baseline="central">4. Finish</text>
+<text x="583.0" y="63.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">slats, brace, anchor</text>
+</svg>
+</figure>
+<p><strong>Stage 0. Prepare.</strong> Cut everything with a stop block so equal parts are identical, write the IDs on the parts, ease all edges (2 mm chamfer on slat tops and leg corners, small chamfer on the feet), and dry-fit a frame before gluing.</p>
+<p><strong>Stage 1. Glue the legs.</strong> See section 7. Build all legs the same way.</p>
+<p><strong>Stage 2. Side frames.</strong> Lay two legs flat facing each other, put glue on the top and bottom faces of the rail ends only, push the rails into the pockets and add one 4x50 screw into every rail end. Measure the two diagonals (806.2 mm nominal) and equalise them to within 2 mm. You build 3 identical frames.</p>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 538 426" width="538" height="426" font-family="Helvetica, Arial, sans-serif" role="img" style="max-width:100%;height:auto">
+<title>Stage 2: side frame</title>
+<desc>A side frame lying flat: two legs and the rails, with both diagonals to measure for squareness.</desc>
+<defs><marker id="arrow-stage-2-side-frame" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="538" height="426" fill="#FFFFFF"/>
+<text x="224.0" y="26.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#2C2C2A" dominant-baseline="central">Stage 2: one side frame, check both diagonals</text>
+<rect x="168.00" y="300.00" width="112.00" height="8.00" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.6"/>
+<rect x="168.00" y="184.00" width="112.00" height="8.00" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.6"/>
+<rect x="168.00" y="68.00" width="112.00" height="8.00" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.6"/>
+<rect x="160.00" y="60.00" width="8.00" height="296.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.6"/>
+<rect x="280.00" y="60.00" width="8.00" height="296.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.6"/>
+<rect x="168.00" y="308.00" width="8.00" height="48.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.6"/>
+<rect x="272.00" y="308.00" width="8.00" height="48.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.6"/>
+<rect x="168.00" y="192.00" width="8.00" height="108.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.6"/>
+<rect x="272.00" y="192.00" width="8.00" height="108.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.6"/>
+<rect x="168.00" y="76.00" width="8.00" height="108.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.6"/>
+<rect x="272.00" y="76.00" width="8.00" height="108.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.6"/>
+<line x1="160.00" y1="356.00" x2="288.00" y2="60.00" stroke="#D85A30" stroke-width="1.3" stroke-dasharray="6 3"/>
+<line x1="288.00" y1="356.00" x2="160.00" y2="60.00" stroke="#D85A30" stroke-width="1.3" stroke-dasharray="6 3"/>
+<text x="302.0" y="172.5" font-size="12" text-anchor="start" font-weight="normal" fill="#D85A30" dominant-baseline="central">diagonal 1 = diagonal 2</text>
+<text x="302.0" y="190.5" font-size="12" text-anchor="start" font-weight="normal" fill="#D85A30" dominant-baseline="central">= 806.2 mm (nominal)</text>
+<text x="302.0" y="212.5" font-size="12" text-anchor="start" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">tolerance: 2 mm</text>
+<text x="302.0" y="230.5" font-size="12" text-anchor="start" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">if not equal: push the</text>
+<text x="302.0" y="248.5" font-size="12" text-anchor="start" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">frame square, then</text>
+<text x="302.0" y="266.5" font-size="12" text-anchor="start" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">tighten the screws</text>
+<text x="148.0" y="208.0" font-size="12" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">front</text>
+<text x="302.0" y="66.0" font-size="12" text-anchor="start" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">back</text>
+<line x1="140.00" y1="356.00" x2="308.00" y2="356.00" stroke="#5F5E5A" stroke-width="1"/>
+<rect x="20.00" y="392.00" width="12.00" height="12.00" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
+<text x="40.0" y="398.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">rail glued into the pockets, then 4x50 screw into the end</text>
+</svg>
+</figure>
+<p><strong>Stage 3. Stand up and tie.</strong> Stand the frames upright with a spacer stick between them (425 mm). Screw the front and back slat of the lowest and the highest level first; they hold everything square. Then fill the other slats level by level with the gap gauge, two 4x35 screws per rail crossing. Measure the diagonals once more.</p>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 447" width="520" height="447" font-family="Helvetica, Arial, sans-serif" role="img" style="max-width:100%;height:auto">
+<title>Stage 3: stand up and tie</title>
+<desc>The side frames standing with a spacer stick between them; the end slats of the lowest and the highest level are screwed on first.</desc>
+<defs><marker id="arrow-stage-3-stand-up-and-tie" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="520" height="447" fill="#FFFFFF"/>
+<text x="280.0" y="26.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#2C2C2A" dominant-baseline="central">Stage 3: frames standing, spacer stick, end slats first</text>
+<line x1="40.00" y1="336.40" x2="490.00" y2="336.40" stroke="#5F5E5A" stroke-width="1"/>
+<rect x="100.00" y="278.80" width="360.00" height="7.20" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text x="194.5" y="268.8" font-size="11" text-anchor="middle" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">front slat first</text>
+<rect x="100.00" y="70.00" width="360.00" height="7.20" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text x="194.5" y="60.0" font-size="11" text-anchor="middle" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">front slat first (top level)</text>
+<rect x="100.00" y="70.00" width="18.00" height="266.40" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.6"/>
+<rect x="271.00" y="70.00" width="18.00" height="266.40" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.6"/>
+<rect x="442.00" y="70.00" width="18.00" height="266.40" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.6"/>
+<rect x="118.00" y="170.40" width="153.00" height="8.00" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
+<text x="194.5" y="192.4" font-size="11" text-anchor="middle" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">spacer stick 425 mm</text>
+<rect x="289.00" y="170.40" width="153.00" height="8.00" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
+<text x="365.5" y="192.4" font-size="11" text-anchor="middle" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">spacer stick 425 mm</text>
+<line x1="100.00" y1="362.40" x2="460.00" y2="362.40" stroke="#5F5E5A" stroke-width="1" marker-start="url(#arrow-stage-3-stand-up-and-tie)" marker-end="url(#arrow-stage-3-stand-up-and-tie)"/>
+<text x="280.0" y="377.4" font-size="12" text-anchor="middle" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">width 1000 mm</text>
+<text x="280.0" y="392.4" font-size="12" text-anchor="middle" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">Repeat the same on the back side. Then measure both diagonals of the frame set.</text>
+</svg>
+</figure>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 590 418" width="590" height="418" font-family="Helvetica, Arial, sans-serif" role="img" style="max-width:100%;height:auto">
+<title>Stage 3: slat spacing gauge</title>
+<desc>Top view detail: how to space the slats with a gauge block equal to the gap and a gauge for the edge strip.</desc>
+<defs><marker id="arrow-stage-3-slat-spacing-gauge" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="590" height="418" fill="#FFFFFF"/>
+<text x="265.0" y="26.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#2C2C2A" dominant-baseline="central">Slat spacing gauges (top view detail, left end of a level)</text>
+<rect x="90.00" y="88.00" width="45.00" height="252.00" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.6"/>
+<text x="112.5" y="214.0" font-size="11" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">rail</text>
+<rect x="90.00" y="340.00" width="45.00" height="18.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.6"/>
+<rect x="90.00" y="70.00" width="45.00" height="18.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.6"/>
+<rect x="112.50" y="277.00" width="247.50" height="45.00" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.6"/>
+<rect x="112.50" y="220.00" width="247.50" height="45.00" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.6"/>
+<rect x="112.50" y="163.00" width="247.50" height="45.00" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.6"/>
+<rect x="112.50" y="106.00" width="247.50" height="45.00" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.6"/>
+<rect x="144.00" y="322.00" width="54.00" height="35.50" rx="0" fill="#FAECE7" stroke="#993C1D" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="206.0" y="340.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">edge gauge 40 mm</text>
+<rect x="207.00" y="265.00" width="36.00" height="12.00" rx="0" fill="#FAECE7" stroke="#993C1D" stroke-width="1"/>
+<text x="251.0" y="271.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">gap gauge 13.33 mm</text>
+<line x1="76.00" y1="322.00" x2="76.00" y2="106.00" stroke="#5F5E5A" stroke-width="1" marker-start="url(#arrow-stage-3-slat-spacing-gauge)" marker-end="url(#arrow-stage-3-slat-spacing-gauge)"/>
+<text x="70.0" y="214.0" font-size="12" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">240 mm</text>
+<text x="112.5" y="372.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">leg</text>
+<text x="370.0" y="214.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">start at the front edge gauge,</text>
+<text x="370.0" y="232.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">then use the gap gauge</text>
+<text x="370.0" y="250.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">for every following slat</text>
+</svg>
+</figure>
+<p><strong>Stage 4. Finish.</strong> Screw the back brace on while the shelf is square. Fit the wall anchors, oil or wax the wood, and put the rear weight low on the bottom level. Wait a full day before loading it.</p>
+<h2>9. Checklist</h2>
+<ul class="checklist">
+<li><label><input type="checkbox">All parts cut and labelled with their ID</label></li>
+<li><label><input type="checkbox">Pencil marks on all legs from the story stick</label></li>
+<li><label><input type="checkbox">Legs glued, screwed and cured; spacer test passed in every pocket</label></li>
+<li><label><input type="checkbox">3 side frames square (diagonals equal)</label></li>
+<li><label><input type="checkbox">Frames tied with the end slats, shelf square</label></li>
+<li><label><input type="checkbox">All slats screwed, gaps even</label></li>
+<li><label><input type="checkbox">Back brace on, wall anchors fitted</label></li>
+<li><label><input type="checkbox">Edges eased, finish applied</label></li>
+</ul>
+</body>
+</html>

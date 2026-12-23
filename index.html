@@ -61,7 +61,13 @@
     .markdown-toolbar button { padding: 8px 12px; border: 1px solid #ccd2c8; border-radius: 7px; background: white; color: var(--green-dark); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
     .markdown-toolbar button:hover { background: #f3f6f1; }
     .markdown-status { color: var(--muted); font-size: 12px; }
-    .markdown-output { overflow: auto; max-height: 520px; margin: 14px 26px 26px; padding: 18px; border: 1px solid var(--line); border-radius: 10px; background: #f7f8f5; white-space: pre-wrap; overflow-wrap: anywhere; color: #354039; font: 12px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .result-link { display: inline-block; margin-bottom: 10px; color: var(--green-dark); font-size: 14px; font-weight: 700; }
+    .summary { overflow: auto; max-height: 520px; margin: 14px 26px 26px; padding: 4px 18px 18px; border: 1px solid var(--line); border-radius: 10px; background: #f7f8f5; overflow-wrap: anywhere; font-size: 13px; line-height: 1.5; }
+    .summary h2 { margin: 24px 0 4px; font-size: 16px; }
+    .summary p { margin: 8px 0; }
+    .summary a { color: var(--green-dark); font-weight: 700; }
+    .summary table { border-collapse: collapse; background: white; }
+    .summary th, .summary td { padding: 5px 12px; border: 1px solid var(--line); text-align: left; }
     .sourcing-panel { margin-top: 22px; }
     .sourcing-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 20px 26px 26px; }
     .source-card { padding: 16px; border: 1px solid var(--line); border-radius: 10px; background: #fbfcfa; }
@@ -76,7 +82,7 @@
       .sourcing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-right: 18px; padding-left: 18px; }
       .result { margin-right: 18px; margin-left: 18px; }
       .markdown-toolbar { padding-right: 18px; padding-left: 18px; }
-      .markdown-output { margin-right: 18px; margin-left: 18px; }
+      .summary { margin-right: 18px; margin-left: 18px; }
     }
     @media (max-width: 450px) {
       .grid { grid-template-columns: 1fr; }
@@ -101,7 +107,7 @@
         <div class="brand-copy">
           <div class="eyebrow">Woodshop tools</div>
           <h1>Build guide generator</h1>
-          <p>Choose a project, tune its dimensions and materials, then generate a Markdown guide and drawings with the Python scripts.</p>
+          <p>Choose a project, tune its dimensions and materials, then generate a build guide with drawings, as a web page and as Markdown.</p>
         </div>
       </div>
     </header>
@@ -136,7 +142,7 @@
         </div>
         <div class="actions"><button type="submit">Generate birdhouse guide</button><span class="hint">Runs locally with birdhouse_guide.py</span></div>
       </form>
-      <div class="result" aria-live="polite"><p class="result-title"></p><pre></pre></div>
+      <div class="result" aria-live="polite"><p class="result-title"></p><a class="result-link" target="_blank" rel="noopener" hidden>Open the guide</a><pre></pre></div>
     </section>
 
     <section class="panel" id="shoe-shelf-panel" role="tabpanel" aria-labelledby="shoe-shelf-tab" hidden>
@@ -170,7 +176,7 @@
         <div class="toggle-grid">
           <label class="check"><input name="diagonal" type="checkbox">Diagonal back brace</label>
           <label class="check"><input name="no_brace" type="checkbox">Omit the back brace</label>
-          <label class="check"><input name="inline" type="checkbox">Embed SVGs in Markdown</label>
+          <label class="check"><input name="inline" type="checkbox">Embed drawings in the Markdown file</label>
         </div>
         <div class="divider"></div>
         <h3 class="section-title">Generated files</h3>
@@ -180,13 +186,13 @@
         </div>
         <div class="actions"><button type="submit">Generate shoe shelf guide</button><span class="hint">Runs locally with shoe_shelf.py</span></div>
       </form>
-      <div class="result" aria-live="polite"><p class="result-title"></p><pre></pre></div>
+      <div class="result" aria-live="polite"><p class="result-title"></p><a class="result-link" target="_blank" rel="noopener" hidden>Open the guide</a><pre></pre></div>
     </section>
 
     <section class="panel saved-configurations" aria-labelledby="saved-configurations-title">
       <div class="panel-head">
         <h2 id="saved-configurations-title">Saved configurations</h2>
-        <p>A Markdown summary of the settings recorded in every guide under <code>.artifacts/</code>.</p>
+        <p>The settings of every design under <code>.artifacts/</code>.</p>
       </div>
       <div class="markdown-toolbar">
         <button id="refresh-configurations" type="button">Refresh summary</button>
@@ -194,7 +200,7 @@
         <a href="/configurations.md" download="saved-configurations.md">Download Markdown</a>
         <span class="markdown-status" id="configurations-status" role="status" aria-live="polite">Loading saved guides…</span>
       </div>
-      <pre class="markdown-output" id="configurations-markdown" aria-live="polite"></pre>
+      <div class="summary" id="configurations-summary"></div>
     </section>
 
     <section class="panel sourcing-panel" aria-labelledby="wood-sources-title">
@@ -222,18 +228,25 @@
     </section>
   </main>
   <script>
-    const markdownOutput = document.getElementById("configurations-markdown");
+    const summary = document.getElementById("configurations-summary");
+    let summaryMarkdown = "";
     const markdownStatus = document.getElementById("configurations-status");
+    async function load(address) {
+      const response = await fetch(address, { cache: "no-store" });
+      const text = await response.text();
+      if (!response.ok) throw new Error(text || `Request failed (${response.status})`);
+      return text;
+    }
     async function refreshConfigurations() {
       markdownStatus.textContent = "Loading saved guides…";
       try {
-        const response = await fetch("/configurations.md", { cache: "no-store" });
-        const markdown = await response.text();
-        if (!response.ok) throw new Error(markdown || `Request failed (${response.status})`);
-        markdownOutput.textContent = markdown;
+        const [html, markdown] = await Promise.all([load("/configurations.html"), load("/configurations.md")]);
+        summary.innerHTML = html;            // the server escapes all saved text
+        summary.querySelectorAll("a").forEach((link) => { link.target = "_blank"; link.rel = "noopener"; });
+        summaryMarkdown = markdown;
         markdownStatus.textContent = "Summary is up to date.";
       } catch (error) {
-        markdownOutput.textContent = "";
+        summary.textContent = summaryMarkdown = "";
         markdownStatus.textContent = `Could not load saved guides: ${error.message}`;
       }
     }
@@ -241,7 +254,7 @@
       .addEventListener("click", refreshConfigurations);
     document.getElementById("copy-configurations").addEventListener("click", async () => {
       try {
-        await navigator.clipboard.writeText(markdownOutput.textContent);
+        await navigator.clipboard.writeText(summaryMarkdown);
         markdownStatus.textContent = "Markdown copied to clipboard.";
       } catch (error) {
         markdownStatus.textContent = `Could not copy Markdown: ${error.message}`;
@@ -272,6 +285,7 @@
         const resultBox = panel.querySelector(".result");
         const title = resultBox.querySelector(".result-title");
         const output = resultBox.querySelector("pre");
+        const guideLink = resultBox.querySelector(".result-link");
         const params = {};
         for (const [key, value] of new FormData(form)) params[key] = value;
         form.querySelectorAll('input[type="checkbox"]').forEach((input) => {
@@ -285,6 +299,7 @@
         resultBox.className = "result visible";
         title.textContent = "Generating guide…";
         output.textContent = "";
+        guideLink.hidden = true;
         try {
           const response = await fetch("/generate", {
             method: "POST",
@@ -295,6 +310,10 @@
           resultBox.classList.add(data.ok ? "success" : "failure");
           title.textContent = data.ok ? "Guide generated" : "Could not generate the guide";
           output.textContent = data.message || data.error || "";
+          if (data.guide) {
+            guideLink.href = data.guide;
+            guideLink.hidden = false;
+          }
           if (data.ok) refreshConfigurations();
         } catch (error) {
           resultBox.classList.add("failure");

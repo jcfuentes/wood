@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate a build guide (Markdown + SVG drawings) for a nest box for tits.
+"""Generate a build guide (Markdown, HTML and SVG drawings) for a nest box for tits.
 
 The box is built only with crosscuts from boards of a given width and length,
 so every piece keeps the full board width. All dimensions are in millimetres.
@@ -10,8 +10,8 @@ Examples
     python birdhouse_guide.py -w 190 -l 1500 --thickness 22 --roof flat
     python birdhouse_guide.py -w 180 -l 1200 -o my_guide --name tit-box
 
-Output (in <output folder>/birdhouse/<name>/): <name>-guide.md, <name>-cut-plan.svg <name>-views.svg
-and <name>-settings.json. Keep the files together so the images show up.
+Output (in <output folder>/birdhouse/<name>/): <name>-guide.html (complete in one
+file), <name>-guide.md with <name>-cut-plan.svg and <name>-views.svg beside it, and <name>-settings.json.
 """
 from __future__ import annotations
 
@@ -21,8 +21,9 @@ import sys
 from dataclasses import dataclass, field
 from xml.sax.saxutils import escape
 
-from guide_common import (design_folder, design_name, exact, fmt as f, markdown_table, require_millimetres,
+from guide_common import (design_folder, design_name, exact, fmt as f, require_millimetres,
                           svg_document, write_files)
+from guide_document import Guide, to_markdown, to_page
 from guide_settings import SUFFIX, setting, settings_file, settings_rows
 
 TITLE = "Birdhouse for tits: build and maintenance guide"
@@ -454,12 +455,12 @@ def svg_views(d: Design) -> str:
     o.append(f'<text x="60" y="{height-12}" font-size="12" fill="#444">'
              f'Inside floor {f(d.floor_len)} × {f(d.inside_depth)} mm. The floor sits {f(FLOOR_RECESS)} mm above the '
              f'bottom edge of the walls. Dashed line (left) = floor hidden behind the front panel.</text>')
-    return svg_document(width, height, "\n".join(o), definitions=DEFS,
+    return svg_document(width, height, "\n".join(o),
                         font_family="Arial, Helvetica, sans-serif")
 
 
 # --------------------------------------------------------------------------
-# Markdown
+# Guide content
 # --------------------------------------------------------------------------
 def design_settings(d: Design, name: str) -> list:
     return [
@@ -475,7 +476,7 @@ def design_settings(d: Design, name: str) -> list:
     ]
 
 
-def markdown(d: Design, cut_svg: str, views_svg: str, *, name: str) -> str:
+def guide_content(d: Design, name: str) -> Guide:
     W, T, H, L = d.W, d.T, d.H, d.L
     F = d.floor_len
     screws = d.screws_total
@@ -486,21 +487,19 @@ def markdown(d: Design, cut_svg: str, views_svg: str, *, name: str) -> str:
     # grouped cut list
     groups = {}
     for p in d.pieces:
-        g = groups.setdefault(p.key, {"label": p.label, "len": p.length, "qty": 0, "boards": set()})
-        g["qty"] += 1
-        g["boards"].add(p.board)
+        group = groups.setdefault(p.key, {"label": p.label, "len": p.length, "qty": 0, "boards": set()})
+        group["qty"] += 1
+        group["boards"].add(p.board)
     names = {"front": "Front", "back": "Back", "side": "Side", "floor": "Floor",
              "roofA": "Roof A (fixed)", "roofB": "Roof B (removable lid)", "roof": "Roof (removable lid)"}
 
-    m = []
-    add = m.append
-    add(f"# {TITLE}\n")
-    add(f"Generated for boards **{f(W)} mm wide, {f(T)} mm thick and {f(L)} mm long**. "
+    g = Guide()
+    g.heading(1, TITLE)
+    g.text(f"Generated for boards **{f(W)} mm wide, {f(T)} mm thick and {f(L)} mm long**. "
         f"Only crosscuts are needed, so every piece keeps the full {f(W)} mm width. "
-        f"You need **{n_boards} board{'s' if n_boards != 1 else ''}**.\n")
-    add("> Keep the `.md` file and the two `.svg` files in the same folder so the images show up.\n")
-    add("**Parameters given to the script**\n")
-    add(markdown_table(["Parameter", "Value"], settings_rows(design_settings(d, name))) + "\n")
+        f"You need **{n_boards} board{'s' if n_boards != 1 else ''}**.")
+    g.text("**Parameters given to the script**")
+    g.table(["Parameter", "Value"], settings_rows(design_settings(d, name)))
     summary_rows = [
         ("Outside size", f"{f(W)} mm wide × {f(d.outer_d)} mm deep"),
         ("Wall height", f"{f(H)} mm" + (f" ({f(H + d.apex)} mm to the peak)" if d.gable else f" (back wall {f(H + d.rise)} mm)")),
@@ -509,115 +508,113 @@ def markdown(d: Design, cut_svg: str, views_svg: str, *, name: str) -> str:
         ("Floor to bottom of entrance", f"{f(d.hole_above_floor)} mm"),
         ("Roof", "45° gable, two boards, one removable" if d.gable else f"flat, back {f(d.rise)} mm higher than the front, one removable board"),
     ]
-    add(markdown_table(["", ""], summary_rows) + "\n")
+    g.table(["", ""], summary_rows)
 
-    add("## Drawings\n")
-    add(f"![Cutting plan]({cut_svg})\n")
-    add(f"![Assembled views]({views_svg})\n")
+    g.heading(2, "Drawings")
+    g.figure("Cutting plan", f"{name}-cut-plan.svg", svg_cut_plan(d))
+    g.figure("Assembled views", f"{name}-views.svg", svg_views(d))
 
-    add("## 1. What you need\n")
-    add(f"- **Wood:** {n_boards} board{'s' if n_boards != 1 else ''}, {f(W)} × {f(T)} × {f(L)} mm, untreated. No preservative or paint inside.")
-    add("- **Tools:** hand circular saw, drill, hole saw or Forstner bit "
+    g.heading(2, "1. What you need")
+    g.bullet(f"**Wood:** {n_boards} board{'s' if n_boards != 1 else ''}, {f(W)} × {f(T)} × {f(L)} mm, untreated. No preservative or paint inside.")
+    g.bullet("**Tools:** hand circular saw, drill, hole saw or Forstner bit "
         f"({f(d.entrance)} mm), 3 mm bit (pilot holes), 5 and 6 mm bits, tape measure, square, pencil, clamps, "
         "a straightedge to guide the saw, a handsaw" + (" to finish the peak cuts." if d.gable else "."))
-    add(f"- **Hardware:** about {screws + 4} exterior or stainless screws 4 × {d.screw} mm "
-        f"(the build uses {screws}, the rest is spare) and 2 longer screws (5 × 60 mm) for hanging.\n")
+    g.bullet(f"**Hardware:** about {screws + 4} exterior or stainless screws 4 × {d.screw} mm "
+        f"(the build uses {screws}, the rest is spare) and 2 longer screws (5 × 60 mm) for hanging.")
 
-    add("## 2. Cut list\n")
+    g.heading(2, "2. Cut list")
     cut_rows = []
     for key, group in groups.items():
         boards = ", ".join(str(board) for board in sorted(group["boards"]))
         cut_rows.append((names[key], group["qty"], f(group["len"]), f(W), boards))
-    add(markdown_table(["Piece", "Qty", "Length (mm)", "Width (mm)", "Board"], cut_rows))
-    add("")
+    g.table(["Piece", "Qty", "Length (mm)", "Width (mm)", "Board"], cut_rows)
     for i, b in enumerate(d.boards):
         used = sum(p.length for p in b.items)
-        add(f"Board {i+1} uses {f(used)} mm of {f(L)} mm; about {f(d.scrap(b))} mm is left as scrap "
+        g.text(f"Board {i+1} uses {f(used)} mm of {f(L)} mm; about {f(d.scrap(b))} mm is left as scrap "
             f"(after the saw kerf and the {f(d.trim)} mm trim).")
-    add("")
 
-    add("## 3. How to cut\n")
-    add(f"The saw blade turns about **{f(d.kerf)} mm** of wood into sawdust at every cut. "
-        "This is already counted in the plan, so you only have to place the blade correctly:\n")
-    add("1. Draw each cut line with the square.")
-    add("2. Clamp the straightedge so the blade runs just **outside** the line, on the side of the waste "
+    g.heading(2, "3. How to cut")
+    g.text(f"The saw blade turns about **{f(d.kerf)} mm** of wood into sawdust at every cut. "
+        "This is already counted in the plan, so you only have to place the blade correctly:")
+    g.step("Draw each cut line with the square.")
+    g.step("Clamp the straightedge so the blade runs just **outside** the line, on the side of the waste "
         "or of the next piece. The pencil line must stay on the piece you are keeping.")
-    add("3. After each cut the board has a fresh, square end. Measure the next piece from that new end, "
-        "never from an old line, so the kerf does not add up.\n")
+    g.step("After each cut the board has a fresh, square end. Measure the next piece from that new end, "
+        "never from an old line, so the kerf does not add up.")
     for i, b in enumerate(d.boards):
         order = sorted(b.items, key=lambda p: p.start)
         seq = ", ".join(f"{p.label.title()} {f(p.length)}" for p in order)
-        add(f"**Board {i+1}:** first cut {f(d.trim)} mm off the end to get a clean square end. "
-            f"Then cut, in this order (mm): {seq}.\n")
+        g.text(f"**Board {i+1}:** first cut {f(d.trim)} mm off the end to get a clean square end. "
+            f"Then cut, in this order (mm): {seq}.")
 
     if d.gable:
-        add("**Gable peaks (front and back panels):**\n")
-        add(f"1. On each of these two pieces, mark {f(H)} mm from the bottom end on both long edges.")
-        add(f"2. Mark the center of the top end ({f(W/2)} mm from each edge).")
-        add(f"3. Join the two {f(H)} mm marks to the center point and cut both slopes. "
-            "The round blade overcuts on the underside near the peak, so stop just short and finish with a handsaw.\n")
+        g.text("**Gable peaks (front and back panels):**")
+        g.step(f"On each of these two pieces, mark {f(H)} mm from the bottom end on both long edges.")
+        g.step(f"Mark the center of the top end ({f(W/2)} mm from each edge).")
+        g.step(f"Join the two {f(H)} mm marks to the center point and cut both slopes. "
+            "The round blade overcuts on the underside near the peak, so stop just short and finish with a handsaw.")
     else:
-        add("**Slanted tops (side panels):**\n")
-        add(f"1. Mark {f(H)} mm from the bottom end on one long edge and {f(H + d.rise)} mm on the other long edge.")
-        add("2. Join the two marks and cut off the corner. Flip the board over for the second side so you get a mirror image. "
-            f"The cut is {f(d.roof_angle)}° off square.\n")
-        add("**Bevelled top edge (front panel):**\n")
-        add(f"The roof slopes, so a square top edge would hold it up at the outside by about {f(d.bevel)} mm.\n")
-        add("1. Choose the outside face. On it, draw a line across the full width, "
+        g.text("**Slanted tops (side panels):**")
+        g.step(f"Mark {f(H)} mm from the bottom end on one long edge and {f(H + d.rise)} mm on the other long edge.")
+        g.step("Join the two marks and cut off the corner. Flip the board over for the second side so you get a mirror image. "
+            f"The cut is {f(d.roof_angle)}° off square.")
+        g.text("**Bevelled top edge (front panel):**")
+        g.text(f"The roof slopes, so a square top edge would hold it up at the outside by about {f(d.bevel)} mm.")
+        g.step("Choose the outside face. On it, draw a line across the full width, "
             f"**{f(d.bevel)} mm** below the top edge.")
-        add(f"2. Plane or sand the top edge down to that line, or saw it with the blade tilted to **{f(d.roof_angle)}°**. "
+        g.step(f"Plane or sand the top edge down to that line, or saw it with the blade tilted to **{f(d.roof_angle)}°**. "
             f"The inside edge must stay at {f(H)} mm; only the outside edge gets lower.")
-        add("3. Leave the top of the back panel square. The roof rests on its inside edge, "
-            "and the thin gap that opens towards the outside is normal.\n")
+        g.step("Leave the top of the back panel square. The roof rests on its inside edge, "
+            "and the thin gap that opens towards the outside is normal.")
 
-    add("**Holes:**\n")
-    add(f"- Front: entrance hole Ø{f(d.entrance)} mm, centered across the width, {f(d.hole_center)} mm from the bottom end. "
+    g.text("**Holes:**")
+    g.bullet(f"Front: entrance hole Ø{f(d.entrance)} mm, centered across the width, {f(d.hole_center)} mm from the bottom end. "
         f"{f(d.entrance)} mm suits blue and coal tits; 32 mm suits great tits but also lets in sparrows.")
-    add("- Floor: four 5 mm drainage holes.")
-    add("- Sides: two 6 mm ventilation holes near the top of each side.")
-    add("- Back: two 5 mm holes near the top for the hanging screws.")
-    add("- No perch. Optional: scratch a few horizontal grooves below the entrance on the inside of the front, "
-        "so fledglings can climb out.\n")
+    g.bullet("Floor: four 5 mm drainage holes.")
+    g.bullet("Sides: two 6 mm ventilation holes near the top of each side.")
+    g.bullet("Back: two 5 mm holes near the top for the hanging screws.")
+    g.bullet("No perch. Optional: scratch a few horizontal grooves below the entrance on the inside of the front, "
+        "so fledglings can climb out.")
 
-    add("## 4. Assembly\n")
-    add(f"Always drill 3 mm pilot holes first so the wood does not split. Use {d.screw} mm screws.\n")
-    add("1. Lay the back panel flat (hanging holes at the top). Stand the two side panels on their long edges against it, "
+    g.heading(2, "4. Assembly")
+    g.text(f"Always drill 3 mm pilot holes first so the wood does not split. Use {d.screw} mm screws.")
+    g.step("Lay the back panel flat (hanging holes at the top). Stand the two side panels on their long edges against it, "
         "flush with the outer edges of the back. Screw through the back into each side edge, 3 screws per side.")
-    add(f"2. Slide the floor between the sides, {f(FLOOR_RECESS)} mm up from the bottom edges, so the walls overhang and water cannot "
+    g.step(f"Slide the floor between the sides, {f(FLOOR_RECESS)} mm up from the bottom edges, so the walls overhang and water cannot "
         "wick in. Screw through the back (2 screws) and through each side (1 screw).")
-    add("3. Fit the front panel the same way: 3 screws into each side edge and 2 into the floor."
+    g.step("Fit the front panel the same way: 3 screws into each side edge and 2 into the floor."
         + ("" if d.gable else " The low side of the bevel faces out, in line with the slanted tops of the sides."))
     if d.gable:
-        add(f"4. **Roof A (fixed):** lay it on one slope with its top edge exactly at the peak. It overhangs the eave "
+        g.step(f"**Roof A (fixed):** lay it on one slope with its top edge exactly at the peak. It overhangs the eave "
             f"by about {f(eave_run)} mm and the front and back by {f(ROOF_OVERHANG)} mm. Screw it down into the sloped edges of the front and "
             "back panels (2 screws at each end).")
-        add("5. **Roof B (lid):** lay it on the other slope so its inner end rests on the top end of roof A and covers the seam. "
+        g.step("**Roof B (lid):** lay it on the other slope so its inner end rests on the top end of roof A and covers the seam. "
             "Screw it into the sloped edges of the front and back (2 screws at each end). "
-            "These are the 4 screws you remove to open the house.\n")
+            "These are the 4 screws you remove to open the house.")
     else:
-        add(f"4. **Roof (lid):** lay the board on top, flush at the sides and overhanging the front and back by {f(ROOF_OVERHANG)} mm. "
+        g.step(f"**Roof (lid):** lay the board on top, flush at the sides and overhanging the front and back by {f(ROOF_OVERHANG)} mm. "
             "Screw it down into the top edges of the front and back panels (2 screws at each end). "
             "These are the 4 screws you remove to open the house. The back is higher than the front, "
-            "so the roof tilts and the water runs off the front.\n")
+            "so the roof tilts and the water runs off the front.")
 
-    add("## 5. Mounting\n")
-    add("- Height of 2–4 m, on a tree trunk, wall or post.")
-    add("- Entrance facing north-east to south-east, away from the prevailing wind and the strong afternoon sun.")
-    add("- Tilt it slightly forward so the rain runs off the front.")
-    add("- Fix it with screws through the hanging holes in the back. Avoid wire around a growing tree.")
-    add("- Keep it out of reach of cats and away from feeders.\n")
+    g.heading(2, "5. Mounting")
+    g.bullet("Height of 2–4 m, on a tree trunk, wall or post.")
+    g.bullet("Entrance facing north-east to south-east, away from the prevailing wind and the strong afternoon sun.")
+    g.bullet("Tilt it slightly forward so the rain runs off the front.")
+    g.bullet("Fix it with screws through the hanging holes in the back. Avoid wire around a growing tree.")
+    g.bullet("Keep it out of reach of cats and away from feeders.")
 
-    add("## 6. Maintenance\n")
-    add("**When to clean:** once a year, after the breeding season (late autumn to the end of winter). "
-        "Do not open the house from spring to summer while birds may be nesting.\n")
-    add("**How to clean:**\n")
-    add(f"1. Unscrew the 4 screws of {lid} and lift it off.")
-    add("2. Remove the old nest and droppings, with gloves (and a mask if it is dusty).")
-    add("3. Scrape the corners with a small brush or scraper. For more hygiene, wipe with hot water. Do not use chemicals or insecticide.")
-    add(f"4. Let it dry completely, then screw {lid} back on.")
-    add("5. Leave it empty, since tits sometimes use it as a winter shelter.\n")
-    add("**Check each year:** loose or rusty screws, cracks or rot, blocked drain or vent holes, and the hanging screws.\n")
-    return "\n".join(m)
+    g.heading(2, "6. Maintenance")
+    g.text("**When to clean:** once a year, after the breeding season (late autumn to the end of winter). "
+        "Do not open the house from spring to summer while birds may be nesting.")
+    g.text("**How to clean:**")
+    g.step(f"Unscrew the 4 screws of {lid} and lift it off.")
+    g.step("Remove the old nest and droppings, with gloves (and a mask if it is dusty).")
+    g.step("Scrape the corners with a small brush or scraper. For more hygiene, wipe with hot water. Do not use chemicals or insecticide.")
+    g.step(f"Let it dry completely, then screw {lid} back on.")
+    g.step("Leave it empty, since tits sometimes use it as a winter shelter.")
+    g.text("**Check each year:** loose or rusty screws, cracks or rot, blocked drain or vent holes, and the hanging screws.")
+    return g
 
 
 # --------------------------------------------------------------------------
@@ -625,7 +622,7 @@ def markdown(d: Design, cut_svg: str, views_svg: str, *, name: str) -> str:
 # --------------------------------------------------------------------------
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(
-        description="Generate a Markdown build guide with SVG drawings for a tit nest box.")
+        description="Generate a build guide in Markdown and HTML with SVG drawings for a tit nest box.")
     ap.add_argument("-w", "--width", type=float, default=180.0, help="board width in mm (default 180)")
     ap.add_argument("-l", "--length", type=float, default=1200.0, help="board length in mm (default 1200)")
     ap.add_argument("-t", "--thickness", type=float, default=20.0, help="board thickness in mm (default 20)")
@@ -648,11 +645,12 @@ def main(argv=None) -> int:
         print("Cannot build this design:\n" + str(e), file=sys.stderr)
         return 1
 
-    cut_name, views_name = f"{a.name}-cut-plan.svg", f"{a.name}-views.svg"
+    guide = guide_content(d, a.name)
     files = {
-        cut_name: svg_cut_plan(d),
-        views_name: svg_views(d),
-        f"{a.name}-guide.md": markdown(d, cut_name, views_name, name=a.name),
+        f"{a.name}-cut-plan.svg": svg_cut_plan(d),
+        f"{a.name}-views.svg": svg_views(d),
+        f"{a.name}-guide.md": to_markdown(guide),
+        f"{a.name}-guide.html": to_page(guide, TITLE),
         a.name + SUFFIX: settings_file("birdhouse", TITLE, a, design_settings(d, a.name)),
     }
     try:

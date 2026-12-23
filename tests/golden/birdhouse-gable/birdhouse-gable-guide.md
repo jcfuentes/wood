@@ -1,8 +1,8 @@
 # Birdhouse for tits: build and maintenance guide
 
-Generated for boards **180 mm wide, 20 mm thick and 1200 mm long**. Only crosscuts are needed, so every piece keeps the full 180 mm width. You need **2 boards**.
+> Keep this file and the `.svg` files in the same folder so the images show up.
 
-> Keep the `.md` file and the two `.svg` files in the same folder so the images show up.
+Generated for boards **180 mm wide, 20 mm thick and 1200 mm long**. Only crosscuts are needed, so every piece keeps the full 180 mm width. You need **2 boards**.
 
 **Parameters given to the script**
 
@@ -51,6 +51,7 @@ Generated for boards **180 mm wide, 20 mm thick and 1200 mm long**. Only crosscu
 | Roof B (removable lid) | 1 | 260 | 180 | 2 |
 
 Board 1 uses 1160 mm of 1200 mm; about 15 mm is left as scrap (after the saw kerf and the 10 mm trim).
+
 Board 2 uses 640 mm of 1200 mm; about 538 mm is left as scrap (after the saw kerf and the 10 mm trim).
 
 ## 3. How to cut

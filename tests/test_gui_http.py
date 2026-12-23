@@ -69,6 +69,44 @@ class GuiHttpTests(unittest.TestCase):
         self.assertEqual(status, 500)
         self.assertIn("Could not read saved configurations", text)
 
+    def test_summary_page_escapes_saved_text(self):
+        folder = self.out / "birdhouse" / "box"
+        folder.mkdir(parents=True)
+        (folder / "box-guide.html").write_text("")
+        (folder / "box-settings.json").write_text(json.dumps({
+            "format": 1, "generator": "birdhouse", "title": "<img src=x onerror=alert(1)>", "name": "box",
+            "settings": [{"label": "Roof", "value": "<script>", "unit": ""}]}))
+        summary = gui_server.to_html(gui_server.configuration_guide(self.out, for_page=True))
+        self.assertIn("&lt;img src=x", summary)
+        self.assertIn("<td>&lt;script&gt;</td>", summary)
+        self.assertIn('<a href="/guides/birdhouse/box/box-guide.html">Open guide</a>', summary)
+        self.assertNotIn("<script", summary)
+        self.assertNotIn("<img", summary)
+
+    def test_opens_generated_guides_only(self):
+        with mock.patch.object(gui_server, "ARTIFACTS", self.out), \
+                mock.patch.object(gui_server.guide_file, "__defaults__", (self.out,)):
+            _, result = self.generate({"script": "shoe_shelf", "params": {"name": "rack", "out": str(self.out)}})
+            self.assertEqual(result["guide"], "/guides/shoe-shelf/rack/rack-guide.html")
+            status, headers, text = self.request("GET", result["guide"])
+            self.assertEqual(status, 200)
+            self.assertIn("default-src 'none'", headers["Content-Security-Policy"])
+            self.assertIn("<svg", text)
+            secret = self.out / "secret.html"
+            secret.write_text("secret")
+            (self.out / "shoe-shelf" / "link").mkdir()
+            (self.out / "shoe-shelf" / "link" / "link-guide.html").symlink_to(secret)
+            for path in ("/guides/shoe-shelf/rack/rack-settings.json", "/guides/shoe-shelf/rack/other-guide.html",
+                         "/guides/shoe-shelf/../secret.html", "/guides/shoe-shelf/%2e%2e/secret.html",
+                         "/guides/table/rack/rack-guide.html", "/guides/shoe-shelf/link/link-guide.html",
+                         "/guides/shoe-shelf/missing/missing-guide.html"):
+                with self.subTest(path=path):
+                    self.assertEqual(self.request("GET", path)[0], 404)
+
+    def test_no_guide_link_for_other_folders(self):
+        _, result = self.generate({"script": "birdhouse", "params": {"out": str(self.out)}})
+        self.assertNotIn("guide", result)
+
     # --- generating ----------------------------------------------------------
     def test_generates_both_guides(self):
         for script in ("birdhouse", "shoe_shelf"):
@@ -140,7 +178,7 @@ class GuiHttpTests(unittest.TestCase):
                 run.assert_not_called()
 
     def test_other_host_names_cannot_read_anything(self):
-        for path in ("/", "/configurations.md"):
+        for path in ("/", "/configurations.md", "/configurations.html"):
             with self.subTest(path=path):
                 self.assertEqual(self.request("GET", path, headers={"Host": "evil.example"})[0], 403)
                 self.assertEqual(self.request("GET", path, headers={"Host": f"localhost:{self.port}"})[0], 200)

@@ -10,7 +10,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from guide_common import markdown_table
+from guide_document import Guide, to_html, to_markdown
 from guide_settings import SUFFIX, load_settings
 
 
@@ -57,6 +57,13 @@ SCRIPTS = {
     "birdhouse": "birdhouse_guide.py",
     "shoe_shelf": "shoe_shelf.py",
 }
+FOLDERS = {
+    "birdhouse": "birdhouse",
+    "shoe_shelf": "shoe-shelf",
+}
+NAME = r"[A-Za-z0-9][A-Za-z0-9._-]*"
+# A guide is drawings and text only: the browser runs no script and loads nothing for it.
+GUIDE_POLICY = "default-src 'none'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'"
 
 
 class InvalidRequest(ValueError):
@@ -69,7 +76,7 @@ def _coerce_value(name, value, kind):
             raise InvalidRequest(f"{name} must be a boolean")
         return value
     if kind == "name":
-        if not isinstance(value, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", value):
+        if not isinstance(value, str) or not re.fullmatch(NAME, value):
             raise InvalidRequest(f"{name} must contain only letters, numbers, dots, underscores, or hyphens")
         return value
     if kind == "path":
@@ -146,10 +153,11 @@ def run_generator(script, params):
     ok = result.returncode == 0
     if not ok:
         print(f"[gui] generator failed:\n{result.stderr}", file=sys.stderr)
-    return {
-        "ok": ok,
-        "message": result.stdout if ok else failure_message(result.stderr),
-    }
+    answer = {"ok": ok, "message": result.stdout if ok else failure_message(result.stderr)}
+    if ok and (ROOT / params.get("out", ".artifacts")).resolve() == ARTIFACTS.resolve():
+        name = params.get("name", PARAMETERS[script]["name"][2])
+        answer["guide"] = f"/guides/{FOLDERS[script]}/{name}/{name}-guide.html"
+    return answer
 
 
 def failure_message(stderr):
@@ -168,42 +176,67 @@ def _files(directory, pattern):
     return sorted(path for path in directory.rglob(pattern) if path.is_file() and not path.is_symlink())
 
 
-def configuration_summary(directory=ARTIFACTS):
-    """Create a Markdown summary from the settings files saved beside the guides."""
+def configuration_guide(directory=ARTIFACTS, for_page=False):
+    """Describe the settings saved beside the guides. The page has its own title, and can open guides."""
     directory = Path(directory)
     saved = _files(directory, "*" + SUFFIX) if directory.is_dir() else []
     guides = _files(directory, "*-guide.md") if directory.is_dir() else []
     without = [path for path in guides if path.with_name(path.name.removesuffix("-guide.md") + SUFFIX) not in saved]
-    summary = ["# Saved guide configurations", "", f"Found {len(saved)} saved design(s) in `.artifacts/`.", ""]
+    summary = Guide()
+    if not for_page:
+        summary.heading(1, "Saved guide configurations")
+    summary.text(f"Found {len(saved)} saved design(s) in `.artifacts/`.")
     if not saved and not without:
-        summary.extend(["Generate a birdhouse or shoe shelf guide to see its configuration here.", ""])
+        summary.text("Generate a birdhouse or shoe shelf guide to see its configuration here.")
 
     for path in saved:
         source = path.relative_to(directory).as_posix()
         try:
             design = load_settings(path)
         except ValueError as error:
-            summary.extend([f"## {path.name}", "", f"`{source}` was skipped: {error}.", ""])
+            summary.heading(2, path.name)
+            summary.text(f"`{source}` was skipped: {error}.")
             continue
-        summary.extend([f"## {design['name']}", "", design["title"], "", f"Source: `{source}`", "",
-                        markdown_table(["Setting", "Value"], design["rows"]), ""])
+        summary.heading(2, design["name"])
+        summary.text(design["title"])
+        page = "/guides/" + source.removesuffix(SUFFIX) + "-guide.html"
+        if for_page and guide_file(page, directory):
+            summary.link("Open guide", page)
+        summary.text(f"Source: `{source}`")
+        summary.table(["Setting", "Value"], design["rows"])
     if without:
-        summary.extend(["## Older guides", "",
-                        "These were made before settings were saved. Generate them again to list their settings.", ""])
-        summary.extend(f"- `{path.relative_to(directory).as_posix()}`" for path in without)
-        summary.append("")
-    return "\n".join(summary)
+        summary.heading(2, "Older guides")
+        summary.text("These were made before settings were saved. Generate them again to list their settings.")
+        for path in without:
+            summary.bullet(f"`{path.relative_to(directory).as_posix()}`")
+    return summary
+
+
+def configuration_summary(directory=ARTIFACTS):
+    return to_markdown(configuration_guide(directory))
+
+
+def guide_file(url_path, directory=ARTIFACTS):
+    """The saved HTML guide a /guides/ address stands for, or None. Nothing else can be read this way."""
+    match = re.fullmatch(rf"/guides/({'|'.join(FOLDERS.values())})/({NAME})/\2-guide\.html", url_path)
+    if not match:
+        return None
+    folder = Path(directory).resolve()
+    path = folder / match[1] / match[2] / f"{match[2]}-guide.html"
+    return path if path.is_file() and path.resolve() == path else None
 
 
 class GuiHandler(BaseHTTPRequestHandler):
     server_version = "WoodGuideGUI/1.0"
 
-    def _send(self, status, body, content_type):
+    def _send(self, status, body, content_type, policy=None):
         self.send_response(status)
         self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(len(body)))
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Cache-Control", "no-store")
+        if policy:
+            self.send_header("Content-Security-Policy", policy)
         self.end_headers()
         self.wfile.write(body)
 
@@ -226,14 +259,21 @@ class GuiHandler(BaseHTTPRequestHandler):
         if not self._is_local_request():
             return
         request_path = urlsplit(self.path).path
-        if request_path == "/configurations.md":
+        if request_path in ("/configurations.md", "/configurations.html"):
+            as_page = request_path.endswith(".html")
             try:
-                body = configuration_summary().encode("utf-8")
+                text = to_html(configuration_guide(for_page=True)) if as_page else configuration_summary()
+                body = text.encode("utf-8")
             except OSError as error:
                 body = f"Could not read saved configurations: {error}".encode("utf-8")
                 self._send(500, body, "text/plain; charset=utf-8")
                 return
-            self._send(200, body, "text/markdown; charset=utf-8")
+            self._send(200, body, f"text/{'html' if as_page else 'markdown'}; charset=utf-8",
+                       GUIDE_POLICY if as_page else None)
+            return
+        guide = guide_file(request_path)
+        if guide:
+            self._send(200, guide.read_bytes(), "text/html; charset=utf-8", GUIDE_POLICY)
             return
         if request_path != "/":
             self._send(404, b"Not found", "text/plain; charset=utf-8")

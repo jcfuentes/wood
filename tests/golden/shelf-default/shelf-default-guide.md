@@ -1,8 +1,8 @@
 # Shoe shelf with laminated 20x50 legs: build guide
 
-Generated for a shelf of **1000 mm wide, 320 mm deep and 740 mm high** with **3 levels**, built from one stock profile of **20 x 50 mm** (boards of 2400 mm). You need **11 boards**. All dimensions in mm.
+> Keep this file and the `.svg` files in the same folder so the images show up.
 
-> Keep the `.md` file and the `.svg` files in the same folder so the images show up.
+Generated for a shelf of **1000 mm wide, 320 mm deep and 740 mm high** with **3 levels**, built from one stock profile of **20 x 50 mm** (boards of 2400 mm). You need **11 boards**. All dimensions in mm.
 
 ## 1. Parameters and derived dimensions
 
@@ -94,7 +94,7 @@ Pilot holes 2.5 to 3 mm for every screw, countersink the heads. Slats are screwe
 ## 5. Checks
 
 - **Slat sag**, 15 kg per level, span 475 mm: about 0.08 mm, after years of creep about 0.16 mm (limit L/300 = 1.6 mm).
-  Without the centre legs the span would be 950 mm: 1.3 mm, 2.6 mm after creep.
+- Without the centre legs the span would be 950 mm: 1.3 mm, 2.6 mm after creep.
 - **Tipping**: with the load centred, the shelf tips at about 23 degrees. Fix it to the wall anyway.
 - **Robot**: clearance 120 mm under the rails, free gap between legs 425 mm.
 

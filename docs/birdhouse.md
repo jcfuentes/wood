@@ -14,7 +14,8 @@ All dimensions are in millimetres.
 
 In `.artifacts/birdhouse/<name>/`:
 
-- `<name>-guide.md`: cut list, assembly, mounting, and maintenance
+- `<name>-guide.html`: the whole guide with its drawings in one file, to open or print
+- `<name>-guide.md`: the same guide for Markdown readers: cut list, assembly, mounting, and maintenance
 - `<name>-settings.json`: the settings, for the browser summary
 - `<name>-cut-plan.svg`: where each piece sits on the boards
 - `<name>-views.svg`: front view and side section
