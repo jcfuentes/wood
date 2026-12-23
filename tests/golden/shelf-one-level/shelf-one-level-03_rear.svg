@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 238" width="400" height="238" font-family="Helvetica, Arial, sans-serif" role="img" style="max-width:100%;height:auto">
+<title>Rear view</title>
+<desc>Rear view, mirrored left to right: back legs, back brace with screws, wall anchors and block screws.</desc>
+<defs><marker id="arrow-rear-view" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="400" height="238" fill="#FFFFFF"/>
+<text x="190.0" y="26.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#2C2C2A" dominant-baseline="central">Rear view (looking at the back, the shelf stands against the wall)</text>
+<line x1="40.00" y1="127.60" x2="310.00" y2="127.60" stroke="#5F5E5A" stroke-width="1"/>
+<rect x="262.00" y="70.00" width="18.00" height="57.60" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.6"/>
+<text x="271.0" y="58.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#2C2C2A" dominant-baseline="central">L3</text>
+<circle cx="274.60" cy="118.60" r="2.0" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<circle cx="267.40" cy="93.40" r="2.0" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<circle cx="271.00" cy="80.80" r="2.0" fill="#D85A30" stroke="none" stroke-width="1.0"/>
+<rect x="100.00" y="70.00" width="18.00" height="57.60" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.6"/>
+<text x="109.0" y="58.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#2C2C2A" dominant-baseline="central">L4</text>
+<circle cx="112.60" cy="118.60" r="2.0" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<circle cx="105.40" cy="93.40" r="2.0" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
+<circle cx="109.00" cy="80.80" r="2.0" fill="#D85A30" stroke="none" stroke-width="1.0"/>
+<circle cx="271.00" cy="98.80" r="6" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="1"/>
+<line x1="267.00" y1="98.80" x2="275.00" y2="98.80" stroke="#5F5E5A" stroke-width="1"/>
+<line x1="271.00" y1="94.80" x2="271.00" y2="102.80" stroke="#5F5E5A" stroke-width="1"/>
+<circle cx="109.00" cy="98.80" r="6" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="1"/>
+<line x1="105.00" y1="98.80" x2="113.00" y2="98.80" stroke="#5F5E5A" stroke-width="1"/>
+<line x1="109.00" y1="94.80" x2="109.00" y2="102.80" stroke="#5F5E5A" stroke-width="1"/>
+<text x="294.0" y="98.8" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">wall anchors</text>
+<text x="86.0" y="70.0" font-size="12" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">16</text>
+<line x1="100.00" y1="153.60" x2="280.00" y2="153.60" stroke="#5F5E5A" stroke-width="1" marker-start="url(#arrow-rear-view)" marker-end="url(#arrow-rear-view)"/>
+<text x="190.0" y="168.6" font-size="12" text-anchor="middle" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">width 50 cm</text>
+<line x1="100.00" y1="182.60" x2="112.00" y2="182.60" stroke="#2C2C2A" stroke-width="2.2"/>
+<text x="120.0" y="183.6" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">screw 4x35 on the outside of the leg (not where the brace sits)</text>
+<line x1="100.00" y1="200.60" x2="112.00" y2="200.60" stroke="#D85A30" stroke-width="2.2"/>
+<text x="120.0" y="201.6" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">screw 4x50 (rail ends, brace)</text>
+</svg>

@@ -47,4 +47,12 @@ The drawing primitives and geometry stay specific to each design: the shelf's
 python3 -m unittest discover -s tests
 ```
 
+`tests/golden/` holds approved copies of complete guides. A test fails when the
+output changes. If the change is intended, look at the new drawings, then update
+the copies and commit them with the code:
+
+```sh
+python3 -m tests.test_golden --update
+```
+
 Open work is listed in [ISSUES.md](ISSUES.md).

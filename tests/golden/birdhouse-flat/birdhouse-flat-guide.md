@@ -1,0 +1,114 @@
+# Birdhouse for tits: build and maintenance guide
+
+Generated for boards **16 cm wide, 2 cm thick and 150 cm long**. Only crosscuts are needed, so every piece keeps the full 16 cm width. You need **1 board**.
+
+> Keep the `.md` file and the two `.svg` files in the same folder so the images show up.
+
+**Parameters given to the script**
+
+| Parameter | Value |
+|---|---|
+| Board width | 16 cm |
+| Board length | 150 cm |
+| Board thickness | 2 cm |
+| Wall height | 24 cm |
+| Roof | flat |
+| Entrance diameter | 28 mm |
+| Saw kerf | 3 mm |
+| End trim | 1 cm |
+| File name prefix | birdhouse-flat |
+
+|  |  |
+|---|---|
+| Outside size | 16 cm wide × 20 cm deep |
+| Wall height | 24 cm (back wall 27 cm) |
+| Inside floor | 12 × 16 cm |
+| Entrance | Ø28 mm, 20 cm from the bottom of the front |
+| Floor to bottom of entrance | 15.6 cm |
+| Roof | flat, back 3 cm higher than the front, one removable board |
+
+## Drawings
+
+![Cutting plan](birdhouse-flat-cut-plan.svg)
+
+![Assembled views](birdhouse-flat-views.svg)
+
+## 1. What you need
+
+- **Wood:** 1 board, 16 × 2 × 150 cm, untreated. No preservative or paint inside.
+- **Tools:** hand circular saw, drill, hole saw or Forstner bit (28 mm), 3 mm bit (pilot holes), 5 and 6 mm bits, tape measure, square, pencil, clamps, a straightedge to guide the saw, a handsaw.
+- **Hardware:** about 28 exterior or stainless screws 4 × 40 mm (the build uses 24, the rest is spare) and 2 longer screws (5 × 60 mm) for hanging.
+
+## 2. Cut list
+
+| Piece | Qty | Length (cm) | Width (cm) | Board |
+|---|---|---|---|---|
+| Front | 1 | 24 | 16 | 1 |
+| Back | 1 | 27 | 16 | 1 |
+| Side | 2 | 27 | 16 | 1 |
+| Floor | 1 | 12 | 16 | 1 |
+| Roof (removable lid) | 1 | 24 | 16 | 1 |
+
+Board 1 uses 141 cm of 150 cm; about 5.9 cm is left as scrap (after the saw kerf and the 1 cm trim).
+
+## 3. How to cut
+
+The saw blade turns about **3 mm** of wood into sawdust at every cut. This is already counted in the plan, so you only have to place the blade correctly:
+
+1. Draw each cut line with the square.
+2. Clamp the straightedge so the blade runs just **outside** the line, on the side of the waste or of the next piece. The pencil line must stay on the piece you are keeping.
+3. After each cut the board has a fresh, square end. Measure the next piece from that new end, never from an old line, so the kerf does not add up.
+
+**Board 1:** first cut 1 cm off the end to get a clean square end. Then cut, in this order (cm): Back 27, Side 27, Side 27, Front 24, Roof 24, Floor 12.
+
+**Slanted tops (side panels):**
+
+1. Mark 24 cm from the bottom end on one long edge and 27 cm on the other long edge.
+2. Join the two marks and cut off the corner. Flip the board over for the second side so you get a mirror image. The cut is 10.6° off square.
+
+**Bevelled top edge (front panel):**
+
+The roof slopes, so a square top edge would hold it up at the outside by about 3.8 mm.
+
+1. Choose the outside face. On it, draw a line across the full width, **3.8 mm** below the top edge.
+2. Plane or sand the top edge down to that line, or saw it with the blade tilted to **10.6°**. The inside edge must stay at 24 cm; only the outside edge gets lower.
+3. Leave the top of the back panel square. The roof rests on its inside edge, and the thin gap that opens towards the outside is normal.
+
+**Holes:**
+
+- Front: entrance hole Ø28 mm, centered across the width, 20 cm from the bottom end. 28 mm suits blue and coal tits; 32 mm suits great tits but also lets in sparrows.
+- Floor: four 5 mm drainage holes.
+- Sides: two 6 mm ventilation holes near the top of each side.
+- Back: two 5 mm holes near the top for the hanging screws.
+- No perch. Optional: scratch a few horizontal grooves below the entrance on the inside of the front, so fledglings can climb out.
+
+## 4. Assembly
+
+Always drill 3 mm pilot holes first so the wood does not split. Use 40 mm screws.
+
+1. Lay the back panel flat (hanging holes at the top). Stand the two side panels on their long edges against it, flush with the outer edges of the back. Screw through the back into each side edge, 3 screws per side.
+2. Slide the floor between the sides, 1 cm up from the bottom edges, so the walls overhang and water cannot wick in. Screw through the back (2 screws) and through each side (1 screw).
+3. Fit the front panel the same way: 3 screws into each side edge and 2 into the floor. The low side of the bevel faces out, in line with the slanted tops of the sides.
+4. **Roof (lid):** lay the board on top, flush at the sides and overhanging the front and back by 2 cm. Screw it down into the top edges of the front and back panels (2 screws at each end). These are the 4 screws you remove to open the house. The back is higher than the front, so the roof tilts and the water runs off the front.
+
+## 5. Mounting
+
+- Height of 2–4 m, on a tree trunk, wall or post.
+- Entrance facing north-east to south-east, away from the prevailing wind and the strong afternoon sun.
+- Tilt it slightly forward so the rain runs off the front.
+- Fix it with screws through the hanging holes in the back. Avoid wire around a growing tree.
+- Keep it out of reach of cats and away from feeders.
+
+## 6. Maintenance
+
+**When to clean:** once a year, after the breeding season (late autumn to the end of winter). Do not open the house from spring to summer while birds may be nesting.
+
+**How to clean:**
+
+1. Unscrew the 4 screws of the roof board and lift it off.
+2. Remove the old nest and droppings, with gloves (and a mask if it is dusty).
+3. Scrape the corners with a small brush or scraper. For more hygiene, wipe with hot water. Do not use chemicals or insecticide.
+4. Let it dry completely, then screw the roof board back on.
+5. Leave it empty, since tits sometimes use it as a winter shelter.
+
+**Check each year:** loose or rusty screws, cracks or rot, blocked drain or vent holes, and the hanging screws.

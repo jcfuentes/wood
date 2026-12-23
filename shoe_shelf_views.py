@@ -1,6 +1,7 @@
 """SVG views and drawing primitives for the shoe shelf guide."""
 
 import math
+import re
 from xml.sax.saxutils import escape
 
 from guide_common import fmt, svg_document
@@ -35,11 +36,10 @@ def mix(hexcol, f):
 
 
 class Svg:
-    n = 0
-
     def __init__(self, w, h, title, desc=""):
-        Svg.n += 1
-        self.uid = f"ah{Svg.n}"
+        # From the title, so a drawing is identical on every run and its marker
+        # stays unique when several drawings are embedded in one guide.
+        self.uid = "arrow-" + re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
         self.w = int(math.ceil(w))
         self.h = int(math.ceil(h))
         self.title = title

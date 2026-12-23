@@ -115,3 +115,11 @@ Most GUI tests call helper functions directly or inspect HTML strings. Add
 request-level tests for the summary and generation endpoints, including
 successful responses and representative invalid-request/error cases, so
 handler behavior is covered independently of the helpers.
+
+## ISSUE-012: Catch unintended changes to guides and drawings
+
+**Status: fixed.**
+
+The tests checked that files exist and parse, not what they show, so a drawing
+could be badly wrong and still pass. Compare complete generated guides with
+approved copies. Drawings must be identical on every run for this to work.

@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 1096" width="680" height="1096" font-family="Helvetica, Arial, sans-serif" role="img" style="max-width:100%;height:auto">
+<title>Cutting plan</title>
+<desc>One bar per stock board with the parts to cut from it, in order, with part IDs and lengths.</desc>
+<defs><marker id="arrow-cutting-plan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="680" height="1096" fill="#FFFFFF"/>
+<text x="340.0" y="24.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#2C2C2A" dominant-baseline="central">Cutting plan: 21 boards of 240 cm</text>
+<text x="10.0" y="61.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">Board 1</text>
+<rect x="80.00" y="50.00" width="379.76" height="22.00" rx="0" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.8"/>
+<text x="269.9" y="61.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">K</text>
+<rect x="460.46" y="50.00" width="65.10" height="22.00" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
+<text x="493.0" y="61.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">R1.1</text>
+<rect x="526.26" y="50.00" width="65.10" height="22.00" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
+<text x="558.8" y="61.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">R1.2</text>
+<rect x="592.06" y="50.00" width="28.00" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="606.1" y="61.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L1.0</text>
+<text x="644.0" y="84.0" font-size="11" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">free: 8.5 cm</text>
+<text x="10.0" y="107.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">Board 2</text>
+<rect x="80.00" y="96.00" width="350.00" height="22.00" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text x="255.0" y="107.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">S1.1</text>
+<rect x="430.70" y="96.00" width="65.10" height="22.00" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
+<text x="463.2" y="107.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">R1.3</text>
+<rect x="496.50" y="96.00" width="65.10" height="22.00" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
+<text x="529.0" y="107.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">R1.4</text>
+<rect x="562.30" y="96.00" width="65.10" height="22.00" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
+<text x="594.8" y="107.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">R2.1</text>
+<text x="644.0" y="130.0" font-size="11" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">free: 5.4 cm</text>
+<text x="10.0" y="153.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">Board 3</text>
+<rect x="80.00" y="142.00" width="350.00" height="22.00" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text x="255.0" y="153.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">S1.2</text>
+<rect x="430.70" y="142.00" width="65.10" height="22.00" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
+<text x="463.2" y="153.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">R2.2</text>
+<rect x="496.50" y="142.00" width="65.10" height="22.00" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
+<text x="529.0" y="153.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">R2.3</text>
+<rect x="562.30" y="142.00" width="65.10" height="22.00" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
+<text x="594.8" y="153.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">R2.4</text>
+<text x="644.0" y="176.0" font-size="11" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">free: 5.4 cm</text>
+<text x="10.0" y="199.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">Board 4</text>
+<rect x="80.00" y="188.00" width="350.00" height="22.00" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text x="255.0" y="199.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">S1.3</text>
+<rect x="430.70" y="188.00" width="65.10" height="22.00" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
+<text x="463.2" y="199.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">R3.1</text>
+<rect x="496.50" y="188.00" width="65.10" height="22.00" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
+<text x="529.0" y="199.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">R3.2</text>
+<rect x="562.30" y="188.00" width="65.10" height="22.00" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
+<text x="594.8" y="199.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">R3.3</text>
+<text x="644.0" y="222.0" font-size="11" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">free: 5.4 cm</text>
+<text x="10.0" y="245.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">Board 5</text>
+<rect x="80.00" y="234.00" width="350.00" height="22.00" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text x="255.0" y="245.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">S1.4</text>
+<rect x="430.70" y="234.00" width="65.10" height="22.00" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
+<text x="463.2" y="245.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">R3.4</text>
+<rect x="496.50" y="234.00" width="65.10" height="22.00" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
+<text x="529.0" y="245.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">R4.1</text>
+<rect x="562.30" y="234.00" width="65.10" height="22.00" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
+<text x="594.8" y="245.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">R4.2</text>
+<text x="644.0" y="268.0" font-size="11" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">free: 5.4 cm</text>
+<text x="10.0" y="291.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">Board 6</text>
+<rect x="80.00" y="280.00" width="350.00" height="22.00" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text x="255.0" y="291.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">S2.1</text>
+<rect x="430.70" y="280.00" width="65.10" height="22.00" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
+<text x="463.2" y="291.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">R4.3</text>
+<rect x="496.50" y="280.00" width="65.10" height="22.00" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
+<text x="529.0" y="291.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">R4.4</text>
+<rect x="562.30" y="280.00" width="63.00" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="593.8" y="291.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L1.1</text>
+<text x="644.0" y="314.0" font-size="11" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">free: 6.3 cm</text>
+<text x="10.0" y="337.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">Board 7</text>
+<rect x="80.00" y="326.00" width="350.00" height="22.00" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text x="255.0" y="337.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">S2.2</text>
+<rect x="430.70" y="326.00" width="63.00" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="462.2" y="337.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L1.2</text>
+<rect x="494.40" y="326.00" width="63.00" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="525.9" y="337.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L1.3</text>
+<rect x="558.10" y="326.00" width="63.00" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="589.6" y="337.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L2.1</text>
+<text x="644.0" y="360.0" font-size="11" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">free: 8.1 cm</text>
+<text x="10.0" y="383.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">Board 8</text>
+<rect x="80.00" y="372.00" width="350.00" height="22.00" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text x="255.0" y="383.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">S2.3</text>
+<rect x="430.70" y="372.00" width="63.00" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="462.2" y="383.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L2.2</text>
+<rect x="494.40" y="372.00" width="63.00" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="525.9" y="383.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L2.3</text>
+<rect x="558.10" y="372.00" width="63.00" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="589.6" y="383.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L3.1</text>
+<text x="644.0" y="406.0" font-size="11" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">free: 8.1 cm</text>
+<text x="10.0" y="429.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">Board 9</text>
+<rect x="80.00" y="418.00" width="350.00" height="22.00" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text x="255.0" y="429.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">S2.4</text>
+<rect x="430.70" y="418.00" width="63.00" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="462.2" y="429.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L3.2</text>
+<rect x="494.40" y="418.00" width="63.00" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="525.9" y="429.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L3.3</text>
+<rect x="558.10" y="418.00" width="63.00" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="589.6" y="429.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L4.1</text>
+<text x="644.0" y="452.0" font-size="11" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">free: 8.1 cm</text>
+<text x="10.0" y="475.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">Board 10</text>
+<rect x="80.00" y="464.00" width="350.00" height="22.00" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text x="255.0" y="475.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">S3.1</text>
+<rect x="430.70" y="464.00" width="63.00" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="462.2" y="475.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L4.2</text>
+<rect x="494.40" y="464.00" width="63.00" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="525.9" y="475.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L4.3</text>
+<rect x="558.10" y="464.00" width="63.00" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="589.6" y="475.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L5.1</text>
+<text x="644.0" y="498.0" font-size="11" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">free: 8.1 cm</text>
+<text x="10.0" y="521.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">Board 11</text>
+<rect x="80.00" y="510.00" width="350.00" height="22.00" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text x="255.0" y="521.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">S3.2</text>
+<rect x="430.70" y="510.00" width="63.00" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="462.2" y="521.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L5.2</text>
+<rect x="494.40" y="510.00" width="63.00" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="525.9" y="521.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L5.3</text>
+<rect x="558.10" y="510.00" width="63.00" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="589.6" y="521.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L6.1</text>
+<text x="644.0" y="544.0" font-size="11" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">free: 8.1 cm</text>
+<text x="10.0" y="567.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">Board 12</text>
+<rect x="80.00" y="556.00" width="350.00" height="22.00" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text x="255.0" y="567.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">S3.3</text>
+<rect x="430.70" y="556.00" width="63.00" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="462.2" y="567.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L6.2</text>
+<rect x="494.40" y="556.00" width="63.00" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="525.9" y="567.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L6.3</text>
+<rect x="558.10" y="556.00" width="63.00" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="589.6" y="567.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L7.1</text>
+<text x="644.0" y="590.0" font-size="11" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">free: 8.1 cm</text>
+<text x="10.0" y="613.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">Board 13</text>
+<rect x="80.00" y="602.00" width="350.00" height="22.00" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text x="255.0" y="613.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">S3.4</text>
+<rect x="430.70" y="602.00" width="63.00" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="462.2" y="613.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L7.2</text>
+<rect x="494.40" y="602.00" width="63.00" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="525.9" y="613.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L7.3</text>
+<rect x="558.10" y="602.00" width="63.00" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="589.6" y="613.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L8.1</text>
+<text x="644.0" y="636.0" font-size="11" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">free: 8.1 cm</text>
+<text x="10.0" y="659.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">Board 14</text>
+<rect x="80.00" y="648.00" width="350.00" height="22.00" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text x="255.0" y="659.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">S4.1</text>
+<rect x="430.70" y="648.00" width="63.00" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="462.2" y="659.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L8.2</text>
+<rect x="494.40" y="648.00" width="63.00" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="525.9" y="659.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L8.3</text>
+<rect x="558.10" y="648.00" width="28.00" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="572.1" y="659.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L2.0</text>
+<rect x="586.80" y="648.00" width="28.00" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="600.8" y="659.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L3.0</text>
+<text x="644.0" y="682.0" font-size="11" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">free: 10.8 cm</text>
+<text x="10.0" y="705.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">Board 15</text>
+<rect x="80.00" y="694.00" width="350.00" height="22.00" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text x="255.0" y="705.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">S4.2</text>
+<rect x="430.70" y="694.00" width="28.00" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="444.7" y="705.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L4.0</text>
+<rect x="459.40" y="694.00" width="28.00" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="473.4" y="705.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L5.0</text>
+<rect x="488.10" y="694.00" width="28.00" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="502.1" y="705.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L6.0</text>
+<rect x="516.80" y="694.00" width="28.00" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="530.8" y="705.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L7.0</text>
+<rect x="545.50" y="694.00" width="28.00" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="559.5" y="705.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L8.0</text>
+<text x="644.0" y="728.0" font-size="11" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">free: 28.5 cm</text>
+<text x="10.0" y="751.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">Board 16</text>
+<rect x="80.00" y="740.00" width="350.00" height="22.00" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text x="255.0" y="751.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">S4.3</text>
+<text x="644.0" y="774.0" font-size="11" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">free: 90 cm</text>
+<text x="10.0" y="797.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">Board 17</text>
+<rect x="80.00" y="786.00" width="350.00" height="22.00" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text x="255.0" y="797.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">S4.4</text>
+<text x="644.0" y="820.0" font-size="11" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">free: 90 cm</text>
+<text x="10.0" y="843.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">Board 18</text>
+<rect x="80.00" y="832.00" width="240.33" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="200.2" y="843.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L1</text>
+<rect x="321.03" y="832.00" width="240.33" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="441.2" y="843.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L2</text>
+<text x="644.0" y="866.0" font-size="11" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">free: 33.7 cm</text>
+<text x="10.0" y="889.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">Board 19</text>
+<rect x="80.00" y="878.00" width="240.33" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="200.2" y="889.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L3</text>
+<rect x="321.03" y="878.00" width="240.33" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="441.2" y="889.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L4</text>
+<text x="644.0" y="912.0" font-size="11" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">free: 33.7 cm</text>
+<text x="10.0" y="935.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">Board 20</text>
+<rect x="80.00" y="924.00" width="240.33" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="200.2" y="935.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L5</text>
+<rect x="321.03" y="924.00" width="240.33" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="441.2" y="935.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L6</text>
+<text x="644.0" y="958.0" font-size="11" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">free: 33.7 cm</text>
+<text x="10.0" y="981.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">Board 21</text>
+<rect x="80.00" y="970.00" width="240.33" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="200.2" y="981.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L7</text>
+<rect x="321.03" y="970.00" width="240.33" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="441.2" y="981.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L8</text>
+<text x="644.0" y="1004.0" font-size="11" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">free: 33.7 cm</text>
+<rect x="80.00" y="1022.00" width="12.00" height="12.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="100.0" y="1028.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L legs, BL/BM blocks</text>
+<rect x="260.00" y="1022.00" width="12.00" height="12.00" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
+<text x="280.0" y="1028.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">R rails</text>
+<rect x="349.00" y="1022.00" width="12.00" height="12.00" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text x="369.0" y="1028.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">S slats</text>
+<rect x="438.00" y="1022.00" width="12.00" height="12.00" rx="0" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.8"/>
+<text x="458.0" y="1028.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">K brace</text>
+</svg>

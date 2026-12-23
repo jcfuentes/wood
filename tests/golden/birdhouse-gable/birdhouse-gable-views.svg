@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 483" width="820" height="483" font-family="Arial, Helvetica, sans-serif">
+<defs><pattern id="waste" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#c0392b" stroke-width="1.5"/></pattern><pattern id="scrap" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#999" stroke-width="1.5"/></pattern></defs>
+<rect width="820" height="483" fill="#ffffff"/>
+<text x="410" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#222">Assembled box (45° gable roof)</text>
+<text x="192.0" y="68" text-anchor="middle" font-size="15" font-weight="bold" fill="#222">Front view</text>
+<polygon points="120.0,383.0 264.0,383.0 264.0,191.0 192.0,119.0 120.0,191.0" fill="#e8c98f" stroke="#222" stroke-width="1.5" />
+<polygon points="136.0,375.0 248.0,375.0 248.0,359.0 136.0,359.0" fill="none" stroke="#777" stroke-width="1.5" stroke-dasharray="4 3"/>
+<circle cx="192.0" cy="223.0" r="11.2" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<text transform="translate(192.0 247.8) rotate(0)" text-anchor="middle" font-size="11" fill="#222">Ø28 mm</text>
+<polygon points="192.0,119.0 90.2,220.8 78.9,209.5 180.7,107.7" fill="#c9a56a" stroke="#222" stroke-width="1.5" />
+<polygon points="180.7,107.7 282.5,209.5 293.8,198.2 192.0,96.4" fill="#b38a4d" stroke="#222" stroke-width="1.5" />
+<text transform="translate(135.4 168.3) rotate(-45)" text-anchor="middle" font-size="10" fill="#222">roof A</text>
+<text transform="translate(237.3 156.9) rotate(45)" text-anchor="middle" font-size="10" fill="#222">roof B (lid)</text>
+<g stroke="#222" stroke-width="1" fill="#222" font-size="12" text-anchor="middle"><line x1="120.0" y1="413.0" x2="264.0" y2="413.0"/><line x1="120.0" y1="408.0" x2="120.0" y2="418.0"/><line x1="264.0" y1="408.0" x2="264.0" y2="418.0"/><text x="192.0" y="406.0" stroke="none">18 cm</text></g>
+<g stroke="#222" stroke-width="1" fill="#222" font-size="12" text-anchor="middle"><line x1="70.2" y1="383.0" x2="70.2" y2="191.0"/><line x1="65.2" y1="383.0" x2="75.2" y2="383.0"/><line x1="65.2" y1="191.0" x2="75.2" y2="191.0"/><text x="63.2" y="287.0" stroke="none" transform="rotate(-90 63.2 287.0)">24 cm</text></g>
+<g stroke="#222" stroke-width="1" fill="#222" font-size="12" text-anchor="middle"><line x1="304.5" y1="383.0" x2="304.5" y2="119.0"/><line x1="299.5" y1="383.0" x2="309.5" y2="383.0"/><line x1="299.5" y1="119.0" x2="309.5" y2="119.0"/><text x="297.5" y="251.0" stroke="none" transform="rotate(-90 297.5 251.0)">33 cm to the peak</text></g>
+<g stroke="#222" stroke-width="1" fill="#222" font-size="12" text-anchor="middle"><line x1="238.1" y1="383.0" x2="238.1" y2="223.0"/><line x1="233.1" y1="383.0" x2="243.1" y2="383.0"/><line x1="233.1" y1="223.0" x2="243.1" y2="223.0"/><text x="231.1" y="303.0" stroke="none" transform="rotate(-90 231.1 303.0)">20 cm</text></g>
+<text x="618.0" y="68" text-anchor="middle" font-size="15" font-weight="bold" fill="#222">Side view, cut through the middle (side wall removed)</text>
+<polygon points="530.0,383.0 546.0,383.0 546.0,119.0 530.0,119.0" fill="#e8c98f" stroke="#222" stroke-width="1.5" />
+<polygon points="690.0,383.0 706.0,383.0 706.0,119.0 690.0,119.0" fill="#e8c98f" stroke="#222" stroke-width="1.5" />
+<polygon points="546.0,375.0 690.0,375.0 690.0,359.0 546.0,359.0" fill="#d2ac6a" stroke="#222" stroke-width="1.5" />
+<polygon points="530.0,234.2 546.0,234.2 546.0,211.8 530.0,211.8" fill="#fff" stroke="#222" stroke-width="1.5" stroke-dasharray="3 2"/>
+<polygon points="514.0,220.8 722.0,220.8 722.0,96.4 514.0,96.4" fill="#c9a56a" stroke="#222" stroke-width="1.5" fill-opacity="0.55"/>
+<text transform="translate(618.0 165.0) rotate(0)" text-anchor="middle" font-size="11" fill="#222">roof boards (seen from the side)</text>
+<g stroke="#222" stroke-width="1" fill="#222" font-size="12" text-anchor="middle"><line x1="618.0" y1="359.0" x2="618.0" y2="234.2"/><line x1="613.0" y1="359.0" x2="623.0" y2="359.0"/><line x1="613.0" y1="234.2" x2="623.0" y2="234.2"/><text x="611.0" y="296.6" stroke="none" transform="rotate(-90 611.0 296.6)">15.6 cm floor to entrance</text></g>
+<g stroke="#222" stroke-width="1" fill="#222" font-size="12" text-anchor="middle"><line x1="546.0" y1="413.0" x2="690.0" y2="413.0"/><line x1="546.0" y1="408.0" x2="546.0" y2="418.0"/><line x1="690.0" y1="408.0" x2="690.0" y2="418.0"/><text x="618.0" y="406.0" stroke="none">inside depth 18 cm</text></g>
+<g stroke="#222" stroke-width="1" fill="#222" font-size="12" text-anchor="middle"><line x1="530.0" y1="441.0" x2="706.0" y2="441.0"/><line x1="530.0" y1="436.0" x2="530.0" y2="446.0"/><line x1="706.0" y1="436.0" x2="706.0" y2="446.0"/><text x="618.0" y="434.0" stroke="none">outside depth 22 cm</text></g>
+<g stroke="#222" stroke-width="1" fill="#222" font-size="12" text-anchor="middle"><line x1="748.0" y1="383.0" x2="748.0" y2="191.0"/><line x1="743.0" y1="383.0" x2="753.0" y2="383.0"/><line x1="743.0" y1="191.0" x2="753.0" y2="191.0"/><text x="741.0" y="287.0" stroke="none" transform="rotate(-90 741.0 287.0)">24 cm</text></g>
+<text transform="translate(538.0 397.4) rotate(0)" text-anchor="middle" font-size="11" fill="#222">front</text>
+<text transform="translate(698.0 397.4) rotate(0)" text-anchor="middle" font-size="11" fill="#222">back</text>
+<text x="60" y="471" font-size="12" fill="#444">Inside floor 14 × 18 cm. The floor sits 1 cm above the bottom edge of the walls. Dashed line (left) = floor hidden behind the front panel.</text>
+</svg>

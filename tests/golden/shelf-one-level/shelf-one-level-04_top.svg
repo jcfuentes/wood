@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 455 467" width="455" height="467" font-family="Helvetica, Arial, sans-serif" role="img" style="max-width:100%;height:auto">
+<title>Top view</title>
+<desc>Top view of one level. Left part without slats shows the rails and the legs, right part shows the slats and the edge strips at front and back.</desc>
+<defs><marker id="arrow-top-view" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="455" height="467" fill="#FFFFFF"/>
+<text x="207.5" y="26.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#2C2C2A" dominant-baseline="central">Top view of one level, left part without slats</text>
+<line x1="55.00" y1="56.00" x2="360.00" y2="56.00" stroke="#5F5E5A" stroke-width="2"/>
+<text x="367.0" y="56.0" font-size="12" text-anchor="start" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">wall</text>
+<rect x="70.00" y="102.00" width="27.50" height="154.00" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.6"/>
+<rect x="317.50" y="102.00" width="27.50" height="154.00" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.6"/>
+<rect x="70.00" y="256.00" width="27.50" height="11.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.6"/>
+<text x="83.8" y="281.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#2C2C2A" dominant-baseline="central">L1</text>
+<rect x="317.50" y="256.00" width="27.50" height="11.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.6"/>
+<text x="331.2" y="281.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#2C2C2A" dominant-baseline="central">L2</text>
+<rect x="70.00" y="91.00" width="27.50" height="11.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.6"/>
+<text x="83.8" y="68.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#2C2C2A" dominant-baseline="central">L3</text>
+<rect x="317.50" y="91.00" width="27.50" height="11.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.6"/>
+<text x="331.2" y="68.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#2C2C2A" dominant-baseline="central">L4</text>
+<rect x="455.00" y="217.50" width="-110.00" height="27.50" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.6"/>
+<rect x="455.00" y="182.67" width="-110.00" height="27.50" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.6"/>
+<rect x="455.00" y="147.83" width="-110.00" height="27.50" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.6"/>
+<rect x="455.00" y="113.00" width="-110.00" height="27.50" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.6"/>
+<line x1="455.00" y1="99.00" x2="455.00" y2="259.00" stroke="#2C2C2A" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="459.00" y="245.00" width="-145.50" height="18.00" rx="0" fill="none" stroke="#5F5E5A" stroke-width="0.6" stroke-dasharray="3 3"/>
+<text x="386.2" y="256.0" font-size="11" text-anchor="middle" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">edge strip: no slats</text>
+<rect x="459.00" y="93.00" width="-145.50" height="18.00" rx="0" fill="none" stroke="#5F5E5A" stroke-width="0.6" stroke-dasharray="3 3"/>
+<text x="386.2" y="102.0" font-size="11" text-anchor="middle" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">edge strip: no slats</text>
+<text x="24.0" y="259.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">front</text>
+<text x="24.0" y="99.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">back</text>
+<line x1="70.00" y1="301.00" x2="345.00" y2="301.00" stroke="#5F5E5A" stroke-width="1" marker-start="url(#arrow-top-view)" marker-end="url(#arrow-top-view)"/>
+<text x="207.5" y="316.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">width 50 cm</text>
+<line x1="357.00" y1="91.00" x2="357.00" y2="267.00" stroke="#5F5E5A" stroke-width="1" marker-start="url(#arrow-top-view)" marker-end="url(#arrow-top-view)"/>
+<text x="363.0" y="179.0" font-size="12" text-anchor="start" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">32 cm</text>
+<rect x="70.00" y="329.00" width="12.00" height="12.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="90.0" y="335.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">leg: long piece + glued blocks (here only the long piece shows), IDs L1..L4</text>
+<rect x="70.00" y="349.00" width="12.00" height="12.00" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
+<text x="90.0" y="355.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">rail: 2x5 flat in the pockets, front to back, 2 per level, IDs R&lt;level&gt;.&lt;column&gt;</text>
+<rect x="70.00" y="369.00" width="12.00" height="12.00" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text x="90.0" y="375.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">slat: 2x5 flat on the rails, left to right, 4 per level, IDs S&lt;level&gt;.&lt;number&gt;</text>
+<rect x="70.00" y="389.00" width="12.00" height="12.00" rx="0" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.8"/>
+<text x="90.0" y="395.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">back brace K: 2x5 on edge, screwed to the outside of the back legs</text>
+<rect x="70.00" y="409.00" width="12.00" height="12.00" rx="0" fill="none" stroke="#5F5E5A" stroke-width="0.8" stroke-dasharray="3 2"/>
+<text x="90.0" y="415.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">edge strip: the 4 cm at front and back that stays free of slats</text>
+</svg>
