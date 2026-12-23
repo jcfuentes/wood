@@ -32,7 +32,9 @@ python3 gui_server.py
 Open <http://127.0.0.1:8765> and choose Birdhouse or Shoe shelf. The forms
 include the generators' options, including output folder and file name. The
 server only listens on the local computer; stop it with Ctrl+C. The page also
-includes a wood-grain mark and a sourcing section scaffold for retailer links.
+includes a wood-grain mark, a sourcing section scaffold for retailer links,
+and a refreshable Markdown summary of saved guide configurations in
+`.artifacts/`. The summary can be copied or downloaded as Markdown.
 
 ### Shoe shelf
 

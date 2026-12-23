@@ -1,9 +1,13 @@
 import re
 import tempfile
 import unittest
+from contextlib import redirect_stdout
+from io import StringIO
 from pathlib import Path
 
-from gui_server import PARAMETERS, InvalidRequest, build_command, run_generator
+import birdhouse_guide
+import shoe_shelf
+from gui_server import PARAMETERS, InvalidRequest, build_command, configuration_summary, run_generator
 
 
 class GuiServerTests(unittest.TestCase):
@@ -12,6 +16,59 @@ class GuiServerTests(unittest.TestCase):
         self.assertIn('id="wood-logo-title"', html)
         self.assertIn('id="wood-sources-title"', html)
         self.assertEqual(html.count("Retailer links coming soon"), 3)
+        self.assertIn('id="configurations-markdown"', html)
+        self.assertIn('href="/configurations.md"', html)
+
+    def test_configuration_summary_includes_saved_generator_parameters(self):
+        with tempfile.TemporaryDirectory() as output:
+            with redirect_stdout(StringIO()):
+                self.assertEqual(
+                    birdhouse_guide.main([
+                        "--width", "19", "--roof", "flat", "--kerf", "2.5",
+                        "--trim", "1.5", "--name", "custom-house", "--out", output,
+                    ]),
+                    0,
+                )
+                self.assertEqual(
+                    shoe_shelf.main([
+                        "--robot-height", "8", "--diagonal", "--inline",
+                        "--name", "custom-shelf", "--out", output,
+                    ]),
+                    0,
+                )
+
+            summary = configuration_summary(output)
+            self.assertIn("Found 2 Markdown guide(s)", summary)
+            for setting in (
+                "| Board width | 19 cm |",
+                "| Roof | flat |",
+                "| Saw kerf | 2.5 mm |",
+                "| End trim | 1.5 cm |",
+                "| Robot vacuum height | 8 |",
+                "| Back brace | diagonal |",
+                "| SVG output | embedded in Markdown |",
+                "| File name prefix | custom-house |",
+            ):
+                with self.subTest(setting=setting):
+                    self.assertIn(setting, summary)
+
+    def test_configuration_summary_reads_older_birdhouse_guides(self):
+        with tempfile.TemporaryDirectory() as output:
+            guide = Path(output) / "older-guide.md"
+            guide.write_text(
+                "# Birdhouse for tits: build and maintenance guide\n\n"
+                "Generated for boards **16 cm wide, 2 cm thick and 150 cm long**.\n\n"
+                "|  |  |\n|---|---|\n| Roof | flat, tilted back by 3 cm |\n"
+                "| Entrance | Ø28 mm, 20 cm from the bottom |\n\n"
+                "The saw blade turns about **3 mm** of wood into sawdust.\n"
+                "Board 1: first cut 1 cm off the end.\n",
+                encoding="utf-8",
+            )
+            summary = configuration_summary(output)
+            self.assertIn("| Stock boards | 16 cm wide, 2 cm thick and 150 cm long |", summary)
+            self.assertIn("| Roof | flat, tilted back by 3 cm |", summary)
+            self.assertIn("| Saw kerf | 3 mm |", summary)
+            self.assertIn("| End trim | 1 cm |", summary)
 
     def test_html_forms_expose_every_supported_parameter(self):
         html = (Path(__file__).resolve().parents[1] / "index.html").read_text()

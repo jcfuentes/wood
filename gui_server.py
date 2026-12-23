@@ -12,6 +12,7 @@ from urllib.parse import urlsplit
 
 
 ROOT = Path(__file__).resolve().parent
+ARTIFACTS = ROOT / ".artifacts"
 PORT = 8765
 PARAMETERS = {
     "birdhouse": {
@@ -147,6 +148,84 @@ def run_generator(script, params):
     }
 
 
+def _markdown_table_rows(lines):
+    rows = []
+    for line in lines:
+        if not line.strip().startswith("|"):
+            if rows:
+                break
+            continue
+        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+        if all(re.fullmatch(r":?-{3,}:?", cell) for cell in cells):
+            continue
+        if len(cells) >= 2 and cells[0] and cells[0].lower() != "parameter":
+            rows.append((cells[0], cells[1]))
+    return rows
+
+
+def _configuration_rows(text):
+    lines = text.splitlines()
+    for index, line in enumerate(lines):
+        if line.strip() == "**Parameters given to the script**":
+            rows = _markdown_table_rows(lines[index + 1:])
+            if rows:
+                return rows
+
+    # Older birdhouse guides predate the explicit parameter table.
+    if lines and lines[0].startswith("# Birdhouse"):
+        rows = []
+        board_match = re.search(
+            r"Generated for boards \*\*([^*]+)\*\*", text
+        )
+        if board_match:
+            rows.append(("Stock boards", board_match.group(1)))
+        for index, line in enumerate(lines):
+            if line.strip() == "|  |  |":
+                rows.extend(_markdown_table_rows(lines[index:]))
+                break
+        kerf = re.search(r"saw blade turns about \*\*([^*]+)\*\*", text)
+        if kerf:
+            rows.append(("Saw kerf", kerf.group(1)))
+        trim = re.search(r"first cut ([\d.]+ cm) off the end", text)
+        if trim:
+            rows.append(("End trim", trim.group(1)))
+        return rows
+    return []
+
+
+def configuration_summary(directory=ARTIFACTS):
+    """Create a Markdown summary from saved guide configuration tables."""
+    directory = Path(directory)
+    guides = sorted(
+        path for path in directory.glob("*.md")
+        if path.is_file() and not path.is_symlink()
+    ) if directory.is_dir() else []
+    summary = ["# Saved guide configurations", "",
+               f"Found {len(guides)} Markdown guide(s) in `.artifacts/`.", ""]
+    if not guides:
+        summary.extend([
+            "No saved Markdown guides were found. Generate a birdhouse or shoe shelf guide to see its configuration here.",
+            "",
+        ])
+        return "\n".join(summary)
+
+    for path in guides:
+        text = path.read_text(encoding="utf-8")
+        heading = next(
+            (line.lstrip("# ").strip() for line in text.splitlines() if line.startswith("# ")),
+            path.stem,
+        )
+        summary.extend([f"## {heading}", "", f"Source: `{path.name}`", ""])
+        rows = _configuration_rows(text)
+        if rows:
+            summary.extend(["| Configuration | Saved value |", "|---|---|"])
+            summary.extend(f"| {key} | {value} |" for key, value in rows)
+        else:
+            summary.append("No configuration table is available in this Markdown file.")
+        summary.append("")
+    return "\n".join(summary)
+
+
 class GuiHandler(BaseHTTPRequestHandler):
     server_version = "WoodGuideGUI/1.0"
 
@@ -160,7 +239,17 @@ class GuiHandler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
-        if urlsplit(self.path).path != "/":
+        request_path = urlsplit(self.path).path
+        if request_path == "/configurations.md":
+            try:
+                body = configuration_summary().encode("utf-8")
+            except OSError as error:
+                body = f"Could not read saved configurations: {error}".encode("utf-8")
+                self._send(500, body, "text/plain; charset=utf-8")
+                return
+            self._send(200, body, "text/markdown; charset=utf-8")
+            return
+        if request_path != "/":
             self._send(404, b"Not found", "text/plain; charset=utf-8")
             return
         body = (ROOT / "index.html").read_bytes()

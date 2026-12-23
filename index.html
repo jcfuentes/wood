@@ -56,6 +56,12 @@
     .result.failure { border-color: #e8c5bd; background: #fff6f3; }
     .result-title { margin: 0 0 8px; font-size: 14px; font-weight: 800; }
     .result pre { overflow: auto; max-height: 280px; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; color: #354039; font: 12px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .saved-configurations { margin-top: 22px; }
+    .markdown-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 14px 26px 0; }
+    .markdown-toolbar button { padding: 8px 12px; border: 1px solid #ccd2c8; border-radius: 7px; background: white; color: var(--green-dark); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .markdown-toolbar button:hover { background: #f3f6f1; }
+    .markdown-status { color: var(--muted); font-size: 12px; }
+    .markdown-output { overflow: auto; max-height: 520px; margin: 14px 26px 26px; padding: 18px; border: 1px solid var(--line); border-radius: 10px; background: #f7f8f5; white-space: pre-wrap; overflow-wrap: anywhere; color: #354039; font: 12px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; }
     .sourcing-panel { margin-top: 22px; }
     .sourcing-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 20px 26px 26px; }
     .source-card { padding: 16px; border: 1px solid var(--line); border-radius: 10px; background: #fbfcfa; }
@@ -69,6 +75,8 @@
       form, .panel-head { padding-right: 18px; padding-left: 18px; }
       .sourcing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-right: 18px; padding-left: 18px; }
       .result { margin-right: 18px; margin-left: 18px; }
+      .markdown-toolbar { padding-right: 18px; padding-left: 18px; }
+      .markdown-output { margin-right: 18px; margin-left: 18px; }
     }
     @media (max-width: 450px) {
       .grid { grid-template-columns: 1fr; }
@@ -175,6 +183,20 @@
       <div class="result" aria-live="polite"><p class="result-title"></p><pre></pre></div>
     </section>
 
+    <section class="panel saved-configurations" aria-labelledby="saved-configurations-title">
+      <div class="panel-head">
+        <h2 id="saved-configurations-title">Saved configurations</h2>
+        <p>A Markdown summary of the settings recorded in every guide under <code>.artifacts/</code>.</p>
+      </div>
+      <div class="markdown-toolbar">
+        <button id="refresh-configurations" type="button">Refresh summary</button>
+        <button id="copy-configurations" type="button">Copy Markdown</button>
+        <a href="/configurations.md" download="saved-configurations.md">Download Markdown</a>
+        <span class="markdown-status" id="configurations-status" role="status" aria-live="polite">Loading saved guides…</span>
+      </div>
+      <pre class="markdown-output" id="configurations-markdown" aria-live="polite"></pre>
+    </section>
+
     <section class="panel sourcing-panel" aria-labelledby="wood-sources-title">
       <div class="panel-head">
         <h2 id="wood-sources-title">Where to buy wood</h2>
@@ -200,6 +222,33 @@
     </section>
   </main>
   <script>
+    const markdownOutput = document.getElementById("configurations-markdown");
+    const markdownStatus = document.getElementById("configurations-status");
+    async function refreshConfigurations() {
+      markdownStatus.textContent = "Loading saved guides…";
+      try {
+        const response = await fetch("/configurations.md", { cache: "no-store" });
+        const markdown = await response.text();
+        if (!response.ok) throw new Error(markdown || `Request failed (${response.status})`);
+        markdownOutput.textContent = markdown;
+        markdownStatus.textContent = "Summary is up to date.";
+      } catch (error) {
+        markdownOutput.textContent = "";
+        markdownStatus.textContent = `Could not load saved guides: ${error.message}`;
+      }
+    }
+    document.getElementById("refresh-configurations")
+      .addEventListener("click", refreshConfigurations);
+    document.getElementById("copy-configurations").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(markdownOutput.textContent);
+        markdownStatus.textContent = "Markdown copied to clipboard.";
+      } catch (error) {
+        markdownStatus.textContent = `Could not copy Markdown: ${error.message}`;
+      }
+    });
+    refreshConfigurations();
+
     const tabs = [...document.querySelectorAll(".tab")];
     tabs.forEach((tab) => tab.addEventListener("click", () => {
       tabs.forEach((item) => {

@@ -433,7 +433,7 @@ def svg_views(d: Design) -> str:
 # --------------------------------------------------------------------------
 # Markdown
 # --------------------------------------------------------------------------
-def markdown(d: Design, cut_svg: str, views_svg: str) -> str:
+def markdown(d: Design, cut_svg: str, views_svg: str, *, name: str, out: str) -> str:
     W, T, H, L = d.W, d.T, d.H, d.L
     F = d.floor_len
     screws = d.screws_total
@@ -457,6 +457,20 @@ def markdown(d: Design, cut_svg: str, views_svg: str) -> str:
         f"Only crosscuts are needed, so every piece keeps the full {f(W)} cm width. "
         f"You need **{n_boards} board{'s' if n_boards != 1 else ''}**.\n")
     add("> Keep the `.md` file and the two `.svg` files in the same folder so the images show up.\n")
+    add("**Parameters given to the script**\n")
+    parameter_rows = [
+        ("Board width", f"{f(W)} cm"),
+        ("Board length", f"{f(L)} cm"),
+        ("Board thickness", f"{f(T)} cm"),
+        ("Wall height", f"{f(H)} cm"),
+        ("Roof", d.roof),
+        ("Entrance diameter", f"{f(d.entrance)} mm"),
+        ("Saw kerf", f"{f(d.kerf * 10)} mm"),
+        ("End trim", f"{f(d.trim)} cm"),
+        ("File name prefix", name),
+        ("Output folder", out),
+    ]
+    add(markdown_table(["Parameter", "Value"], parameter_rows) + "\n")
     summary_rows = [
         ("Outside size", f"{f(W)} cm wide × {f(d.outer_d)} cm deep"),
         ("Wall height", f"{f(H)} cm" + (f" ({f(H + d.apex)} cm to the peak)" if d.gable else f" (back wall {f(H + d.rise)} cm)")),
@@ -599,7 +613,7 @@ def main(argv=None) -> int:
     files = {
         cut_name: svg_cut_plan(d),
         views_name: svg_views(d),
-        f"{a.name}-guide.md": markdown(d, cut_name, views_name),
+        f"{a.name}-guide.md": markdown(d, cut_name, views_name, name=a.name, out=a.out),
     }
     for name, content in files.items():
         path = os.path.join(a.out, name)

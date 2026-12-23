@@ -1,0 +1,106 @@
+# Issue backlog
+
+Open items captured from project feedback.
+
+## ISSUE-001: Standardize dimensions on millimeters
+
+Measurements currently mix centimeters and millimeters across the birdhouse
+and shoe shelf interfaces, scripts, and generated guides. Use millimeters
+consistently throughout both projects, including inputs, labels, validation,
+calculations, derived dimensions, and generated documentation.
+
+## ISSUE-002: Make guide content work in HTML and Markdown
+
+The Markdown guide text does not render well when shown in the HTML interface.
+Find a representation and rendering approach that supports both HTML and
+Markdown cleanly, without making the guide content dependent on either format.
+
+## ISSUE-003: Match configured designs to purchasable lumber
+
+Add the lumberyard product found by the user to the local wood-sourcing
+section:
+
+- [Fichte Glattkantbretter, 18 mm](https://meineholzhandlung.de/products/fichte-glattkantbretter-18mm)
+
+Investigate the product's selectable dimensions and provide a way to match
+available stock to the configured shoe shelf and birdhouse designs. Confirm
+which options satisfy each design before presenting them as a match.
+
+## ISSUE-004: Define Wood branding and a woodpecker icon
+
+Define the app's visual identity around the name **Wood**, including a
+woodpecker logo/icon. Use it as the browser app icon (favicon) and in the GUI
+and generated guide artifacts. Store the icon and any supporting assets in a
+top-level `resources/` folder so the project has a clear place for shared
+visual resources.
+
+## ISSUE-005: Show roof cut angles and suggest a cutting jig
+
+The birdhouse drawings do not make the roof cuts and their angles clear. Show
+the relevant cut angle and orientation for both roof styles: the 45° gable
+and the sloped flat roof. Add a practical hint in the guide to use a suitable
+jig for accurate, repeatable cuts, with the [Kreg Mobile Project Center
+Crosscut Station](https://www.kregtool.com/de/produkte/saegesysteme/fuer-handkreissaegen/mobile-kappstation/KMA4100.html)
+as an example reference.
+
+## ISSUE-006: Organize generated artifacts into per-design folders
+
+All generated guides and drawings currently share the `.artifacts/` folder.
+Use a structure such as `.artifacts/<generator>/<design-name>/` to keep each
+design's files together, for example:
+
+```text
+.artifacts/
+  birdhouse/
+    tit-box/
+      tit-box-guide.md
+      tit-box-cut-plan.svg
+      tit-box-views.svg
+  shoe-shelf/
+    entryway/
+      entryway-guide.md
+      entryway-01_front.svg
+      ...
+```
+
+Keep each Markdown guide beside its referenced figures and retain relative
+figure links (for example, `tit-box-cut-plan.svg`) so links continue to work
+when the whole design folder is moved or shared. Update the GUI's artifact
+summary to discover Markdown files recursively and show their paths relative
+to `.artifacts/`.
+
+## ISSUE-007: Refresh saved configurations after generating a guide
+
+The saved-configuration summary is loaded at page startup and only refreshed
+when its refresh button is clicked. Refresh it automatically after successful
+guide generation so the displayed summary does not remain stale.
+
+## ISSUE-008: Avoid recording absolute output paths in shared guides
+
+The generated configuration tables include the output folder selected in the
+GUI or CLI. An absolute path can disclose a local username and filesystem
+layout when a guide is shared. Omit this value or store a safe, normalized
+path that does not reveal machine-specific directories.
+
+## ISSUE-009: Make shoe-shelf brace controls mutually exclusive
+
+The GUI allows both "Diagonal back brace" and "Omit the back brace" to be
+selected at once. The model silently omits the brace, ignoring the diagonal
+selection. Present these as mutually exclusive choices or reject conflicting
+input with a clear validation message.
+
+## ISSUE-010: Make saved-configuration parsing robust
+
+The GUI summary currently extracts configuration from human-readable Markdown
+using exact English headings, regular expressions, and simple pipe splitting.
+This is brittle when guide wording or formatting changes, and values
+containing `|` can break the generated summary table. Prefer structured
+configuration metadata as the source of truth and generate Markdown from that
+data. Coordinate with ISSUE-006 for recursive discovery of nested guides.
+
+## ISSUE-011: Add HTTP integration tests for the GUI server
+
+Most GUI tests call helper functions directly or inspect HTML strings. Add
+request-level tests for the summary and generation endpoints, including
+successful responses and representative invalid-request/error cases, so
+handler behavior is covered independently of the helpers.

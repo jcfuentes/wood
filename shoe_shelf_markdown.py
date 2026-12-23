@@ -71,6 +71,7 @@ def build(sh, args):
         ("Levels", sh.n),
         height_row,
         ("Robot clearance (floor to rail underside)", fmt(p.robot)),
+        ("Robot vacuum height", fmt(p.robot_height)),
         ("Stock profile (thickness x width)", f"{fmt(p.t)} x {fmt(p.w)}"),
         ("Minimum gap between slats", fmt(p.slat_gap)),
         ("Maximum span between rails", fmt(p.max_span)),
@@ -79,12 +80,16 @@ def build(sh, args):
         ("Rail fit tolerance", fmt(p.fit, 2)),
         ("Load for the sag check (kg per level)", fmt(p.load)),
         ("Back brace", "none" if p.no_brace else ("diagonal" if p.diagonal else "horizontal")),
+        ("File name prefix", args.name),
+        ("Output folder", args.out),
+        ("SVG output", "embedded in Markdown" if args.inline else "separate files"),
     ]
     A(markdown_table(["Parameter", "Value (cm unless noted)"], prow))
     A("")
     cmd = (f"python3 shoe_shelf.py -w {fmt(sh.W)} -d {fmt(sh.D)} -n {sh.n} "
            + (f"--height {fmt(p.height)}" if p.height is not None else f"--clear {fmt(p.clear)}")
            + f" --robot {fmt(p.robot)} --thickness {fmt(p.t)} --stock-width {fmt(p.w)}"
+           + f" --robot-height {fmt(p.robot_height)}"
            + f" --slat-gap {fmt(p.slat_gap)} --max-span {fmt(p.max_span)} --stock {fmt(p.stock)}"
            + f" --kerf {fmt(p.kerf, 2)} --fit {fmt(p.fit, 2)} --load {fmt(p.load)}"
            + (" --no-brace" if p.no_brace else (" --diagonal" if p.diagonal else "")))
