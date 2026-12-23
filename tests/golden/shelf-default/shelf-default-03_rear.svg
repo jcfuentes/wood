@@ -57,11 +57,11 @@
 <line x1="105.00" y1="107.80" x2="113.00" y2="107.80" stroke="#5F5E5A" stroke-width="1"/>
 <line x1="109.00" y1="103.80" x2="109.00" y2="111.80" stroke="#5F5E5A" stroke-width="1"/>
 <text x="474.0" y="107.8" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">wall anchors</text>
-<text x="86.0" y="278.8" font-size="12" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">16</text>
-<text x="86.0" y="174.4" font-size="12" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">45</text>
-<text x="86.0" y="70.0" font-size="12" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">74</text>
+<text x="86.0" y="278.8" font-size="12" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">160</text>
+<text x="86.0" y="174.4" font-size="12" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">450</text>
+<text x="86.0" y="70.0" font-size="12" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">740</text>
 <line x1="100.00" y1="362.40" x2="460.00" y2="362.40" stroke="#5F5E5A" stroke-width="1" marker-start="url(#arrow-rear-view)" marker-end="url(#arrow-rear-view)"/>
-<text x="280.0" y="377.4" font-size="12" text-anchor="middle" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">width 100 cm</text>
+<text x="280.0" y="377.4" font-size="12" text-anchor="middle" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">width 1000 mm</text>
 <line x1="100.00" y1="391.40" x2="112.00" y2="391.40" stroke="#2C2C2A" stroke-width="2.2"/>
 <text x="120.0" y="392.4" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">screw 4x35 on the outside of the leg (not where the brace sits)</text>
 <line x1="100.00" y1="409.40" x2="112.00" y2="409.40" stroke="#D85A30" stroke-width="2.2"/>

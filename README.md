@@ -8,6 +8,10 @@ drawings:
 | Birdhouse for tits, gable or flat roof | `python3 birdhouse_guide.py` | [docs/birdhouse.md](docs/birdhouse.md) |
 | Shoe shelf with laminated legs | `python3 shoe_shelf.py` | [docs/shoe-shelf.md](docs/shoe-shelf.md) |
 
+All sizes are in millimetres. Commands written for the earlier centimetre
+version need their sizes multiplied by 10; sizes that look like centimetres are
+rejected with a hint.
+
 Both write to `.artifacts/`, which Git ignores. Use `--name` and `--out` to
 change the filename prefix and folder, and `--help` to list every option.
 

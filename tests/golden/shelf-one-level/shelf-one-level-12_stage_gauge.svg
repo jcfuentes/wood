@@ -14,11 +14,11 @@
 <rect x="112.50" y="163.00" width="247.50" height="45.00" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.6"/>
 <rect x="112.50" y="106.00" width="247.50" height="45.00" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.6"/>
 <rect x="144.00" y="322.00" width="54.00" height="35.50" rx="0" fill="#FAECE7" stroke="#993C1D" stroke-width="1" stroke-dasharray="3 2"/>
-<text x="206.0" y="340.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">edge gauge 4 cm</text>
+<text x="206.0" y="340.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">edge gauge 40 mm</text>
 <rect x="207.00" y="265.00" width="36.00" height="12.00" rx="0" fill="#FAECE7" stroke="#993C1D" stroke-width="1"/>
-<text x="251.0" y="271.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">gap gauge 1.33 cm</text>
+<text x="251.0" y="271.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">gap gauge 13.33 mm</text>
 <line x1="76.00" y1="322.00" x2="76.00" y2="106.00" stroke="#5F5E5A" stroke-width="1" marker-start="url(#arrow-stage-3-slat-spacing-gauge)" marker-end="url(#arrow-stage-3-slat-spacing-gauge)"/>
-<text x="70.0" y="214.0" font-size="12" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">24 cm</text>
+<text x="70.0" y="214.0" font-size="12" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">240 mm</text>
 <text x="112.5" y="372.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">leg</text>
 <text x="370.0" y="214.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">start at the front edge gauge,</text>
 <text x="370.0" y="232.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">then use the gap gauge</text>

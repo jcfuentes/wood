@@ -39,7 +39,7 @@ class ShoeShelfGuideTests(unittest.TestCase):
         no_brace = Shelf(Params(no_brace=True))
         self.assertNotIn("K", [part[1] for part in no_brace.pieces()])
         with self.assertRaisesRegex(ValueError, "longest piece"):
-            Shelf(Params(stock=10)).packing()
+            Shelf(Params(stock=900)).packing()
 
     def test_cli_writes_linked_xml_svgs_and_inline_guide(self):
         with tempfile.TemporaryDirectory() as output:
@@ -63,8 +63,8 @@ class ShoeShelfGuideTests(unittest.TestCase):
 
 
     def test_exploded_parts_do_not_intersect_and_are_drawn_back_to_front(self):
-        for options in ({}, {"levels": 1}, {"levels": 5, "clear": 6}, {"width": 50, "no_brace": True},
-                        {"width": 200, "depth": 60, "diagonal": True}, {"t": 4.0, "w": 7.0, "depth": 40}):
+        for options in ({}, {"levels": 1}, {"levels": 5, "clear": 60}, {"width": 500, "no_brace": True},
+                        {"width": 2000, "depth": 600, "diagonal": True}, {"t": 40.0, "w": 70.0, "depth": 400}):
             with self.subTest(options=options):
                 boxes = exploded_boxes(Shelf(Params(**options)))
                 for i, a in enumerate(boxes):
@@ -91,20 +91,28 @@ class ShoeShelfGuideTests(unittest.TestCase):
 
     def test_marking_sheet_and_hardware_list_agree_on_block_screws(self):
         for options in ({}, {"diagonal": True}, {"no_brace": True}, {"levels": 1}, {"levels": 5},
-                        {"clear": 15}, {"width": 200, "levels": 4, "diagonal": True}):
+                        {"clear": 150}, {"width": 2000, "levels": 4, "diagonal": True}):
             with self.subTest(options=options):
                 shelf = Shelf(Params(**options))
                 marked = len(shelf.legs) * sum(len(block_screws(z1 - z0)) for _, z0, z1 in shelf.blocks)
                 left_out = sum(len(legs) for _, legs in shelf.skipped_screws())
                 self.assertEqual(marked - left_out, shelf.screws()["block"])
-        self.assertEqual(Shelf(Params()).skipped_screws(), [(56.5, ["L4", "L5", "L6"])])
+        self.assertEqual(Shelf(Params()).skipped_screws(), [(565.0, ["L4", "L5", "L6"])])
         self.assertEqual(Shelf(Params(no_brace=True)).skipped_screws(), [])
 
     def test_rejects_impossible_values(self):
-        for options in ({"max_span": 0}, {"max_span": 4}, {"slat_gap": -5}, {"kerf": -1},
-                        {"fit": 40}, {"width": float("nan")}):
+        for options in ({"max_span": 0}, {"max_span": 40}, {"slat_gap": -50}, {"kerf": -1},
+                        {"fit": 400}, {"width": float("nan")}):
             with self.subTest(options=options), self.assertRaises(ValueError):
                 Shelf(Params(**options))
+
+    def test_sizes_that_look_like_centimetres_are_explained(self):
+        for options in ({"width": 100}, {"depth": 32}, {"clear": 25}, {"height": 40}, {"t": 2}, {"w": 5},
+                        {"max_span": 60}, {"stock": 240}):
+            with self.subTest(options=options), self.assertRaisesRegex(ValueError, "Sizes are in millimetres"):
+                Shelf(Params(**options))
+        with self.assertRaisesRegex(ValueError, "did you mean 180"):
+            birdhouse_guide.Design(18, 120, 2, 24, "gable", 3, 1, 28)
 
     def test_brace_options_are_mutually_exclusive(self):
         with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
@@ -113,38 +121,38 @@ class ShoeShelfGuideTests(unittest.TestCase):
     def test_guide_repeats_exact_inputs_and_hides_the_output_folder(self):
         with tempfile.TemporaryDirectory() as output:
             with contextlib.redirect_stdout(io.StringIO()):
-                self.assertEqual(shoe_shelf.main(["-t", "1.85", "--inline", "--name", "exact", "--out", output]), 0)
-                self.assertEqual(birdhouse_guide.main(["-t", "1.85", "--name", "house", "--out", output]), 0)
+                self.assertEqual(shoe_shelf.main(["-t", "18.55", "--inline", "--name", "exact", "--out", output]), 0)
+                self.assertEqual(birdhouse_guide.main(["-t", "18.55", "--name", "house", "--out", output]), 0)
             shelf = (Path(output) / "exact-guide.md").read_text()
             house = (Path(output) / "house-guide.md").read_text()
-            self.assertIn("--thickness 1.85 ", shelf)
+            self.assertIn("--thickness 18.55 ", shelf)
             self.assertIn("--inline --name exact", shelf)
-            self.assertIn("| Board thickness | 1.85 cm |", house)
+            self.assertIn("| Board thickness | 18.55 mm |", house)
             self.assertNotIn(output, shelf + house)
 
     def test_screw_lengths_follow_the_stock_thickness(self):
-        for t, expected in ((2.0, (35, 50, 50)), (1.8, (30, 50, 50)), (1.2, (20, 45, 30)), (2.7, (50, 60, 60))):
+        for t, expected in ((20, (35, 50, 50)), (18, (30, 50, 50)), (12, (20, 45, 30)), (27, (50, 60, 60))):
             with self.subTest(t=t):
                 shelf = Shelf(Params(t=t))
                 self.assertEqual((shelf.block_screw, shelf.rail_screw, shelf.brace_screw), expected)
-                self.assertLessEqual(shelf.block_screw + 4, 20 * t)
-                self.assertLessEqual(shelf.brace_screw + 4, 30 * t)
+                self.assertLessEqual(shelf.block_screw + 4, 2 * t)
+                self.assertLessEqual(shelf.brace_screw + 4, 3 * t)
         with self.assertRaisesRegex(ValueError, "too thin"):
-            Shelf(Params(t=0.8))
+            Shelf(Params(t=8))
 
     def test_guide_text_uses_the_real_stock_and_clearance(self):
         with tempfile.TemporaryDirectory() as output:
             with contextlib.redirect_stdout(io.StringIO()):
-                shoe_shelf.main(["-t", "1.8", "--stock-width", "4.5", "-n", "1", "--height", "40",
+                shoe_shelf.main(["-t", "18", "--stock-width", "45", "-n", "1", "--height", "400",
                                  "--inline", "--out", output])
             guide = next(Path(output).rglob("*-guide.md")).read_text()
-        self.assertIn("laminated 1.8x4.5 legs", guide)
-        self.assertIn("| 36.4 (derived from the total height) |", guide)
-        for wrong in ("2x5", "4x35", "4 x 35"):
+        self.assertIn("laminated 18x45 legs", guide)
+        self.assertIn("| 364 (derived from the total height) |", guide)
+        for wrong in ("2x5", "20x50", "4x35", "4 x 35"):
             self.assertNotIn(wrong, guide)
 
     def test_wall_anchors_stay_on_low_shelves(self):
-        for robot in (1, 3, 12):
+        for robot in (10, 30, 120):
             for no_brace in (True, False):
                 shelf = Shelf(Params(levels=1, robot=robot, no_brace=no_brace))
                 self.assertTrue(0 < shelf.anchor_z < shelf.H)
@@ -152,25 +160,25 @@ class ShoeShelfGuideTests(unittest.TestCase):
 
 class BirdhouseGuideTests(unittest.TestCase):
     def test_rejects_impossible_values(self):
-        for args in ((18, 120, 2, 24, "gable", -1, 1, 28), (18, 120, 2, 24, "gable", 3, -1, 28),
-                     (18, 120, 2, 24, "gable", 3, 1, -5), (18, 200, 2, 60, "gable", 3, 1, 200)):
+        for args in ((180, 1200, 20, 240, "gable", -1, 10, 28), (180, 1200, 20, 240, "gable", 3, -10, 28),
+                     (180, 1200, 20, 240, "gable", 3, 10, -5), (180, 2000, 20, 600, "gable", 3, 10, 200)):
             with self.subTest(args=args), self.assertRaises(ValueError):
                 birdhouse_guide.Design(*args)
 
     def test_design_rejects_entrance_too_close_to_floor(self):
         with self.assertRaisesRegex(ValueError, "entrance would be only"):
-            birdhouse_guide.Design(18, 120, 2, 20, "gable", 3, 1, 28)
+            birdhouse_guide.Design(180, 1200, 20, 200, "gable", 3, 10, 28)
 
     def test_flat_roof_front_panel_is_bevelled_to_the_side_slope(self):
-        flat = birdhouse_guide.Design(16, 150, 2, 24, "flat", 3, 1, 28)
-        self.assertAlmostEqual(flat.bevel, 0.375)
+        flat = birdhouse_guide.Design(160, 1500, 20, 240, "flat", 3, 10, 28)
+        self.assertAlmostEqual(flat.bevel, 3.75)
         self.assertAlmostEqual(flat.roof_angle, 10.62, places=2)
         guide = birdhouse_guide.markdown(flat, "cut.svg", "views.svg", name="flat")
         self.assertIn("**Bevelled top edge (front panel):**", guide)
         self.assertIn("**10.6°**", guide)
-        self.assertEqual([p.length for p in flat.pieces if p.key == "front"], [24])
+        self.assertEqual([p.length for p in flat.pieces if p.key == "front"], [240])
 
-        gable = birdhouse_guide.Design(18, 120, 2, 24, "gable", 3, 1, 28)
+        gable = birdhouse_guide.Design(180, 1200, 20, 240, "gable", 3, 10, 28)
         self.assertEqual(gable.bevel, 0)
         self.assertNotIn("Bevelled", birdhouse_guide.markdown(gable, "cut.svg", "views.svg", name="gable"))
 
@@ -185,7 +193,7 @@ class BirdhouseGuideTests(unittest.TestCase):
                 files = {path.name: path for path in Path(output).iterdir()}
                 guide = files[f"{name}-guide.md"].read_text()
                 self.assertIn(f"![Cutting plan]({name}-cut-plan.svg)", guide)
-                self.assertIn("| Piece | Qty | Length (cm) | Width (cm) | Board |", guide)
+                self.assertIn("| Piece | Qty | Length (mm) | Width (mm) | Board |", guide)
                 for svg_name in (f"{name}-cut-plan.svg", f"{name}-views.svg"):
                     root = ET.parse(files[svg_name]).getroot()
                     self.assertEqual(root.tag, "{http://www.w3.org/2000/svg}svg")

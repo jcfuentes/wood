@@ -96,12 +96,12 @@
 <line x1="241.67" y1="60.00" x2="241.67" y2="74.00" stroke="#2C2C2A" stroke-width="1.1" stroke-dasharray="2 1.5"/>
 <line x1="267.00" y1="60.00" x2="267.00" y2="74.00" stroke="#2C2C2A" stroke-width="1.1" stroke-dasharray="2 1.5"/>
 <line x1="165.00" y1="382.00" x2="293.00" y2="382.00" stroke="#5F5E5A" stroke-width="1" marker-start="url(#arrow-side-view)" marker-end="url(#arrow-side-view)"/>
-<text x="229.0" y="397.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">depth 32 cm</text>
+<text x="229.0" y="397.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">depth 320 mm</text>
 <line x1="65.00" y1="60.00" x2="65.00" y2="356.00" stroke="#5F5E5A" stroke-width="1" marker-start="url(#arrow-side-view)" marker-end="url(#arrow-side-view)"/>
-<text x="59.0" y="208.0" font-size="12" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">74 cm</text>
+<text x="59.0" y="208.0" font-size="12" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">740 mm</text>
 <line x1="103.00" y1="308.00" x2="103.00" y2="356.00" stroke="#5F5E5A" stroke-width="1" marker-start="url(#arrow-side-view)" marker-end="url(#arrow-side-view)"/>
-<text x="109.0" y="332.0" font-size="12" text-anchor="start" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">12 cm</text>
-<text x="157.0" y="292.0" font-size="11" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">16</text>
-<text x="157.0" y="176.0" font-size="11" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">45</text>
-<text x="157.0" y="60.0" font-size="11" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">74</text>
+<text x="109.0" y="332.0" font-size="12" text-anchor="start" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">120 mm</text>
+<text x="157.0" y="292.0" font-size="11" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">160</text>
+<text x="157.0" y="176.0" font-size="11" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">450</text>
+<text x="157.0" y="60.0" font-size="11" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">740</text>
 </svg>

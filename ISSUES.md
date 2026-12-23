@@ -4,6 +4,8 @@ Open items captured from project feedback.
 
 ## ISSUE-001: Standardize dimensions on millimeters
 
+**Status: fixed.**
+
 Measurements currently mix centimeters and millimeters across the birdhouse
 and shoe shelf interfaces, scripts, and generated guides. Use millimeters
 consistently throughout both projects, including inputs, labels, validation,

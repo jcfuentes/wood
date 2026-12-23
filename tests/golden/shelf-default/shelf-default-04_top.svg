@@ -35,17 +35,17 @@
 <text x="24.0" y="255.6" font-size="12" text-anchor="middle" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">front</text>
 <text x="24.0" y="98.8" font-size="12" text-anchor="middle" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">back</text>
 <line x1="70.00" y1="297.60" x2="610.00" y2="297.60" stroke="#5F5E5A" stroke-width="1" marker-start="url(#arrow-top-view)" marker-end="url(#arrow-top-view)"/>
-<text x="340.0" y="312.6" font-size="12" text-anchor="middle" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">width 100 cm</text>
+<text x="340.0" y="312.6" font-size="12" text-anchor="middle" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">width 1000 mm</text>
 <line x1="622.00" y1="90.80" x2="622.00" y2="263.60" stroke="#5F5E5A" stroke-width="1" marker-start="url(#arrow-top-view)" marker-end="url(#arrow-top-view)"/>
-<text x="628.0" y="177.2" font-size="12" text-anchor="start" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">32 cm</text>
+<text x="628.0" y="177.2" font-size="12" text-anchor="start" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">320 mm</text>
 <rect x="70.00" y="325.60" width="12.00" height="12.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
 <text x="90.0" y="331.6" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">leg: long piece + glued blocks (here only the long piece shows), IDs L1..L6</text>
 <rect x="70.00" y="345.60" width="12.00" height="12.00" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
-<text x="90.0" y="351.6" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">rail: 2x5 flat in the pockets, front to back, 3 per level, IDs R&lt;level&gt;.&lt;column&gt;</text>
+<text x="90.0" y="351.6" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">rail: 20x50 flat in the pockets, front to back, 3 per level, IDs R&lt;level&gt;.&lt;column&gt;</text>
 <rect x="70.00" y="365.60" width="12.00" height="12.00" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
-<text x="90.0" y="371.6" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">slat: 2x5 flat on the rails, left to right, 4 per level, IDs S&lt;level&gt;.&lt;number&gt;</text>
+<text x="90.0" y="371.6" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">slat: 20x50 flat on the rails, left to right, 4 per level, IDs S&lt;level&gt;.&lt;number&gt;</text>
 <rect x="70.00" y="385.60" width="12.00" height="12.00" rx="0" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.8"/>
-<text x="90.0" y="391.6" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">back brace K: 2x5 on edge, screwed to the outside of the back legs</text>
+<text x="90.0" y="391.6" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">back brace K: 20x50 on edge, screwed to the outside of the back legs</text>
 <rect x="70.00" y="405.60" width="12.00" height="12.00" rx="0" fill="none" stroke="#5F5E5A" stroke-width="0.8" stroke-dasharray="3 2"/>
-<text x="90.0" y="411.6" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">edge strip: the 4 cm at front and back that stays free of slats</text>
+<text x="90.0" y="411.6" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">edge strip: the 40 mm at front and back that stays free of slats</text>
 </svg>

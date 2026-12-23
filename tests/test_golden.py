@@ -20,10 +20,10 @@ import shoe_shelf
 GOLDEN = Path(__file__).resolve().parent / "golden"
 CASES = {
     "birdhouse-gable": (birdhouse_guide.main, []),
-    "birdhouse-flat": (birdhouse_guide.main, ["--width", "16", "--length", "150", "--roof", "flat"]),
+    "birdhouse-flat": (birdhouse_guide.main, ["--width", "160", "--length", "1500", "--roof", "flat"]),
     "shelf-default": (shoe_shelf.main, []),
-    "shelf-diagonal": (shoe_shelf.main, ["--width", "150", "--levels", "4", "--diagonal"]),
-    "shelf-one-level": (shoe_shelf.main, ["--width", "50", "--levels", "1", "--no-brace"]),
+    "shelf-diagonal": (shoe_shelf.main, ["--width", "1500", "--levels", "4", "--diagonal"]),
+    "shelf-one-level": (shoe_shelf.main, ["--width", "500", "--levels", "1", "--no-brace"]),
 }
 
 

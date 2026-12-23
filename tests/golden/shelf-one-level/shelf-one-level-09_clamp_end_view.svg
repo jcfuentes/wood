@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 250" width="560" height="250" font-family="Helvetica, Arial, sans-serif" role="img" style="max-width:100%;height:auto">
 <title>Clamping on the bench edge</title>
-<desc>End view: the leg lies along the bench edge with its width overhanging by 3 cm; a G or F clamp grips the long piece and the block on the overhang.</desc>
+<desc>End view: the leg lies along the bench edge with its width overhanging by 30 mm; a G or F clamp grips the long piece and the block on the overhang.</desc>
 <defs><marker id="arrow-clamping-on-the-bench-edge" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
 <rect width="560" height="250" fill="#FFFFFF"/>
 <text x="280.0" y="24.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#2C2C2A" dominant-baseline="central">End view: clamp on the bench edge</text>
@@ -20,7 +20,7 @@
 <rect x="206.00" y="114.00" width="24.00" height="6.00" rx="0" fill="#B4B2A9" stroke="#5F5E5A" stroke-width="0.8"/>
 <text x="272.0" y="90.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">G / F clamp</text>
 <line x1="200.00" y1="190.00" x2="230.00" y2="190.00" stroke="#5F5E5A" stroke-width="1" marker-start="url(#arrow-clamping-on-the-bench-edge)" marker-end="url(#arrow-clamping-on-the-bench-edge)"/>
-<text x="215.0" y="205.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">3 cm overhang</text>
+<text x="215.0" y="205.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">30 mm overhang</text>
 <line x1="200.00" y1="146.00" x2="200.00" y2="196.00" stroke="#5F5E5A" stroke-width="0.5" stroke-dasharray="3 3"/>
 <line x1="230.00" y1="110.00" x2="230.00" y2="196.00" stroke="#5F5E5A" stroke-width="0.5" stroke-dasharray="3 3"/>
 </svg>

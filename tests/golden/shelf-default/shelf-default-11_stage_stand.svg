@@ -14,10 +14,10 @@
 <rect x="271.00" y="70.00" width="18.00" height="266.40" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.6"/>
 <rect x="442.00" y="70.00" width="18.00" height="266.40" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.6"/>
 <rect x="118.00" y="170.40" width="153.00" height="8.00" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
-<text x="194.5" y="192.4" font-size="11" text-anchor="middle" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">spacer stick 42.5 cm</text>
+<text x="194.5" y="192.4" font-size="11" text-anchor="middle" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">spacer stick 425 mm</text>
 <rect x="289.00" y="170.40" width="153.00" height="8.00" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
-<text x="365.5" y="192.4" font-size="11" text-anchor="middle" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">spacer stick 42.5 cm</text>
+<text x="365.5" y="192.4" font-size="11" text-anchor="middle" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">spacer stick 425 mm</text>
 <line x1="100.00" y1="362.40" x2="460.00" y2="362.40" stroke="#5F5E5A" stroke-width="1" marker-start="url(#arrow-stage-3-stand-up-and-tie)" marker-end="url(#arrow-stage-3-stand-up-and-tie)"/>
-<text x="280.0" y="377.4" font-size="12" text-anchor="middle" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">width 100 cm</text>
+<text x="280.0" y="377.4" font-size="12" text-anchor="middle" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">width 1000 mm</text>
 <text x="280.0" y="392.4" font-size="12" text-anchor="middle" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">Repeat the same on the back side. Then measure both diagonals of the frame set.</text>
 </svg>

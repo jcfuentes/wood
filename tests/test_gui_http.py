@@ -82,7 +82,7 @@ class GuiHttpTests(unittest.TestCase):
 
     def test_impossible_design_is_unprocessable(self):
         status, result = self.generate(
-            {"script": "birdhouse", "params": {"width": 10, "out": str(self.out)}})
+            {"script": "birdhouse", "params": {"width": 100, "out": str(self.out)}})
         self.assertEqual(status, 422)
         self.assertFalse(result["ok"])
         self.assertEqual(list(self.out.iterdir()), [])
@@ -93,7 +93,7 @@ class GuiHttpTests(unittest.TestCase):
         for script, params, expected in (
             ("shoe_shelf", {"width": -3}, "Width must be positive."),
             ("shoe_shelf", {"diagonal": True, "no_brace": True}, "not allowed with argument"),
-            ("birdhouse", {"width": 10}, "Inside width would be only"),
+            ("birdhouse", {"width": 100}, "Inside width would be only"),
             ("birdhouse", {"out": str(blocked)}, "Cannot write to the output folder"),
         ):
             with self.subTest(params=params), mock.patch("sys.stderr"):

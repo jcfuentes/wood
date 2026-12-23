@@ -80,16 +80,16 @@
 <circle cx="572.57" cy="79.61" r="2.0" fill="#D85A30" stroke="none" stroke-width="1.0"/>
 <rect x="132.57" y="367.96" width="105.73" height="32.04" rx="6" fill="none" stroke="#5F5E5A" stroke-width="1" stroke-dasharray="4 3"/>
 <text x="185.4" y="384.0" font-size="11" text-anchor="middle" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">robot</text>
-<text x="86.0" y="351.9" font-size="12" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">16</text>
+<text x="86.0" y="351.9" font-size="12" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">160</text>
 <line x1="90.00" y1="351.94" x2="100.00" y2="351.94" stroke="#5F5E5A" stroke-width="0.6"/>
-<text x="86.0" y="259.0" font-size="12" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">45</text>
+<text x="86.0" y="259.0" font-size="12" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">450</text>
 <line x1="90.00" y1="259.03" x2="100.00" y2="259.03" stroke="#5F5E5A" stroke-width="0.6"/>
-<text x="86.0" y="166.1" font-size="12" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">74</text>
+<text x="86.0" y="166.1" font-size="12" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">740</text>
 <line x1="90.00" y1="166.12" x2="100.00" y2="166.12" stroke="#5F5E5A" stroke-width="0.6"/>
-<text x="86.0" y="73.2" font-size="12" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">103</text>
+<text x="86.0" y="73.2" font-size="12" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">1030</text>
 <line x1="90.00" y1="73.20" x2="100.00" y2="73.20" stroke="#5F5E5A" stroke-width="0.6"/>
 <line x1="100.00" y1="426.00" x2="580.58" y2="426.00" stroke="#5F5E5A" stroke-width="1" marker-start="url(#arrow-front-view)" marker-end="url(#arrow-front-view)"/>
-<text x="340.3" y="441.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">width 150 cm</text>
+<text x="340.3" y="441.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">width 1500 mm</text>
 <line x1="108.01" y1="452.00" x2="262.86" y2="452.00" stroke="#5F5E5A" stroke-width="1" marker-start="url(#arrow-front-view)" marker-end="url(#arrow-front-view)"/>
-<text x="185.4" y="467.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">rail span 48.3 cm</text>
+<text x="185.4" y="467.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">rail span 483.3 mm</text>
 </svg>

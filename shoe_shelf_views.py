@@ -146,11 +146,11 @@ def legend(svg, x, y, items, dy=20):
 
 def side_view(sh):
     D, H, t, w, n = sh.D, sh.H, sh.t, sh.w, sh.n
-    s = min(4.0, 330.0 / H)
+    s = min(0.4, 330.0 / H)
     ox, oy = 165, 60
     X = lambda d: ox + d * s
     Y = lambda z: oy + (H - z) * s
-    wall_d = D + t + 1.5
+    wall_d = D + t + 15
     svg = Svg(X(wall_d) + 170, Y(0) + 80, "Side view",
               "Side view of the shelf: legs with blocks, rails in the pockets, slats, back brace, wall anchor "
               "and screw positions.")
@@ -167,9 +167,9 @@ def side_view(sh):
         svg.rect(X(t), Y(z1), t * s, (z1 - z0) * s, "leg", 0.6)
         svg.rect(X(D - 2 * t), Y(z1), t * s, (z1 - z0) * s, "leg", 0.6)
     # rear weight
-    ww = min(10.0, D - 4 * t - 2)
-    svg.rect(X(D - 2 * t - ww), Y(sh.surf[0] + 8), ww * s, 8 * s, "gray", 0.6)
-    svg.text(X(D - 2 * t - ww / 2), Y(sh.surf[0] + 8) - 9, "rear weight", 11, "middle", fill=MUTED)
+    ww = min(100.0, D - 4 * t - 20)
+    svg.rect(X(D - 2 * t - ww), Y(sh.surf[0] + 80), ww * s, 80 * s, "gray", 0.6)
+    svg.text(X(D - 2 * t - ww / 2), Y(sh.surf[0] + 80) - 9, "rear weight", 11, "middle", fill=MUTED)
     # brace
     if sh.brace:
         lo, hi = sh.brace_silhouette()
@@ -178,30 +178,30 @@ def side_view(sh):
     # wall + anchor
     svg.line(X(wall_d), 44, X(wall_d), Y(0), MUTED, 2)
     za = sh.anchor_z
-    svg.rect(X(D), Y(za + 0.75), (wall_d - D) * s, 1.5 * s, "gray", 0.6)
+    svg.rect(X(D), Y(za + 7.5), (wall_d - D) * s, 15 * s, "gray", 0.6)
     svg.text(X(wall_d) + 10, Y(za), "wall anchor", 12)
     svg.text(X(wall_d) + 10, Y(H * 0.35), "wall", 12, fill=MUTED)
     # screws
     xc_f = sh.xs[0] + w / 2
     for bi, z in sh.leg_block_screws("F", xc_f):
-        svg.screw_h(X(0), Y(z), X(sh.block_screw / 10))
+        svg.screw_h(X(0), Y(z), X(sh.block_screw))
     for bi, z in sh.leg_block_screws("B", xc_f):
-        svg.screw_h(X(D), Y(z), X(D - sh.block_screw / 10))
+        svg.screw_h(X(D), Y(z), X(D - sh.block_screw))
     for k in range(n):
         z = (sh.pocket_lo[k] + sh.pocket_hi[k]) / 2
-        svg.screw_h(X(0), Y(z), X(sh.rail_screw / 10), CORAL)
-        svg.screw_h(X(D), Y(z), X(D - sh.rail_screw / 10), CORAL)
+        svg.screw_h(X(0), Y(z), X(sh.rail_screw), CORAL)
+        svg.screw_h(X(D), Y(z), X(D - sh.rail_screw), CORAL)
     if sh.brace:
         for z in sh.brace_screw_z(xc_f):
-            svg.screw_h(X(D + t), Y(z), X(D + t - sh.brace_screw / 10), CORAL)
+            svg.screw_h(X(D + t), Y(z), X(D + t - sh.brace_screw), CORAL)
     for k in range(n):
         for i in range(sh.ns):
             xx = X(sh.slat_d[i] + w / 2)
-            svg.screw_v(xx, Y(sh.surf[k]), Y(sh.surf[k] - sh.block_screw / 10), INK, "2 1.5")
+            svg.screw_v(xx, Y(sh.surf[k]), Y(sh.surf[k] - sh.block_screw), INK, "2 1.5")
     # dimensions
-    svg.dim_h(X(0), X(D), Y(0) + 26, f"depth {fmt(D)} cm")
-    svg.dim_v(ox - 100, Y(H), Y(0), f"{fmt(H)} cm", -1)
-    svg.dim_v(ox - 62, Y(sh.robot), Y(0), f"{fmt(sh.robot)} cm", 1)
+    svg.dim_h(X(0), X(D), Y(0) + 26, f"depth {fmt(D)} mm")
+    svg.dim_v(ox - 100, Y(H), Y(0), f"{fmt(H)} mm", -1)
+    svg.dim_v(ox - 62, Y(sh.robot), Y(0), f"{fmt(sh.robot)} mm", 1)
     for k in range(n):
         svg.text(X(0) - 8, Y(sh.surf[k]), fmt(sh.surf[k]), 11, "end", fill=MUTED)
     return svg
@@ -209,7 +209,7 @@ def side_view(sh):
 
 def front_view(sh):
     W, H, t, w, n = sh.W, sh.H, sh.t, sh.w, sh.n
-    s = min(3.6, 330.0 / H, 560.0 / W)
+    s = min(0.36, 330.0 / H, 560.0 / W)
     ox, oy = 100, 70
     X = lambda x: ox + x * s
     Y = lambda z: oy + (H - z) * s
@@ -225,12 +225,12 @@ def front_view(sh):
         xc = lg["x"] + w / 2
         sign = 1
         for bi, z in sh.leg_block_screws("F", xc):
-            svg.circle(X(xc) + sign * 1.0 * s, Y(z), 2.0, INK)
+            svg.circle(X(xc) + sign * 10 * s, Y(z), 2.0, INK)
             sign = -sign
         for k in range(n):
             svg.circle(X(xc), Y((sh.pocket_lo[k] + sh.pocket_hi[k]) / 2), 2.0, CORAL)
     # robot
-    rw = min(33.0, sh.bay - 2)
+    rw = min(330.0, sh.bay - 20)
     cx = sh.xs[0] + w + sh.bay / 2
     svg.rect(X(cx - rw / 2), Y(sh.p.robot_height), rw * s, sh.p.robot_height * s, "gray", 1,
              dash="4 3", fill="none", rx=6)
@@ -238,15 +238,15 @@ def front_view(sh):
     for k in range(n):
         svg.text(X(0) - 14, Y(sh.surf[k]) + t * s / 2, fmt(sh.surf[k]), 12, "end", fill=MUTED)
         svg.line(X(0) - 10, Y(sh.surf[k]) + t * s / 2, X(0), Y(sh.surf[k]) + t * s / 2, MUTED, 0.6)
-    svg.dim_h(X(0), X(W), Y(0) + 26, f"width {fmt(W)} cm")
+    svg.dim_h(X(0), X(W), Y(0) + 26, f"width {fmt(W)} mm")
     if sh.m > 0:
-        svg.dim_h(X(sh.xs[0] + w / 2), X(sh.xs[1] + w / 2), Y(0) + 52, f"rail span {fmt(sh.span)} cm")
+        svg.dim_h(X(sh.xs[0] + w / 2), X(sh.xs[1] + w / 2), Y(0) + 52, f"rail span {fmt(sh.span)} mm")
     return svg
 
 
 def rear_view(sh):
     W, H, t, w, n = sh.W, sh.H, sh.t, sh.w, sh.n
-    s = min(3.6, 330.0 / H, 560.0 / W)
+    s = min(0.36, 330.0 / H, 560.0 / W)
     ox, oy = 100, 70
     Xm = lambda x: ox + (W - x) * s          # mirrored: we look at the back of the shelf
     Y = lambda z: oy + (H - z) * s
@@ -261,7 +261,7 @@ def rear_view(sh):
         xc = lg["x"] + w / 2
         sign = 1
         for bi, z in sh.leg_block_screws("B", xc):
-            svg.circle(Xm(xc) + sign * 1.0 * s, Y(z), 2.0, INK)
+            svg.circle(Xm(xc) + sign * 10 * s, Y(z), 2.0, INK)
             sign = -sign
         for k in range(n):
             svg.circle(Xm(xc), Y((sh.pocket_lo[k] + sh.pocket_hi[k]) / 2), 2.0, CORAL)
@@ -287,7 +287,7 @@ def rear_view(sh):
     svg.text(Xm(0) + 14, Y(za), "wall anchors", 12)
     for k in range(n):
         svg.text(Xm(W) - 14, Y(sh.surf[k]), fmt(sh.surf[k]), 12, "end", fill=MUTED)
-    svg.dim_h(Xm(W), Xm(0), Y(0) + 26, f"width {fmt(W)} cm")
+    svg.dim_h(Xm(W), Xm(0), Y(0) + 26, f"width {fmt(W)} mm")
     legend(svg, Xm(W), Y(0) + 50, [("line", INK, f"screw 4x{sh.block_screw} on the outside of the leg (not where the brace sits)"),
                                     ("line", CORAL, f"screw 4x{sh.rail_screw} (rail ends)" if not sh.brace else
                                      f"screw 4x{sh.rail_screw} (rail ends, brace)" if sh.brace_screw == sh.rail_screw else
@@ -297,7 +297,7 @@ def rear_view(sh):
 
 def top_view(sh):
     W, D, t, w, n = sh.W, sh.D, sh.t, sh.w, sh.n
-    s = min(5.5, 540.0 / W)
+    s = min(0.55, 540.0 / W)
     ox, oy = 70, 80
     X = lambda x: ox + x * s
     Y = lambda d: oy + (D + t - d) * s
@@ -318,8 +318,8 @@ def top_view(sh):
         else:
             svg.rect(X(lg["x"]), Y(D), w * s, t * s, "leg", 0.6)
             svg.text(X(lg["x"] + w / 2), Y(D + t) - 12, lg["id"], 12, "middle", "bold")
-    xcut = X(sh.xs[1] + w + 0.5 * sh.bay) if sh.m == 0 else X(sh.xs[sh.m] + w + 4)
-    xcut = max(xcut, X(sh.xs[0] + w + 3))
+    xcut = X(sh.xs[1] + w + 0.5 * sh.bay) if sh.m == 0 else X(sh.xs[sh.m] + w + 40)
+    xcut = max(xcut, X(sh.xs[0] + w + 30))
     for d in sh.slat_d:
         svg.rect(xcut, Y(d + w), X(W) - xcut, w * s, "slat", 0.6)
     svg.line(xcut, Y(D - t) - 3, xcut, Y(t) + 3, INK, 1, dash="4 3")
@@ -329,15 +329,15 @@ def top_view(sh):
     svg.text((xcut + X(W) - w * s) / 2, Y(D - t), "edge strip: no slats", 11, "middle", fill=MUTED)
     svg.text(24, Y(0) - 8, "front", 12, "middle", fill=MUTED)
     svg.text(24, Y(D) + 8, "back", 12, "middle", fill=MUTED)
-    svg.dim_h(X(0), X(W), Y(0) + 34, f"width {fmt(W)} cm")
-    svg.dim_v(X(W) + 12, Y(D), Y(0), f"{fmt(D)} cm", 1)
+    svg.dim_h(X(0), X(W), Y(0) + 34, f"width {fmt(W)} mm")
+    svg.dim_v(X(W) + 12, Y(D), Y(0), f"{fmt(D)} mm", 1)
     ly = Y(0) + 62
     legend(svg, 70, ly, [
         ("leg", "leg: long piece + glued blocks (here only the long piece shows), IDs L1..L" + str(len(sh.legs))),
         ("rail", f"rail: {sh.profile} flat in the pockets, front to back, {sh.ncol} per level, IDs R<level>.<column>"),
         ("slat", f"slat: {sh.profile} flat on the rails, left to right, {sh.ns} per level, IDs S<level>.<number>"),
         ("gray", f"back brace K: {sh.profile} on edge, screwed to the outside of the back legs"),
-        ("dash", f"edge strip: the {fmt(2 * t)} cm at front and back that stays free of slats"),
+        ("dash", f"edge strip: the {fmt(2 * t)} mm at front and back that stays free of slats"),
     ])
     return svg
 
@@ -345,9 +345,9 @@ def top_view(sh):
 # ---- isometric exploded view -------------------------------------------------
 def explode_offsets(sh):
     """Distances the parts are pulled apart: legs (front/back), slats (up), brace (back)."""
-    legs = sh.t + 12.0                            # > t, so the blocks clear the rail ends
-    slats = 0.45 * sh.clear if sh.n > 1 else 10.0  # < clear, so slats stay below the next rails
-    return legs, slats, legs + 12.0
+    legs = sh.t + 120.0                           # > t, so the blocks clear the rail ends
+    slats = 0.45 * sh.clear if sh.n > 1 else 100.0  # < clear, so slats stay below the next rails
+    return legs, slats, legs + 120.0
 
 
 def exploded_boxes(sh):
@@ -510,10 +510,10 @@ def iso_view(sh):
 # ---- leg detail ---------------------------------------------------------------
 def leg_detail(sh):
     H, t, w, n = sh.H, sh.t, sh.w, sh.n
-    s = min(3.2, 250.0 / H)
+    s = min(0.32, 250.0 / H)
     oy = 70
     Y = lambda z: oy + (H - z) * s
-    svg = Svg(680, max(Y(0) + 70, 112 + 3 * t * 9 + 52 + 70 + 40), "Leg, exploded, and screw sections",
+    svg = Svg(680, max(Y(0) + 70, 112 + 3 * t * 0.9 + 52 + 70 + 40), "Leg, exploded, and screw sections",
               "One leg pulled apart: the long piece, the blocks and the rail-offcut spacers, plus two sections "
               f"showing the 4x{sh.block_screw} block screw and the 4x{sh.rail_screw} rail end screw.")
     svg.text(170, 26, "Leg, exploded", 15, "middle", "bold")
@@ -534,22 +534,22 @@ def leg_detail(sh):
             ys.append(Y(z))
     for yy in sorted(set(round(v, 1) for v in ys)):
         svg.line(lx + bw, yy, bx, yy, MUTED, 0.5, dash="3 3")
-    svg.dim_v(106, Y(H), Y(0), f"{fmt(H)} cm", -1)
+    svg.dim_v(106, Y(H), Y(0), f"{fmt(H)} mm", -1)
     for name, z0, z1 in sh.blocks:
-        svg.dim_v(bx + bw + 16, Y(z1), Y(z0), f"{fmt(z1 - z0)} cm", 1)
+        svg.dim_v(bx + bw + 16, Y(z1), Y(z0), f"{fmt(z1 - z0)} mm", 1)
     yp = Y((sh.pocket_lo[min(1, n - 1)] + sh.pocket_hi[min(1, n - 1)]) / 2)
     svg.line(bx + bw, yp, bx + bw + 100, yp, MUTED, 0.7)
-    svg.text(bx + bw + 104, yp, f"pocket, {fmt(t)} cm", 12)
+    svg.text(bx + bw + 104, yp, f"pocket, {fmt(t)} mm", 12)
     # sections
     sx = 430
-    k9 = 9.0
+    k9 = 0.9
     svg.text(sx, 98, "A: through a block", 12)
     svg.rect(sx, 112, w * k9, t * k9, "leg", 0.6)
     svg.rect(sx, 112 + t * k9, w * k9, t * k9, "leg", 0.6)
     svg.text(sx + w * k9 + 10, 112 + t * k9 / 2, "block", 12)
     svg.text(sx + w * k9 + 10, 112 + 1.5 * t * k9, "long piece (outside)", 12)
     xs_ = sx + w * k9 / 2
-    svg.path(f"M{xs_} {112 + 2 * t * k9 + 3}V{112 + 2 * t * k9 - sh.block_screw / 10 * k9}", INK, 1.5)
+    svg.path(f"M{xs_} {112 + 2 * t * k9 + 3}V{112 + 2 * t * k9 - sh.block_screw * k9}", INK, 1.5)
     svg.path(f"M{xs_ - 3} {112 + 2 * t * k9 + 2}H{xs_ + 3}", INK, 3)
     svg.text(sx + w * k9 + 10, 112 + 2 * t * k9 + 18, f"4x{sh.block_screw}, tip stays in block", 12)
     by = 112 + 2 * t * k9 + 52
@@ -557,9 +557,9 @@ def leg_detail(sh):
     rail_h = 70
     svg.rect(sx, by, w * k9, rail_h, "rail", 0.6)
     svg.rect(sx, by + rail_h, w * k9, t * k9, "leg", 0.6)
-    svg.text(sx + w * k9 + 10, by + 14, f"rail, {fmt(sh.rail_nom)} cm", 12)
+    svg.text(sx + w * k9 + 10, by + 14, f"rail, {fmt(sh.rail_nom)} mm", 12)
     svg.text(sx + w * k9 + 10, by + rail_h + t * k9 / 2, "long piece (outside)", 12)
-    svg.path(f"M{xs_} {by + rail_h + t * k9 + 3}V{by + rail_h + t * k9 - sh.rail_screw / 10 * k9}", CORAL, 1.5)
+    svg.path(f"M{xs_} {by + rail_h + t * k9 + 3}V{by + rail_h + t * k9 - sh.rail_screw * k9}", CORAL, 1.5)
     svg.path(f"M{xs_ - 3} {by + rail_h + t * k9 + 2}H{xs_ + 3}", CORAL, 3)
     svg.text(sx + w * k9 + 10, by + rail_h + t * k9 + 18, f"4x{sh.rail_screw} into the end grain", 12)
     legend(svg, 60, Y(0) + 28, [("rail", "purple slivers: spacers = rail offcut, removed after clamping")])
@@ -569,12 +569,12 @@ def leg_detail(sh):
 # ---- leg marking sheet --------------------------------------------------------
 def leg_marking(sh):
     H, t, w, n = sh.H, sh.t, sh.w, sh.n
-    s = min(3.2, 420.0 / H)
+    s = min(0.32, 420.0 / H)
     oy = 70
     Y = lambda z: oy + (H - z) * s
     svg = Svg(680, Y(0) + (100 if sh.skipped_screws() else 80), "Leg marking sheet",
               "Heights from the floor of every pocket, block and screw on one leg. Horizontal scale is exaggerated.")
-    svg.text(340, 26, "Leg marking sheet (heights from the floor end, in cm)", 15, "middle", "bold")
+    svg.text(340, 26, "Leg marking sheet (heights from the floor end, in mm)", 15, "middle", "bold")
     lx, lw = 300, 44
     svg.rect(lx, Y(H), lw, H * s, "leg", 0.8)
     for name, z0, z1 in sh.blocks:
@@ -593,7 +593,7 @@ def leg_marking(sh):
     svg.text(lx - 76, Y(0), "0", 11, "end", fill=MUTED)
     skipped = dict(sh.skipped_screws())
     for bi, (name, z0, z1) in enumerate(sh.blocks):
-        svg.text(lx + lw + 44, Y((z0 + z1) / 2), f"block {name}: {fmt(z1 - z0)} cm", 12)
+        svg.text(lx + lw + 44, Y((z0 + z1) / 2), f"block {name}: {fmt(z1 - z0)} mm", 12)
         sign = 1
         for off in block_screws(z1 - z0):
             z = z0 + off
@@ -615,7 +615,7 @@ def leg_marking(sh):
 # ---- glue and clamping guide ----------------------------------------------------
 def glue_guide(sh):
     H, t, w, n = sh.H, sh.t, sh.w, sh.n
-    s = min(7.0, 500.0 / H)
+    s = min(0.7, 500.0 / H)
     ox = 50
     X = lambda z: ox + z * s
     lh = w * s
@@ -674,11 +674,11 @@ def glue_guide(sh):
         svg.rect(X(z0), ya + 1.5, (z1 - z0) * s, lh - 3, "leg", 0.6)
     for z0, z1 in pockets:
         svg.rect(X(z0), ya + 1.5, (z1 - z0) * s, lh - 3, "rail", 0.6)
-    bench_y = ya + lh - 3 * s
+    bench_y = ya + lh - 30 * s
     svg.line(X(0) - 15, bench_y, X(H) + 15, bench_y, MUTED, 1, dash="6 3")
     svg.text(X(H) + 6, bench_y - 10, "bench edge", 11, fill=MUTED)
     for z0, z1 in zones:
-        for zz in (z0 + 2.5, z1 - 2.5):
+        for zz in (z0 + 25, z1 - 25):
             svg.rect(X(zz) - 5, bench_y + 2, 10, ya + lh + 8 - bench_y - 2, "gray", 0.8, fill="#B4B2A9")
             svg.line(X(zz), ya + lh + 8, X(zz), ya + lh + 14, MUTED, 2)
         sign = 1
@@ -691,39 +691,39 @@ def glue_guide(sh):
 
 def clamp_end_view(sh):
     t, w = sh.t, sh.w
-    k = 10.0
+    k = 1.0
     svg = Svg(560, 250, "Clamping on the bench edge",
-              "End view: the leg lies along the bench edge with its width overhanging by 3 cm; a G or F clamp grips "
+              "End view: the leg lies along the bench edge with its width overhanging by 30 mm; a G or F clamp grips "
               "the long piece and the block on the overhang.")
     svg.text(280, 24, "End view: clamp on the bench edge", 15, "middle", "bold")
     ex = 200
     svg.rect(40, 110, ex - 40, 36, "gray", 0.8)
     svg.text(120, 128, "bench", 12, "middle", fill=MUTED)
-    lx0 = ex - (w - 3) * k
+    lx0 = ex - (w - 30) * k
     svg.rect(lx0, 110 - t * k, w * k, t * k, "leg", 0.8)
     svg.rect(lx0, 110 - 2 * t * k, w * k, t * k, "leg", 0.8)
     svg.line(lx0, 110 - t * k, lx0 + w * k, 110 - t * k, CORAL, 2.5)
     svg.text(lx0 - 10, 70, "block", 12, "end")
     svg.text(lx0 - 10, 86, "glue line", 11, "end", fill=CORAL)
     svg.text(lx0 - 10, 102, "long piece", 12, "end")
-    cx = ex + 3 * k + 30
+    cx = ex + 30 * k + 30
     top = 110 - 2 * t * k
     svg.path(f"M{ex + 2:.0f} {top - 8}H{cx}V{110 + 28}H{ex + 2:.0f}", INK, 5)
     svg.path(f"M{ex + 14:.0f} {top - 22}V{top - 8}", INK, 3)
     svg.path(f"M{ex + 6:.0f} {top - 24}H{ex + 22:.0f}", INK, 4)
-    svg.rect(ex + 6, top - 8, 3 * k - 6, 6, "gray", 0.8, fill="#B4B2A9")
-    svg.rect(ex + 6, 110 + 4, 3 * k - 6, 6, "gray", 0.8, fill="#B4B2A9")
+    svg.rect(ex + 6, top - 8, 30 * k - 6, 6, "gray", 0.8, fill="#B4B2A9")
+    svg.rect(ex + 6, 110 + 4, 30 * k - 6, 6, "gray", 0.8, fill="#B4B2A9")
     svg.text(cx + 12, 110 - t * k, "G / F clamp", 12)
-    svg.dim_h(ex, ex + 3 * k, 190, "3 cm overhang", below=True)
+    svg.dim_h(ex, ex + 30 * k, 190, "30 mm overhang", below=True)
     svg.line(ex, 146, ex, 196, MUTED, 0.5, dash="3 3")
-    svg.line(ex + 3 * k, 110, ex + 3 * k, 196, MUTED, 0.5, dash="3 3")
+    svg.line(ex + 30 * k, 110, ex + 30 * k, 196, MUTED, 0.5, dash="3 3")
     return svg
 
 
 # ---- assembly stages ---------------------------------------------------------------
 def frame_view(sh):
     D, H, t, w, n = sh.D, sh.H, sh.t, sh.w, sh.n
-    s = min(4.0, 330.0 / H)
+    s = min(0.4, 330.0 / H)
     ox, oy = 160, 60
     X = lambda d: ox + d * s
     Y = lambda z: oy + (H - z) * s
@@ -741,7 +741,7 @@ def frame_view(sh):
     svg.line(X(D), Y(0), X(0), Y(H), CORAL, 1.3, dash="6 3")
     dd = math.hypot(D, H)
     svg.text(X(D) + 14, Y(H * 0.62), "diagonal 1 = diagonal 2", 12, fill=CORAL)
-    svg.text(X(D) + 14, Y(H * 0.62) + 18, f"= {fmt(dd)} cm (nominal)", 12, fill=CORAL)
+    svg.text(X(D) + 14, Y(H * 0.62) + 18, f"= {fmt(dd)} mm (nominal)", 12, fill=CORAL)
     svg.text(X(D) + 14, Y(H * 0.62) + 40, "tolerance: 2 mm", 12, fill=MUTED)
     svg.text(X(D) + 14, Y(H * 0.62) + 58, "if not equal: push the", 12, fill=MUTED)
     svg.text(X(D) + 14, Y(H * 0.62) + 76, "frame square, then", 12, fill=MUTED)
@@ -755,7 +755,7 @@ def frame_view(sh):
 
 def stand_view(sh):
     W, H, t, w, n = sh.W, sh.H, sh.t, sh.w, sh.n
-    s = min(3.6, 330.0 / H, 560.0 / W)
+    s = min(0.36, 330.0 / H, 560.0 / W)
     ox, oy = 100, 70
     X = lambda x: ox + x * s
     Y = lambda z: oy + (H - z) * s
@@ -775,8 +775,8 @@ def stand_view(sh):
         x0 = sh.xs[i] + w
         x1 = sh.xs[i + 1]
         svg.rect(X(x0), Y(zst) - 4, (x1 - x0) * s, 8, "rail", 0.8)
-        svg.text(X((x0 + x1) / 2), Y(zst) + 18, f"spacer stick {fmt(sh.bay)} cm", 11, "middle", fill=MUTED)
-    svg.dim_h(X(0), X(W), Y(0) + 26, f"width {fmt(W)} cm")
+        svg.text(X((x0 + x1) / 2), Y(zst) + 18, f"spacer stick {fmt(sh.bay)} mm", 11, "middle", fill=MUTED)
+    svg.dim_h(X(0), X(W), Y(0) + 26, f"width {fmt(W)} mm")
     svg.text(X(W / 2), Y(0) + 56,
              "Repeat the same on the back side. Then measure both diagonals of the frame set.", 12, "middle",
              fill=MUTED)
@@ -785,11 +785,11 @@ def stand_view(sh):
 
 def gauge_view(sh):
     D, t, w = sh.D, sh.t, sh.w
-    s = 9.0
+    s = 0.9
     ox, oy = 90, 70
     X = lambda x: ox + x * s
     Y = lambda d: oy + (D - d) * s
-    xw = 30
+    xw = 300
     svg = Svg(X(xw) + 230, Y(0) + 60, "Stage 3: slat spacing gauge",
               "Top view detail: how to space the slats with a gauge block equal to the gap and a gauge for the "
               "edge strip.")
@@ -800,13 +800,13 @@ def gauge_view(sh):
     svg.rect(X(0), Y(D), w * s, t * s, "leg", 0.6)
     for d in sh.slat_d:
         svg.rect(X(w / 2), Y(d + w), (xw - w / 2) * s, w * s, "slat", 0.6)
-    svg.rect(X(w + 1), Y(2 * t), 6 * s, 2 * t * s - 0.5, "coral", 1, dash="3 2")
-    svg.text(X(w + 1) + 6 * s + 8, Y(t), f"edge gauge {fmt(2 * t)} cm", 12)
+    svg.rect(X(w + 10), Y(2 * t), 60 * s, 2 * t * s - 0.5, "coral", 1, dash="3 2")
+    svg.text(X(w + 10) + 60 * s + 8, Y(t), f"edge gauge {fmt(2 * t)} mm", 12)
     if sh.ns > 1:
         d1 = sh.slat_d[0] + w
-        svg.rect(X(w + 8), Y(d1 + sh.gap), 4 * s, sh.gap * s, "coral", 1)
-        svg.text(X(w + 8) + 4 * s + 8, Y(d1 + sh.gap / 2), f"gap gauge {fmt(sh.gap, 2)} cm", 12)
-    svg.dim_v(X(0) - 14, Y(2 * t), Y(D - 2 * t), f"{fmt(sh.zone)} cm", -1)
+        svg.rect(X(w + 80), Y(d1 + sh.gap), 40 * s, sh.gap * s, "coral", 1)
+        svg.text(X(w + 80) + 40 * s + 8, Y(d1 + sh.gap / 2), f"gap gauge {fmt(sh.gap, 2)} mm", 12)
+    svg.dim_v(X(0) - 14, Y(2 * t), Y(D - 2 * t), f"{fmt(sh.zone)} mm", -1)
     svg.text(X(w / 2), Y(0) + 14, "leg", 12, "middle", fill=MUTED)
     svg.text(X(xw) + 10, Y(D / 2), "start at the front edge gauge,", 12)
     svg.text(X(xw) + 10, Y(D / 2) + 18, "then use the gap gauge", 12)
@@ -835,7 +835,7 @@ def cutting_plan(sh, boards):
     rowh = 46
     svg = Svg(680, 70 + rowh * len(boards) + 60, "Cutting plan",
               "One bar per stock board with the parts to cut from it, in order, with part IDs and lengths.")
-    svg.text(340, 24, f"Cutting plan: {len(boards)} boards of {fmt(stock)} cm", 15, "middle", "bold")
+    svg.text(340, 24, f"Cutting plan: {len(boards)} boards of {fmt(stock)} mm", 15, "middle", "bold")
     y = 50
     for i, b in enumerate(boards):
         svg.text(10, y + 11, f"Board {i + 1}", 12)
@@ -847,7 +847,7 @@ def cutting_plan(sh, boards):
                 svg.text(x + wpx / 2, y + 11, pid, 9, "middle")
             x += wpx + sh.p.kerf * sc
         used = sum(q[2] for q in b) + sh.p.kerf * (len(b) - 1)
-        svg.text(644, y + 34, f"free: {fmt(stock - used)} cm", 11, "end", fill=MUTED)
+        svg.text(644, y + 34, f"free: {fmt(stock - used)} mm", 11, "end", fill=MUTED)
         y += rowh
     lx = 80
     for kind, label in (("leg", "L legs, BL/BM blocks"), ("rail", "R rails"), ("slat", "S slats"), ("gray", "K brace")):

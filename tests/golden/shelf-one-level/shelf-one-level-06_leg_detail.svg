@@ -15,11 +15,11 @@
 <line x1="136.00" y1="82.80" x2="190.00" y2="82.80" stroke="#5F5E5A" stroke-width="0.5" stroke-dasharray="3 3"/>
 <line x1="136.00" y1="121.20" x2="190.00" y2="121.20" stroke="#5F5E5A" stroke-width="0.5" stroke-dasharray="3 3"/>
 <line x1="106.00" y1="70.00" x2="106.00" y2="121.20" stroke="#5F5E5A" stroke-width="1" marker-start="url(#arrow-leg-exploded-and-screw-sections)" marker-end="url(#arrow-leg-exploded-and-screw-sections)"/>
-<text x="100.0" y="95.6" font-size="12" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">16 cm</text>
+<text x="100.0" y="95.6" font-size="12" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">160 mm</text>
 <line x1="222.00" y1="82.80" x2="222.00" y2="121.20" stroke="#5F5E5A" stroke-width="1" marker-start="url(#arrow-leg-exploded-and-screw-sections)" marker-end="url(#arrow-leg-exploded-and-screw-sections)"/>
-<text x="228.0" y="102.0" font-size="12" text-anchor="start" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">12 cm</text>
+<text x="228.0" y="102.0" font-size="12" text-anchor="start" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">120 mm</text>
 <line x1="206.00" y1="79.60" x2="306.00" y2="79.60" stroke="#5F5E5A" stroke-width="0.7"/>
-<text x="310.0" y="79.6" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">pocket, 2 cm</text>
+<text x="310.0" y="79.6" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">pocket, 20 mm</text>
 <text x="430.0" y="98.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">A: through a block</text>
 <rect x="430.00" y="112.00" width="45.00" height="18.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.6"/>
 <rect x="430.00" y="130.00" width="45.00" height="18.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.6"/>
@@ -31,7 +31,7 @@
 <text x="430.0" y="184.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">B: through a pocket</text>
 <rect x="430.00" y="200.00" width="45.00" height="70.00" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.6"/>
 <rect x="430.00" y="270.00" width="45.00" height="18.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.6"/>
-<text x="485.0" y="214.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">rail, 28 cm</text>
+<text x="485.0" y="214.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">rail, 280 mm</text>
 <text x="485.0" y="279.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">long piece (outside)</text>
 <path d="M452.5 291.0V243.0" fill="none" stroke="#D85A30" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="round"/>
 <path d="M449.5 290.0H455.5" fill="none" stroke="#D85A30" stroke-width="3" stroke-linecap="butt" stroke-linejoin="round"/>

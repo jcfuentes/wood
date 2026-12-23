@@ -24,14 +24,14 @@ class GuiServerTests(unittest.TestCase):
             with redirect_stdout(StringIO()):
                 self.assertEqual(
                     birdhouse_guide.main([
-                        "--width", "19", "--roof", "flat", "--kerf", "2.5",
-                        "--trim", "1.5", "--name", "custom-house", "--out", output,
+                        "--width", "190", "--roof", "flat", "--kerf", "2.5",
+                        "--trim", "15", "--name", "custom-house", "--out", output,
                     ]),
                     0,
                 )
                 self.assertEqual(
                     shoe_shelf.main([
-                        "--robot-height", "8", "--diagonal", "--inline",
+                        "--robot-height", "80", "--diagonal", "--inline",
                         "--name", "custom-shelf", "--out", output,
                     ]),
                     0,
@@ -40,11 +40,11 @@ class GuiServerTests(unittest.TestCase):
             summary = configuration_summary(output)
             self.assertIn("Found 2 Markdown guide(s)", summary)
             for setting in (
-                "| Board width | 19 cm |",
+                "| Board width | 190 mm |",
                 "| Roof | flat |",
                 "| Saw kerf | 2.5 mm |",
-                "| End trim | 1.5 cm |",
-                "| Robot vacuum height | 8 |",
+                "| End trim | 15 mm |",
+                "| Robot vacuum height | 80 |",
                 "| Back brace | diagonal |",
                 "| SVG output | embedded in Markdown |",
                 "| File name prefix | custom-house |",
@@ -85,20 +85,20 @@ class GuiServerTests(unittest.TestCase):
 
     def test_command_includes_numeric_and_boolean_options(self):
         command = build_command("shoe_shelf", {
-            "width": 90,
+            "width": 900,
             "levels": 4,
-            "height": 110,
-            "robot_height": 8,
+            "height": 1100,
+            "robot_height": 80,
             "diagonal": True,
             "no_brace": True,
             "inline": True,
         })
         for flag, value in (
-            ("-w", "90.0"),
+            ("-w", "900.0"),
             ("-n", "4"),
-            ("--clear", "25.0"),
-            ("--height", "110.0"),
-            ("--robot-height", "8.0"),
+            ("--clear", "250.0"),
+            ("--height", "1100.0"),
+            ("--robot-height", "80.0"),
         ):
             with self.subTest(flag=flag):
                 index = command.index(flag)
@@ -122,13 +122,13 @@ class GuiServerTests(unittest.TestCase):
             shelf = run_generator("shoe_shelf", {
                 "out": output,
                 "name": "test-shelf",
-                "robot_height": 20,
+                "robot_height": 200,
                 "inline": True,
             })
             self.assertTrue(shelf["ok"], shelf["message"])
             guide = Path(output) / "test-shelf-guide.md"
             self.assertTrue(guide.is_file())
-            self.assertIn("Robot clearance is less than robot height + 1 cm.", guide.read_text())
+            self.assertIn("Robot clearance is less than robot height + 10 mm.", guide.read_text())
             self.assertEqual(list(Path(output).glob("*.svg")), [])
 
     def test_rejects_unknown_options_and_unsafe_file_prefixes(self):

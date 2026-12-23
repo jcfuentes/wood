@@ -39,19 +39,19 @@ def build(sh, args):
             return figs[key].render(header=False)
         return f"![{alt}]({args.name}-{key}.svg)"
 
-    totalcm = sum(q[2] for q in sh.pieces())
+    total = sum(q[2] for q in sh.pieces())
     bought = len(boards) * p.stock
-    waste = bought - totalcm
-    glue_g = sh.glue_area() * 0.015 * 1.5
+    waste = bought - total
+    glue_g = sh.glue_area() / 100 * 0.015 * 1.5
     d_nc, d_c, lim = sh.sag(sh.span)
     tilt = math.degrees(math.atan2(sh.D, sh.H))
 
     L = []
     A = L.append
     A(f"# Shoe shelf with laminated {sh.profile} legs: build guide\n")
-    A(f"Generated for a shelf of **{fmt(sh.W)} cm wide, {fmt(sh.D)} cm deep and {fmt(sh.H)} cm high** "
-      f"with **{sh.n} levels**, built from one stock profile of **{fmt(sh.t)} x {fmt(sh.w)} cm** "
-      f"(boards of {fmt(p.stock)} cm). You need **{len(boards)} boards**. All dimensions in cm.\n")
+    A(f"Generated for a shelf of **{fmt(sh.W)} mm wide, {fmt(sh.D)} mm deep and {fmt(sh.H)} mm high** "
+      f"with **{sh.n} levels**, built from one stock profile of **{fmt(sh.t)} x {fmt(sh.w)} mm** "
+      f"(boards of {fmt(p.stock)} mm). You need **{len(boards)} boards**. All dimensions in mm.\n")
     if not args.inline:
         A("> Keep the `.md` file and the `.svg` files in the same folder so the images show up.\n")
     if sh.warn:
@@ -88,7 +88,7 @@ def build(sh, args):
         ("File name prefix", args.name),
         ("SVG output", "embedded in Markdown" if args.inline else "separate files"),
     ]
-    A(markdown_table(["Parameter", "Value (cm unless noted)"], prow))
+    A(markdown_table(["Parameter", "Value (mm unless noted)"], prow))
     A("")
     cmd = (f"python3 shoe_shelf.py -w {exact(p.width)} -d {exact(p.depth)} -n {sh.n} "
            + (f"--height {exact(p.height)}" if p.height is not None else f"--clear {exact(p.clear)}")
@@ -122,26 +122,26 @@ def build(sh, args):
         ("Leg (L)", f"one long {fmt(sh.t)}x{fmt(sh.w)} piece, full height, plus glued blocks"),
         ("Ledge block (BL)", "block from the floor up to the lowest pocket; it carries the lowest rail"),
         ("Block between rails (BM)", "block between two pockets"),
-        ("Pocket", f"the {fmt(sh.t)} cm gap between two blocks, sized by a rail offcut"),
+        ("Pocket", f"the {fmt(sh.t)} mm gap between two blocks, sized by a rail offcut"),
         ("Rail (R)", "flat piece in the pockets running front to back; it carries the slats"),
         ("Slat (S)", "flat piece on the rails running left to right; this is where shoes stand"),
         ("Back brace (K)", "piece on edge, screwed to the outside of the back legs"),
-        ("Edge strip", f"the {fmt(2 * sh.t)} cm at front and back that stays free of slats"),
+        ("Edge strip", f"the {fmt(2 * sh.t)} mm at front and back that stays free of slats"),
     ]))
     A("")
 
     A("## 3. Cut list\n")
-    A(markdown_table(["Code", "Part", "Length (cm)", "Qty", "IDs"],
+    A(markdown_table(["Code", "Part", "Length (mm)", "Qty", "IDs"],
             [(c, n_, fmt(l_, 2), q, ids) for c, n_, l_, q, ids in cl]))
     A("")
-    A(f"- Total length of all parts: **{fmt(totalcm / 100, 2)} m**.")
-    A(f"- Boards to buy ({fmt(p.stock)} cm each): **{len(boards)}** ({fmt(bought / 100, 2)} m), "
-      f"offcut and kerf about {fmt(waste / 100, 2)} m.")
-    A(f"- Rails are cut {fmt(p.fit * 10)} mm shorter than the pocket ({fmt(sh.rail_nom)} cm) so they slide in.")
+    A(f"- Total length of all parts: **{fmt(total / 1000, 2)} m**.")
+    A(f"- Boards to buy ({fmt(p.stock)} mm each): **{len(boards)}** ({fmt(bought / 1000, 2)} m), "
+      f"offcut and kerf about {fmt(waste / 1000, 2)} m.")
+    A(f"- Rails are cut {fmt(p.fit)} mm shorter than the pocket ({fmt(sh.rail_nom)} mm) so they slide in.")
     if sh.diag:
         d = sh.diag
         A(f"- Diagonal brace: both ends cut parallel at **{fmt(math.degrees(abs(d['theta'])))} degrees** off square, "
-          f"distance between the cuts along the edge **{fmt(d['L'], 1)} cm**; buy for {fmt(d['stock_len'], 1)} cm.")
+          f"distance between the cuts along the edge **{fmt(d['L'], 1)} mm**; buy for {fmt(d['stock_len'], 1)} mm.")
     A("")
     A(img("14_cutting_plan", "Cutting plan"))
     A("")
@@ -164,22 +164,22 @@ def build(sh, args):
         ("Wall anchor (tip-over protection)", scr["anchors"], "top of the outer back legs"),
         ("PVA wood glue, D3", f"about {fmt(glue_g, 0)} g", "legs and rail pockets (one small bottle)"),
         ("Packing tape", "1 roll", "wrap the spacers so they do not stick"),
-        (f"Clamps (G or F, opening {fmt(2 * sh.t + 2)} cm or more)", 4, "move them along; two per block end"),
+        (f"Clamps (G or F, opening {fmt(2 * sh.t + 20)} mm or more)", 4, "move them along; two per block end"),
     ]))
     A("")
     A("Pilot holes 2.5 to 3 mm for every screw, countersink the heads. Slats are screwed, never glued, "
       "so the wood can move.\n")
 
     A("## 5. Checks\n")
-    A(f"- **Slat sag**, {fmt(p.load)} kg per level, span {fmt(sh.span)} cm: about {fmt(d_nc, 2)} mm, "
+    A(f"- **Slat sag**, {fmt(p.load)} kg per level, span {fmt(sh.span)} mm: about {fmt(d_nc, 2)} mm, "
       f"after years of creep about {fmt(d_c, 2)} mm (limit L/300 = {fmt(lim, 1)} mm).")
     if sh.m > 0:
         d0 = sh.sag(sh.W - sh.w)
-        A(f"  Without the centre legs the span would be {fmt(sh.W - sh.w)} cm: {fmt(d0[0], 2)} mm, "
+        A(f"  Without the centre legs the span would be {fmt(sh.W - sh.w)} mm: {fmt(d0[0], 2)} mm, "
           f"{fmt(d0[1], 2)} mm after creep.")
     A(f"- **Tipping**: with the load centred, the shelf tips at about {fmt(tilt, 0)} degrees. "
       "Fix it to the wall anyway.")
-    A(f"- **Robot**: clearance {fmt(sh.robot)} cm under the rails, free gap between legs {fmt(sh.bay)} cm.")
+    A(f"- **Robot**: clearance {fmt(sh.robot)} mm under the rails, free gap between legs {fmt(sh.bay)} mm.")
     A("")
 
     A("## 6. Views\n")
@@ -238,7 +238,7 @@ def build(sh, args):
       "about 5 to 10 minutes.")
     A("3. **Assemble.** Put the blocks on, slide each one tight against its spacers, and align the edges flush with "
       "the long piece. Check with a square.")
-    A("4. **Clamp.** Let the leg lie along the bench edge so its width overhangs by 3 cm; the clamps grip the "
+    A("4. **Clamp.** Let the leg lie along the bench edge so its width overhangs by 30 mm; the clamps grip the "
       f"overhang (see the end view). Two clamps per block, near the block ends, so {2 * nb} clamp positions per "
       "leg; with 4 clamps you move them along.")
     A("5. **Screw.** Drill 2.5 to 3 mm pilot holes from the outside of the long piece, countersink, and drive the "
@@ -252,7 +252,7 @@ def build(sh, args):
     A("8. **Check.** A rail offcut must slide into every pocket with light friction. If it is tight, take off "
       "0.2 mm with a scraper or sandpaper; do not force it.\n")
     A(f"**Common mistakes**: glue in the pockets, blocks not tight to the spacers, screws too long (a 4x{sh.block_screw} screw "
-      f"must not come out of a {fmt(2 * sh.t, 2)} cm stack), and blocks put on the wrong face of the long piece.\n")
+      f"must not come out of a {fmt(2 * sh.t, 2)} mm stack), and blocks put on the wrong face of the long piece.\n")
 
     A("## 8. Mounting strategy\n")
     A(img("13_flow", "Assembly sequence"))
@@ -263,12 +263,12 @@ def build(sh, args):
     A("**Stage 1. Glue the legs.** See section 7. Build all legs the same way.\n")
     A(f"**Stage 2. Side frames.** Lay two legs flat facing each other, put glue on the top and bottom faces of "
       f"the rail ends only, push the rails into the pockets and add one 4x{sh.rail_screw} screw into every rail end. "
-      f"Measure the two diagonals ({fmt(math.hypot(sh.D, sh.H))} cm nominal) and equalise them to within 2 mm. "
+      f"Measure the two diagonals ({fmt(math.hypot(sh.D, sh.H))} mm nominal) and equalise them to within 2 mm. "
       f"You build {sh.ncol} identical frames.\n")
     A(img("10_stage_frame", "Side frame"))
     A("")
     A("**Stage 3. Stand up and tie.** Stand the frames upright with a spacer stick between them "
-      f"({fmt(sh.bay)} cm). Screw the front and back slat of the lowest and the highest level first; they hold "
+      f"({fmt(sh.bay)} mm). Screw the front and back slat of the lowest and the highest level first; they hold "
       "everything square. Then fill the other slats level by level with the gap gauge, two "
       f"4x{sh.block_screw} screws per rail "
       "crossing. Measure the diagonals once more.\n")

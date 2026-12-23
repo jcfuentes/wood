@@ -87,12 +87,12 @@
 <line x1="104.01" y1="103.06" x2="112.01" y2="103.06" stroke="#5F5E5A" stroke-width="1"/>
 <line x1="108.01" y1="99.06" x2="108.01" y2="107.06" stroke="#5F5E5A" stroke-width="1"/>
 <text x="594.6" y="103.1" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">wall anchors</text>
-<text x="86.0" y="348.7" font-size="12" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">16</text>
-<text x="86.0" y="255.8" font-size="12" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">45</text>
-<text x="86.0" y="162.9" font-size="12" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">74</text>
-<text x="86.0" y="70.0" font-size="12" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">103</text>
+<text x="86.0" y="348.7" font-size="12" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">160</text>
+<text x="86.0" y="255.8" font-size="12" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">450</text>
+<text x="86.0" y="162.9" font-size="12" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">740</text>
+<text x="86.0" y="70.0" font-size="12" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">1030</text>
 <line x1="100.00" y1="426.00" x2="580.58" y2="426.00" stroke="#5F5E5A" stroke-width="1" marker-start="url(#arrow-rear-view)" marker-end="url(#arrow-rear-view)"/>
-<text x="340.3" y="441.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">width 150 cm</text>
+<text x="340.3" y="441.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">width 1500 mm</text>
 <line x1="100.00" y1="455.00" x2="112.00" y2="455.00" stroke="#2C2C2A" stroke-width="2.2"/>
 <text x="120.0" y="456.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">screw 4x35 on the outside of the leg (not where the brace sits)</text>
 <line x1="100.00" y1="473.00" x2="112.00" y2="473.00" stroke="#D85A30" stroke-width="2.2"/>

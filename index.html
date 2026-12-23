@@ -114,19 +114,19 @@
     <section class="panel" id="birdhouse-panel" role="tabpanel" aria-labelledby="birdhouse-tab">
       <div class="panel-head">
         <h2>Birdhouse</h2>
-        <p>Dimensions are in centimetres except the entrance diameter and saw kerf, which are in millimetres.</p>
+        <p>All dimensions are in millimetres.</p>
       </div>
       <form data-script="birdhouse">
         <h3 class="section-title">Design and materials</h3>
         <div class="grid">
-          <div class="field"><label for="bird-width">Board width (cm)</label><input id="bird-width" name="width" type="number" step="any" value="18" required><small>Width of the boards.</small></div>
-          <div class="field"><label for="bird-length">Board length (cm)</label><input id="bird-length" name="length" type="number" step="any" value="120" required><small>Length of each stock board.</small></div>
-          <div class="field"><label for="bird-thickness">Board thickness (cm)</label><input id="bird-thickness" name="thickness" type="number" step="any" value="2" required><small>Thickness of the boards.</small></div>
-          <div class="field"><label for="bird-height">Wall height (cm)</label><input id="bird-height" name="height" type="number" step="any" value="24" required><small>Wall height before the roof.</small></div>
+          <div class="field"><label for="bird-width">Board width (mm)</label><input id="bird-width" name="width" type="number" step="any" value="180" required><small>Width of the boards.</small></div>
+          <div class="field"><label for="bird-length">Board length (mm)</label><input id="bird-length" name="length" type="number" step="any" value="1200" required><small>Length of each stock board.</small></div>
+          <div class="field"><label for="bird-thickness">Board thickness (mm)</label><input id="bird-thickness" name="thickness" type="number" step="any" value="20" required><small>Thickness of the boards.</small></div>
+          <div class="field"><label for="bird-height">Wall height (mm)</label><input id="bird-height" name="height" type="number" step="any" value="240" required><small>Wall height before the roof.</small></div>
           <div class="field"><label for="bird-roof">Roof style</label><select id="bird-roof" name="roof"><option value="gable">Gable (45°)</option><option value="flat">Flat, tilted</option></select><small>Choose the roof construction.</small></div>
           <div class="field"><label for="bird-entrance">Entrance diameter (mm)</label><input id="bird-entrance" name="entrance" type="number" step="any" value="28" required><small>Diameter of the entrance hole.</small></div>
           <div class="field"><label for="bird-kerf">Saw kerf (mm)</label><input id="bird-kerf" name="kerf" type="number" step="any" value="3" required><small>Width removed by the saw blade.</small></div>
-          <div class="field"><label for="bird-trim">End trim (cm)</label><input id="bird-trim" name="trim" type="number" step="any" value="1" required><small>Trim from each board end before cutting.</small></div>
+          <div class="field"><label for="bird-trim">End trim (mm)</label><input id="bird-trim" name="trim" type="number" step="any" value="10" required><small>Trim from each board end before cutting.</small></div>
         </div>
         <div class="divider"></div>
         <h3 class="section-title">Generated files</h3>
@@ -142,29 +142,29 @@
     <section class="panel" id="shoe-shelf-panel" role="tabpanel" aria-labelledby="shoe-shelf-tab" hidden>
       <div class="panel-head">
         <h2>Shoe shelf</h2>
-        <p>All shelf dimensions and timber settings are in centimetres. Set total height to override the clear spacing.</p>
+        <p>All dimensions are in millimetres. Set total height to override the clear spacing.</p>
       </div>
       <form data-script="shoe_shelf">
         <h3 class="section-title">Shelf dimensions</h3>
         <div class="grid">
-          <div class="field"><label for="shelf-width">Outer width (cm)</label><input id="shelf-width" name="width" type="number" step="any" value="100" required><small>Overall left-to-right width.</small></div>
-          <div class="field"><label for="shelf-depth">Outer depth (cm)</label><input id="shelf-depth" name="depth" type="number" step="any" value="32" required><small>Overall front-to-back depth.</small></div>
+          <div class="field"><label for="shelf-width">Outer width (mm)</label><input id="shelf-width" name="width" type="number" step="any" value="1000" required><small>Overall left-to-right width.</small></div>
+          <div class="field"><label for="shelf-depth">Outer depth (mm)</label><input id="shelf-depth" name="depth" type="number" step="any" value="320" required><small>Overall front-to-back depth.</small></div>
           <div class="field"><label for="shelf-levels">Number of levels</label><input id="shelf-levels" name="levels" type="number" step="1" value="3" required><small>Number of slatted shelf surfaces.</small></div>
-          <div class="field"><label for="shelf-clear">Clear height (cm)</label><input id="shelf-clear" name="clear" type="number" step="any" value="25" required><small>Space between levels; used unless total height is set.</small></div>
-          <div class="field"><label for="shelf-height">Total height (cm)</label><input id="shelf-height" name="height" type="number" step="any" placeholder="Use clear height"><small>Optional; overrides clear height.</small></div>
-          <div class="field"><label for="shelf-robot">Floor to lowest rail (cm)</label><input id="shelf-robot" name="robot" type="number" step="any" value="12" required><small>Clearance below the first rail.</small></div>
-          <div class="field"><label for="shelf-robot-height">Robot vacuum height (cm)</label><input id="shelf-robot-height" name="robot_height" type="number" step="any" value="10" required><small>Used for the clearance warning.</small></div>
+          <div class="field"><label for="shelf-clear">Clear height (mm)</label><input id="shelf-clear" name="clear" type="number" step="any" value="250" required><small>Space between levels; used unless total height is set.</small></div>
+          <div class="field"><label for="shelf-height">Total height (mm)</label><input id="shelf-height" name="height" type="number" step="any" placeholder="Use clear height"><small>Optional; overrides clear height.</small></div>
+          <div class="field"><label for="shelf-robot">Floor to lowest rail (mm)</label><input id="shelf-robot" name="robot" type="number" step="any" value="120" required><small>Clearance below the first rail.</small></div>
+          <div class="field"><label for="shelf-robot-height">Robot vacuum height (mm)</label><input id="shelf-robot-height" name="robot_height" type="number" step="any" value="100" required><small>Used for the clearance warning.</small></div>
         </div>
         <div class="divider"></div>
         <h3 class="section-title">Stock and construction</h3>
         <div class="grid">
-          <div class="field"><label for="shelf-thickness">Stock thickness (cm)</label><input id="shelf-thickness" name="thickness" type="number" step="any" value="2" required><small>Thickness of each timber piece.</small></div>
-          <div class="field"><label for="shelf-stock-width">Stock width (cm)</label><input id="shelf-stock-width" name="stock_width" type="number" step="any" value="5" required><small>Width of the 2×5 stock profile.</small></div>
-          <div class="field"><label for="shelf-slat-gap">Minimum slat gap (cm)</label><input id="shelf-slat-gap" name="slat_gap" type="number" step="any" value="1" required><small>Target minimum gap between slats.</small></div>
-          <div class="field"><label for="shelf-max-span">Maximum rail span (cm)</label><input id="shelf-max-span" name="max_span" type="number" step="any" value="60" required><small>Maximum centre distance between rails.</small></div>
-          <div class="field"><label for="shelf-stock">Board length (cm)</label><input id="shelf-stock" name="stock" type="number" step="any" value="240" required><small>Length of each purchased board.</small></div>
-          <div class="field"><label for="shelf-kerf">Saw kerf (cm)</label><input id="shelf-kerf" name="kerf" type="number" step="any" value="0.3" required><small>Width removed by the saw blade.</small></div>
-          <div class="field"><label for="shelf-fit">Rail fit tolerance (cm)</label><input id="shelf-fit" name="fit" type="number" step="any" value="0.1" required><small>Amount rails are cut shorter than pockets.</small></div>
+          <div class="field"><label for="shelf-thickness">Stock thickness (mm)</label><input id="shelf-thickness" name="thickness" type="number" step="any" value="20" required><small>Thickness of each timber piece.</small></div>
+          <div class="field"><label for="shelf-stock-width">Stock width (mm)</label><input id="shelf-stock-width" name="stock_width" type="number" step="any" value="50" required><small>Width of the stock profile.</small></div>
+          <div class="field"><label for="shelf-slat-gap">Minimum slat gap (mm)</label><input id="shelf-slat-gap" name="slat_gap" type="number" step="any" value="10" required><small>Target minimum gap between slats.</small></div>
+          <div class="field"><label for="shelf-max-span">Maximum rail span (mm)</label><input id="shelf-max-span" name="max_span" type="number" step="any" value="600" required><small>Maximum centre distance between rails.</small></div>
+          <div class="field"><label for="shelf-stock">Board length (mm)</label><input id="shelf-stock" name="stock" type="number" step="any" value="2400" required><small>Length of each purchased board.</small></div>
+          <div class="field"><label for="shelf-kerf">Saw kerf (mm)</label><input id="shelf-kerf" name="kerf" type="number" step="any" value="3" required><small>Width removed by the saw blade.</small></div>
+          <div class="field"><label for="shelf-fit">Rail fit tolerance (mm)</label><input id="shelf-fit" name="fit" type="number" step="any" value="1" required><small>Amount rails are cut shorter than pockets.</small></div>
           <div class="field"><label for="shelf-load">Load per level (kg)</label><input id="shelf-load" name="load" type="number" step="any" value="15" required><small>Load used for the slat sag check.</small></div>
         </div>
         <div class="toggle-grid">

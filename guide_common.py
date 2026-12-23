@@ -17,6 +17,13 @@ def exact(value):
     return f"{value:.10g}"
 
 
+def require_millimetres(label, value, smallest):
+    """Reject a size so small that it was probably meant in centimetres."""
+    if 0 < value < smallest:
+        raise ValueError(f"{label} {exact(value)} mm is too small. Sizes are in millimetres: "
+                         f"did you mean {exact(value * 10)}?")
+
+
 def markdown_table(headers, rows):
     lines = ["| " + " | ".join(map(str, headers)) + " |",
              "|" + "|".join("---" for _ in headers) + "|"]

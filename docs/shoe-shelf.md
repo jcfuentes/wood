@@ -1,15 +1,15 @@
 # Shoe shelf
 
 `shoe_shelf.py` generates a build guide for a slatted shoe shelf with laminated
-legs, built from a single stock profile (2 x 5 cm by default).
+legs, built from a single stock profile (20 x 50 mm by default).
 
 ```sh
 python3 shoe_shelf.py
-python3 shoe_shelf.py --width 50 --levels 4 --out my-shelf
+python3 shoe_shelf.py --width 500 --levels 4 --out my-shelf
 python3 shoe_shelf.py --inline
 ```
 
-All dimensions are in centimetres.
+All dimensions are in millimetres.
 
 ## Output
 
@@ -31,7 +31,7 @@ The guide warns about designs that can be built but may cause trouble, such as
 too much slat sag.
 
 Screw lengths follow the stock thickness: block and slat screws keep at least
-4 mm of wood over the tip, and rail screws reach 3 cm into the end grain.
+4 mm of wood over the tip, and rail screws reach 30 mm into the end grain.
 
 ## Code
 

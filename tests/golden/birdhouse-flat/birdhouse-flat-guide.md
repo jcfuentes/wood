@@ -1,6 +1,6 @@
 # Birdhouse for tits: build and maintenance guide
 
-Generated for boards **16 cm wide, 2 cm thick and 150 cm long**. Only crosscuts are needed, so every piece keeps the full 16 cm width. You need **1 board**.
+Generated for boards **160 mm wide, 20 mm thick and 1500 mm long**. Only crosscuts are needed, so every piece keeps the full 160 mm width. You need **1 board**.
 
 > Keep the `.md` file and the two `.svg` files in the same folder so the images show up.
 
@@ -8,24 +8,24 @@ Generated for boards **16 cm wide, 2 cm thick and 150 cm long**. Only crosscuts 
 
 | Parameter | Value |
 |---|---|
-| Board width | 16 cm |
-| Board length | 150 cm |
-| Board thickness | 2 cm |
-| Wall height | 24 cm |
+| Board width | 160 mm |
+| Board length | 1500 mm |
+| Board thickness | 20 mm |
+| Wall height | 240 mm |
 | Roof | flat |
 | Entrance diameter | 28 mm |
 | Saw kerf | 3 mm |
-| End trim | 1 cm |
+| End trim | 10 mm |
 | File name prefix | birdhouse-flat |
 
 |  |  |
 |---|---|
-| Outside size | 16 cm wide × 20 cm deep |
-| Wall height | 24 cm (back wall 27 cm) |
-| Inside floor | 12 × 16 cm |
-| Entrance | Ø28 mm, 20 cm from the bottom of the front |
-| Floor to bottom of entrance | 15.6 cm |
-| Roof | flat, back 3 cm higher than the front, one removable board |
+| Outside size | 160 mm wide × 200 mm deep |
+| Wall height | 240 mm (back wall 270 mm) |
+| Inside floor | 120 × 160 mm |
+| Entrance | Ø28 mm, 200 mm from the bottom of the front |
+| Floor to bottom of entrance | 156 mm |
+| Roof | flat, back 30 mm higher than the front, one removable board |
 
 ## Drawings
 
@@ -35,21 +35,21 @@ Generated for boards **16 cm wide, 2 cm thick and 150 cm long**. Only crosscuts 
 
 ## 1. What you need
 
-- **Wood:** 1 board, 16 × 2 × 150 cm, untreated. No preservative or paint inside.
+- **Wood:** 1 board, 160 × 20 × 1500 mm, untreated. No preservative or paint inside.
 - **Tools:** hand circular saw, drill, hole saw or Forstner bit (28 mm), 3 mm bit (pilot holes), 5 and 6 mm bits, tape measure, square, pencil, clamps, a straightedge to guide the saw, a handsaw.
 - **Hardware:** about 28 exterior or stainless screws 4 × 40 mm (the build uses 24, the rest is spare) and 2 longer screws (5 × 60 mm) for hanging.
 
 ## 2. Cut list
 
-| Piece | Qty | Length (cm) | Width (cm) | Board |
+| Piece | Qty | Length (mm) | Width (mm) | Board |
 |---|---|---|---|---|
-| Front | 1 | 24 | 16 | 1 |
-| Back | 1 | 27 | 16 | 1 |
-| Side | 2 | 27 | 16 | 1 |
-| Floor | 1 | 12 | 16 | 1 |
-| Roof (removable lid) | 1 | 24 | 16 | 1 |
+| Front | 1 | 240 | 160 | 1 |
+| Back | 1 | 270 | 160 | 1 |
+| Side | 2 | 270 | 160 | 1 |
+| Floor | 1 | 120 | 160 | 1 |
+| Roof (removable lid) | 1 | 240 | 160 | 1 |
 
-Board 1 uses 141 cm of 150 cm; about 5.9 cm is left as scrap (after the saw kerf and the 1 cm trim).
+Board 1 uses 1410 mm of 1500 mm; about 59 mm is left as scrap (after the saw kerf and the 10 mm trim).
 
 ## 3. How to cut
 
@@ -59,11 +59,11 @@ The saw blade turns about **3 mm** of wood into sawdust at every cut. This is al
 2. Clamp the straightedge so the blade runs just **outside** the line, on the side of the waste or of the next piece. The pencil line must stay on the piece you are keeping.
 3. After each cut the board has a fresh, square end. Measure the next piece from that new end, never from an old line, so the kerf does not add up.
 
-**Board 1:** first cut 1 cm off the end to get a clean square end. Then cut, in this order (cm): Back 27, Side 27, Side 27, Front 24, Roof 24, Floor 12.
+**Board 1:** first cut 10 mm off the end to get a clean square end. Then cut, in this order (mm): Back 270, Side 270, Side 270, Front 240, Roof 240, Floor 120.
 
 **Slanted tops (side panels):**
 
-1. Mark 24 cm from the bottom end on one long edge and 27 cm on the other long edge.
+1. Mark 240 mm from the bottom end on one long edge and 270 mm on the other long edge.
 2. Join the two marks and cut off the corner. Flip the board over for the second side so you get a mirror image. The cut is 10.6° off square.
 
 **Bevelled top edge (front panel):**
@@ -71,12 +71,12 @@ The saw blade turns about **3 mm** of wood into sawdust at every cut. This is al
 The roof slopes, so a square top edge would hold it up at the outside by about 3.8 mm.
 
 1. Choose the outside face. On it, draw a line across the full width, **3.8 mm** below the top edge.
-2. Plane or sand the top edge down to that line, or saw it with the blade tilted to **10.6°**. The inside edge must stay at 24 cm; only the outside edge gets lower.
+2. Plane or sand the top edge down to that line, or saw it with the blade tilted to **10.6°**. The inside edge must stay at 240 mm; only the outside edge gets lower.
 3. Leave the top of the back panel square. The roof rests on its inside edge, and the thin gap that opens towards the outside is normal.
 
 **Holes:**
 
-- Front: entrance hole Ø28 mm, centered across the width, 20 cm from the bottom end. 28 mm suits blue and coal tits; 32 mm suits great tits but also lets in sparrows.
+- Front: entrance hole Ø28 mm, centered across the width, 200 mm from the bottom end. 28 mm suits blue and coal tits; 32 mm suits great tits but also lets in sparrows.
 - Floor: four 5 mm drainage holes.
 - Sides: two 6 mm ventilation holes near the top of each side.
 - Back: two 5 mm holes near the top for the hanging screws.
@@ -87,9 +87,9 @@ The roof slopes, so a square top edge would hold it up at the outside by about 3
 Always drill 3 mm pilot holes first so the wood does not split. Use 40 mm screws.
 
 1. Lay the back panel flat (hanging holes at the top). Stand the two side panels on their long edges against it, flush with the outer edges of the back. Screw through the back into each side edge, 3 screws per side.
-2. Slide the floor between the sides, 1 cm up from the bottom edges, so the walls overhang and water cannot wick in. Screw through the back (2 screws) and through each side (1 screw).
+2. Slide the floor between the sides, 10 mm up from the bottom edges, so the walls overhang and water cannot wick in. Screw through the back (2 screws) and through each side (1 screw).
 3. Fit the front panel the same way: 3 screws into each side edge and 2 into the floor. The low side of the bevel faces out, in line with the slanted tops of the sides.
-4. **Roof (lid):** lay the board on top, flush at the sides and overhanging the front and back by 2 cm. Screw it down into the top edges of the front and back panels (2 screws at each end). These are the 4 screws you remove to open the house. The back is higher than the front, so the roof tilts and the water runs off the front.
+4. **Roof (lid):** lay the board on top, flush at the sides and overhanging the front and back by 20 mm. Screw it down into the top edges of the front and back panels (2 screws at each end). These are the 4 screws you remove to open the house. The back is higher than the front, so the roof tilts and the water runs off the front.
 
 ## 5. Mounting
 

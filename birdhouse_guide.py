@@ -2,13 +2,13 @@
 """Generate a build guide (Markdown + SVG drawings) for a nest box for tits.
 
 The box is built only with crosscuts from boards of a given width and length,
-so every piece keeps the full board width.
+so every piece keeps the full board width. All dimensions are in millimetres.
 
 Examples
 --------
-    python birdhouse_guide.py --width 18 --length 120
-    python birdhouse_guide.py -w 19 -l 150 --thickness 2.2 --roof flat
-    python birdhouse_guide.py -w 18 -l 120 -o my_guide --name tit-box
+    python birdhouse_guide.py --width 180 --length 1200
+    python birdhouse_guide.py -w 190 -l 1500 --thickness 22 --roof flat
+    python birdhouse_guide.py -w 180 -l 1200 -o my_guide --name tit-box
 
 Output (in the output folder): <name>-guide.md, <name>-cut-plan.svg and
 <name>-views.svg. Keep the three files together so the images show up.
@@ -21,14 +21,14 @@ import sys
 from dataclasses import dataclass, field
 from xml.sax.saxutils import escape
 
-from guide_common import exact, fmt as f, markdown_table, svg_document, write_files
+from guide_common import exact, fmt as f, markdown_table, require_millimetres, svg_document, write_files
 
 S2 = math.sqrt(0.5)          # sin/cos of 45 degrees
-FLOOR_RECESS = 1.0           # cm: floor sits this far above the bottom edge of the walls
-ROOF_OVERHANG = 2.0          # cm: roof overhang beyond the front and back walls
-FLAT_RISE = 3.0              # cm: back wall is this much higher than the front (flat roof)
-MIN_FLOOR = 12.0             # cm: smallest inside floor side for tits
-MIN_HOLE_ABOVE_FLOOR = 12.0  # cm: entrance bottom edge above the floor (12-15 recommended)
+FLOOR_RECESS = 10.0          # mm: floor sits this far above the bottom edge of the walls
+ROOF_OVERHANG = 20.0         # mm: roof overhang beyond the front and back walls
+FLAT_RISE = 30.0             # mm: back wall is this much higher than the front (flat roof)
+MIN_FLOOR = 120.0            # mm: smallest inside floor side for tits
+MIN_HOLE_ABOVE_FLOOR = 120.0 # mm: entrance bottom edge above the floor (120-150 recommended)
 
 WALL, FLOOR_COL, ROOF_A, ROOF_B = "#e8c98f", "#d2ac6a", "#c9a56a", "#b38a4d"
 
@@ -38,8 +38,8 @@ WALL, FLOOR_COL, ROOF_A, ROOF_B = "#e8c98f", "#d2ac6a", "#c9a56a", "#b38a4d"
 # --------------------------------------------------------------------------
 @dataclass
 class Hole:
-    x: float      # cm along the piece, from its bottom end
-    y: float      # cm across the piece, from one long edge
+    x: float      # mm along the piece, from its bottom end
+    y: float      # mm across the piece, from one long edge
     d_mm: float   # diameter in mm
 
 
@@ -47,11 +47,11 @@ class Hole:
 class Piece:
     key: str
     label: str
-    length: float                    # cm, along the grain
+    length: float                    # mm, along the grain
     shape: str = "rect"              # rect | gable | slant
     holes: list = field(default_factory=list)
     notes: list = field(default_factory=list)
-    start: float = 0.0               # cm from the start of its board
+    start: float = 0.0               # mm from the start of its board
     board: int = 0                   # 1-based board number
 
 
@@ -62,18 +62,21 @@ class Board:
 
 
 class Design:
-    def __init__(self, width, length, thickness, height, roof, kerf_mm, trim, entrance_mm):
+    def __init__(self, width, length, thickness, height, roof, kerf, trim, entrance):
         for label, v in (("width", width), ("length", length), ("thickness", thickness), ("height", height),
-                         ("entrance", entrance_mm), ("kerf", kerf_mm), ("trim", trim)):
+                         ("entrance", entrance), ("kerf", kerf), ("trim", trim)):
             if not math.isfinite(v):
                 raise ValueError(f"{label} must be a finite number")
             if v < 0 or (v == 0 and label not in ("kerf", "trim")):
                 raise ValueError(f"{label} must be positive")
+        for label, v, smallest in (("width", width, 60), ("length", length, 300), ("height", height, 60),
+                                   ("thickness", thickness, 5)):
+            require_millimetres(label, v, smallest)
         self.W, self.L, self.T, self.H = width, length, thickness, height
         self.roof = roof
-        self.kerf = kerf_mm / 10.0
+        self.kerf = kerf
         self.trim = trim
-        self.entrance = entrance_mm
+        self.entrance = entrance
 
         self.gable = roof == "gable"
         self.apex = self.W / 2 if self.gable else 0.0      # extra height of the 45 degree gable
@@ -81,15 +84,15 @@ class Design:
         # The sides fit between front and back, so the flat roof climbs `rise` over their width W.
         self.slope = self.rise / self.W
         self.roof_angle = math.degrees(math.atan(self.slope))
-        self.bevel = self.T * self.slope                    # cm taken off the outer top edge of the front
+        self.bevel = self.T * self.slope                    # mm taken off the outer top edge of the front
         self.floor_len = self.W - 2 * self.T                # inside width = floor length
         self.inside_depth = self.W
         self.outer_d = self.W + 2 * self.T
-        self.hole_center = self.H - 4.0
-        self.hole_r = self.entrance / 20.0                  # cm
+        self.hole_center = self.H - 40.0
+        self.hole_r = self.entrance / 2.0
         self.hole_above_floor = self.hole_center - self.hole_r - (FLOOR_RECESS + self.T)
         self.roof_len = self.outer_d + 2 * ROOF_OVERHANG
-        self.screw = int(math.ceil(20 * self.T / 5.0) * 5)  # mm
+        self.screw = int(math.ceil(2 * self.T / 5.0) * 5)  # mm
         self.validate()
         self.pieces = self.make_pieces()
         self.boards = self.pack()
@@ -99,13 +102,13 @@ class Design:
         errs = []
         if self.floor_len < MIN_FLOOR:
             errs.append(
-                f"Inside width would be only {f(self.floor_len)} cm (tits need at least "
-                f"{f(MIN_FLOOR)} cm). Use boards at least {f(MIN_FLOOR + 2 * self.T)} cm wide."
+                f"Inside width would be only {f(self.floor_len)} mm (tits need at least "
+                f"{f(MIN_FLOOR)} mm). Use boards at least {f(MIN_FLOOR + 2 * self.T)} mm wide."
             )
         if self.hole_above_floor < MIN_HOLE_ABOVE_FLOOR:
             errs.append(
-                f"The entrance would be only {f(self.hole_above_floor)} cm above the floor "
-                f"(minimum {f(MIN_HOLE_ABOVE_FLOOR)} cm). Increase --height."
+                f"The entrance would be only {f(self.hole_above_floor)} mm above the floor "
+                f"(minimum {f(MIN_HOLE_ABOVE_FLOOR)} mm). Increase --height."
             )
         if self.hole_center + self.hole_r >= self.H or 2 * self.hole_r >= self.floor_len:
             errs.append(f"The entrance (Ø{f(self.entrance)} mm) is too large for the front panel.")
@@ -120,27 +123,27 @@ class Design:
         out.append(Piece(
             "front", "FRONT", H + self.apex, shape_fb,
             [Hole(self.hole_center, W / 2, self.entrance)],
-            [f"entrance Ø{f(self.entrance)} mm", f"{f(self.hole_center)} cm from bottom"]
+            [f"entrance Ø{f(self.entrance)} mm", f"{f(self.hole_center)} mm from bottom"]
             + ([] if self.gable else [f"bevel top {f(self.roof_angle)}°"]),
         ))
         back_len = H + (self.apex if self.gable else self.rise)
         out.append(Piece(
             "back", "BACK", back_len, shape_fb,
-            [Hole(back_len - 2 if not self.gable else H - 2, W * 0.28, 5),
-             Hole(back_len - 2 if not self.gable else H - 2, W * 0.72, 5)],
+            [Hole(back_len - 20 if not self.gable else H - 20, W * 0.28, 5),
+             Hole(back_len - 20 if not self.gable else H - 20, W * 0.72, 5)],
             ["2 hanging holes"],
         ))
         for _ in range(2):
             out.append(Piece(
                 "side", "SIDE", H + self.rise, "rect" if self.gable else "slant",
-                [Hole(H - 3, W * 0.25, 6), Hole(H - 3, W * 0.75, 6)],
+                [Hole(H - 30, W * 0.25, 6), Hole(H - 30, W * 0.75, 6)],
                 ["2 vent holes Ø6"] + ([] if self.gable else ["slanted top"]),
             ))
         F = self.floor_len
         out.append(Piece(
             "floor", "FLOOR", F, "rect",
-            [Hole(4, W * 0.25, 5), Hole(4, W * 0.75, 5),
-             Hole(F - 4, W * 0.25, 5), Hole(F - 4, W * 0.75, 5)],
+            [Hole(40, W * 0.25, 5), Hole(40, W * 0.75, 5),
+             Hole(F - 40, W * 0.25, 5), Hole(F - 40, W * 0.75, 5)],
             ["4 drain holes Ø5"],
         ))
         if self.gable:
@@ -156,7 +159,7 @@ class Design:
         for p in sorted(self.pieces, key=lambda q: -q.length):
             if self.trim + self.kerf + p.length + self.kerf > self.L + 1e-9:
                 raise ValueError(
-                    f"The {p.label.lower()} ({f(p.length)} cm) does not fit on a {f(self.L)} cm board."
+                    f"The {p.label.lower()} ({f(p.length)} mm) does not fit on a {f(self.L)} mm board."
                 )
             for b in boards:
                 if b.cursor + p.length + self.kerf <= self.L + 1e-9:
@@ -200,7 +203,7 @@ def pts_str(pts):
 
 
 class Canvas:
-    """World (cm, y up) -> pixel (y down) transform."""
+    """World (mm, y up) -> pixel (y down) transform."""
 
     def __init__(self, ox, oy, s):
         self.ox, self.oy, self.s = ox, oy, s
@@ -252,16 +255,16 @@ def svg_cut_plan(d: Design) -> str:
 
     o = [f'<rect width="{width}" height="{height}" fill="#ffffff"/>',
          f'<text x="{width/2:.0f}" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#222">'
-         f'Cutting plan: boards {f(d.W)} × {f(d.T)} cm, length {f(d.L)} cm</text>',
+         f'Cutting plan: boards {f(d.W)} × {f(d.T)} mm, length {f(d.L)} mm</text>',
          f'<text x="{width/2:.0f}" y="50" text-anchor="middle" font-size="12" fill="#555">'
-         f'Scale: 1 cm = {s:.1f} px. Red strips are the saw kerf ({f(d.kerf * 10)} mm).</text>']
+         f'Scale: 10 mm = {s * 10:.1f} px. Red strips are the saw kerf ({f(d.kerf)} mm).</text>']
 
     hp = d.H * s
     for bi, b in enumerate(d.boards):
         y0 = top + bi * block + 40
         o.append(f'<g transform="translate({left},{y0:.1f})">')
         o.append(f'<text x="0" y="-42" font-size="14" font-weight="bold" fill="#222">'
-                 f'Board {bi+1} ({f(d.L)} × {f(d.W)} × {f(d.T)} cm)</text>')
+                 f'Board {bi+1} ({f(d.L)} × {f(d.W)} × {f(d.T)} mm)</text>')
         o.append(f'<rect x="0" y="0" width="{d.L*s:.1f}" height="{bh:.1f}" fill="#f3e3c3" '
                  f'stroke="#5a3e1b" stroke-width="2"/>')
         # trim strip + its kerf
@@ -284,7 +287,7 @@ def svg_cut_plan(d: Design) -> str:
             for w in waste:
                 o.append(f'<polygon points="{pts_str(w)}" fill="url(#waste)" stroke="#c0392b" stroke-dasharray="5 3"/>')
             for h in p.holes:
-                r = max(2.5, h.d_mm / 20.0 * s)
+                r = max(2.5, h.d_mm / 2.0 * s)
                 o.append(f'<circle cx="{x0 + h.x*s:.1f}" cy="{h.y*s:.1f}" r="{r:.1f}" fill="#fff" stroke="#222" stroke-width="1.2"/>')
             body = ln if p.shape == "rect" else hp
             if p.key == "front":                 # keep the text clear of the entrance hole
@@ -308,20 +311,20 @@ def svg_cut_plan(d: Design) -> str:
                      f'<line x1="{x0:.1f}" y1="-16" x2="{x0+ln:.1f}" y2="-16"/>'
                      f'<line x1="{x0:.1f}" y1="-21" x2="{x0:.1f}" y2="-11"/>'
                      f'<line x1="{x0+ln:.1f}" y1="-21" x2="{x0+ln:.1f}" y2="-11"/>'
-                     f'<text x="{x0+ln/2:.1f}" y="-22" stroke="none">{f(p.length)} cm</text></g>')
+                     f'<text x="{x0+ln/2:.1f}" y="-22" stroke="none">{f(p.length)} mm</text></g>')
 
         # scrap at the end
         sx = b.cursor * s
         o.append(f'<rect x="{sx:.1f}" y="0" width="{(d.L*s - sx):.1f}" height="{bh:.1f}" fill="url(#scrap)" stroke="#999"/>')
         if d.L * s - sx > 70:
             o.append(f'<text x="{(sx + d.L*s)/2:.1f}" y="{bh/2+4:.1f}" text-anchor="middle" font-size="12" '
-                     f'fill="#666">scrap {f(d.scrap(b))} cm</text>')
+                     f'fill="#666">scrap {f(d.scrap(b))} mm</text>')
         # width dimension
         o.append(f'<g stroke="#222" stroke-width="1" fill="#222" font-size="12">'
                  f'<line x1="-14" y1="0" x2="-14" y2="{bh:.1f}"/><line x1="-19" y1="0" x2="-9" y2="0"/>'
                  f'<line x1="-19" y1="{bh:.1f}" x2="-9" y2="{bh:.1f}"/>'
                  f'<text x="-22" y="{bh/2:.1f}" stroke="none" text-anchor="middle" '
-                 f'transform="rotate(-90 -22 {bh/2:.1f})">{f(d.W)} cm</text></g>')
+                 f'transform="rotate(-90 -22 {bh/2:.1f})">{f(d.W)} mm</text></g>')
         o.append('</g>')
 
     ly = top + n * block + 5
@@ -331,7 +334,7 @@ def svg_cut_plan(d: Design) -> str:
     o.append('<rect x="0" y="22" width="30" height="14" fill="url(#waste)" stroke="#c0392b"/>')
     o.append('<text x="38" y="34">waste from the angled cuts</text>')
     o.append('<rect x="0" y="44" width="30" height="14" fill="url(#scrap)" stroke="#999"/>')
-    o.append(f'<text x="38" y="56">trim (squares the board end, {f(d.trim)} cm) and leftover scrap</text>')
+    o.append(f'<text x="38" y="56">trim (squares the board end, {f(d.trim)} mm) and leftover scrap</text>')
     o.append('<circle cx="15" cy="74" r="5" fill="#fff" stroke="#222"/>')
     o.append('<text x="38" y="78">drilled holes (entrance, hanging, vent, drain)</text>')
     o.append('</g>')
@@ -346,7 +349,7 @@ def svg_views(d: Design) -> str:
     W, T, H, D = d.W, d.T, d.H, d.outer_d
     apex = d.apex
     hmax = H + max(apex, d.rise) + 1.5 * T
-    s = min(8.0, 300.0 / hmax, 340.0 / (1.5 * W))
+    s = min(0.8, 300.0 / hmax, 340.0 / (1.5 * W))
     oy = 95 + hmax * s
     width, height = 820, int(oy + 100)
     top_front = H + apex
@@ -375,7 +378,7 @@ def svg_views(d: Design) -> str:
                   "none", "#777", 'stroke-dasharray="4 3"'))
     o.append(f'<circle cx="{cf.X(W/2):.1f}" cy="{cf.Y(d.hole_center):.1f}" r="{d.hole_r*s:.1f}" '
              f'fill="#fff" stroke="#222" stroke-width="1.5"/>')
-    o.append(label_at(cf, W / 2, d.hole_center - d.hole_r - 1.2, f"Ø{f(d.entrance)} mm"))
+    o.append(label_at(cf, W / 2, d.hole_center - d.hole_r - 12, f"Ø{f(d.entrance)} mm"))
 
     if d.gable:
         ap = (W / 2, H + apex)
@@ -401,11 +404,11 @@ def svg_views(d: Design) -> str:
         o.append(label_at(cf, W / 2, edge + T / 2, "roof (lid)", 0, 10))
         min_x, max_x = 0.0, W
 
-    o.append(hdim(cf, 0, W, cf.Y(0) + 30, f"{f(W)} cm"))
-    o.append(vdim(cf, 0, H, cf.X(min_x) - 20, f"{f(H)} cm"))
+    o.append(hdim(cf, 0, W, cf.Y(0) + 30, f"{f(W)} mm"))
+    o.append(vdim(cf, 0, H, cf.X(min_x) - 20, f"{f(H)} mm"))
     if d.gable:
-        o.append(vdim(cf, 0, top_front, cf.X(max_x) + 22, f"{f(top_front)} cm to the peak"))
-    o.append(vdim(cf, 0, d.hole_center, cf.X(W * 0.82), f"{f(d.hole_center)} cm"))
+        o.append(vdim(cf, 0, top_front, cf.X(max_x) + 22, f"{f(top_front)} mm to the peak"))
+    o.append(vdim(cf, 0, d.hole_center, cf.X(W * 0.82), f"{f(d.hole_center)} mm"))
 
     # ------------------------- side section -----------------------------
     cs = Canvas(530, oy, s)
@@ -426,27 +429,27 @@ def svg_views(d: Design) -> str:
         o.append(poly(cs, [(-ROOF_OVERHANG, low), (D + ROOF_OVERHANG, low),
                            (D + ROOF_OVERHANG, high), (-ROOF_OVERHANG, high)], ROOF_A,
                       "#222", 'fill-opacity="0.55"'))
-        o.append(label_at(cs, D / 2, (low + high) / 2 - 0.3, "roof boards (seen from the side)", 0, 11))
+        o.append(label_at(cs, D / 2, (low + high) / 2 - 3, "roof boards (seen from the side)", 0, 11))
     else:
         def under(x):                                    # underside of the roof
             return H + (x - T) * d.slope
         xa, xb = -ROOF_OVERHANG, D + ROOF_OVERHANG
         o.append(poly(cs, [(xa, under(xa)), (xb, under(xb)), (xb, under(xb) + T), (xa, under(xa) + T)], ROOF_B))
-        o.append(label_at(cs, D / 2, under(D / 2) + T + 2.4,
+        o.append(label_at(cs, D / 2, under(D / 2) + T + 24,
                           f"roof slopes {f(d.roof_angle)}° to the front", 0, 11))
-        o.append(label_at(cs, D / 2, H - 2.2, f"front top edge: {f(d.roof_angle)}° bevel", 0, 10))
+        o.append(label_at(cs, D / 2, H - 22, f"front top edge: {f(d.roof_angle)}° bevel", 0, 10))
 
     o.append(vdim(cs, FLOOR_RECESS + T, d.hole_center - d.hole_r, cs.X(D / 2),
-                  f"{f(d.hole_above_floor)} cm floor to entrance"))
-    o.append(hdim(cs, T, D - T, cs.Y(0) + 30, f"inside depth {f(d.inside_depth)} cm"))
-    o.append(hdim(cs, 0, D, cs.Y(0) + 58, f"outside depth {f(D)} cm"))
+                  f"{f(d.hole_above_floor)} mm floor to entrance"))
+    o.append(hdim(cs, T, D - T, cs.Y(0) + 30, f"inside depth {f(d.inside_depth)} mm"))
+    o.append(hdim(cs, 0, D, cs.Y(0) + 58, f"outside depth {f(D)} mm"))
     back_h = H + d.rise
-    o.append(vdim(cs, 0, back_h, cs.X(D + ROOF_OVERHANG) + 26, f"{f(back_h)} cm"))
-    o.append(label_at(cs, T / 2, -1.3, "front", 0, 11))
-    o.append(label_at(cs, D - T / 2, -1.3, "back", 0, 11))
+    o.append(vdim(cs, 0, back_h, cs.X(D + ROOF_OVERHANG) + 26, f"{f(back_h)} mm"))
+    o.append(label_at(cs, T / 2, -13, "front", 0, 11))
+    o.append(label_at(cs, D - T / 2, -13, "back", 0, 11))
 
     o.append(f'<text x="60" y="{height-12}" font-size="12" fill="#444">'
-             f'Inside floor {f(d.floor_len)} × {f(d.inside_depth)} cm. The floor sits {f(FLOOR_RECESS)} cm above the '
+             f'Inside floor {f(d.floor_len)} × {f(d.inside_depth)} mm. The floor sits {f(FLOOR_RECESS)} mm above the '
              f'bottom edge of the walls. Dashed line (left) = floor hidden behind the front panel.</text>')
     return svg_document(width, height, "\n".join(o), definitions=DEFS,
                         font_family="Arial, Helvetica, sans-serif")
@@ -475,30 +478,30 @@ def markdown(d: Design, cut_svg: str, views_svg: str, *, name: str) -> str:
     m = []
     add = m.append
     add("# Birdhouse for tits: build and maintenance guide\n")
-    add(f"Generated for boards **{f(W)} cm wide, {f(T)} cm thick and {f(L)} cm long**. "
-        f"Only crosscuts are needed, so every piece keeps the full {f(W)} cm width. "
+    add(f"Generated for boards **{f(W)} mm wide, {f(T)} mm thick and {f(L)} mm long**. "
+        f"Only crosscuts are needed, so every piece keeps the full {f(W)} mm width. "
         f"You need **{n_boards} board{'s' if n_boards != 1 else ''}**.\n")
     add("> Keep the `.md` file and the two `.svg` files in the same folder so the images show up.\n")
     add("**Parameters given to the script**\n")
     parameter_rows = [
-        ("Board width", f"{exact(W)} cm"),
-        ("Board length", f"{exact(L)} cm"),
-        ("Board thickness", f"{exact(T)} cm"),
-        ("Wall height", f"{exact(H)} cm"),
+        ("Board width", f"{exact(W)} mm"),
+        ("Board length", f"{exact(L)} mm"),
+        ("Board thickness", f"{exact(T)} mm"),
+        ("Wall height", f"{exact(H)} mm"),
         ("Roof", d.roof),
         ("Entrance diameter", f"{exact(d.entrance)} mm"),
-        ("Saw kerf", f"{exact(d.kerf * 10)} mm"),
-        ("End trim", f"{exact(d.trim)} cm"),
+        ("Saw kerf", f"{exact(d.kerf)} mm"),
+        ("End trim", f"{exact(d.trim)} mm"),
         ("File name prefix", name),
     ]
     add(markdown_table(["Parameter", "Value"], parameter_rows) + "\n")
     summary_rows = [
-        ("Outside size", f"{f(W)} cm wide × {f(d.outer_d)} cm deep"),
-        ("Wall height", f"{f(H)} cm" + (f" ({f(H + d.apex)} cm to the peak)" if d.gable else f" (back wall {f(H + d.rise)} cm)")),
-        ("Inside floor", f"{f(F)} × {f(d.inside_depth)} cm"),
-        ("Entrance", f"Ø{f(d.entrance)} mm, {f(d.hole_center)} cm from the bottom of the front"),
-        ("Floor to bottom of entrance", f"{f(d.hole_above_floor)} cm"),
-        ("Roof", "45° gable, two boards, one removable" if d.gable else f"flat, back {f(d.rise)} cm higher than the front, one removable board"),
+        ("Outside size", f"{f(W)} mm wide × {f(d.outer_d)} mm deep"),
+        ("Wall height", f"{f(H)} mm" + (f" ({f(H + d.apex)} mm to the peak)" if d.gable else f" (back wall {f(H + d.rise)} mm)")),
+        ("Inside floor", f"{f(F)} × {f(d.inside_depth)} mm"),
+        ("Entrance", f"Ø{f(d.entrance)} mm, {f(d.hole_center)} mm from the bottom of the front"),
+        ("Floor to bottom of entrance", f"{f(d.hole_above_floor)} mm"),
+        ("Roof", "45° gable, two boards, one removable" if d.gable else f"flat, back {f(d.rise)} mm higher than the front, one removable board"),
     ]
     add(markdown_table(["", ""], summary_rows) + "\n")
 
@@ -507,7 +510,7 @@ def markdown(d: Design, cut_svg: str, views_svg: str, *, name: str) -> str:
     add(f"![Assembled views]({views_svg})\n")
 
     add("## 1. What you need\n")
-    add(f"- **Wood:** {n_boards} board{'s' if n_boards != 1 else ''}, {f(W)} × {f(T)} × {f(L)} cm, untreated. No preservative or paint inside.")
+    add(f"- **Wood:** {n_boards} board{'s' if n_boards != 1 else ''}, {f(W)} × {f(T)} × {f(L)} mm, untreated. No preservative or paint inside.")
     add("- **Tools:** hand circular saw, drill, hole saw or Forstner bit "
         f"({f(d.entrance)} mm), 3 mm bit (pilot holes), 5 and 6 mm bits, tape measure, square, pencil, clamps, "
         "a straightedge to guide the saw, a handsaw" + (" to finish the peak cuts." if d.gable else "."))
@@ -519,16 +522,16 @@ def markdown(d: Design, cut_svg: str, views_svg: str, *, name: str) -> str:
     for key, group in groups.items():
         boards = ", ".join(str(board) for board in sorted(group["boards"]))
         cut_rows.append((names[key], group["qty"], f(group["len"]), f(W), boards))
-    add(markdown_table(["Piece", "Qty", "Length (cm)", "Width (cm)", "Board"], cut_rows))
+    add(markdown_table(["Piece", "Qty", "Length (mm)", "Width (mm)", "Board"], cut_rows))
     add("")
     for i, b in enumerate(d.boards):
         used = sum(p.length for p in b.items)
-        add(f"Board {i+1} uses {f(used)} cm of {f(L)} cm; about {f(d.scrap(b))} cm is left as scrap "
-            f"(after the saw kerf and the {f(d.trim)} cm trim).")
+        add(f"Board {i+1} uses {f(used)} mm of {f(L)} mm; about {f(d.scrap(b))} mm is left as scrap "
+            f"(after the saw kerf and the {f(d.trim)} mm trim).")
     add("")
 
     add("## 3. How to cut\n")
-    add(f"The saw blade turns about **{f(d.kerf * 10)} mm** of wood into sawdust at every cut. "
+    add(f"The saw blade turns about **{f(d.kerf)} mm** of wood into sawdust at every cut. "
         "This is already counted in the plan, so you only have to place the blade correctly:\n")
     add("1. Draw each cut line with the square.")
     add("2. Clamp the straightedge so the blade runs just **outside** the line, on the side of the waste "
@@ -538,31 +541,31 @@ def markdown(d: Design, cut_svg: str, views_svg: str, *, name: str) -> str:
     for i, b in enumerate(d.boards):
         order = sorted(b.items, key=lambda p: p.start)
         seq = ", ".join(f"{p.label.title()} {f(p.length)}" for p in order)
-        add(f"**Board {i+1}:** first cut {f(d.trim)} cm off the end to get a clean square end. "
-            f"Then cut, in this order (cm): {seq}.\n")
+        add(f"**Board {i+1}:** first cut {f(d.trim)} mm off the end to get a clean square end. "
+            f"Then cut, in this order (mm): {seq}.\n")
 
     if d.gable:
         add("**Gable peaks (front and back panels):**\n")
-        add(f"1. On each of these two pieces, mark {f(H)} cm from the bottom end on both long edges.")
-        add(f"2. Mark the center of the top end ({f(W/2)} cm from each edge).")
-        add(f"3. Join the two {f(H)} cm marks to the center point and cut both slopes. "
+        add(f"1. On each of these two pieces, mark {f(H)} mm from the bottom end on both long edges.")
+        add(f"2. Mark the center of the top end ({f(W/2)} mm from each edge).")
+        add(f"3. Join the two {f(H)} mm marks to the center point and cut both slopes. "
             "The round blade overcuts on the underside near the peak, so stop just short and finish with a handsaw.\n")
     else:
         add("**Slanted tops (side panels):**\n")
-        add(f"1. Mark {f(H)} cm from the bottom end on one long edge and {f(H + d.rise)} cm on the other long edge.")
+        add(f"1. Mark {f(H)} mm from the bottom end on one long edge and {f(H + d.rise)} mm on the other long edge.")
         add("2. Join the two marks and cut off the corner. Flip the board over for the second side so you get a mirror image. "
             f"The cut is {f(d.roof_angle)}° off square.\n")
         add("**Bevelled top edge (front panel):**\n")
-        add(f"The roof slopes, so a square top edge would hold it up at the outside by about {f(d.bevel * 10)} mm.\n")
+        add(f"The roof slopes, so a square top edge would hold it up at the outside by about {f(d.bevel)} mm.\n")
         add("1. Choose the outside face. On it, draw a line across the full width, "
-            f"**{f(d.bevel * 10)} mm** below the top edge.")
+            f"**{f(d.bevel)} mm** below the top edge.")
         add(f"2. Plane or sand the top edge down to that line, or saw it with the blade tilted to **{f(d.roof_angle)}°**. "
-            f"The inside edge must stay at {f(H)} cm; only the outside edge gets lower.")
+            f"The inside edge must stay at {f(H)} mm; only the outside edge gets lower.")
         add("3. Leave the top of the back panel square. The roof rests on its inside edge, "
             "and the thin gap that opens towards the outside is normal.\n")
 
     add("**Holes:**\n")
-    add(f"- Front: entrance hole Ø{f(d.entrance)} mm, centered across the width, {f(d.hole_center)} cm from the bottom end. "
+    add(f"- Front: entrance hole Ø{f(d.entrance)} mm, centered across the width, {f(d.hole_center)} mm from the bottom end. "
         f"{f(d.entrance)} mm suits blue and coal tits; 32 mm suits great tits but also lets in sparrows.")
     add("- Floor: four 5 mm drainage holes.")
     add("- Sides: two 6 mm ventilation holes near the top of each side.")
@@ -574,19 +577,19 @@ def markdown(d: Design, cut_svg: str, views_svg: str, *, name: str) -> str:
     add(f"Always drill 3 mm pilot holes first so the wood does not split. Use {d.screw} mm screws.\n")
     add("1. Lay the back panel flat (hanging holes at the top). Stand the two side panels on their long edges against it, "
         "flush with the outer edges of the back. Screw through the back into each side edge, 3 screws per side.")
-    add(f"2. Slide the floor between the sides, {f(FLOOR_RECESS)} cm up from the bottom edges, so the walls overhang and water cannot "
+    add(f"2. Slide the floor between the sides, {f(FLOOR_RECESS)} mm up from the bottom edges, so the walls overhang and water cannot "
         "wick in. Screw through the back (2 screws) and through each side (1 screw).")
     add("3. Fit the front panel the same way: 3 screws into each side edge and 2 into the floor."
         + ("" if d.gable else " The low side of the bevel faces out, in line with the slanted tops of the sides."))
     if d.gable:
         add(f"4. **Roof A (fixed):** lay it on one slope with its top edge exactly at the peak. It overhangs the eave "
-            f"by about {f(eave_run)} cm and the front and back by {f(ROOF_OVERHANG)} cm. Screw it down into the sloped edges of the front and "
+            f"by about {f(eave_run)} mm and the front and back by {f(ROOF_OVERHANG)} mm. Screw it down into the sloped edges of the front and "
             "back panels (2 screws at each end).")
         add("5. **Roof B (lid):** lay it on the other slope so its inner end rests on the top end of roof A and covers the seam. "
             "Screw it into the sloped edges of the front and back (2 screws at each end). "
             "These are the 4 screws you remove to open the house.\n")
     else:
-        add(f"4. **Roof (lid):** lay the board on top, flush at the sides and overhanging the front and back by {f(ROOF_OVERHANG)} cm. "
+        add(f"4. **Roof (lid):** lay the board on top, flush at the sides and overhanging the front and back by {f(ROOF_OVERHANG)} mm. "
             "Screw it down into the top edges of the front and back panels (2 screws at each end). "
             "These are the 4 screws you remove to open the house. The back is higher than the front, "
             "so the roof tilts and the water runs off the front.\n")
@@ -617,14 +620,14 @@ def markdown(d: Design, cut_svg: str, views_svg: str, *, name: str) -> str:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(
         description="Generate a Markdown build guide with SVG drawings for a tit nest box.")
-    ap.add_argument("-w", "--width", type=float, default=18.0, help="board width in cm (default 18)")
-    ap.add_argument("-l", "--length", type=float, default=120.0, help="board length in cm (default 120)")
-    ap.add_argument("-t", "--thickness", type=float, default=2.0, help="board thickness in cm (default 2)")
-    ap.add_argument("--height", type=float, default=24.0, help="wall height in cm (default 24)")
+    ap.add_argument("-w", "--width", type=float, default=180.0, help="board width in mm (default 180)")
+    ap.add_argument("-l", "--length", type=float, default=1200.0, help="board length in mm (default 1200)")
+    ap.add_argument("-t", "--thickness", type=float, default=20.0, help="board thickness in mm (default 20)")
+    ap.add_argument("--height", type=float, default=240.0, help="wall height in mm (default 240)")
     ap.add_argument("--roof", choices=["gable", "flat"], default="gable", help="roof type (default gable, 45 degrees)")
     ap.add_argument("--entrance", type=float, default=28.0, help="entrance hole diameter in mm (default 28)")
     ap.add_argument("--kerf", type=float, default=3.0, help="saw blade width in mm (default 3)")
-    ap.add_argument("--trim", type=float, default=1.0, help="cm cut off each board end first (default 1)")
+    ap.add_argument("--trim", type=float, default=10.0, help="mm cut off each board end first (default 10)")
     ap.add_argument("--name", default="birdhouse", help="file name prefix (default birdhouse)")
     ap.add_argument("-o", "--out", default=".artifacts", help="output folder (default .artifacts)")
     a = ap.parse_args(argv)
@@ -650,7 +653,7 @@ def main(argv=None) -> int:
     except OSError as e:
         print(f"Cannot write to the output folder: {e.strerror or e}: {e.filename or a.out}", file=sys.stderr)
         return 1
-    print(f"{len(d.boards)} board(s) of {f(d.W)} x {f(d.L)} cm needed.")
+    print(f"{len(d.boards)} board(s) of {f(d.W)} x {f(d.L)} mm needed.")
     return 0
 
 
