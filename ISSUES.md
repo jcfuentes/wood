@@ -109,6 +109,8 @@ data. Coordinate with ISSUE-006 for recursive discovery of nested guides.
 
 ## ISSUE-011: Add HTTP integration tests for the GUI server
 
+**Status: fixed.**
+
 Most GUI tests call helper functions directly or inspect HTML strings. Add
 request-level tests for the summary and generation endpoints, including
 successful responses and representative invalid-request/error cases, so

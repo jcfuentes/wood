@@ -266,7 +266,7 @@ class GuiHandler(BaseHTTPRequestHandler):
             request_port = host_parts.port
         except ValueError:
             request_host = request_port = None
-        if request_host not in ("127.0.0.1", "localhost") or request_port != PORT:
+        if request_host not in ("127.0.0.1", "localhost") or request_port != self.server.server_port:
             self._send(403, b'{"error":"Requests must use the local GUI address"}',
                        "application/json; charset=utf-8")
             return
@@ -296,8 +296,13 @@ class GuiHandler(BaseHTTPRequestHandler):
         print(f"[gui] {self.address_string()} {format % args}")
 
 
+def make_server(port=PORT):
+    """Create the local server; port 0 picks a free one."""
+    return ThreadingHTTPServer(("127.0.0.1", port), GuiHandler)
+
+
 def main():
-    server = ThreadingHTTPServer(("127.0.0.1", PORT), GuiHandler)
+    server = make_server()
     print(f"Woodworking guide GUI: http://127.0.0.1:{PORT}")
     try:
         server.serve_forever()
