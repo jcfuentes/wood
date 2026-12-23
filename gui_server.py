@@ -1,0 +1,222 @@
+#!/usr/bin/env python3
+"""Serve a local browser interface for the woodworking guide generators."""
+
+import json
+import math
+import re
+import subprocess
+import sys
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import urlsplit
+
+
+ROOT = Path(__file__).resolve().parent
+PORT = 8765
+PARAMETERS = {
+    "birdhouse": {
+        "width": ("-w", "float", 18.0),
+        "length": ("-l", "float", 120.0),
+        "thickness": ("-t", "float", 2.0),
+        "height": ("--height", "float", 24.0),
+        "roof": ("--roof", "choice", "gable"),
+        "entrance": ("--entrance", "float", 28.0),
+        "kerf": ("--kerf", "float", 3.0),
+        "trim": ("--trim", "float", 1.0),
+        "name": ("--name", "name", "birdhouse"),
+        "out": ("-o", "path", ".artifacts"),
+    },
+    "shoe_shelf": {
+        "width": ("-w", "float", 100.0),
+        "depth": ("-d", "float", 32.0),
+        "levels": ("-n", "int", 3),
+        "clear": ("--clear", "float", 25.0),
+        "height": ("--height", "optional_float", None),
+        "robot": ("--robot", "float", 12.0),
+        "robot_height": ("--robot-height", "float", 10.0),
+        "thickness": ("-t", "float", 2.0),
+        "stock_width": ("--stock-width", "float", 5.0),
+        "slat_gap": ("--slat-gap", "float", 1.0),
+        "max_span": ("--max-span", "float", 60.0),
+        "stock": ("-l", "float", 240.0),
+        "kerf": ("--kerf", "float", 0.3),
+        "fit": ("--fit", "float", 0.1),
+        "load": ("--load", "float", 15.0),
+        "diagonal": ("--diagonal", "bool", False),
+        "no_brace": ("--no-brace", "bool", False),
+        "name": ("--name", "name", "shoe-shelf"),
+        "out": ("-o", "path", ".artifacts"),
+        "inline": ("--inline", "bool", False),
+    },
+}
+SCRIPTS = {
+    "birdhouse": "birdhouse_guide.py",
+    "shoe_shelf": "shoe_shelf.py",
+}
+
+
+class InvalidRequest(ValueError):
+    """A browser request contains an unsupported or malformed parameter."""
+
+
+def _coerce_value(name, value, kind):
+    if kind == "bool":
+        if not isinstance(value, bool):
+            raise InvalidRequest(f"{name} must be a boolean")
+        return value
+    if kind == "name":
+        if not isinstance(value, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", value):
+            raise InvalidRequest(f"{name} must contain only letters, numbers, dots, underscores, or hyphens")
+        return value
+    if kind == "path":
+        if not isinstance(value, str) or not value.strip() or any(ord(char) < 32 for char in value):
+            raise InvalidRequest(f"{name} must be a non-empty folder path")
+        return value
+    if kind == "choice":
+        if value not in ("gable", "flat"):
+            raise InvalidRequest(f"{name} must be gable or flat")
+        return value
+    if kind == "optional_float" and (value is None or value == ""):
+        return None
+    if kind == "int":
+        if isinstance(value, bool):
+            raise InvalidRequest(f"{name} must be an integer")
+        try:
+            parsed = int(value)
+        except (TypeError, ValueError):
+            raise InvalidRequest(f"{name} must be an integer") from None
+        if str(parsed) != str(value).strip():
+            raise InvalidRequest(f"{name} must be an integer")
+        return parsed
+    if kind in ("float", "optional_float"):
+        if isinstance(value, bool):
+            raise InvalidRequest(f"{name} must be a number")
+        try:
+            parsed = float(value)
+        except (TypeError, ValueError):
+            raise InvalidRequest(f"{name} must be a number") from None
+        if not math.isfinite(parsed):
+            raise InvalidRequest(f"{name} must be a finite number")
+        return parsed
+    raise AssertionError(f"Unknown parameter type: {kind}")
+
+
+def build_command(script, params):
+    """Validate form values and return an argument vector for a generator."""
+    if not isinstance(script, str) or script not in PARAMETERS:
+        raise InvalidRequest("Choose a supported guide generator")
+    if not isinstance(params, dict):
+        raise InvalidRequest("Parameters must be an object")
+
+    specs = PARAMETERS[script]
+    unknown = set(params) - set(specs)
+    if unknown:
+        raise InvalidRequest(f"Unsupported parameter(s): {', '.join(sorted(unknown))}")
+
+    command = [sys.executable, str(ROOT / SCRIPTS[script])]
+    for name, (flag, kind, default) in specs.items():
+        value = _coerce_value(name, params.get(name, default), kind)
+        if kind == "bool":
+            if value:
+                command.append(flag)
+        elif value is not None:
+            command.extend((flag, str(value)))
+    return command
+
+
+def run_generator(script, params):
+    command = build_command(script, params)
+    try:
+        result = subprocess.run(
+            command,
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            timeout=120,
+            check=False,
+        )
+    except subprocess.TimeoutExpired:
+        raise RuntimeError("The generator exceeded the 120-second time limit") from None
+    except OSError as error:
+        raise RuntimeError(f"Could not start the generator: {error}") from error
+    return {
+        "ok": result.returncode == 0,
+        "returncode": result.returncode,
+        "stdout": result.stdout,
+        "stderr": result.stderr,
+    }
+
+
+class GuiHandler(BaseHTTPRequestHandler):
+    server_version = "WoodGuideGUI/1.0"
+
+    def _send(self, status, body, content_type):
+        self.send_response(status)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_GET(self):
+        if urlsplit(self.path).path != "/":
+            self._send(404, b"Not found", "text/plain; charset=utf-8")
+            return
+        body = (ROOT / "index.html").read_bytes()
+        self._send(200, body, "text/html; charset=utf-8")
+
+    def do_POST(self):
+        if urlsplit(self.path).path != "/generate":
+            self._send(404, b"Not found", "text/plain; charset=utf-8")
+            return
+        host = self.headers.get("Host", "")
+        try:
+            host_parts = urlsplit("//" + host)
+            request_host = host_parts.hostname
+            request_port = host_parts.port
+        except ValueError:
+            request_host = request_port = None
+        if request_host not in ("127.0.0.1", "localhost") or request_port != PORT:
+            self._send(403, b'{"error":"Requests must use the local GUI address"}',
+                       "application/json; charset=utf-8")
+            return
+        origin = self.headers.get("Origin")
+        if origin and (urlsplit(origin).scheme != "http" or urlsplit(origin).netloc != host):
+            self._send(403, b'{"error":"Cross-origin requests are not allowed"}',
+                       "application/json; charset=utf-8")
+            return
+        try:
+            if self.headers.get_content_type() != "application/json":
+                raise InvalidRequest("Content-Type must be application/json")
+            length = int(self.headers.get("Content-Length", "0"))
+            if length <= 0 or length > 16_384:
+                raise InvalidRequest("Request body must be between 1 and 16384 bytes")
+            payload = json.loads(self.rfile.read(length))
+            result = run_generator(payload.get("script"), payload.get("params", {}))
+            body = json.dumps(result).encode("utf-8")
+            self._send(200 if result["ok"] else 422, body, "application/json; charset=utf-8")
+        except (ValueError, TypeError, AttributeError) as error:
+            body = json.dumps({"error": str(error)}).encode("utf-8")
+            self._send(400, body, "application/json; charset=utf-8")
+        except RuntimeError as error:
+            body = json.dumps({"error": str(error)}).encode("utf-8")
+            self._send(500, body, "application/json; charset=utf-8")
+
+    def log_message(self, format, *args):
+        print(f"[gui] {self.address_string()} {format % args}")
+
+
+def main():
+    server = ThreadingHTTPServer(("127.0.0.1", PORT), GuiHandler)
+    print(f"Woodworking guide GUI: http://127.0.0.1:{PORT}")
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        print("\nShutting down.")
+    finally:
+        server.server_close()
+
+
+if __name__ == "__main__":
+    main()

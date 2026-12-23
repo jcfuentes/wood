@@ -29,6 +29,7 @@ def main(argv=None):
     ap.add_argument("--clear", type=float, default=25.0, help="clear height between levels in cm (default 25)")
     ap.add_argument("--height", type=float, default=None, help="total height in cm (overrides --clear)")
     ap.add_argument("--robot", type=float, default=12.0, help="floor to rail underside in cm (default 12)")
+    ap.add_argument("--robot-height", type=float, default=10.0, help="robot vacuum height in cm (default 10)")
     ap.add_argument("-t", "--thickness", type=float, default=2.0, help="stock thickness in cm (default 2)")
     ap.add_argument("--stock-width", type=float, default=5.0, help="stock width in cm (default 5)")
     ap.add_argument("--slat-gap", type=float, default=1.0, help="minimum gap between slats in cm (default 1)")
@@ -52,7 +53,8 @@ def main(argv=None):
         ap.error("--height must be positive")
 
     p = Params(width=a.width, depth=a.depth, levels=a.levels, clear=a.clear, height=a.height,
-               robot=a.robot, t=a.thickness, w=a.stock_width, slat_gap=a.slat_gap, max_span=a.max_span,
+               robot=a.robot, robot_height=a.robot_height, t=a.thickness, w=a.stock_width,
+               slat_gap=a.slat_gap, max_span=a.max_span,
                stock=a.stock, kerf=a.kerf, fit=a.fit, load=a.load, diagonal=a.diagonal, no_brace=a.no_brace)
     try:
         sh = Shelf(p)

@@ -20,6 +20,20 @@ python3 shoe_shelf.py --inline
 python3 birdhouse_guide.py --width 19 --length 150 --roof flat --name tit-box
 ```
 
+### Browser interface
+
+To configure either guide in a browser, start the local interface from the
+repository directory:
+
+```sh
+python3 gui_server.py
+```
+
+Open <http://127.0.0.1:8765> and choose Birdhouse or Shoe shelf. The forms
+include the generators' options, including output folder and file name. The
+server only listens on the local computer; stop it with Ctrl+C. The page also
+includes a wood-grain mark and a sourcing section scaffold for retailer links.
+
 ### Shoe shelf
 
 `shoe_shelf.py` is the CLI and file writer. It parses and validates options,
@@ -36,7 +50,8 @@ and output are separated by responsibility:
 By default, the shelf writes `shoe-shelf-guide.md` and numbered SVGs into
 `.artifacts/`. Use `--name` and `--out` to change the filename prefix and
 directory. `--inline` embeds the SVG markup in the Markdown instead of writing
-separate SVG files.
+separate SVG files. `--robot-height` sets the robot vacuum height used by the
+clearance warning.
 
 ### Birdhouse
 

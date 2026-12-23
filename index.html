@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Woodshop guide builder</title>
+  <style>
+    :root {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #20271f;
+      background: #f3f3ed;
+      font-synthesis: none;
+      --green: #315d42;
+      --green-dark: #244633;
+      --muted: #687269;
+      --line: #e1e4dc;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 320px; }
+    .shell { width: min(100% - 40px, 1040px); margin: 0 auto; padding: 38px 0 64px; }
+    header { margin-bottom: 28px; }
+    .brand-lockup { display: flex; align-items: center; gap: 15px; }
+    .brand-mark { width: 56px; height: 56px; flex: 0 0 auto; }
+    .brand-copy { min-width: 0; }
+    .eyebrow { color: var(--green); font-size: 12px; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; }
+    h1 { margin: 8px 0; font-family: Georgia, serif; font-size: clamp(32px, 5vw, 48px); font-weight: 500; letter-spacing: -.04em; }
+    header p { max-width: 620px; margin: 0; color: var(--muted); line-height: 1.6; }
+    .tabs { display: flex; gap: 8px; border-bottom: 1px solid #d7dcd2; margin-bottom: 22px; }
+    .tab { padding: 12px 17px; border: 0; border-bottom: 3px solid transparent; background: transparent; color: var(--muted); font: inherit; font-weight: 700; cursor: pointer; }
+    .tab[aria-selected="true"] { border-bottom-color: var(--green); color: var(--green-dark); }
+    .panel { overflow: hidden; border: 1px solid #e0e3da; border-radius: 16px; background: white; box-shadow: 0 14px 38px #33432b0b; }
+    .panel-head { padding: 23px 26px 18px; border-bottom: 1px solid var(--line); }
+    .panel-head h2 { margin: 0 0 5px; font-family: Georgia, serif; font-size: 25px; font-weight: 500; }
+    .panel-head p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+    form { padding: 22px 26px 26px; }
+    .section-title { margin: 0 0 14px; color: var(--green-dark); font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .field { display: flex; min-width: 0; flex-direction: column; gap: 6px; }
+    .field label { font-size: 13px; font-weight: 700; }
+    .field small { min-height: 17px; color: var(--muted); font-size: 11px; line-height: 1.4; }
+    input, select { width: 100%; min-height: 42px; padding: 9px 11px; border: 1px solid #ccd2c8; border-radius: 8px; background: #fff; color: inherit; font: inherit; font-size: 14px; }
+    input:focus, select:focus { outline: 3px solid #315d4225; border-color: var(--green); }
+    .toggle-grid { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+    .check { display: inline-flex; align-items: center; gap: 9px; min-height: 42px; padding: 9px 12px; border: 1px solid #ccd2c8; border-radius: 8px; font-size: 13px; font-weight: 650; cursor: pointer; }
+    .check input { width: 16px; min-height: 16px; height: 16px; margin: 0; accent-color: var(--green); }
+    .divider { height: 1px; margin: 22px 0; background: var(--line); }
+    .actions { display: flex; align-items: center; gap: 14px; margin-top: 24px; }
+    button[type="submit"] { min-height: 45px; padding: 0 19px; border: 0; border-radius: 8px; background: var(--green); color: white; font: inherit; font-weight: 750; cursor: pointer; }
+    button[type="submit"]:hover { background: var(--green-dark); }
+    button:disabled { cursor: wait; opacity: .65; }
+    .hint { color: var(--muted); font-size: 12px; }
+    .result { display: none; margin: 0 26px 26px; padding: 16px; border: 1px solid var(--line); border-radius: 10px; background: #f7f8f5; }
+    .result.visible { display: block; }
+    .result.success { border-color: #bbd7c2; background: #f2f8f3; }
+    .result.failure { border-color: #e8c5bd; background: #fff6f3; }
+    .result-title { margin: 0 0 8px; font-size: 14px; font-weight: 800; }
+    .result pre { overflow: auto; max-height: 280px; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; color: #354039; font: 12px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .sourcing-panel { margin-top: 22px; }
+    .sourcing-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 20px 26px 26px; }
+    .source-card { padding: 16px; border: 1px solid var(--line); border-radius: 10px; background: #fbfcfa; }
+    .source-card h3 { margin: 0 0 6px; font-size: 14px; }
+    .source-card p { min-height: 36px; margin: 0 0 12px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .source-card span { color: var(--green); font-size: 11px; font-weight: 750; letter-spacing: .04em; text-transform: uppercase; }
+    [hidden] { display: none !important; }
+    @media (max-width: 700px) {
+      .shell { width: min(100% - 24px, 1040px); padding-top: 24px; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      form, .panel-head { padding-right: 18px; padding-left: 18px; }
+      .sourcing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-right: 18px; padding-left: 18px; }
+      .result { margin-right: 18px; margin-left: 18px; }
+    }
+    @media (max-width: 450px) {
+      .grid { grid-template-columns: 1fr; }
+      .sourcing-grid { grid-template-columns: 1fr; }
+      .tab { flex: 1; padding-right: 8px; padding-left: 8px; font-size: 13px; }
+      .actions { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div class="brand-lockup">
+        <svg class="brand-mark" viewBox="0 0 56 56" role="img" aria-labelledby="wood-logo-title">
+          <title id="wood-logo-title">Wood grain mark</title>
+          <rect width="56" height="56" rx="15" fill="#e8eee5"/>
+          <path d="M28 9.5c-10.2 0-18.5 8.2-18.5 18.3S17.8 46.5 28 46.5s18.5-8.6 18.5-18.7S38.2 9.5 28 9.5Z" fill="none" stroke="#315d42" stroke-width="2"/>
+          <path d="M28 16c-6.7 0-12.1 5.2-12.1 11.8S21.3 40 28 40s12.1-5.6 12.1-12.2S34.7 16 28 16Z" fill="none" stroke="#315d42" stroke-width="2"/>
+          <path d="M28 22c-3.3 0-6 2.5-6 5.8s2.7 6.2 6 6.2 6-2.9 6-6.2-2.7-5.8-6-5.8Z" fill="none" stroke="#315d42" stroke-width="2"/>
+          <path d="M28 26.5c-.9 0-1.6.6-1.6 1.4s.7 1.7 1.6 1.7 1.6-.9 1.6-1.7-.7-1.4-1.6-1.4Z" fill="#315d42"/>
+        </svg>
+        <div class="brand-copy">
+          <div class="eyebrow">Woodshop tools</div>
+          <h1>Build guide generator</h1>
+          <p>Choose a project, tune its dimensions and materials, then generate a Markdown guide and drawings with the Python scripts.</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="tabs" role="tablist" aria-label="Guide type">
+      <button class="tab" id="birdhouse-tab" role="tab" aria-selected="true" aria-controls="birdhouse-panel" type="button">Birdhouse</button>
+      <button class="tab" id="shoe-shelf-tab" role="tab" aria-selected="false" aria-controls="shoe-shelf-panel" type="button">Shoe shelf</button>
+    </div>
+
+    <section class="panel" id="birdhouse-panel" role="tabpanel" aria-labelledby="birdhouse-tab">
+      <div class="panel-head">
+        <h2>Birdhouse</h2>
+        <p>Dimensions are in centimetres except the entrance diameter and saw kerf, which are in millimetres.</p>
+      </div>
+      <form data-script="birdhouse">
+        <h3 class="section-title">Design and materials</h3>
+        <div class="grid">
+          <div class="field"><label for="bird-width">Board width (cm)</label><input id="bird-width" name="width" type="number" step="any" value="18" required><small>Width of the boards.</small></div>
+          <div class="field"><label for="bird-length">Board length (cm)</label><input id="bird-length" name="length" type="number" step="any" value="120" required><small>Length of each stock board.</small></div>
+          <div class="field"><label for="bird-thickness">Board thickness (cm)</label><input id="bird-thickness" name="thickness" type="number" step="any" value="2" required><small>Thickness of the boards.</small></div>
+          <div class="field"><label for="bird-height">Wall height (cm)</label><input id="bird-height" name="height" type="number" step="any" value="24" required><small>Wall height before the roof.</small></div>
+          <div class="field"><label for="bird-roof">Roof style</label><select id="bird-roof" name="roof"><option value="gable">Gable (45°)</option><option value="flat">Flat, tilted</option></select><small>Choose the roof construction.</small></div>
+          <div class="field"><label for="bird-entrance">Entrance diameter (mm)</label><input id="bird-entrance" name="entrance" type="number" step="any" value="28" required><small>Diameter of the entrance hole.</small></div>
+          <div class="field"><label for="bird-kerf">Saw kerf (mm)</label><input id="bird-kerf" name="kerf" type="number" step="any" value="3" required><small>Width removed by the saw blade.</small></div>
+          <div class="field"><label for="bird-trim">End trim (cm)</label><input id="bird-trim" name="trim" type="number" step="any" value="1" required><small>Trim from each board end before cutting.</small></div>
+        </div>
+        <div class="divider"></div>
+        <h3 class="section-title">Generated files</h3>
+        <div class="grid">
+          <div class="field"><label for="bird-name">File name prefix</label><input id="bird-name" name="name" value="birdhouse" required><small>Letters, numbers, dots, underscores, hyphens.</small></div>
+          <div class="field"><label for="bird-out">Output folder</label><input id="bird-out" name="out" value=".artifacts" required><small>Created if it does not exist.</small></div>
+        </div>
+        <div class="actions"><button type="submit">Generate birdhouse guide</button><span class="hint">Runs locally with birdhouse_guide.py</span></div>
+      </form>
+      <div class="result" aria-live="polite"><p class="result-title"></p><pre></pre></div>
+    </section>
+
+    <section class="panel" id="shoe-shelf-panel" role="tabpanel" aria-labelledby="shoe-shelf-tab" hidden>
+      <div class="panel-head">
+        <h2>Shoe shelf</h2>
+        <p>All shelf dimensions and timber settings are in centimetres. Set total height to override the clear spacing.</p>
+      </div>
+      <form data-script="shoe_shelf">
+        <h3 class="section-title">Shelf dimensions</h3>
+        <div class="grid">
+          <div class="field"><label for="shelf-width">Outer width (cm)</label><input id="shelf-width" name="width" type="number" step="any" value="100" required><small>Overall left-to-right width.</small></div>
+          <div class="field"><label for="shelf-depth">Outer depth (cm)</label><input id="shelf-depth" name="depth" type="number" step="any" value="32" required><small>Overall front-to-back depth.</small></div>
+          <div class="field"><label for="shelf-levels">Number of levels</label><input id="shelf-levels" name="levels" type="number" step="1" value="3" required><small>Number of slatted shelf surfaces.</small></div>
+          <div class="field"><label for="shelf-clear">Clear height (cm)</label><input id="shelf-clear" name="clear" type="number" step="any" value="25" required><small>Space between levels; used unless total height is set.</small></div>
+          <div class="field"><label for="shelf-height">Total height (cm)</label><input id="shelf-height" name="height" type="number" step="any" placeholder="Use clear height"><small>Optional; overrides clear height.</small></div>
+          <div class="field"><label for="shelf-robot">Floor to lowest rail (cm)</label><input id="shelf-robot" name="robot" type="number" step="any" value="12" required><small>Clearance below the first rail.</small></div>
+          <div class="field"><label for="shelf-robot-height">Robot vacuum height (cm)</label><input id="shelf-robot-height" name="robot_height" type="number" step="any" value="10" required><small>Used for the clearance warning.</small></div>
+        </div>
+        <div class="divider"></div>
+        <h3 class="section-title">Stock and construction</h3>
+        <div class="grid">
+          <div class="field"><label for="shelf-thickness">Stock thickness (cm)</label><input id="shelf-thickness" name="thickness" type="number" step="any" value="2" required><small>Thickness of each timber piece.</small></div>
+          <div class="field"><label for="shelf-stock-width">Stock width (cm)</label><input id="shelf-stock-width" name="stock_width" type="number" step="any" value="5" required><small>Width of the 2×5 stock profile.</small></div>
+          <div class="field"><label for="shelf-slat-gap">Minimum slat gap (cm)</label><input id="shelf-slat-gap" name="slat_gap" type="number" step="any" value="1" required><small>Target minimum gap between slats.</small></div>
+          <div class="field"><label for="shelf-max-span">Maximum rail span (cm)</label><input id="shelf-max-span" name="max_span" type="number" step="any" value="60" required><small>Maximum centre distance between rails.</small></div>
+          <div class="field"><label for="shelf-stock">Board length (cm)</label><input id="shelf-stock" name="stock" type="number" step="any" value="240" required><small>Length of each purchased board.</small></div>
+          <div class="field"><label for="shelf-kerf">Saw kerf (cm)</label><input id="shelf-kerf" name="kerf" type="number" step="any" value="0.3" required><small>Width removed by the saw blade.</small></div>
+          <div class="field"><label for="shelf-fit">Rail fit tolerance (cm)</label><input id="shelf-fit" name="fit" type="number" step="any" value="0.1" required><small>Amount rails are cut shorter than pockets.</small></div>
+          <div class="field"><label for="shelf-load">Load per level (kg)</label><input id="shelf-load" name="load" type="number" step="any" value="15" required><small>Load used for the slat sag check.</small></div>
+        </div>
+        <div class="toggle-grid">
+          <label class="check"><input name="diagonal" type="checkbox">Diagonal back brace</label>
+          <label class="check"><input name="no_brace" type="checkbox">Omit the back brace</label>
+          <label class="check"><input name="inline" type="checkbox">Embed SVGs in Markdown</label>
+        </div>
+        <div class="divider"></div>
+        <h3 class="section-title">Generated files</h3>
+        <div class="grid">
+          <div class="field"><label for="shelf-name">File name prefix</label><input id="shelf-name" name="name" value="shoe-shelf" required><small>Letters, numbers, dots, underscores, hyphens.</small></div>
+          <div class="field"><label for="shelf-out">Output folder</label><input id="shelf-out" name="out" value=".artifacts" required><small>Created if it does not exist.</small></div>
+        </div>
+        <div class="actions"><button type="submit">Generate shoe shelf guide</button><span class="hint">Runs locally with shoe_shelf.py</span></div>
+      </form>
+      <div class="result" aria-live="polite"><p class="result-title"></p><pre></pre></div>
+    </section>
+
+    <section class="panel sourcing-panel" aria-labelledby="wood-sources-title">
+      <div class="panel-head">
+        <h2 id="wood-sources-title">Where to buy wood</h2>
+        <p>We’ll add real, location-specific places to shop here when we work through the sourcing ideas.</p>
+      </div>
+      <div class="sourcing-grid">
+        <article class="source-card">
+          <h3>Local lumberyards</h3>
+          <p>Nearby suppliers for project-ready boards and timber.</p>
+          <span>Retailer links coming soon</span>
+        </article>
+        <article class="source-card">
+          <h3>Home improvement stores</h3>
+          <p>Local stores with common construction lumber in stock.</p>
+          <span>Retailer links coming soon</span>
+        </article>
+        <article class="source-card">
+          <h3>Online wood suppliers</h3>
+          <p>Web shops offering delivery for boards and specialty stock.</p>
+          <span>Retailer links coming soon</span>
+        </article>
+      </div>
+    </section>
+  </main>
+  <script>
+    const tabs = [...document.querySelectorAll(".tab")];
+    tabs.forEach((tab) => tab.addEventListener("click", () => {
+      tabs.forEach((item) => {
+        const selected = item === tab;
+        item.setAttribute("aria-selected", String(selected));
+        document.getElementById(item.getAttribute("aria-controls")).hidden = !selected;
+      });
+    }));
+
+    document.querySelectorAll("form").forEach((form) => {
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const button = form.querySelector('button[type="submit"]');
+        const panel = form.closest(".panel");
+        const resultBox = panel.querySelector(".result");
+        const title = resultBox.querySelector(".result-title");
+        const output = resultBox.querySelector("pre");
+        const params = {};
+        for (const [key, value] of new FormData(form)) params[key] = value;
+        form.querySelectorAll('input[type="checkbox"]').forEach((input) => {
+          params[input.name] = input.checked;
+        });
+        for (const input of form.querySelectorAll('input[type="number"]')) {
+          if (input.value === "") params[input.name] = null;
+        }
+        button.disabled = true;
+        button.textContent = "Generating…";
+        resultBox.className = "result visible";
+        title.textContent = "Generating guide…";
+        output.textContent = "";
+        try {
+          const response = await fetch("/generate", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ script: form.dataset.script, params }),
+          });
+          const data = await response.json();
+          const details = [data.stdout, data.stderr].filter(Boolean).join("\n");
+          resultBox.classList.add(data.ok ? "success" : "failure");
+          title.textContent = data.ok ? "Guide generated" : (data.error || "Generation failed");
+          output.textContent = details || (data.error ? "" : "The generator completed without output.");
+        } catch (error) {
+          resultBox.classList.add("failure");
+          title.textContent = "Could not reach the local generator";
+          output.textContent = error.message;
+        } finally {
+          button.disabled = false;
+          button.textContent = form.dataset.script === "birdhouse"
+            ? "Generate birdhouse guide" : "Generate shoe shelf guide";
+        }
+      });
+    });
+  </script>
+</body>
+</html>
