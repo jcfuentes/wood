@@ -197,6 +197,11 @@ def build(sh, args):
         mrows.append((name, fmt(z0), fmt(z1), fmt(z1 - z0), ", ".join(fmt(z0 + o) for o in block_screws(z1 - z0))))
     A(markdown_table(["Block", "From z", "To z", "Length", "Screw heights z"], mrows))
     A("")
+    skipped = sh.skipped_screws()
+    if skipped:
+        A("**Leave out where the back brace sits**: "
+          + "; ".join(f"z {fmt(z)} on {', '.join(ids)}" for z, ids in skipped)
+          + ". The brace covers these spots and its own screws go there. The hardware list already leaves them out.\n")
     A("**Story stick**: mark all these heights once on a spare piece of 2x5 and transfer them to every leg "
       "with a square.\n")
 
@@ -223,7 +228,9 @@ def build(sh, args):
       f"overhang (see the end view). Two clamps per block, near the block ends, so {2 * nb} clamp positions per "
       "leg; with 4 clamps you move them along.")
     A("5. **Screw.** Drill 2.5 to 3 mm pilot holes from the outside of the long piece, countersink, and drive the "
-      "4x35 screws in a zig-zag, starting at the block ends. The screws are a second clamp that stays in the wood.")
+      "4x35 screws in a zig-zag, starting at the block ends"
+      + (", except where the marking sheet leaves one out for the back brace" if sh.skipped_screws() else "")
+      + ". The screws are a second clamp that stays in the wood.")
     A("6. **Wipe.** After about 10 minutes the squeeze-out turns into rubbery beads: scrape it off with a chisel "
       "or damp cloth. Dried glue in the pockets stops the rails from sliding in.")
     A("7. **Wait.** Keep the clamps on for at least 30 to 45 minutes. Pull the spacers while the glue is still "

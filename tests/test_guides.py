@@ -9,7 +9,7 @@ from pathlib import Path
 import birdhouse_guide
 import shoe_shelf
 from guide_common import fmt, markdown_table
-from shoe_shelf_model import Params, Shelf
+from shoe_shelf_model import Params, Shelf, block_screws
 from shoe_shelf_views import exploded_boxes, paint_order
 
 
@@ -88,6 +88,17 @@ class ShoeShelfGuideTests(unittest.TestCase):
                 for i, a in enumerate(order):
                     for b in order[i + 1:]:
                         self.assertTrue(all(d >= -1e-6 for d in depth_range(a, b)), (a, b))
+
+    def test_marking_sheet_and_hardware_list_agree_on_block_screws(self):
+        for options in ({}, {"diagonal": True}, {"no_brace": True}, {"levels": 1}, {"levels": 5},
+                        {"clear": 15}, {"width": 200, "levels": 4, "diagonal": True}):
+            with self.subTest(options=options):
+                shelf = Shelf(Params(**options))
+                marked = len(shelf.legs) * sum(len(block_screws(z1 - z0)) for _, z0, z1 in shelf.blocks)
+                left_out = sum(len(legs) for _, legs in shelf.skipped_screws())
+                self.assertEqual(marked - left_out, shelf.screws()["block"])
+        self.assertEqual(Shelf(Params()).skipped_screws(), [(56.5, ["L4", "L5", "L6"])])
+        self.assertEqual(Shelf(Params(no_brace=True)).skipped_screws(), [])
 
     def test_rejects_impossible_values(self):
         for options in ({"max_span": 0}, {"max_span": 4}, {"slat_gap": -5}, {"kerf": -1},

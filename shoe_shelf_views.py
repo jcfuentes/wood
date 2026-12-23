@@ -570,7 +570,7 @@ def leg_marking(sh):
     s = min(3.2, 420.0 / H)
     oy = 70
     Y = lambda z: oy + (H - z) * s
-    svg = Svg(680, Y(0) + 80, "Leg marking sheet",
+    svg = Svg(680, Y(0) + (100 if sh.skipped_screws() else 80), "Leg marking sheet",
               "Heights from the floor of every pocket, block and screw on one leg. Horizontal scale is exaggerated.")
     svg.text(340, 26, "Leg marking sheet (heights from the floor end, in cm)", 15, "middle", "bold")
     lx, lw = 300, 44
@@ -589,17 +589,24 @@ def leg_marking(sh):
     svg.line(lx - 70, Y(0), lx + lw + 40, Y(0), MUTED, 1)
     svg.line(lx - 70, Y(H), lx + lw + 40, Y(H), MUTED, 0.5, dash="3 3")
     svg.text(lx - 76, Y(0), "0", 11, "end", fill=MUTED)
+    skipped = dict(sh.skipped_screws())
     for bi, (name, z0, z1) in enumerate(sh.blocks):
         svg.text(lx + lw + 44, Y((z0 + z1) / 2), f"block {name}: {fmt(z1 - z0)} cm", 12)
         sign = 1
         for off in block_screws(z1 - z0):
             z = z0 + off
-            svg.circle(lx + lw / 2 + sign * 9, Y(z), 2.6, INK)
+            if round(z, 6) in skipped:
+                svg.circle(lx + lw / 2 + sign * 9, Y(z), 2.6, "#FFFFFF", INK, 1.2)
+            else:
+                svg.circle(lx + lw / 2 + sign * 9, Y(z), 2.6, INK)
             sign = -sign
     svg.text(lx + lw / 2, Y(H) - 14, f"top end, z {fmt(H)}", 11, "middle", fill=MUTED)
     svg.text(lx + lw / 2, Y(0) + 14, "floor end", 11, "middle", fill=MUTED)
     legend(svg, 60, Y(0) + 34, [("line", INK, "block screw 4x35 (zig-zag, drill from the outside)"),
                                  ("line", CORAL, "rail end screw 4x50 at pocket centre")])
+    if skipped:
+        svg.circle(66, Y(0) + 81, 2.6, "#FFFFFF", INK, 1.2)
+        svg.text(80, Y(0) + 80, "hollow: left out where the back brace sits (the guide lists the legs)", 12)
     return svg
 
 

@@ -139,6 +139,8 @@ Write the ID of every part in pencil on the piece right after cutting it.
 | between 2-3 | 43 | 70 | 27 | 45.5, 56.5, 67.5 |
 | between 3-4 | 72 | 99 | 27 | 74.5, 85.5, 96.5 |
 
+**Leave out where the back brace sits**: z 27.5 on L5; z 45.5 on L6; z 67.5 on L7; z 85.5 on L8. The brace covers these spots and its own screws go there. The hardware list already leaves them out.
+
 **Story stick**: mark all these heights once on a spare piece of 2x5 and transfer them to every leg with a square.
 
 ## 7. Glue and clamping guide for the legs
@@ -160,7 +162,7 @@ Write the ID of every part in pencil on the piece right after cutting it.
 2. **Glue.** Run a thin zig-zag bead of PVA D3 on the long piece in the block zones only. Spread it with a stick to a thin even film up to the edges. No glue in the pockets. Work block by block; the open time is about 5 to 10 minutes.
 3. **Assemble.** Put the blocks on, slide each one tight against its spacers, and align the edges flush with the long piece. Check with a square.
 4. **Clamp.** Let the leg lie along the bench edge so its width overhangs by 3 cm; the clamps grip the overhang (see the end view). Two clamps per block, near the block ends, so 8 clamp positions per leg; with 4 clamps you move them along.
-5. **Screw.** Drill 2.5 to 3 mm pilot holes from the outside of the long piece, countersink, and drive the 4x35 screws in a zig-zag, starting at the block ends. The screws are a second clamp that stays in the wood.
+5. **Screw.** Drill 2.5 to 3 mm pilot holes from the outside of the long piece, countersink, and drive the 4x35 screws in a zig-zag, starting at the block ends, except where the marking sheet leaves one out for the back brace. The screws are a second clamp that stays in the wood.
 6. **Wipe.** After about 10 minutes the squeeze-out turns into rubbery beads: scrape it off with a chisel or damp cloth. Dried glue in the pockets stops the rails from sliding in.
 7. **Wait.** Keep the clamps on for at least 30 to 45 minutes. Pull the spacers while the glue is still soft or after the clamps come off. Leave the leg for 24 hours before it carries load.
 8. **Check.** A rail offcut must slide into every pocket with light friction. If it is tight, take off 0.2 mm with a scraper or sandpaper; do not force it.

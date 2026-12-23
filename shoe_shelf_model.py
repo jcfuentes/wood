@@ -184,6 +184,18 @@ class Shelf:
                 out.append((bi, z))
         return out
 
+    def skipped_screws(self):
+        """[(z, [leg ids])] of the marked block screws left out because the back brace sits there."""
+        skipped = {}
+        for lg in self.legs:
+            driven = {round(z, 6) for _, z in self.leg_block_screws(lg["row"], lg["x"] + self.w / 2)}
+            for _, z0, z1 in self.blocks:
+                for off in block_screws(z1 - z0):
+                    z = round(z0 + off, 6)
+                    if z not in driven:
+                        skipped.setdefault(z, []).append(lg["id"])
+        return sorted(skipped.items())
+
     def brace_screw_z(self, xc):
         zone = self.brace_zone(xc)
         zc = (zone[0] + zone[1]) / 2

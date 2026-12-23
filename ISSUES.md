@@ -129,3 +129,11 @@ approved copies. Drawings must be identical on every run for this to work.
 **Status: fixed.**
 
 Nothing runs the tests automatically. Run them on every push and pull request.
+
+## ISSUE-014: Match the shelf's screw count to its marking sheet
+
+**Status: fixed.**
+
+The marking sheet showed every block screw, but the hardware list left out the
+ones under the back brace, and the guide never said to skip them. Mark those
+holes on the sheet and name the legs they apply to.
