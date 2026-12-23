@@ -48,7 +48,7 @@ def build(sh, args):
 
     L = []
     A = L.append
-    A("# Shoe shelf with laminated 2x5 legs: build guide\n")
+    A(f"# Shoe shelf with laminated {sh.profile} legs: build guide\n")
     A(f"Generated for a shelf of **{fmt(sh.W)} cm wide, {fmt(sh.D)} cm deep and {fmt(sh.H)} cm high** "
       f"with **{sh.n} levels**, built from one stock profile of **{fmt(sh.t)} x {fmt(sh.w)} cm** "
       f"(boards of {fmt(p.stock)} cm). You need **{len(boards)} boards**. All dimensions in cm.\n")
@@ -60,6 +60,9 @@ def build(sh, args):
             A(f"> - {wv}")
         A("")
 
+    coral = f"4x{sh.rail_screw}"
+    if sh.brace and sh.brace_screw != sh.rail_screw:
+        coral += f" (4x{sh.brace_screw} in the brace)"
     A("## 1. Parameters and derived dimensions\n")
     A("**Parameters given to the script**\n")
     if p.height is not None:
@@ -71,7 +74,8 @@ def build(sh, args):
         ("Depth (front to back)", exact(p.depth)),
         ("Levels", sh.n),
         height_row,
-        ("Robot clearance (floor to rail underside)", exact(p.robot)),
+        ("Robot clearance (floor to rail underside)",
+         f"{exact(sh.robot)} (derived from the total height)" if sh.robot != p.robot else exact(p.robot)),
         ("Robot vacuum height", exact(p.robot_height)),
         ("Stock profile (thickness x width)", f"{exact(p.t)} x {exact(p.w)}"),
         ("Minimum gap between slats", exact(p.slat_gap)),
@@ -142,15 +146,25 @@ def build(sh, args):
     A(img("14_cutting_plan", "Cutting plan"))
     A("")
 
+    uses = {}
+    for length, count, text in (
+        (sh.block_screw, scr["block"], "block-to-leg"),
+        (sh.block_screw, scr["slat"], "slat-to-rail (2 per crossing)"),
+        (sh.rail_screw, scr["rail_end"], "rail ends"),
+        (sh.brace_screw, scr["brace"], "back brace"),
+    ):
+        if count:
+            uses.setdefault(length, []).append((count, text))
+    screw_rows = [(f"Wood screw 4 x {length} mm, countersunk", sum(count for count, _ in items),
+                   ", ".join(f"{count} {text}" for count, text in items))
+                  for length, items in sorted(uses.items())]
     A("## 4. Hardware and glue\n")
     A(markdown_table(["Item", "Qty", "Used for"], [
-        ("Wood screw 4 x 35 mm, countersunk", scr["4x35"],
-         f"{scr['block']} block-to-leg, {scr['slat']} slat-to-rail (2 per crossing)"),
-        ("Wood screw 4 x 50 mm, countersunk", scr["4x50"], f"{scr['rail_end']} rail ends, {scr['brace']} back brace"),
+        *screw_rows,
         ("Wall anchor (tip-over protection)", scr["anchors"], "top of the outer back legs"),
         ("PVA wood glue, D3", f"about {fmt(glue_g, 0)} g", "legs and rail pockets (one small bottle)"),
         ("Packing tape", "1 roll", "wrap the spacers so they do not stick"),
-        ("Clamps (G or F, opening 6 cm or more)", 4, "move them along; two per block end"),
+        (f"Clamps (G or F, opening {fmt(2 * sh.t + 2)} cm or more)", 4, "move them along; two per block end"),
     ]))
     A("")
     A("Pilot holes 2.5 to 3 mm for every screw, countersink the heads. Slats are screwed, never glued, "
@@ -173,7 +187,7 @@ def build(sh, args):
     A(img("01_front", "Front view"))
     A("")
     A("### 6.2 Side view\n")
-    A("Dark screws are 4x35, coral screws 4x50, dashed lines are hidden slat screws.\n")
+    A(f"Dark screws are 4x{sh.block_screw}, coral screws {coral}, dashed lines are hidden slat screws.\n")
     A(img("02_side", "Side view"))
     A("")
     A("### 6.3 Rear view\n")
@@ -202,7 +216,7 @@ def build(sh, args):
         A("**Leave out where the back brace sits**: "
           + "; ".join(f"z {fmt(z)} on {', '.join(ids)}" for z, ids in skipped)
           + ". The brace covers these spots and its own screws go there. The hardware list already leaves them out.\n")
-    A("**Story stick**: mark all these heights once on a spare piece of 2x5 and transfer them to every leg "
+    A(f"**Story stick**: mark all these heights once on a spare piece of {sh.profile} and transfer them to every leg "
       "with a square.\n")
 
     A("## 7. Glue and clamping guide for the legs\n")
@@ -228,7 +242,7 @@ def build(sh, args):
       f"overhang (see the end view). Two clamps per block, near the block ends, so {2 * nb} clamp positions per "
       "leg; with 4 clamps you move them along.")
     A("5. **Screw.** Drill 2.5 to 3 mm pilot holes from the outside of the long piece, countersink, and drive the "
-      "4x35 screws in a zig-zag, starting at the block ends"
+      f"4x{sh.block_screw} screws in a zig-zag, starting at the block ends"
       + (", except where the marking sheet leaves one out for the back brace" if sh.skipped_screws() else "")
       + ". The screws are a second clamp that stays in the wood.")
     A("6. **Wipe.** After about 10 minutes the squeeze-out turns into rubbery beads: scrape it off with a chisel "
@@ -237,7 +251,7 @@ def build(sh, args):
       "soft or after the clamps come off. Leave the leg for 24 hours before it carries load.")
     A("8. **Check.** A rail offcut must slide into every pocket with light friction. If it is tight, take off "
       "0.2 mm with a scraper or sandpaper; do not force it.\n")
-    A("**Common mistakes**: glue in the pockets, blocks not tight to the spacers, screws too long (a 4x35 screw "
+    A(f"**Common mistakes**: glue in the pockets, blocks not tight to the spacers, screws too long (a 4x{sh.block_screw} screw "
       f"must not come out of a {fmt(2 * sh.t, 2)} cm stack), and blocks put on the wrong face of the long piece.\n")
 
     A("## 8. Mounting strategy\n")
@@ -247,15 +261,16 @@ def build(sh, args):
       "parts, ease all edges (2 mm chamfer on slat tops and leg corners, small chamfer on the feet), and dry-fit "
       "a frame before gluing.\n")
     A("**Stage 1. Glue the legs.** See section 7. Build all legs the same way.\n")
-    A("**Stage 2. Side frames.** Lay two legs flat facing each other, put glue on the top and bottom faces of "
-      "the rail ends only, push the rails into the pockets and add one 4x50 screw into every rail end. "
+    A(f"**Stage 2. Side frames.** Lay two legs flat facing each other, put glue on the top and bottom faces of "
+      f"the rail ends only, push the rails into the pockets and add one 4x{sh.rail_screw} screw into every rail end. "
       f"Measure the two diagonals ({fmt(math.hypot(sh.D, sh.H))} cm nominal) and equalise them to within 2 mm. "
       f"You build {sh.ncol} identical frames.\n")
     A(img("10_stage_frame", "Side frame"))
     A("")
     A("**Stage 3. Stand up and tie.** Stand the frames upright with a spacer stick between them "
       f"({fmt(sh.bay)} cm). Screw the front and back slat of the lowest and the highest level first; they hold "
-      "everything square. Then fill the other slats level by level with the gap gauge, two 4x35 screws per rail "
+      "everything square. Then fill the other slats level by level with the gap gauge, two "
+      f"4x{sh.block_screw} screws per rail "
       "crossing. Measure the diagonals once more.\n")
     A(img("11_stage_stand", "Standing frames"))
     A("")

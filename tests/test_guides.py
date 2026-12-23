@@ -122,9 +122,32 @@ class ShoeShelfGuideTests(unittest.TestCase):
             self.assertIn("| Board thickness | 1.85 cm |", house)
             self.assertNotIn(output, shelf + house)
 
-    def test_warns_when_screws_are_longer_than_the_stack(self):
-        self.assertFalse(any("4x35" in w for w in Shelf(Params()).warn))
-        self.assertTrue(any("4x35" in w for w in Shelf(Params(t=1.5)).warn))
+    def test_screw_lengths_follow_the_stock_thickness(self):
+        for t, expected in ((2.0, (35, 50, 50)), (1.8, (30, 50, 50)), (1.2, (20, 45, 30)), (2.7, (50, 60, 60))):
+            with self.subTest(t=t):
+                shelf = Shelf(Params(t=t))
+                self.assertEqual((shelf.block_screw, shelf.rail_screw, shelf.brace_screw), expected)
+                self.assertLessEqual(shelf.block_screw + 4, 20 * t)
+                self.assertLessEqual(shelf.brace_screw + 4, 30 * t)
+        with self.assertRaisesRegex(ValueError, "too thin"):
+            Shelf(Params(t=0.8))
+
+    def test_guide_text_uses_the_real_stock_and_clearance(self):
+        with tempfile.TemporaryDirectory() as output:
+            with contextlib.redirect_stdout(io.StringIO()):
+                shoe_shelf.main(["-t", "1.8", "--stock-width", "4.5", "-n", "1", "--height", "40",
+                                 "--inline", "--out", output])
+            guide = next(Path(output).rglob("*-guide.md")).read_text()
+        self.assertIn("laminated 1.8x4.5 legs", guide)
+        self.assertIn("| 36.4 (derived from the total height) |", guide)
+        for wrong in ("2x5", "4x35", "4 x 35"):
+            self.assertNotIn(wrong, guide)
+
+    def test_wall_anchors_stay_on_low_shelves(self):
+        for robot in (1, 3, 12):
+            for no_brace in (True, False):
+                shelf = Shelf(Params(levels=1, robot=robot, no_brace=no_brace))
+                self.assertTrue(0 < shelf.anchor_z < shelf.H)
 
 
 class BirdhouseGuideTests(unittest.TestCase):

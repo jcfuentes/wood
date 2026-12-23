@@ -80,7 +80,7 @@ python3 shoe_shelf.py -w 50 -d 32 -n 1 --clear 25 --robot 12 --thickness 2 --sto
 | Item | Qty | Used for |
 |---|---|---|
 | Wood screw 4 x 35 mm, countersunk | 24 | 8 block-to-leg, 16 slat-to-rail (2 per crossing) |
-| Wood screw 4 x 50 mm, countersunk | 4 | 4 rail ends, 0 back brace |
+| Wood screw 4 x 50 mm, countersunk | 4 | 4 rail ends |
 | Wall anchor (tip-over protection) | 2 | top of the outer back legs |
 | PVA wood glue, D3 | about 7 g | legs and rail pockets (one small bottle) |
 | Packing tape | 1 roll | wrap the spacers so they do not stick |

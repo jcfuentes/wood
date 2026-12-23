@@ -184,20 +184,20 @@ def side_view(sh):
     # screws
     xc_f = sh.xs[0] + w / 2
     for bi, z in sh.leg_block_screws("F", xc_f):
-        svg.screw_h(X(0), Y(z), X(3.5))
+        svg.screw_h(X(0), Y(z), X(sh.block_screw / 10))
     for bi, z in sh.leg_block_screws("B", xc_f):
-        svg.screw_h(X(D), Y(z), X(D - 3.5))
+        svg.screw_h(X(D), Y(z), X(D - sh.block_screw / 10))
     for k in range(n):
         z = (sh.pocket_lo[k] + sh.pocket_hi[k]) / 2
-        svg.screw_h(X(0), Y(z), X(5), CORAL)
-        svg.screw_h(X(D), Y(z), X(D - 5), CORAL)
+        svg.screw_h(X(0), Y(z), X(sh.rail_screw / 10), CORAL)
+        svg.screw_h(X(D), Y(z), X(D - sh.rail_screw / 10), CORAL)
     if sh.brace:
         for z in sh.brace_screw_z(xc_f):
-            svg.screw_h(X(D + t), Y(z), X(D + t - 5), CORAL)
+            svg.screw_h(X(D + t), Y(z), X(D + t - sh.brace_screw / 10), CORAL)
     for k in range(n):
         for i in range(sh.ns):
             xx = X(sh.slat_d[i] + w / 2)
-            svg.screw_v(xx, Y(sh.surf[k]), Y(sh.surf[k] - 3.5), INK, "2 1.5")
+            svg.screw_v(xx, Y(sh.surf[k]), Y(sh.surf[k] - sh.block_screw / 10), INK, "2 1.5")
     # dimensions
     svg.dim_h(X(0), X(D), Y(0) + 26, f"depth {fmt(D)} cm")
     svg.dim_v(ox - 100, Y(H), Y(0), f"{fmt(H)} cm", -1)
@@ -288,8 +288,10 @@ def rear_view(sh):
     for k in range(n):
         svg.text(Xm(W) - 14, Y(sh.surf[k]), fmt(sh.surf[k]), 12, "end", fill=MUTED)
     svg.dim_h(Xm(W), Xm(0), Y(0) + 26, f"width {fmt(W)} cm")
-    legend(svg, Xm(W), Y(0) + 50, [("line", INK, "screw 4x35 on the outside of the leg (not where the brace sits)"),
-                                    ("line", CORAL, "screw 4x50 (rail ends, brace)")], 18)
+    legend(svg, Xm(W), Y(0) + 50, [("line", INK, f"screw 4x{sh.block_screw} on the outside of the leg (not where the brace sits)"),
+                                    ("line", CORAL, f"screw 4x{sh.rail_screw} (rail ends)" if not sh.brace else
+                                     f"screw 4x{sh.rail_screw} (rail ends, brace)" if sh.brace_screw == sh.rail_screw else
+                                     f"screw 4x{sh.rail_screw} (rail ends), 4x{sh.brace_screw} (brace)")], 18)
     return svg
 
 
@@ -332,9 +334,9 @@ def top_view(sh):
     ly = Y(0) + 62
     legend(svg, 70, ly, [
         ("leg", "leg: long piece + glued blocks (here only the long piece shows), IDs L1..L" + str(len(sh.legs))),
-        ("rail", f"rail: 2x5 flat in the pockets, front to back, {sh.ncol} per level, IDs R<level>.<column>"),
-        ("slat", f"slat: 2x5 flat on the rails, left to right, {sh.ns} per level, IDs S<level>.<number>"),
-        ("gray", "back brace K: 2x5 on edge, screwed to the outside of the back legs"),
+        ("rail", f"rail: {sh.profile} flat in the pockets, front to back, {sh.ncol} per level, IDs R<level>.<column>"),
+        ("slat", f"slat: {sh.profile} flat on the rails, left to right, {sh.ns} per level, IDs S<level>.<number>"),
+        ("gray", f"back brace K: {sh.profile} on edge, screwed to the outside of the back legs"),
         ("dash", f"edge strip: the {fmt(2 * t)} cm at front and back that stays free of slats"),
     ])
     return svg
@@ -511,9 +513,9 @@ def leg_detail(sh):
     s = min(3.2, 250.0 / H)
     oy = 70
     Y = lambda z: oy + (H - z) * s
-    svg = Svg(680, Y(0) + 70, "Leg, exploded, and screw sections",
+    svg = Svg(680, max(Y(0) + 70, 112 + 3 * t * 9 + 52 + 70 + 40), "Leg, exploded, and screw sections",
               "One leg pulled apart: the long piece, the blocks and the rail-offcut spacers, plus two sections "
-              "showing the 4x35 block screw and the 4x50 rail end screw.")
+              f"showing the 4x{sh.block_screw} block screw and the 4x{sh.rail_screw} rail end screw.")
     svg.text(170, 26, "Leg, exploded", 15, "middle", "bold")
     svg.text(545, 26, "Screw sections", 15, "middle", "bold")
     lx, bx = 120, 190
@@ -547,19 +549,19 @@ def leg_detail(sh):
     svg.text(sx + w * k9 + 10, 112 + t * k9 / 2, "block", 12)
     svg.text(sx + w * k9 + 10, 112 + 1.5 * t * k9, "long piece (outside)", 12)
     xs_ = sx + w * k9 / 2
-    svg.path(f"M{xs_} {112 + 2 * t * k9 + 3}V{112 + 2 * t * k9 - 3.5 * k9}", INK, 1.5)
+    svg.path(f"M{xs_} {112 + 2 * t * k9 + 3}V{112 + 2 * t * k9 - sh.block_screw / 10 * k9}", INK, 1.5)
     svg.path(f"M{xs_ - 3} {112 + 2 * t * k9 + 2}H{xs_ + 3}", INK, 3)
-    svg.text(sx + w * k9 + 10, 112 + 2 * t * k9 + 18, "4x35, tip stays in block", 12)
-    by = 200
+    svg.text(sx + w * k9 + 10, 112 + 2 * t * k9 + 18, f"4x{sh.block_screw}, tip stays in block", 12)
+    by = 112 + 2 * t * k9 + 52
     svg.text(sx, by - 16, "B: through a pocket", 12)
     rail_h = 70
     svg.rect(sx, by, w * k9, rail_h, "rail", 0.6)
     svg.rect(sx, by + rail_h, w * k9, t * k9, "leg", 0.6)
     svg.text(sx + w * k9 + 10, by + 14, f"rail, {fmt(sh.rail_nom)} cm", 12)
     svg.text(sx + w * k9 + 10, by + rail_h + t * k9 / 2, "long piece (outside)", 12)
-    svg.path(f"M{xs_} {by + rail_h + t * k9 + 3}V{by + rail_h + t * k9 - 5.0 * k9}", CORAL, 1.5)
+    svg.path(f"M{xs_} {by + rail_h + t * k9 + 3}V{by + rail_h + t * k9 - sh.rail_screw / 10 * k9}", CORAL, 1.5)
     svg.path(f"M{xs_ - 3} {by + rail_h + t * k9 + 2}H{xs_ + 3}", CORAL, 3)
-    svg.text(sx + w * k9 + 10, by + rail_h + t * k9 + 18, "4x50 into the end grain", 12)
+    svg.text(sx + w * k9 + 10, by + rail_h + t * k9 + 18, f"4x{sh.rail_screw} into the end grain", 12)
     legend(svg, 60, Y(0) + 28, [("rail", "purple slivers: spacers = rail offcut, removed after clamping")])
     return svg
 
@@ -602,8 +604,8 @@ def leg_marking(sh):
             sign = -sign
     svg.text(lx + lw / 2, Y(H) - 14, f"top end, z {fmt(H)}", 11, "middle", fill=MUTED)
     svg.text(lx + lw / 2, Y(0) + 14, "floor end", 11, "middle", fill=MUTED)
-    legend(svg, 60, Y(0) + 34, [("line", INK, "block screw 4x35 (zig-zag, drill from the outside)"),
-                                 ("line", CORAL, "rail end screw 4x50 at pocket centre")])
+    legend(svg, 60, Y(0) + 34, [("line", INK, f"block screw 4x{sh.block_screw} (zig-zag, drill from the outside)"),
+                                 ("line", CORAL, f"rail end screw 4x{sh.rail_screw} at pocket centre")])
     if skipped:
         svg.circle(66, Y(0) + 81, 2.6, "#FFFFFF", INK, 1.2)
         svg.text(80, Y(0) + 80, "hollow: left out where the back brace sits (the guide lists the legs)", 12)
@@ -747,7 +749,7 @@ def frame_view(sh):
     svg.text(X(0) - 12, Y(H / 2), "front", 12, "end", fill=MUTED)
     svg.text(X(D) + 14, Y(H) + 6, "back", 12, "start", fill=MUTED)
     svg.line(X(0) - 20, Y(0), X(D) + 20, Y(0), MUTED, 1)
-    legend(svg, 20, Y(0) + 36, [("rail", "rail glued into the pockets, then 4x50 screw into the end")])
+    legend(svg, 20, Y(0) + 36, [("rail", f"rail glued into the pockets, then 4x{sh.rail_screw} screw into the end")])
     return svg
 
 

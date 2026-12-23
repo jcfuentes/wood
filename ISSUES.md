@@ -137,3 +137,12 @@ Nothing runs the tests automatically. Run them on every push and pull request.
 The marking sheet showed every block screw, but the hardware list left out the
 ones under the back brace, and the guide never said to skip them. Mark those
 holes on the sheet and name the legs they apply to.
+
+## ISSUE-015: Describe the shelf that was actually configured
+
+**Status: fixed.**
+
+The shelf guide said "2x5" and used 4x35 screws for every stock size. In 18 mm
+boards that left 1 mm of wood over the screw tip. A one-level shelf with a set
+total height also gave two different robot clearances. Use the real profile and
+clearance, and choose screw lengths from the stock thickness.

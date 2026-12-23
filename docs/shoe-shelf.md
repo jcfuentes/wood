@@ -28,7 +28,10 @@ files.
 - `--robot-height` sets the robot vacuum height used by the clearance warning.
 
 The guide warns about designs that can be built but may cause trouble, such as
-too much slat sag, or stock so thin that the 4x35 screws would come through.
+too much slat sag.
+
+Screw lengths follow the stock thickness: block and slat screws keep at least
+4 mm of wood over the tip, and rail screws reach 3 cm into the end grain.
 
 ## Code
 

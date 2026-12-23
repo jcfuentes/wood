@@ -6,6 +6,18 @@ from typing import Optional
 
 from guide_common import fmt
 
+SCREW_LENGTHS = (16, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100, 120)   # mm, common 4 mm wood screws
+TIP_COVER = 4   # mm of wood left between a screw tip and the far face
+
+
+def longest_screw(stack_cm):
+    """Longest common screw (mm) that stays inside a stack of this thickness."""
+    fitting = [length for length in SCREW_LENGTHS if length <= stack_cm * 10 - TIP_COVER + 1e-6]
+    if not fitting:
+        raise ValueError(f"stock too thin: no common screw fits in {fmt(stack_cm, 2)} cm of wood")
+    return fitting[-1]
+
+
 def block_screws(length, spacing=12.0, edge=2.5):
     """z offsets (from the lower end of a block) of the screws holding it."""
     n = max(2, math.ceil((length - 2 * edge) / spacing) + 1)
@@ -44,6 +56,14 @@ class Shelf:
         self.W, self.D, self.n = p.width, p.depth, p.levels
         t, w, W, D, n = self.t, self.w, self.W, self.D, self.n
         self.warn = []
+        self.profile = f"{fmt(t, 2)}x{fmt(w, 2)}"
+        # Screws in mm: block to leg and slat to rail (two layers), rail end (through the leg and
+        # 3 cm into the end grain), and brace (through brace and leg into the block, three layers).
+        self.block_screw = longest_screw(2 * t)
+        self.rail_screw = next((x for x in SCREW_LENGTHS if x >= t * 10 + 30 - 1e-6), None)
+        if self.rail_screw is None:
+            raise ValueError("stock too thick: no common screw reaches through a leg into a rail")
+        self.brace_screw = min(self.rail_screw, longest_screw(3 * t))
         if n < 1:
             raise ValueError("levels must be >= 1")
         if D < 4 * t + w:
@@ -139,6 +159,7 @@ class Shelf:
             self.anchor_z = min(self.brace_silhouette()[1] + 4.5, self.H - 6)
         else:
             self.anchor_z = self.H - 8
+        self.anchor_z = max(self.anchor_z, self.H / 2)    # very low shelves
         self.check()
 
     @staticmethod
@@ -258,8 +279,7 @@ class Shelf:
         slat = 2 * n * self.ns * ncol
         rail_end = 2 * n * ncol
         brace = 2 * ncol if self.brace else 0
-        return {"4x35": blk + slat, "4x50": rail_end + brace,
-                "block": blk, "slat": slat, "rail_end": rail_end, "brace": brace,
+        return {"block": blk, "slat": slat, "rail_end": rail_end, "brace": brace,
                 "anchors": 2}
 
     def glue_area(self):
@@ -283,9 +303,6 @@ class Shelf:
         p = self.p
         if self.n > 1 and self.clear < 15:
             self.warn.append(f"Clear height between levels is only {fmt(self.clear)} cm: low shoes only.")
-        if 2 * self.t <= 3.5:
-            self.warn.append(f"The 4x35 screws would come out of two stacked pieces ({fmt(2 * self.t, 2)} cm): "
-                             "use shorter screws for the blocks and the slats.")
         if self.bay < 35:
             self.warn.append(f"Gap between legs is {fmt(self.bay)} cm: a robot vacuum (about 33 cm) may not pass.")
         if self.robot < p.robot_height + 1:

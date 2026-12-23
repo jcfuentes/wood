@@ -22,7 +22,7 @@ from shoe_shelf_model import Params, Shelf
 
 def main(argv=None):
     ap = argparse.ArgumentParser(
-        description="Generate a Markdown build guide with SVG drawings for a shoe shelf with laminated 2x5 legs.")
+        description="Generate a Markdown build guide with SVG drawings for a shoe shelf with laminated legs.")
     ap.add_argument("-w", "--width", type=float, default=100.0, help="outer width in cm (default 100)")
     ap.add_argument("-d", "--depth", type=float, default=32.0, help="outer depth in cm (default 32)")
     ap.add_argument("-n", "--levels", type=int, default=3, help="number of levels (default 3)")

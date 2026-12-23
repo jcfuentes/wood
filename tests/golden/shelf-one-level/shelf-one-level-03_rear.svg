@@ -29,5 +29,5 @@
 <line x1="100.00" y1="182.60" x2="112.00" y2="182.60" stroke="#2C2C2A" stroke-width="2.2"/>
 <text x="120.0" y="183.6" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">screw 4x35 on the outside of the leg (not where the brace sits)</text>
 <line x1="100.00" y1="200.60" x2="112.00" y2="200.60" stroke="#D85A30" stroke-width="2.2"/>
-<text x="120.0" y="201.6" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">screw 4x50 (rail ends, brace)</text>
+<text x="120.0" y="201.6" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">screw 4x50 (rail ends)</text>
 </svg>

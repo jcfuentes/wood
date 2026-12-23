@@ -50,6 +50,7 @@ class GoldenTests(unittest.TestCase):
             self.assertEqual(sorted(actual), sorted(expected), case)
             for name, text in actual.items():
                 with self.subTest(file=name):
+                    self.assertNotRegex(text, r"\{\w+[.(]", "unformatted placeholder")
                     self.assertTrue(text == expected[name],
                                     f"{name} changed. If intended: python3 -m tests.test_golden --update")
 
