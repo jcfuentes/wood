@@ -4,6 +4,7 @@ import math
 import shlex
 
 from guide_common import exact, fmt, markdown_table
+from guide_settings import setting, settings_rows
 from shoe_shelf_model import block_screws
 from shoe_shelf_views import (clamp_end_view, cutting_plan, flow_view, front_view, frame_view,
                               glue_guide, gauge_view, iso_view, leg_detail, leg_marking,
@@ -12,6 +13,38 @@ from shoe_shelf_views import (clamp_end_view, cutting_plan, flow_view, front_vie
 # ----------------------------------------------------------------------------
 # markdown
 # ----------------------------------------------------------------------------
+def guide_title(sh):
+    return f"Shoe shelf with laminated {sh.profile} legs: build guide"
+
+
+def design_settings(sh, args):
+    p = sh.p
+    if p.height is not None:
+        height = setting("Total height", p.height, "mm (the clear height is derived)")
+    else:
+        height = setting("Clear height between levels", p.clear, "mm (the total height is derived)")
+    return [
+        setting("Width (left to right)", p.width, "mm"),
+        setting("Depth (front to back)", p.depth, "mm"),
+        setting("Levels", p.levels),
+        height,
+        setting("Robot clearance (floor to rail underside)", sh.robot,
+                "mm (derived from the total height)" if sh.robot != p.robot else "mm"),
+        setting("Robot vacuum height", p.robot_height, "mm"),
+        setting("Stock thickness", p.t, "mm"),
+        setting("Stock width", p.w, "mm"),
+        setting("Minimum gap between slats", p.slat_gap, "mm"),
+        setting("Maximum span between rails", p.max_span, "mm"),
+        setting("Stock board length", p.stock, "mm"),
+        setting("Saw kerf", p.kerf, "mm"),
+        setting("Rail fit tolerance", p.fit, "mm"),
+        setting("Load for the sag check", p.load, "kg per level"),
+        setting("Back brace", "none" if p.no_brace else "diagonal" if sh.diag else "horizontal"),
+        setting("Design name", args.name),
+        setting("Drawings", "embedded in the guide" if args.inline else "separate files"),
+    ]
+
+
 def build(sh, args):
     p = sh.p
     boards = sh.packing()
@@ -48,7 +81,7 @@ def build(sh, args):
 
     L = []
     A = L.append
-    A(f"# Shoe shelf with laminated {sh.profile} legs: build guide\n")
+    A(f"# {guide_title(sh)}\n")
     A(f"Generated for a shelf of **{fmt(sh.W)} mm wide, {fmt(sh.D)} mm deep and {fmt(sh.H)} mm high** "
       f"with **{sh.n} levels**, built from one stock profile of **{fmt(sh.t)} x {fmt(sh.w)} mm** "
       f"(boards of {fmt(p.stock)} mm). You need **{len(boards)} boards**. All dimensions in mm.\n")
@@ -65,30 +98,7 @@ def build(sh, args):
         coral += f" (4x{sh.brace_screw} in the brace)"
     A("## 1. Parameters and derived dimensions\n")
     A("**Parameters given to the script**\n")
-    if p.height is not None:
-        height_row = ("Total height", f"{exact(p.height)} (given; the clear height is derived)")
-    else:
-        height_row = ("Clear height between levels", f"{exact(p.clear)} (the total height is derived)")
-    prow = [
-        ("Width (left to right)", exact(p.width)),
-        ("Depth (front to back)", exact(p.depth)),
-        ("Levels", sh.n),
-        height_row,
-        ("Robot clearance (floor to rail underside)",
-         f"{exact(sh.robot)} (derived from the total height)" if sh.robot != p.robot else exact(p.robot)),
-        ("Robot vacuum height", exact(p.robot_height)),
-        ("Stock profile (thickness x width)", f"{exact(p.t)} x {exact(p.w)}"),
-        ("Minimum gap between slats", exact(p.slat_gap)),
-        ("Maximum span between rails", exact(p.max_span)),
-        ("Stock board length", exact(p.stock)),
-        ("Saw kerf", exact(p.kerf)),
-        ("Rail fit tolerance", exact(p.fit)),
-        ("Load for the sag check (kg per level)", exact(p.load)),
-        ("Back brace", "none" if p.no_brace else ("diagonal" if p.diagonal else "horizontal")),
-        ("File name prefix", args.name),
-        ("SVG output", "embedded in Markdown" if args.inline else "separate files"),
-    ]
-    A(markdown_table(["Parameter", "Value (mm unless noted)"], prow))
+    A(markdown_table(["Parameter", "Value"], settings_rows(design_settings(sh, args))))
     A("")
     cmd = (f"python3 shoe_shelf.py -w {exact(p.width)} -d {exact(p.depth)} -n {sh.n} "
            + (f"--height {exact(p.height)}" if p.height is not None else f"--clear {exact(p.clear)}")

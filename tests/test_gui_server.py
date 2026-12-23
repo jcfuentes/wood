@@ -1,3 +1,4 @@
+import json
 import re
 import tempfile
 import unittest
@@ -38,39 +39,46 @@ class GuiServerTests(unittest.TestCase):
                 )
 
             summary = configuration_summary(output)
-            self.assertIn("Found 2 Markdown guide(s)", summary)
-            self.assertIn("Source: `birdhouse/custom-house/custom-house-guide.md`", summary)
-            self.assertIn("Source: `shoe-shelf/custom-shelf/custom-shelf-guide.md`", summary)
+            self.assertIn("Found 2 saved design(s)", summary)
+            self.assertIn("Source: `birdhouse/custom-house/custom-house-settings.json`", summary)
+            self.assertIn("Source: `shoe-shelf/custom-shelf/custom-shelf-settings.json`", summary)
             for setting in (
                 "| Board width | 190 mm |",
                 "| Roof | flat |",
                 "| Saw kerf | 2.5 mm |",
                 "| End trim | 15 mm |",
-                "| Robot vacuum height | 80 |",
+                "| Robot vacuum height | 80 mm |",
                 "| Back brace | diagonal |",
-                "| SVG output | embedded in Markdown |",
-                "| File name prefix | custom-house |",
+                "| Drawings | embedded in the guide |",
+                "| Design name | custom-house |",
             ):
                 with self.subTest(setting=setting):
                     self.assertIn(setting, summary)
 
-    def test_configuration_summary_reads_older_birdhouse_guides(self):
+    def test_configuration_summary_lists_guides_without_settings(self):
         with tempfile.TemporaryDirectory() as output:
-            guide = Path(output) / "older-guide.md"
-            guide.write_text(
-                "# Birdhouse for tits: build and maintenance guide\n\n"
-                "Generated for boards **16 cm wide, 2 cm thick and 150 cm long**.\n\n"
-                "|  |  |\n|---|---|\n| Roof | flat, tilted back by 3 cm |\n"
-                "| Entrance | Ø28 mm, 20 cm from the bottom |\n\n"
-                "The saw blade turns about **3 mm** of wood into sawdust.\n"
-                "Board 1: first cut 1 cm off the end.\n",
-                encoding="utf-8",
-            )
+            (Path(output) / "older-guide.md").write_text("# Birdhouse\n", encoding="utf-8")
             summary = configuration_summary(output)
-            self.assertIn("| Stock boards | 16 cm wide, 2 cm thick and 150 cm long |", summary)
-            self.assertIn("| Roof | flat, tilted back by 3 cm |", summary)
-            self.assertIn("| Saw kerf | 3 mm |", summary)
-            self.assertIn("| End trim | 1 cm |", summary)
+        self.assertIn("## Older guides", summary)
+        self.assertIn("- `older-guide.md`", summary)
+
+    def test_configuration_summary_survives_damaged_and_unusual_files(self):
+        with tempfile.TemporaryDirectory() as output:
+            folder = Path(output)
+            (folder / "broken-settings.json").write_text("{", encoding="utf-8")
+            (folder / "binary-settings.json").write_bytes(b"\xff\xfe")
+            (folder / "list-settings.json").write_text("[]", encoding="utf-8")
+            (folder / "pipe-settings.json").write_text(json.dumps({
+                "format": 1, "generator": "birdhouse", "title": "T", "name": "pipe",
+                "settings": [{"label": "Roof|style", "value": "a|b", "unit": ""}]}), encoding="utf-8")
+            summary = configuration_summary(output)
+        self.assertEqual(summary.count("was skipped"), 3)
+        self.assertIn("| Roof\\|style | a\\|b |", summary)
+
+    def test_empty_summary(self):
+        with tempfile.TemporaryDirectory() as output:
+            self.assertIn("Generate a birdhouse", configuration_summary(output))
+            self.assertIn("Generate a birdhouse", configuration_summary(Path(output) / "missing"))
 
     def test_html_forms_expose_every_supported_parameter(self):
         html = (Path(__file__).resolve().parents[1] / "index.html").read_text()

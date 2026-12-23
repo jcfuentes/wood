@@ -15,7 +15,8 @@ import argparse
 import sys
 
 from guide_common import design_folder, design_name, fmt, write_files
-from shoe_shelf_markdown import build
+from guide_settings import SUFFIX, settings_file
+from shoe_shelf_markdown import build, design_settings, guide_title
 from shoe_shelf_model import Params, Shelf
 
 
@@ -63,7 +64,8 @@ def main(argv=None):
         print("Cannot build this design:\n" + str(e), file=sys.stderr)
         return 1
 
-    files = {f"{a.name}-guide.md": md}
+    files = {f"{a.name}-guide.md": md,
+             a.name + SUFFIX: settings_file("shoe-shelf", guide_title(sh), a, design_settings(sh, a))}
     if not a.inline:
         for key, fig in figs.items():
             files[f"{a.name}-{key}.svg"] = fig.render()

@@ -123,6 +123,9 @@ class ShoeShelfGuideTests(unittest.TestCase):
             with contextlib.redirect_stdout(io.StringIO()):
                 self.assertEqual(shoe_shelf.main(["-t", "18.55", "--inline", "--name", "exact", "--out", output]), 0)
                 self.assertEqual(birdhouse_guide.main(["-t", "18.55", "--name", "house", "--out", output]), 0)
+            saved = "".join(path.read_text() for path in Path(output).rglob("*.json"))
+            self.assertEqual(saved.count('"thickness": 18.55'), 2)
+            self.assertNotIn(output, saved)
             shelf = (Path(output) / "shoe-shelf/exact/exact-guide.md").read_text()
             house = (Path(output) / "birdhouse/house/house-guide.md").read_text()
             self.assertIn("--thickness 18.55 ", shelf)
@@ -147,7 +150,7 @@ class ShoeShelfGuideTests(unittest.TestCase):
                                  "--inline", "--out", output])
             guide = next(Path(output).rglob("*-guide.md")).read_text()
         self.assertIn("laminated 18x45 legs", guide)
-        self.assertIn("| 364 (derived from the total height) |", guide)
+        self.assertIn("| 364 mm (derived from the total height) |", guide)
         for wrong in ("2x5", "20x50", "4x35", "4 x 35"):
             self.assertNotIn(wrong, guide)
 

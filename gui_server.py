@@ -10,6 +10,9 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from guide_common import markdown_table
+from guide_settings import SUFFIX, load_settings
+
 
 ROOT = Path(__file__).resolve().parent
 ARTIFACTS = ROOT / ".artifacts"
@@ -161,80 +164,33 @@ def failure_message(stderr):
     return text or "The generator failed without an explanation."
 
 
-def _markdown_table_rows(lines):
-    rows = []
-    for line in lines:
-        if not line.strip().startswith("|"):
-            if rows:
-                break
-            continue
-        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
-        if all(re.fullmatch(r":?-{3,}:?", cell) for cell in cells):
-            continue
-        if len(cells) >= 2 and cells[0] and cells[0].lower() != "parameter":
-            rows.append((cells[0], cells[1]))
-    return rows
-
-
-def _configuration_rows(text):
-    lines = text.splitlines()
-    for index, line in enumerate(lines):
-        if line.strip() == "**Parameters given to the script**":
-            rows = _markdown_table_rows(lines[index + 1:])
-            if rows:
-                return rows
-
-    # Older birdhouse guides predate the explicit parameter table.
-    if lines and lines[0].startswith("# Birdhouse"):
-        rows = []
-        board_match = re.search(
-            r"Generated for boards \*\*([^*]+)\*\*", text
-        )
-        if board_match:
-            rows.append(("Stock boards", board_match.group(1)))
-        for index, line in enumerate(lines):
-            if line.strip() == "|  |  |":
-                rows.extend(_markdown_table_rows(lines[index:]))
-                break
-        kerf = re.search(r"saw blade turns about \*\*([^*]+)\*\*", text)
-        if kerf:
-            rows.append(("Saw kerf", kerf.group(1)))
-        trim = re.search(r"first cut ([\d.]+ cm) off the end", text)
-        if trim:
-            rows.append(("End trim", trim.group(1)))
-        return rows
-    return []
+def _files(directory, pattern):
+    return sorted(path for path in directory.rglob(pattern) if path.is_file() and not path.is_symlink())
 
 
 def configuration_summary(directory=ARTIFACTS):
-    """Create a Markdown summary from saved guide configuration tables."""
+    """Create a Markdown summary from the settings files saved beside the guides."""
     directory = Path(directory)
-    guides = sorted(
-        path for path in directory.rglob("*.md")
-        if path.is_file() and not path.is_symlink()
-    ) if directory.is_dir() else []
-    summary = ["# Saved guide configurations", "",
-               f"Found {len(guides)} Markdown guide(s) in `.artifacts/`.", ""]
-    if not guides:
-        summary.extend([
-            "No saved Markdown guides were found. Generate a birdhouse or shoe shelf guide to see its configuration here.",
-            "",
-        ])
-        return "\n".join(summary)
+    saved = _files(directory, "*" + SUFFIX) if directory.is_dir() else []
+    guides = _files(directory, "*-guide.md") if directory.is_dir() else []
+    without = [path for path in guides if path.with_name(path.name.removesuffix("-guide.md") + SUFFIX) not in saved]
+    summary = ["# Saved guide configurations", "", f"Found {len(saved)} saved design(s) in `.artifacts/`.", ""]
+    if not saved and not without:
+        summary.extend(["Generate a birdhouse or shoe shelf guide to see its configuration here.", ""])
 
-    for path in guides:
-        text = path.read_text(encoding="utf-8", errors="replace")
-        heading = next(
-            (line.lstrip("# ").strip() for line in text.splitlines() if line.startswith("# ")),
-            path.stem,
-        )
-        summary.extend([f"## {heading}", "", f"Source: `{path.relative_to(directory).as_posix()}`", ""])
-        rows = _configuration_rows(text)
-        if rows:
-            summary.extend(["| Configuration | Saved value |", "|---|---|"])
-            summary.extend(f"| {key} | {value} |" for key, value in rows)
-        else:
-            summary.append("No configuration table is available in this Markdown file.")
+    for path in saved:
+        source = path.relative_to(directory).as_posix()
+        try:
+            design = load_settings(path)
+        except ValueError as error:
+            summary.extend([f"## {path.name}", "", f"`{source}` was skipped: {error}.", ""])
+            continue
+        summary.extend([f"## {design['name']}", "", design["title"], "", f"Source: `{source}`", "",
+                        markdown_table(["Setting", "Value"], design["rows"]), ""])
+    if without:
+        summary.extend(["## Older guides", "",
+                        "These were made before settings were saved. Generate them again to list their settings.", ""])
+        summary.extend(f"- `{path.relative_to(directory).as_posix()}`" for path in without)
         summary.append("")
     return "\n".join(summary)
 

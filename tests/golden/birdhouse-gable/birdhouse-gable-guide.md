@@ -16,7 +16,7 @@ Generated for boards **180 mm wide, 20 mm thick and 1200 mm long**. Only crosscu
 | Entrance diameter | 28 mm |
 | Saw kerf | 3 mm |
 | End trim | 10 mm |
-| File name prefix | birdhouse-gable |
+| Design name | birdhouse-gable |
 
 |  |  |
 |---|---|

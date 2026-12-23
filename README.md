@@ -39,10 +39,15 @@ which you can copy or download, and a placeholder section for retailer links.
 
 - `fmt` formats dimensions consistently without unnecessary trailing zeroes.
 - `exact` formats input values without rounding, so a design can be reproduced.
+- `design_folder` and `write_files` decide where a design is saved.
 - `markdown_table` renders Markdown tables.
 - `svg_document` wraps each generator's drawing markup in an SVG document,
   including the shared root element, metadata, definitions, and optional XML
   header.
+
+`guide_settings.py` describes a design's settings. Each guide is saved with a
+`<name>-settings.json` file; the guide's settings table and the browser summary
+are both written from that data. Guides made without one are listed by name.
 
 The drawing primitives and geometry stay specific to each design: the shelf's
 `Svg` class and the birdhouse's `Canvas` transform are separate.

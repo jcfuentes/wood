@@ -26,10 +26,10 @@ def require_millimetres(label, value, smallest):
 
 
 def markdown_table(headers, rows):
-    lines = ["| " + " | ".join(map(str, headers)) + " |",
-             "|" + "|".join("---" for _ in headers) + "|"]
-    lines.extend("| " + " | ".join(map(str, row)) + " |" for row in rows)
-    return "\n".join(lines)
+    def line(cells):
+        return "| " + " | ".join(str(cell).replace("|", "\\|") for cell in cells) + " |"
+
+    return "\n".join([line(headers), "|" + "|".join("---" for _ in headers) + "|", *map(line, rows)])
 
 
 def design_name(text):

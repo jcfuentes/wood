@@ -10,8 +10,8 @@ Examples
     python birdhouse_guide.py -w 190 -l 1500 --thickness 22 --roof flat
     python birdhouse_guide.py -w 180 -l 1200 -o my_guide --name tit-box
 
-Output (in <output folder>/birdhouse/<name>/): <name>-guide.md, <name>-cut-plan.svg and
-<name>-views.svg. Keep the three files together so the images show up.
+Output (in <output folder>/birdhouse/<name>/): <name>-guide.md, <name>-cut-plan.svg <name>-views.svg
+and <name>-settings.json. Keep the files together so the images show up.
 """
 from __future__ import annotations
 
@@ -23,7 +23,9 @@ from xml.sax.saxutils import escape
 
 from guide_common import (design_folder, design_name, exact, fmt as f, markdown_table, require_millimetres,
                           svg_document, write_files)
+from guide_settings import SUFFIX, setting, settings_file, settings_rows
 
+TITLE = "Birdhouse for tits: build and maintenance guide"
 S2 = math.sqrt(0.5)          # sin/cos of 45 degrees
 FLOOR_RECESS = 10.0          # mm: floor sits this far above the bottom edge of the walls
 ROOF_OVERHANG = 20.0         # mm: roof overhang beyond the front and back walls
@@ -459,6 +461,20 @@ def svg_views(d: Design) -> str:
 # --------------------------------------------------------------------------
 # Markdown
 # --------------------------------------------------------------------------
+def design_settings(d: Design, name: str) -> list:
+    return [
+        setting("Board width", d.W, "mm"),
+        setting("Board length", d.L, "mm"),
+        setting("Board thickness", d.T, "mm"),
+        setting("Wall height", d.H, "mm"),
+        setting("Roof", d.roof),
+        setting("Entrance diameter", d.entrance, "mm"),
+        setting("Saw kerf", d.kerf, "mm"),
+        setting("End trim", d.trim, "mm"),
+        setting("Design name", name),
+    ]
+
+
 def markdown(d: Design, cut_svg: str, views_svg: str, *, name: str) -> str:
     W, T, H, L = d.W, d.T, d.H, d.L
     F = d.floor_len
@@ -478,24 +494,13 @@ def markdown(d: Design, cut_svg: str, views_svg: str, *, name: str) -> str:
 
     m = []
     add = m.append
-    add("# Birdhouse for tits: build and maintenance guide\n")
+    add(f"# {TITLE}\n")
     add(f"Generated for boards **{f(W)} mm wide, {f(T)} mm thick and {f(L)} mm long**. "
         f"Only crosscuts are needed, so every piece keeps the full {f(W)} mm width. "
         f"You need **{n_boards} board{'s' if n_boards != 1 else ''}**.\n")
     add("> Keep the `.md` file and the two `.svg` files in the same folder so the images show up.\n")
     add("**Parameters given to the script**\n")
-    parameter_rows = [
-        ("Board width", f"{exact(W)} mm"),
-        ("Board length", f"{exact(L)} mm"),
-        ("Board thickness", f"{exact(T)} mm"),
-        ("Wall height", f"{exact(H)} mm"),
-        ("Roof", d.roof),
-        ("Entrance diameter", f"{exact(d.entrance)} mm"),
-        ("Saw kerf", f"{exact(d.kerf)} mm"),
-        ("End trim", f"{exact(d.trim)} mm"),
-        ("File name prefix", name),
-    ]
-    add(markdown_table(["Parameter", "Value"], parameter_rows) + "\n")
+    add(markdown_table(["Parameter", "Value"], settings_rows(design_settings(d, name))) + "\n")
     summary_rows = [
         ("Outside size", f"{f(W)} mm wide × {f(d.outer_d)} mm deep"),
         ("Wall height", f"{f(H)} mm" + (f" ({f(H + d.apex)} mm to the peak)" if d.gable else f" (back wall {f(H + d.rise)} mm)")),
@@ -648,6 +653,7 @@ def main(argv=None) -> int:
         cut_name: svg_cut_plan(d),
         views_name: svg_views(d),
         f"{a.name}-guide.md": markdown(d, cut_name, views_name, name=a.name),
+        a.name + SUFFIX: settings_file("birdhouse", TITLE, a, design_settings(d, a.name)),
     }
     try:
         write_files(design_folder(a.out, "birdhouse", a.name), files)

@@ -8,24 +8,25 @@ Generated for a shelf of **1000 mm wide, 320 mm deep and 740 mm high** with **3 
 
 **Parameters given to the script**
 
-| Parameter | Value (mm unless noted) |
+| Parameter | Value |
 |---|---|
-| Width (left to right) | 1000 |
-| Depth (front to back) | 320 |
+| Width (left to right) | 1000 mm |
+| Depth (front to back) | 320 mm |
 | Levels | 3 |
-| Clear height between levels | 250 (the total height is derived) |
-| Robot clearance (floor to rail underside) | 120 |
-| Robot vacuum height | 100 |
-| Stock profile (thickness x width) | 20 x 50 |
-| Minimum gap between slats | 10 |
-| Maximum span between rails | 600 |
-| Stock board length | 2400 |
-| Saw kerf | 3 |
-| Rail fit tolerance | 1 |
-| Load for the sag check (kg per level) | 15 |
+| Clear height between levels | 250 mm (the total height is derived) |
+| Robot clearance (floor to rail underside) | 120 mm |
+| Robot vacuum height | 100 mm |
+| Stock thickness | 20 mm |
+| Stock width | 50 mm |
+| Minimum gap between slats | 10 mm |
+| Maximum span between rails | 600 mm |
+| Stock board length | 2400 mm |
+| Saw kerf | 3 mm |
+| Rail fit tolerance | 1 mm |
+| Load for the sag check | 15 kg per level |
 | Back brace | horizontal |
-| File name prefix | shelf-default |
-| SVG output | separate files |
+| Design name | shelf-default |
+| Drawings | separate files |
 
 To generate this guide again, or to change a value:
 

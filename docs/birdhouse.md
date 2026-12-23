@@ -15,10 +15,11 @@ All dimensions are in millimetres.
 In `.artifacts/birdhouse/<name>/`:
 
 - `<name>-guide.md`: cut list, assembly, mounting, and maintenance
+- `<name>-settings.json`: the settings, for the browser summary
 - `<name>-cut-plan.svg`: where each piece sits on the boards
 - `<name>-views.svg`: front view and side section
 
-Keep the three files together so the images show up.
+Keep the files together so the images show up.
 
 ## Roof styles
 

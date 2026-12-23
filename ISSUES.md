@@ -105,6 +105,8 @@ input with a clear validation message.
 
 ## ISSUE-010: Make saved-configuration parsing robust
 
+**Status: fixed.** Guides without a settings file are listed by name only.
+
 The GUI summary currently extracts configuration from human-readable Markdown
 using exact English headings, regular expressions, and simple pipe splitting.
 This is brittle when guide wording or formatting changes, and values
