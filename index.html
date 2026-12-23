@@ -292,10 +292,9 @@
             body: JSON.stringify({ script: form.dataset.script, params }),
           });
           const data = await response.json();
-          const details = [data.stdout, data.stderr].filter(Boolean).join("\n");
           resultBox.classList.add(data.ok ? "success" : "failure");
-          title.textContent = data.ok ? "Guide generated" : (data.error || "Generation failed");
-          output.textContent = details || (data.error ? "" : "The generator completed without output.");
+          title.textContent = data.ok ? "Guide generated" : "Could not generate the guide";
+          output.textContent = data.message || data.error || "";
           if (data.ok) refreshConfigurations();
         } catch (error) {
           resultBox.classList.add("failure");

@@ -12,10 +12,9 @@ default. All dimensions are in centimetres.
 """
 
 import argparse
-import os
 import sys
 
-from guide_common import fmt
+from guide_common import fmt, write_files
 from shoe_shelf_markdown import build
 from shoe_shelf_model import Params, Shelf
 
@@ -64,16 +63,15 @@ def main(argv=None):
         print("Cannot build this design:\n" + str(e), file=sys.stderr)
         return 1
 
-    os.makedirs(a.out, exist_ok=True)
     files = {f"{a.name}-guide.md": md}
     if not a.inline:
         for key, fig in figs.items():
             files[f"{a.name}-{key}.svg"] = fig.render()
-    for name, content in files.items():
-        path = os.path.join(a.out, name)
-        with open(path, "w", encoding="utf-8") as fh:
-            fh.write(content)
-        print("wrote", path)
+    try:
+        write_files(a.out, files)
+    except OSError as e:
+        print(f"Cannot write to the output folder: {e.strerror or e}: {e.filename or a.out}", file=sys.stderr)
+        return 1
     boards = sh.packing()
     print(f"{len(boards)} board(s) of {fmt(p.stock)} cm needed. "
           f"Shelf {fmt(sh.W)} x {fmt(sh.D)} x {fmt(sh.H)} cm, {sh.n} levels.")

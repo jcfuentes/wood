@@ -114,7 +114,7 @@ class GuiServerTests(unittest.TestCase):
                 "out": output,
                 "name": "flat-house",
             })
-            self.assertTrue(birdhouse["ok"], birdhouse["stderr"])
+            self.assertTrue(birdhouse["ok"], birdhouse["message"])
             self.assertTrue((Path(output) / "flat-house-guide.md").is_file())
             self.assertTrue((Path(output) / "flat-house-cut-plan.svg").is_file())
 
@@ -125,7 +125,7 @@ class GuiServerTests(unittest.TestCase):
                 "robot_height": 20,
                 "inline": True,
             })
-            self.assertTrue(shelf["ok"], shelf["stderr"])
+            self.assertTrue(shelf["ok"], shelf["message"])
             guide = Path(output) / "test-shelf-guide.md"
             self.assertTrue(guide.is_file())
             self.assertIn("Robot clearance is less than robot height + 1 cm.", guide.read_text())

@@ -17,12 +17,11 @@ from __future__ import annotations
 
 import argparse
 import math
-import os
 import sys
 from dataclasses import dataclass, field
 from xml.sax.saxutils import escape
 
-from guide_common import exact, fmt as f, markdown_table, svg_document
+from guide_common import exact, fmt as f, markdown_table, svg_document, write_files
 
 S2 = math.sqrt(0.5)          # sin/cos of 45 degrees
 FLOOR_RECESS = 1.0           # cm: floor sits this far above the bottom edge of the walls
@@ -641,17 +640,16 @@ def main(argv=None) -> int:
         return 1
 
     cut_name, views_name = f"{a.name}-cut-plan.svg", f"{a.name}-views.svg"
-    os.makedirs(a.out, exist_ok=True)
     files = {
         cut_name: svg_cut_plan(d),
         views_name: svg_views(d),
         f"{a.name}-guide.md": markdown(d, cut_name, views_name, name=a.name),
     }
-    for name, content in files.items():
-        path = os.path.join(a.out, name)
-        with open(path, "w", encoding="utf-8") as fh:
-            fh.write(content)
-        print("wrote", path)
+    try:
+        write_files(a.out, files)
+    except OSError as e:
+        print(f"Cannot write to the output folder: {e.strerror or e}: {e.filename or a.out}", file=sys.stderr)
+        return 1
     print(f"{len(d.boards)} board(s) of {f(d.W)} x {f(d.L)} cm needed.")
     return 0
 

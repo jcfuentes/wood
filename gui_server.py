@@ -140,12 +140,25 @@ def run_generator(script, params):
         raise RuntimeError("The generator exceeded the 120-second time limit") from None
     except OSError as error:
         raise RuntimeError(f"Could not start the generator: {error}") from error
+    ok = result.returncode == 0
+    if not ok:
+        print(f"[gui] generator failed:\n{result.stderr}", file=sys.stderr)
     return {
-        "ok": result.returncode == 0,
-        "returncode": result.returncode,
-        "stdout": result.stdout,
-        "stderr": result.stderr,
+        "ok": ok,
+        "message": result.stdout if ok else failure_message(result.stderr),
     }
+
+
+def failure_message(stderr):
+    """Turn a generator's stderr into something to show on the page."""
+    text = stderr.strip()
+    if "Traceback (most recent call last)" in text:
+        return "The generator stopped unexpectedly. The details are in the terminal running the GUI."
+    usage_error = re.search(r"^\S+\.py: error: (.*)", text, re.DOTALL | re.MULTILINE)
+    if usage_error:                                  # drop the command-line usage block
+        text = usage_error.group(1).removeprefix("--")
+        text = text[:1].upper() + text[1:] + "."
+    return text or "The generator failed without an explanation."
 
 
 def _markdown_table_rows(lines):
@@ -291,9 +304,13 @@ class GuiHandler(BaseHTTPRequestHandler):
             if length <= 0 or length > 16_384:
                 raise InvalidRequest("Request body must be between 1 and 16384 bytes")
             payload = json.loads(self.rfile.read(length))
+            if not isinstance(payload, dict):
+                raise InvalidRequest("Request body must be a JSON object")
             result = run_generator(payload.get("script"), payload.get("params", {}))
             body = json.dumps(result).encode("utf-8")
             self._send(200 if result["ok"] else 422, body, "application/json; charset=utf-8")
+        except json.JSONDecodeError:
+            self._send(400, b'{"error": "Request body is not valid JSON"}', "application/json; charset=utf-8")
         except (ValueError, TypeError, AttributeError) as error:
             body = json.dumps({"error": str(error)}).encode("utf-8")
             self._send(400, body, "application/json; charset=utf-8")

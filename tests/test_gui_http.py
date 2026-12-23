@@ -87,6 +87,28 @@ class GuiHttpTests(unittest.TestCase):
         self.assertFalse(result["ok"])
         self.assertEqual(list(self.out.iterdir()), [])
 
+    def test_failures_are_readable(self):
+        blocked = self.out / "file"
+        blocked.write_text("")
+        for script, params, expected in (
+            ("shoe_shelf", {"width": -3}, "Width must be positive."),
+            ("shoe_shelf", {"diagonal": True, "no_brace": True}, "not allowed with argument"),
+            ("birdhouse", {"width": 10}, "Inside width would be only"),
+            ("birdhouse", {"out": str(blocked)}, "Cannot write to the output folder"),
+        ):
+            with self.subTest(params=params), mock.patch("sys.stderr"):
+                status, result = self.generate(
+                    {"script": script, "params": {"out": str(self.out), **params}})
+                self.assertEqual(status, 422)
+                self.assertIn(expected, result["message"])
+                for noise in ("usage:", "Traceback", ".py"):
+                    self.assertNotIn(noise, result["message"])
+
+    def test_crashes_are_not_shown_on_the_page(self):
+        message = gui_server.failure_message("Traceback (most recent call last):\n  File ...\nKeyError: 'x'")
+        self.assertIn("stopped unexpectedly", message)
+        self.assertNotIn("KeyError", message)
+
     def test_rejects_malformed_requests(self):
         for label, payload in (
             ("broken JSON", "{"),

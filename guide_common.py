@@ -1,5 +1,6 @@
 """Shared formatting and document helpers for woodworking guides."""
 
+from pathlib import Path
 from xml.sax.saxutils import escape
 
 
@@ -21,6 +22,16 @@ def markdown_table(headers, rows):
              "|" + "|".join("---" for _ in headers) + "|"]
     lines.extend("| " + " | ".join(map(str, row)) + " |" for row in rows)
     return "\n".join(lines)
+
+
+def write_files(folder, files):
+    """Write {name: text} into a folder, creating it when needed."""
+    folder = Path(folder)
+    folder.mkdir(parents=True, exist_ok=True)
+    for name, content in files.items():
+        path = folder / name
+        path.write_text(content, encoding="utf-8")
+        print("wrote", path)
 
 
 def svg_document(width, height, content, *, title="", desc="", definitions="",

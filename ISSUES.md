@@ -154,3 +154,11 @@ clearance, and choose screw lengths from the stock thickness.
 Generating a guide refused requests for another host name, but reading the
 saved-configuration summary did not. A website could have used that to read
 saved settings while the GUI was running.
+
+## ISSUE-017: Show readable errors in the browser
+
+**Status: fixed.**
+
+Invalid values showed the command-line usage text on the page, and an unusable
+output folder showed a Python traceback. Show one plain message, and keep the
+technical details in the terminal.
