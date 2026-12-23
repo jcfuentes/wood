@@ -7,6 +7,7 @@ from io import StringIO
 from pathlib import Path
 
 import birdhouse_guide
+import lumber
 import shoe_shelf
 from gui_server import PARAMETERS, InvalidRequest, build_command, configuration_summary, run_generator
 
@@ -16,7 +17,8 @@ class GuiServerTests(unittest.TestCase):
         html = (Path(__file__).resolve().parents[1] / "index.html").read_text()
         self.assertIn('id="wood-logo-title"', html)
         self.assertIn('id="wood-sources-title"', html)
-        self.assertEqual(html.count("Retailer links coming soon"), 3)
+        self.assertEqual(html.count("Retailer links coming soon"), 2)
+        self.assertIn(lumber.SHOP["url"], html)
         self.assertIn('id="configurations-summary"', html)
         self.assertIn('href="/configurations.md"', html)
 

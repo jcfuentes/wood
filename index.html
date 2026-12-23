@@ -58,8 +58,14 @@
     .result pre { overflow: auto; max-height: 280px; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; color: #354039; font: 12px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; }
     .saved-configurations { margin-top: 22px; }
     .markdown-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 14px 26px 0; }
-    .markdown-toolbar button { padding: 8px 12px; border: 1px solid #ccd2c8; border-radius: 7px; background: white; color: var(--green-dark); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
-    .markdown-toolbar button:hover { background: #f3f6f1; }
+    .boards { padding: 0 26px 26px; }
+    .boards table { margin-top: 14px; border-collapse: collapse; font-size: 13px; }
+    .boards th, .boards td { padding: 7px 14px 7px 0; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+    .boards .hint { line-height: 1.5; }
+    .boards details { color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .table-scroll { overflow-x: auto; }
+    .markdown-toolbar button, .boards button { padding: 8px 12px; border: 1px solid #ccd2c8; border-radius: 7px; background: white; color: var(--green-dark); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .markdown-toolbar button:hover, .boards button:hover { background: #f3f6f1; }
     .markdown-status { color: var(--muted); font-size: 12px; }
     .result-link { display: inline-block; margin-bottom: 10px; color: var(--green-dark); font-size: 14px; font-weight: 700; }
     .summary { overflow: auto; max-height: 520px; margin: 14px 26px 26px; padding: 4px 18px 18px; border: 1px solid var(--line); border-radius: 10px; background: #f7f8f5; overflow-wrap: anywhere; font-size: 13px; line-height: 1.5; }
@@ -73,7 +79,7 @@
     .source-card { padding: 16px; border: 1px solid var(--line); border-radius: 10px; background: #fbfcfa; }
     .source-card h3 { margin: 0 0 6px; font-size: 14px; }
     .source-card p { min-height: 36px; margin: 0 0 12px; color: var(--muted); font-size: 12px; line-height: 1.5; }
-    .source-card span { color: var(--green); font-size: 11px; font-weight: 750; letter-spacing: .04em; text-transform: uppercase; }
+    .source-card span, .source-card a { color: var(--green); font-size: 11px; font-weight: 750; letter-spacing: .04em; text-transform: uppercase; }
     [hidden] { display: none !important; }
     @media (max-width: 700px) {
       .shell { width: min(100% - 24px, 1040px); padding-top: 24px; }
@@ -83,6 +89,7 @@
       .result { margin-right: 18px; margin-left: 18px; }
       .markdown-toolbar { padding-right: 18px; padding-left: 18px; }
       .summary { margin-right: 18px; margin-left: 18px; }
+      .boards { padding-right: 18px; padding-left: 18px; }
     }
     @media (max-width: 450px) {
       .grid { grid-template-columns: 1fr; }
@@ -206,7 +213,7 @@
     <section class="panel sourcing-panel" aria-labelledby="wood-sources-title">
       <div class="panel-head">
         <h2 id="wood-sources-title">Where to buy wood</h2>
-        <p>We’ll add real, location-specific places to shop here when we work through the sourcing ideas.</p>
+        <p>See which boards from the shop list suit the project that is open above, using your current settings.</p>
       </div>
       <div class="sourcing-grid">
         <article class="source-card">
@@ -221,9 +228,21 @@
         </article>
         <article class="source-card">
           <h3>Online wood suppliers</h3>
-          <p>Web shops offering delivery for boards and specialty stock.</p>
-          <span>Retailer links coming soon</span>
+          <p>Dried and planed spruce boards, 18 and 27 mm thick.</p>
+          <a href="https://meineholzhandlung.de/products/fichte-glattkantbretter-18mm" target="_blank" rel="noopener">Meine Holzhandlung</a>
         </article>
+      </div>
+      <div class="boards">
+        <button id="find-boards" type="button">Find boards for my birdhouse</button>
+        <span class="markdown-status" id="boards-status" role="status" aria-live="polite"></span>
+        <div id="boards-result" hidden>
+          <div class="table-scroll"><table>
+            <thead><tr><th>Board (mm)</th><th>Buy</th><th>Each</th><th>Total</th><th></th></tr></thead>
+            <tbody></tbody>
+          </table></div>
+          <p class="hint" id="boards-note"></p>
+          <details><summary>Boards that do not suit this design</summary><ul></ul></details>
+        </div>
       </div>
     </section>
   </main>
@@ -269,6 +288,7 @@
         item.setAttribute("aria-selected", String(selected));
         document.getElementById(item.getAttribute("aria-controls")).hidden = !selected;
       });
+      clearBoards();
     }));
 
     // A shelf has either a diagonal brace or no brace, never both.
@@ -277,7 +297,85 @@
       if (choice.checked) braceChoices.forEach((other) => { if (other !== choice) other.checked = false; });
     }));
 
+    async function send(address, form) {
+      const params = {};
+      for (const [key, value] of new FormData(form)) params[key] = value;
+      form.querySelectorAll('input[type="checkbox"]').forEach((input) => {
+        params[input.name] = input.checked;
+      });
+      for (const input of form.querySelectorAll('input[type="number"]')) {
+        if (input.value === "") params[input.name] = null;
+      }
+      const response = await fetch(address, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ script: form.dataset.script, params }),
+      });
+      return response.json();
+    }
+
+    const boardsButton = document.getElementById("find-boards");
+    const boardsStatus = document.getElementById("boards-status");
+    const boardsResult = document.getElementById("boards-result");
+    const boardFields = {
+      birdhouse: { thickness: "thickness", width: "width", length: "length" },
+      shoe_shelf: { thickness: "thickness", width: "stock_width", length: "stock" },
+    };
+    const openForm = () => document.querySelector('[role="tabpanel"]:not([hidden]) form');
+    function clearBoards() {
+      boardsResult.hidden = true;
+      boardsStatus.textContent = "";
+      boardsButton.textContent = openForm().dataset.script === "birdhouse"
+        ? "Find boards for my birdhouse" : "Find boards for my shoe shelf";
+    }
+    function applyBoard(form, board) {
+      const fields = boardFields[form.dataset.script];
+      for (const [key, name] of Object.entries(fields)) form.elements[name].value = board[key];
+      boardsStatus.textContent = `The form now uses ${board.thickness} × ${board.width} × ${board.length} mm boards. Generate the guide to continue.`;
+    }
+    boardsButton.addEventListener("click", async () => {
+      const form = openForm();
+      if (!form.reportValidity()) return;
+      clearBoards();
+      boardsButton.disabled = true;
+      boardsStatus.textContent = "Checking boards…";
+      try {
+        const data = await send("/boards", form);
+        if (!data.ok) throw new Error(data.message || data.error);
+        const rows = data.matches.map((board) => {
+          const row = document.createElement("tr");
+          for (const text of [`${board.thickness} × ${board.width}${board.sharp ? " (sharp-edged)" : ""}`,
+            `${board.count} × ${board.length} mm`, `${board.price.toFixed(2)} €`, `${board.total.toFixed(2)} €`]) {
+            row.insertCell().textContent = text;
+          }
+          const use = document.createElement("button");
+          use.type = "button";
+          use.textContent = "Use this board";
+          use.addEventListener("click", () => applyBoard(form, board));
+          row.insertCell().append(use);
+          return row;
+        });
+        boardsResult.querySelector("tbody").replaceChildren(...rows);
+        boardsResult.querySelector("table").hidden = rows.length === 0;
+        document.getElementById("boards-note").textContent = `Prices and stock from ${data.shop.checked}, without delivery; `
+          + "check them at the shop. Most of these boards have rounded long edges, which leaves small grooves where they meet.";
+        boardsResult.querySelector("details").hidden = data.rejected.length === 0;
+        boardsResult.querySelector("ul").replaceChildren(...data.rejected.map((board) => {
+          const item = document.createElement("li");
+          item.textContent = `${board.thickness} × ${board.width}: ${board.reason}`;
+          return item;
+        }));
+        boardsResult.hidden = false;
+        boardsStatus.textContent = rows.length ? `${rows.length} choices suit this design, cheapest first.` : "None of these boards suit this design.";
+      } catch (error) {
+        boardsStatus.textContent = error.message;
+      } finally {
+        boardsButton.disabled = false;
+      }
+    });
+
     document.querySelectorAll("form").forEach((form) => {
+      form.addEventListener("input", clearBoards);
       form.addEventListener("submit", async (event) => {
         event.preventDefault();
         const button = form.querySelector('button[type="submit"]');
@@ -286,14 +384,6 @@
         const title = resultBox.querySelector(".result-title");
         const output = resultBox.querySelector("pre");
         const guideLink = resultBox.querySelector(".result-link");
-        const params = {};
-        for (const [key, value] of new FormData(form)) params[key] = value;
-        form.querySelectorAll('input[type="checkbox"]').forEach((input) => {
-          params[input.name] = input.checked;
-        });
-        for (const input of form.querySelectorAll('input[type="number"]')) {
-          if (input.value === "") params[input.name] = null;
-        }
         button.disabled = true;
         button.textContent = "Generating…";
         resultBox.className = "result visible";
@@ -301,12 +391,7 @@
         output.textContent = "";
         guideLink.hidden = true;
         try {
-          const response = await fetch("/generate", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ script: form.dataset.script, params }),
-          });
-          const data = await response.json();
+          const data = await send("/generate", form);
           resultBox.classList.add(data.ok ? "success" : "failure");
           title.textContent = data.ok ? "Guide generated" : "Could not generate the guide";
           output.textContent = data.message || data.error || "";

@@ -135,10 +135,9 @@ def build_command(script, params):
     return command
 
 
-def run_generator(script, params):
-    command = build_command(script, params)
+def _run(command):
     try:
-        result = subprocess.run(
+        return subprocess.run(
             command,
             cwd=ROOT,
             capture_output=True,
@@ -150,6 +149,10 @@ def run_generator(script, params):
         raise RuntimeError("The generator exceeded the 120-second time limit") from None
     except OSError as error:
         raise RuntimeError(f"Could not start the generator: {error}") from error
+
+
+def run_generator(script, params):
+    result = _run(build_command(script, params))
     ok = result.returncode == 0
     if not ok:
         print(f"[gui] generator failed:\n{result.stderr}", file=sys.stderr)
@@ -158,6 +161,15 @@ def run_generator(script, params):
         name = params.get("name", PARAMETERS[script]["name"][2])
         answer["guide"] = f"/guides/{FOLDERS[script]}/{name}/{name}-guide.html"
     return answer
+
+
+def find_boards(script, params):
+    """Boards from the shop list that suit the design on the form."""
+    python, _, *options = build_command(script, params)
+    result = _run([python, str(ROOT / "lumber.py"), script, "--json", *options])
+    if result.returncode != 0:
+        return {"ok": False, "message": failure_message(result.stderr)}
+    return {"ok": True, **json.loads(result.stdout)}
 
 
 def failure_message(stderr):
@@ -282,7 +294,8 @@ class GuiHandler(BaseHTTPRequestHandler):
         self._send(200, body, "text/html; charset=utf-8")
 
     def do_POST(self):
-        if urlsplit(self.path).path != "/generate":
+        action = {"/generate": run_generator, "/boards": find_boards}.get(urlsplit(self.path).path)
+        if action is None:
             self._send(404, b"Not found", "text/plain; charset=utf-8")
             return
         if not self._is_local_request():
@@ -302,7 +315,7 @@ class GuiHandler(BaseHTTPRequestHandler):
             payload = json.loads(self.rfile.read(length))
             if not isinstance(payload, dict):
                 raise InvalidRequest("Request body must be a JSON object")
-            result = run_generator(payload.get("script"), payload.get("params", {}))
+            result = action(payload.get("script"), payload.get("params", {}))
             body = json.dumps(result).encode("utf-8")
             self._send(200 if result["ok"] else 422, body, "application/json; charset=utf-8")
         except json.JSONDecodeError:

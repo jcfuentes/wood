@@ -21,6 +21,9 @@ Markdown cleanly, without making the guide content dependent on either format.
 
 ## ISSUE-003: Match configured designs to purchasable lumber
 
+**Status: fixed** for this product, with prices and stock of 2026-12-23. More
+shops can be added to `lumber.py`.
+
 Add the lumberyard product found by the user to the local wood-sourcing
 section:
 

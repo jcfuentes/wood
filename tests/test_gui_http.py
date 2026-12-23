@@ -118,6 +118,18 @@ class GuiHttpTests(unittest.TestCase):
                 self.assertTrue(result["ok"])
                 self.assertTrue(list(self.out.rglob(f"{script}-guide.md")))
 
+    def test_finds_boards_for_the_form(self):
+        for script, params in (("birdhouse", {"roof": "flat"}), ("shoe_shelf", {"width": 800})):
+            with self.subTest(script=script):
+                status, _, text = self.request("POST", "/boards", json.dumps({"script": script, "params": params}),
+                                               {"Content-Type": "application/json"})
+                result = json.loads(text)
+                self.assertEqual(status, 200, result)
+                self.assertTrue(result["ok"] and result["matches"])
+        status, _, text = self.request("POST", "/boards", json.dumps({"script": "shoe_shelf", "params": {"width": -3}}),
+                                       {"Content-Type": "application/json"})
+        self.assertEqual((status, json.loads(text)["message"]), (422, "Width must be positive."))
+
     def test_impossible_design_is_unprocessable(self):
         status, result = self.generate(
             {"script": "birdhouse", "params": {"width": 100, "out": str(self.out)}})

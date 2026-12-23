@@ -21,7 +21,7 @@ from shoe_shelf_guide import build, design_settings, guide_title
 from shoe_shelf_model import Params, Shelf
 
 
-def main(argv=None):
+def parse_arguments(argv=None):
     ap = argparse.ArgumentParser(
         description="Generate a build guide in Markdown and HTML with SVG drawings for a shoe shelf with laminated legs.")
     ap.add_argument("-w", "--width", type=float, default=1000.0, help="outer width in mm (default 1000)")
@@ -53,13 +53,22 @@ def main(argv=None):
             ap.error(f"--{label} must be positive")
     if a.height is not None and a.height <= 0:
         ap.error("--height must be positive")
+    return a
 
+
+def make_design(a):
+    """The shelf described by parsed arguments; raises ValueError when it cannot be built."""
     p = Params(width=a.width, depth=a.depth, levels=a.levels, clear=a.clear, height=a.height,
                robot=a.robot, robot_height=a.robot_height, t=a.thickness, w=a.stock_width,
                slat_gap=a.slat_gap, max_span=a.max_span,
                stock=a.stock, kerf=a.kerf, fit=a.fit, load=a.load, diagonal=a.diagonal, no_brace=a.no_brace)
+    return Shelf(p)
+
+
+def main(argv=None):
+    a = parse_arguments(argv)
     try:
-        sh = Shelf(p)
+        sh = make_design(a)
         guide, figs = build(sh, a)
     except ValueError as e:
         print("Cannot build this design:\n" + str(e), file=sys.stderr)
@@ -77,7 +86,7 @@ def main(argv=None):
         print(f"Cannot write to the output folder: {e.strerror or e}: {e.filename or a.out}", file=sys.stderr)
         return 1
     boards = sh.packing()
-    print(f"{len(boards)} board(s) of {fmt(p.stock)} mm needed. "
+    print(f"{len(boards)} board(s) of {fmt(a.stock)} mm needed. "
           f"Shelf {fmt(sh.W)} x {fmt(sh.D)} x {fmt(sh.H)} mm, {sh.n} levels.")
     for wv in sh.warn:
         print("WARNING:", wv)

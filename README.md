@@ -31,7 +31,24 @@ include all the generators' options. The server only listens on the local
 computer; stop it with Ctrl+C.
 
 The page also lists the settings of the designs saved in `.artifacts/`, opens
-their guides, and offers the list as Markdown to copy or download. There is also a placeholder section for retailer links.
+their guides, and offers the list as Markdown to copy or download.
+
+## Boards you can buy
+
+`lumber.py` recalculates your design with each board a shop sells and lists the
+ones it can be built from, with the number to buy and the price. It takes the
+same options as the generators:
+
+```sh
+python3 lumber.py birdhouse --roof flat
+python3 lumber.py shoe_shelf --width 800
+```
+
+The browser interface has the same list under "Where to buy wood", with a button
+that puts a board's sizes into the form. The list holds one product so far,
+[spruce boards from Meine Holzhandlung](https://meineholzhandlung.de/products/fichte-glattkantbretter-18mm).
+Its prices and stock are a copy from the date shown, kept in `BOARDS`; update
+them there.
 
 ## Shared code
 

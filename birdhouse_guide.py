@@ -658,7 +658,7 @@ def guide_content(d: Design, name: str) -> Guide:
 # --------------------------------------------------------------------------
 # CLI
 # --------------------------------------------------------------------------
-def main(argv=None) -> int:
+def parse_arguments(argv=None):
     ap = argparse.ArgumentParser(
         description="Generate a build guide in Markdown and HTML with SVG drawings for a tit nest box.")
     ap.add_argument("-w", "--width", type=float, default=180.0, help="board width in mm (default 180)")
@@ -676,9 +676,18 @@ def main(argv=None) -> int:
     for label, v in (("width", a.width), ("length", a.length), ("thickness", a.thickness), ("height", a.height)):
         if v <= 0:
             ap.error(f"--{label} must be positive")
+    return a
 
+
+def make_design(a) -> Design:
+    """The birdhouse described by parsed arguments; raises ValueError when it cannot be built."""
+    return Design(a.width, a.length, a.thickness, a.height, a.roof, a.kerf, a.trim, a.entrance)
+
+
+def main(argv=None) -> int:
+    a = parse_arguments(argv)
     try:
-        d = Design(a.width, a.length, a.thickness, a.height, a.roof, a.kerf, a.trim, a.entrance)
+        d = make_design(a)
     except ValueError as e:
         print("Cannot build this design:\n" + str(e), file=sys.stderr)
         return 1
