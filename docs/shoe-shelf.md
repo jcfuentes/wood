@@ -13,6 +13,8 @@ All dimensions are in millimetres.
 
 ## Output
 
+In `.artifacts/shoe-shelf/<name>/`:
+
 - `<name>-guide.md`: parameters, cut list, hardware, checks, and assembly
 - `<name>-01_front.svg` to `<name>-14_cutting_plan.svg`: the drawings
 

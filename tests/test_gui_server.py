@@ -39,6 +39,8 @@ class GuiServerTests(unittest.TestCase):
 
             summary = configuration_summary(output)
             self.assertIn("Found 2 Markdown guide(s)", summary)
+            self.assertIn("Source: `birdhouse/custom-house/custom-house-guide.md`", summary)
+            self.assertIn("Source: `shoe-shelf/custom-shelf/custom-shelf-guide.md`", summary)
             for setting in (
                 "| Board width | 190 mm |",
                 "| Roof | flat |",
@@ -115,8 +117,8 @@ class GuiServerTests(unittest.TestCase):
                 "name": "flat-house",
             })
             self.assertTrue(birdhouse["ok"], birdhouse["message"])
-            self.assertTrue((Path(output) / "flat-house-guide.md").is_file())
-            self.assertTrue((Path(output) / "flat-house-cut-plan.svg").is_file())
+            self.assertTrue((Path(output) / "birdhouse/flat-house/flat-house-guide.md").is_file())
+            self.assertTrue((Path(output) / "birdhouse/flat-house/flat-house-cut-plan.svg").is_file())
 
         with tempfile.TemporaryDirectory() as output:
             shelf = run_generator("shoe_shelf", {
@@ -126,10 +128,10 @@ class GuiServerTests(unittest.TestCase):
                 "inline": True,
             })
             self.assertTrue(shelf["ok"], shelf["message"])
-            guide = Path(output) / "test-shelf-guide.md"
+            guide = Path(output) / "shoe-shelf/test-shelf/test-shelf-guide.md"
             self.assertTrue(guide.is_file())
             self.assertIn("Robot clearance is less than robot height + 10 mm.", guide.read_text())
-            self.assertEqual(list(Path(output).glob("*.svg")), [])
+            self.assertEqual(list(Path(output).rglob("*.svg")), [])
 
     def test_rejects_unknown_options_and_unsafe_file_prefixes(self):
         with self.assertRaisesRegex(InvalidRequest, "Unsupported parameter"):

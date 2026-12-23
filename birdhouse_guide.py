@@ -10,7 +10,7 @@ Examples
     python birdhouse_guide.py -w 190 -l 1500 --thickness 22 --roof flat
     python birdhouse_guide.py -w 180 -l 1200 -o my_guide --name tit-box
 
-Output (in the output folder): <name>-guide.md, <name>-cut-plan.svg and
+Output (in <output folder>/birdhouse/<name>/): <name>-guide.md, <name>-cut-plan.svg and
 <name>-views.svg. Keep the three files together so the images show up.
 """
 from __future__ import annotations
@@ -21,7 +21,8 @@ import sys
 from dataclasses import dataclass, field
 from xml.sax.saxutils import escape
 
-from guide_common import exact, fmt as f, markdown_table, require_millimetres, svg_document, write_files
+from guide_common import (design_folder, design_name, exact, fmt as f, markdown_table, require_millimetres,
+                          svg_document, write_files)
 
 S2 = math.sqrt(0.5)          # sin/cos of 45 degrees
 FLOOR_RECESS = 10.0          # mm: floor sits this far above the bottom edge of the walls
@@ -628,8 +629,8 @@ def main(argv=None) -> int:
     ap.add_argument("--entrance", type=float, default=28.0, help="entrance hole diameter in mm (default 28)")
     ap.add_argument("--kerf", type=float, default=3.0, help="saw blade width in mm (default 3)")
     ap.add_argument("--trim", type=float, default=10.0, help="mm cut off each board end first (default 10)")
-    ap.add_argument("--name", default="birdhouse", help="file name prefix (default birdhouse)")
-    ap.add_argument("-o", "--out", default=".artifacts", help="output folder (default .artifacts)")
+    ap.add_argument("--name", type=design_name, default="birdhouse", help="design name, used for its folder and files (default birdhouse)")
+    ap.add_argument("-o", "--out", default=".artifacts", help="output folder; files go to <folder>/birdhouse/<name>/ (default .artifacts)")
     a = ap.parse_args(argv)
 
     for label, v in (("width", a.width), ("length", a.length), ("thickness", a.thickness), ("height", a.height)):
@@ -649,7 +650,7 @@ def main(argv=None) -> int:
         f"{a.name}-guide.md": markdown(d, cut_name, views_name, name=a.name),
     }
     try:
-        write_files(a.out, files)
+        write_files(design_folder(a.out, "birdhouse", a.name), files)
     except OSError as e:
         print(f"Cannot write to the output folder: {e.strerror or e}: {e.filename or a.out}", file=sys.stderr)
         return 1

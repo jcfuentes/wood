@@ -28,12 +28,13 @@ CASES = {
 
 
 def generate(case, folder):
-    """Return {relative path: text} of everything a case writes."""
+    """Return {file name: text} of everything a case writes."""
     main, arguments = CASES[case]
     with contextlib.redirect_stdout(io.StringIO()):
         if main([*arguments, "--name", case, "--out", str(folder)]) != 0:
             raise RuntimeError(f"{case} could not be generated")
-    return read(folder)
+    design, = Path(folder).glob("*/" + case)
+    return read(design)
 
 
 def read(folder):
@@ -66,7 +67,10 @@ class GoldenTests(unittest.TestCase):
 def update():
     for case in CASES:
         shutil.rmtree(GOLDEN / case, ignore_errors=True)
-        generate(case, GOLDEN / case)
+        (GOLDEN / case).mkdir(parents=True)
+        with tempfile.TemporaryDirectory() as folder:
+            for name, text in generate(case, folder).items():
+                (GOLDEN / case / name).write_text(text, encoding="utf-8")
         print("updated", case)
 
 

@@ -45,7 +45,7 @@ class ShoeShelfGuideTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as output:
             with contextlib.redirect_stdout(io.StringIO()):
                 self.assertEqual(shoe_shelf.main(["--out", output, "--name", "test-shelf"]), 0)
-            files = {path.name: path for path in Path(output).iterdir()}
+            files = {path.name: path for path in Path(output).rglob("*") if path.is_file()}
             guide = files["test-shelf-guide.md"].read_text()
             self.assertIn("![Front view](test-shelf-01_front.svg)", guide)
             svg_names = [name for name in files if name.endswith(".svg")]
@@ -57,9 +57,9 @@ class ShoeShelfGuideTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as output:
             with contextlib.redirect_stdout(io.StringIO()):
                 self.assertEqual(shoe_shelf.main(["--out", output, "--inline"]), 0)
-            guide = next(Path(output).glob("*-guide.md")).read_text()
+            guide = next(Path(output).rglob("*-guide.md")).read_text()
             self.assertIn("<svg", guide)
-            self.assertFalse(list(Path(output).glob("*.svg")))
+            self.assertFalse(list(Path(output).rglob("*.svg")))
 
 
     def test_exploded_parts_do_not_intersect_and_are_drawn_back_to_front(self):
@@ -123,8 +123,8 @@ class ShoeShelfGuideTests(unittest.TestCase):
             with contextlib.redirect_stdout(io.StringIO()):
                 self.assertEqual(shoe_shelf.main(["-t", "18.55", "--inline", "--name", "exact", "--out", output]), 0)
                 self.assertEqual(birdhouse_guide.main(["-t", "18.55", "--name", "house", "--out", output]), 0)
-            shelf = (Path(output) / "exact-guide.md").read_text()
-            house = (Path(output) / "house-guide.md").read_text()
+            shelf = (Path(output) / "shoe-shelf/exact/exact-guide.md").read_text()
+            house = (Path(output) / "birdhouse/house/house-guide.md").read_text()
             self.assertIn("--thickness 18.55 ", shelf)
             self.assertIn("--inline --name exact", shelf)
             self.assertIn("| Board thickness | 18.55 mm |", house)
@@ -190,7 +190,7 @@ class BirdhouseGuideTests(unittest.TestCase):
                         birdhouse_guide.main(["--roof", roof, "--out", output, "--name", name]),
                         0,
                     )
-                files = {path.name: path for path in Path(output).iterdir()}
+                files = {path.name: path for path in Path(output).rglob("*") if path.is_file()}
                 guide = files[f"{name}-guide.md"].read_text()
                 self.assertIn(f"![Cutting plan]({name}-cut-plan.svg)", guide)
                 self.assertIn("| Piece | Qty | Length (mm) | Width (mm) | Board |", guide)
@@ -200,6 +200,14 @@ class BirdhouseGuideTests(unittest.TestCase):
 
 
 class DefaultOutputDirectoryTests(unittest.TestCase):
+    def test_names_that_are_not_plain_folder_names_are_rejected(self):
+        for main in (shoe_shelf.main, birdhouse_guide.main):
+            for name in ("../outside", "a b", "", ".hidden", "a/b"):
+                with self.subTest(name=name), contextlib.redirect_stderr(io.StringIO()) as errors:
+                    with self.assertRaises(SystemExit):
+                        main(["--name", name])
+                    self.assertIn("use letters", errors.getvalue())
+
     def test_both_generators_default_to_artifacts_directory(self):
         with tempfile.TemporaryDirectory() as working_dir:
             original_dir = os.getcwd()
@@ -210,11 +218,11 @@ class DefaultOutputDirectoryTests(unittest.TestCase):
                     self.assertEqual(birdhouse_guide.main(["--name", "house"]), 0)
 
                 artifacts = Path(".artifacts")
-                self.assertTrue((artifacts / "shelf-guide.md").is_file())
-                self.assertTrue((artifacts / "shelf-01_front.svg").is_file())
-                self.assertTrue((artifacts / "house-guide.md").is_file())
-                self.assertTrue((artifacts / "house-cut-plan.svg").is_file())
-                self.assertTrue((artifacts / "house-views.svg").is_file())
+                self.assertTrue((artifacts / "shoe-shelf/shelf/shelf-guide.md").is_file())
+                self.assertTrue((artifacts / "shoe-shelf/shelf/shelf-01_front.svg").is_file())
+                self.assertTrue((artifacts / "birdhouse/house/house-guide.md").is_file())
+                self.assertTrue((artifacts / "birdhouse/house/house-cut-plan.svg").is_file())
+                self.assertTrue((artifacts / "birdhouse/house/house-views.svg").is_file())
             finally:
                 os.chdir(original_dir)
 

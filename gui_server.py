@@ -210,7 +210,7 @@ def configuration_summary(directory=ARTIFACTS):
     """Create a Markdown summary from saved guide configuration tables."""
     directory = Path(directory)
     guides = sorted(
-        path for path in directory.glob("*.md")
+        path for path in directory.rglob("*.md")
         if path.is_file() and not path.is_symlink()
     ) if directory.is_dir() else []
     summary = ["# Saved guide configurations", "",
@@ -228,7 +228,7 @@ def configuration_summary(directory=ARTIFACTS):
             (line.lstrip("# ").strip() for line in text.splitlines() if line.startswith("# ")),
             path.stem,
         )
-        summary.extend([f"## {heading}", "", f"Source: `{path.name}`", ""])
+        summary.extend([f"## {heading}", "", f"Source: `{path.relative_to(directory).as_posix()}`", ""])
         rows = _configuration_rows(text)
         if rows:
             summary.extend(["| Configuration | Saved value |", "|---|---|"])

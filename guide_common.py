@@ -1,5 +1,6 @@
 """Shared formatting and document helpers for woodworking guides."""
 
+import re
 from pathlib import Path
 from xml.sax.saxutils import escape
 
@@ -29,6 +30,21 @@ def markdown_table(headers, rows):
              "|" + "|".join("---" for _ in headers) + "|"]
     lines.extend("| " + " | ".join(map(str, row)) + " |" for row in rows)
     return "\n".join(lines)
+
+
+def design_name(text):
+    """argparse type for --name: safe as a folder name, a file prefix and a link."""
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", text):
+        raise ValueError(text)
+    return text
+
+
+design_name.__name__ = "name (use letters, numbers, dots, underscores and hyphens)"
+
+
+def design_folder(out, generator, name):
+    """Folder of one design: <out>/<generator>/<name>."""
+    return Path(out) / generator / name
 
 
 def write_files(folder, files):

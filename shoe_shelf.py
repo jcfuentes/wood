@@ -7,14 +7,14 @@ Examples:
     python3 shoe_shelf.py --height 800
     python3 shoe_shelf.py -o my_shelf --inline
 
-The generated Markdown guide and SVG drawings are written to .artifacts by
-default. All dimensions are in millimetres.
+The generated Markdown guide and SVG drawings are written to
+.artifacts/shoe-shelf/<name>/ by default. All dimensions are in millimetres.
 """
 
 import argparse
 import sys
 
-from guide_common import fmt, write_files
+from guide_common import design_folder, design_name, fmt, write_files
 from shoe_shelf_markdown import build
 from shoe_shelf_model import Params, Shelf
 
@@ -40,8 +40,8 @@ def main(argv=None):
     brace = ap.add_mutually_exclusive_group()
     brace.add_argument("--diagonal", action="store_true", help="diagonal back brace (3 levels or more)")
     brace.add_argument("--no-brace", action="store_true", help="leave out the back brace")
-    ap.add_argument("--name", default="shoe-shelf", help="file name prefix (default shoe-shelf)")
-    ap.add_argument("-o", "--out", default=".artifacts", help="output folder (default .artifacts)")
+    ap.add_argument("--name", type=design_name, default="shoe-shelf", help="design name, used for its folder and files (default shoe-shelf)")
+    ap.add_argument("-o", "--out", default=".artifacts", help="output folder; files go to <folder>/shoe-shelf/<name>/ (default .artifacts)")
     ap.add_argument("--inline", action="store_true", help="embed the SVGs in the markdown instead of separate files")
     a = ap.parse_args(argv)
 
@@ -68,7 +68,7 @@ def main(argv=None):
         for key, fig in figs.items():
             files[f"{a.name}-{key}.svg"] = fig.render()
     try:
-        write_files(a.out, files)
+        write_files(design_folder(a.out, "shoe-shelf", a.name), files)
     except OSError as e:
         print(f"Cannot write to the output folder: {e.strerror or e}: {e.filename or a.out}", file=sys.stderr)
         return 1

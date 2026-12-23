@@ -50,6 +50,9 @@ as an example reference.
 
 ## ISSUE-006: Organize generated artifacts into per-design folders
 
+**Status: fixed.** Guides made earlier stay where they are and still show in the
+summary.
+
 All generated guides and drawings currently share the `.artifacts/` folder.
 Use a structure such as `.artifacts/<generator>/<design-name>/` to keep each
 design's files together, for example:
