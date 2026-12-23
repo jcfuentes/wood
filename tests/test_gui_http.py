@@ -117,6 +117,12 @@ class GuiHttpTests(unittest.TestCase):
                 self.assertEqual(self.generate({"script": "birdhouse"}, headers)[0], 403)
                 run.assert_not_called()
 
+    def test_other_host_names_cannot_read_anything(self):
+        for path in ("/", "/configurations.md"):
+            with self.subTest(path=path):
+                self.assertEqual(self.request("GET", path, headers={"Host": "evil.example"})[0], 403)
+                self.assertEqual(self.request("GET", path, headers={"Host": f"localhost:{self.port}"})[0], 200)
+
     def test_reports_a_generator_that_cannot_run(self):
         for error in (gui_server.subprocess.TimeoutExpired("x", 120), OSError("no python")):
             with self.subTest(error=error), mock.patch.object(gui_server.subprocess, "run", side_effect=error):

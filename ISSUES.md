@@ -146,3 +146,11 @@ The shelf guide said "2x5" and used 4x35 screws for every stock size. In 18 mm
 boards that left 1 mm of wood over the screw tip. A one-level shelf with a set
 total height also gave two different robot clearances. Use the real profile and
 clearance, and choose screw lengths from the stock thickness.
+
+## ISSUE-016: Check the host name on every GUI request
+
+**Status: fixed.**
+
+Generating a guide refused requests for another host name, but reading the
+saved-configuration summary did not. A website could have used that to read
+saved settings while the GUI was running.

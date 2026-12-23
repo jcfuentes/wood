@@ -238,7 +238,24 @@ class GuiHandler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def _is_local_request(self):
+        """Refuse other host names, so a website cannot reach the GUI through its own DNS name."""
+        host = self.headers.get("Host", "")
+        try:
+            host_parts = urlsplit("//" + host)
+            request_host = host_parts.hostname
+            request_port = host_parts.port
+        except ValueError:
+            request_host = request_port = None
+        if request_host not in ("127.0.0.1", "localhost") or request_port != self.server.server_port:
+            self._send(403, b'{"error":"Requests must use the local GUI address"}',
+                       "application/json; charset=utf-8")
+            return False
+        return True
+
     def do_GET(self):
+        if not self._is_local_request():
+            return
         request_path = urlsplit(self.path).path
         if request_path == "/configurations.md":
             try:
@@ -259,17 +276,9 @@ class GuiHandler(BaseHTTPRequestHandler):
         if urlsplit(self.path).path != "/generate":
             self._send(404, b"Not found", "text/plain; charset=utf-8")
             return
-        host = self.headers.get("Host", "")
-        try:
-            host_parts = urlsplit("//" + host)
-            request_host = host_parts.hostname
-            request_port = host_parts.port
-        except ValueError:
-            request_host = request_port = None
-        if request_host not in ("127.0.0.1", "localhost") or request_port != self.server.server_port:
-            self._send(403, b'{"error":"Requests must use the local GUI address"}',
-                       "application/json; charset=utf-8")
+        if not self._is_local_request():
             return
+        host = self.headers.get("Host", "")
         origin = self.headers.get("Origin")
         if origin and (urlsplit(origin).scheme != "http" or urlsplit(origin).netloc != host):
             self._send(403, b'{"error":"Cross-origin requests are not allowed"}',
