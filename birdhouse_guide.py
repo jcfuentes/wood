@@ -28,6 +28,9 @@ from guide_settings import SUFFIX, setting, settings_file, settings_rows
 
 TITLE = "Birdhouse for tits: build and maintenance guide"
 S2 = math.sqrt(0.5)          # sin/cos of 45 degrees
+JIG_URL = ("https://www.kregtool.com/de/produkte/saegesysteme/fuer-handkreissaegen/"
+           "mobile-kappstation/KMA4100.html")
+JIG_WIDTH, JIG_THICKNESS = 305, 38          # mm: square-cut limits on that page, read 2026-12-23
 FLOOR_RECESS = 10.0          # mm: floor sits this far above the bottom edge of the walls
 ROOF_OVERHANG = 20.0         # mm: roof overhang beyond the front and back walls
 FLAT_RISE = 30.0             # mm: back wall is this much higher than the front (flat roof)
@@ -246,6 +249,17 @@ def vdim(c, y1, y2, xpx, label):
     )
 
 
+def angle_mark(x, y, start, end, label, r=20):
+    """Arc between two directions (degrees, clockwise on the page) around a pixel point."""
+    ax, ay, bx, by = (x + r * math.cos(math.radians(start)), y + r * math.sin(math.radians(start)),
+                      x + r * math.cos(math.radians(end)), y + r * math.sin(math.radians(end)))
+    middle = math.radians((start + end) / 2)
+    tx, ty = x + (r + 13) * math.cos(middle), y + (r + 13) * math.sin(middle) + 4
+    return (f'<path d="M {ax:.1f} {ay:.1f} A {r} {r} 0 0 1 {bx:.1f} {by:.1f}" fill="none" stroke="#222"/>'
+            f'<text x="{tx:.1f}" y="{ty:.1f}" text-anchor="middle" font-size="11" font-weight="bold" fill="#222" '
+            f'stroke="#fff" stroke-width="3" paint-order="stroke">{escape(label)}</text>')
+
+
 # --------------------------------------------------------------------------
 # SVG 1: cutting plan
 # --------------------------------------------------------------------------
@@ -290,6 +304,14 @@ def svg_cut_plan(d: Design) -> str:
             o.append(f'<polygon points="{pts_str(shape)}" fill="{WALL}" stroke="#222" stroke-width="1.5"/>')
             for w in waste:
                 o.append(f'<polygon points="{pts_str(w)}" fill="url(#waste)" stroke="#c0392b" stroke-dasharray="5 3"/>')
+            if p.shape == "gable":
+                o.append(angle_mark(x0 + hp, 0, 0, 45, "45°"))
+                o.append(angle_mark(x0 + hp, bh, 315, 360, "45°"))
+            elif p.shape == "slant":                 # dashed line: where a square cut would run
+                o.append(f'<line x1="{x0+hp:.1f}" y1="0" x2="{x0+hp:.1f}" y2="{bh:.1f}" stroke="#222" '
+                         f'stroke-dasharray="3 3"/>')
+                o.append(f'<text x="{x0+hp-5:.1f}" y="{bh-6:.1f}" text-anchor="end" font-size="10" '
+                         f'font-weight="bold" fill="#222">{f(d.roof_angle)}° off square</text>')
             for h in p.holes:
                 r = max(2.5, h.d_mm / 2.0 * s)
                 o.append(f'<circle cx="{x0 + h.x*s:.1f}" cy="{h.y*s:.1f}" r="{r:.1f}" fill="#fff" stroke="#222" stroke-width="1.2"/>')
@@ -399,7 +421,11 @@ def svg_views(d: Design) -> str:
         cb = (sum(p[0] for p in B) / 4, sum(p[1] for p in B) / 4)
         o.append(label_at(cf, ca[0], ca[1], "roof A", -45, 10))
         o.append(label_at(cf, cb[0], cb[1], "roof B (lid)", 45, 10))
-        min_x, max_x = a1[0], b1[0]
+        o.append(f'<line x1="{cf.X(0):.1f}" y1="{cf.Y(H):.1f}" x2="{cf.X(W):.1f}" y2="{cf.Y(H):.1f}" '
+                 f'stroke="#222" stroke-dasharray="3 3"/>')
+        o.append(angle_mark(cf.X(0), cf.Y(H), 315, 360, "45°"))
+        o.append(angle_mark(cf.X(W), cf.Y(H), 180, 225, "45°"))
+        min_x, max_x = a1[0], b1[0] + S2 * T
     else:
         edge = H - (T + ROOF_OVERHANG) * d.slope          # underside of the roof at its front edge
         rear = H + d.rise + (T + ROOF_OVERHANG) * d.slope + T
@@ -518,7 +544,7 @@ def guide_content(d: Design, name: str) -> Guide:
     g.bullet(f"**Wood:** {n_boards} board{'s' if n_boards != 1 else ''}, {f(W)} × {f(T)} × {f(L)} mm, untreated. No preservative or paint inside.")
     g.bullet("**Tools:** hand circular saw, drill, hole saw or Forstner bit "
         f"({f(d.entrance)} mm), 3 mm bit (pilot holes), 5 and 6 mm bits, tape measure, square, pencil, clamps, "
-        "a straightedge to guide the saw, a handsaw" + (" to finish the peak cuts." if d.gable else "."))
+        "a straightedge to guide the saw.")
     g.bullet(f"**Hardware:** about {screws + 4} exterior or stainless screws 4 × {d.screw} mm "
         f"(the build uses {screws}, the rest is spare) and 2 longer screws (5 × 60 mm) for hanging.")
 
@@ -551,12 +577,15 @@ def guide_content(d: Design, name: str) -> Guide:
         g.text("**Gable peaks (front and back panels):**")
         g.step(f"On each of these two pieces, mark {f(H)} mm from the bottom end on both long edges.")
         g.step(f"Mark the center of the top end ({f(W/2)} mm from each edge).")
-        g.step(f"Join the two {f(H)} mm marks to the center point and cut both slopes. "
-            "The round blade overcuts on the underside near the peak, so stop just short and finish with a handsaw.")
+        g.step(f"Join the two {f(H)} mm marks to the center point. Both lines run at **45°** to the long edges.")
+        g.step("With the panel already cut free from the board, saw along each line and out through the top end. "
+            "Keep the blade upright (0° tilt): the angle is across the face, not through the thickness.")
+        g.text("The two roof boards need no angled cuts. Their square ends meet at the peak, "
+            "where roof B covers the end of roof A.")
     else:
         g.text("**Slanted tops (side panels):**")
         g.step(f"Mark {f(H)} mm from the bottom end on one long edge and {f(H + d.rise)} mm on the other long edge.")
-        g.step("Join the two marks and cut off the corner. Flip the board over for the second side so you get a mirror image. "
+        g.step("Join the two marks and cut off the corner, with the blade upright (0° tilt). Flip the board over for the second side so you get a mirror image. "
             f"The cut is {f(d.roof_angle)}° off square.")
         g.text("**Bevelled top edge (front panel):**")
         g.text(f"The roof slopes, so a square top edge would hold it up at the outside by about {f(d.bevel)} mm.")
@@ -566,6 +595,15 @@ def guide_content(d: Design, name: str) -> Guide:
             f"The inside edge must stay at {f(H)} mm; only the outside edge gets lower.")
         g.step("Leave the top of the back panel square. The roof rests on its inside edge, "
             "and the thin gap that opens towards the outside is normal.")
+
+    g.text("**Tip for repeatable angles:** a crosscut jig holds the board and guides the saw, so matching pieces "
+        "come out the same. One example for hand circular saws is the Kreg Crosscut Station KMA4100. "
+        f"Its maker lists crosscuts up to {f(JIG_WIDTH)} mm wide, angles from 0° to 45° and boards up to {f(JIG_THICKNESS)} mm thick. "
+        + (f"Your boards are {f(W)} × {f(T)} mm, within its square-cut limits. " if W <= JIG_WIDTH and T <= JIG_THICKNESS
+           else f"**Your boards are {f(W)} × {f(T)} mm, too large for it.** ")
+        + f"Set it to **{f(45 if d.gable else d.roof_angle)}°** and make a test cut in scrap first, "
+        "because an angled cut needs more travel than a square one.")
+    g.link("Kreg Crosscut Station KMA4100", JIG_URL)
 
     g.text("**Holes:**")
     g.bullet(f"Front: entrance hole Ø{f(d.entrance)} mm, centered across the width, {f(d.hole_center)} mm from the bottom end. "

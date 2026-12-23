@@ -36,7 +36,7 @@ Generated for boards **160 mm wide, 20 mm thick and 1500 mm long**. Only crosscu
 ## 1. What you need
 
 - **Wood:** 1 board, 160 × 20 × 1500 mm, untreated. No preservative or paint inside.
-- **Tools:** hand circular saw, drill, hole saw or Forstner bit (28 mm), 3 mm bit (pilot holes), 5 and 6 mm bits, tape measure, square, pencil, clamps, a straightedge to guide the saw, a handsaw.
+- **Tools:** hand circular saw, drill, hole saw or Forstner bit (28 mm), 3 mm bit (pilot holes), 5 and 6 mm bits, tape measure, square, pencil, clamps, a straightedge to guide the saw.
 - **Hardware:** about 28 exterior or stainless screws 4 × 40 mm (the build uses 24, the rest is spare) and 2 longer screws (5 × 60 mm) for hanging.
 
 ## 2. Cut list
@@ -64,7 +64,7 @@ The saw blade turns about **3 mm** of wood into sawdust at every cut. This is al
 **Slanted tops (side panels):**
 
 1. Mark 240 mm from the bottom end on one long edge and 270 mm on the other long edge.
-2. Join the two marks and cut off the corner. Flip the board over for the second side so you get a mirror image. The cut is 10.6° off square.
+2. Join the two marks and cut off the corner, with the blade upright (0° tilt). Flip the board over for the second side so you get a mirror image. The cut is 10.6° off square.
 
 **Bevelled top edge (front panel):**
 
@@ -73,6 +73,10 @@ The roof slopes, so a square top edge would hold it up at the outside by about 3
 1. Choose the outside face. On it, draw a line across the full width, **3.8 mm** below the top edge.
 2. Plane or sand the top edge down to that line, or saw it with the blade tilted to **10.6°**. The inside edge must stay at 240 mm; only the outside edge gets lower.
 3. Leave the top of the back panel square. The roof rests on its inside edge, and the thin gap that opens towards the outside is normal.
+
+**Tip for repeatable angles:** a crosscut jig holds the board and guides the saw, so matching pieces come out the same. One example for hand circular saws is the Kreg Crosscut Station KMA4100. Its maker lists crosscuts up to 305 mm wide, angles from 0° to 45° and boards up to 38 mm thick. Your boards are 160 × 20 mm, within its square-cut limits. Set it to **10.6°** and make a test cut in scrap first, because an angled cut needs more travel than a square one.
+
+[Kreg Crosscut Station KMA4100](https://www.kregtool.com/de/produkte/saegesysteme/fuer-handkreissaegen/mobile-kappstation/KMA4100.html)
 
 **Holes:**
 

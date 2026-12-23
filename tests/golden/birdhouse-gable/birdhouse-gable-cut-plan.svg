@@ -12,6 +12,8 @@
 <polygon points="7.8,0.0 151.8,0.0 205.8,54.0 151.8,108.0 7.8,108.0" fill="#e8c98f" stroke="#222" stroke-width="1.5"/>
 <polygon points="151.8,0.0 205.8,0.0 205.8,54.0" fill="url(#waste)" stroke="#c0392b" stroke-dasharray="5 3"/>
 <polygon points="151.8,108.0 205.8,108.0 205.8,54.0" fill="url(#waste)" stroke="#c0392b" stroke-dasharray="5 3"/>
+<path d="M 171.8 0.0 A 20 20 0 0 1 165.9 14.1" fill="none" stroke="#222"/><text x="182.3" y="16.6" text-anchor="middle" font-size="11" font-weight="bold" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">45°</text>
+<path d="M 165.9 93.9 A 20 20 0 0 1 171.8 108.0" fill="none" stroke="#222"/><text x="182.3" y="99.4" text-anchor="middle" font-size="11" font-weight="bold" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">45°</text>
 <circle cx="127.8" cy="54.0" r="8.4" fill="#fff" stroke="#222" stroke-width="1.2"/>
 <text x="63.6" y="43.2" text-anchor="middle" font-size="14" font-weight="bold" fill="#222">FRONT</text>
 <text x="63.6" y="62.6" text-anchor="middle" font-size="10" fill="#222">entrance Ø28 mm</text>
@@ -23,6 +25,8 @@
 <polygon points="207.6,0.0 351.6,0.0 405.6,54.0 351.6,108.0 207.6,108.0" fill="#e8c98f" stroke="#222" stroke-width="1.5"/>
 <polygon points="351.6,0.0 405.6,0.0 405.6,54.0" fill="url(#waste)" stroke="#c0392b" stroke-dasharray="5 3"/>
 <polygon points="351.6,108.0 405.6,108.0 405.6,54.0" fill="url(#waste)" stroke="#c0392b" stroke-dasharray="5 3"/>
+<path d="M 371.6 0.0 A 20 20 0 0 1 365.7 14.1" fill="none" stroke="#222"/><text x="382.1" y="16.6" text-anchor="middle" font-size="11" font-weight="bold" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">45°</text>
+<path d="M 365.7 93.9 A 20 20 0 0 1 371.6 108.0" fill="none" stroke="#222"/><text x="382.1" y="99.4" text-anchor="middle" font-size="11" font-weight="bold" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">45°</text>
 <circle cx="339.6" cy="30.2" r="2.5" fill="#fff" stroke="#222" stroke-width="1.2"/>
 <circle cx="339.6" cy="77.8" r="2.5" fill="#fff" stroke="#222" stroke-width="1.2"/>
 <text x="279.6" y="43.2" text-anchor="middle" font-size="14" font-weight="bold" fill="#222">BACK</text>

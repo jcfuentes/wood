@@ -172,6 +172,20 @@ class BirdhouseGuideTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "entrance would be only"):
             birdhouse_guide.Design(180, 1200, 20, 200, "gable", 3, 10, 28)
 
+    def test_cut_angles_are_shown_for_both_roofs(self):
+        gable = birdhouse_guide.Design(180, 1200, 20, 240, "gable", 3, 10, 28)
+        flat = birdhouse_guide.Design(160, 1500, 20, 240, "flat", 3, 10, 28)
+        self.assertEqual(birdhouse_guide.svg_cut_plan(gable).count(">45°<"), 4)      # two panels, two slopes
+        self.assertEqual(birdhouse_guide.svg_views(gable).count(">45°<"), 2)
+        self.assertEqual(birdhouse_guide.svg_cut_plan(flat).count(">10.6° off square<"), 2)
+        for design, angle in ((gable, "45°"), (flat, "10.6°")):
+            text = birdhouse_guide.to_markdown(birdhouse_guide.guide_content(design, "box"))
+            self.assertIn(f"Set it to **{angle}**", text)
+            self.assertIn("KMA4100.html)", text)
+            self.assertNotIn("too large for it", text)
+        wide = birdhouse_guide.Design(320, 2400, 20, 400, "gable", 3, 10, 28)
+        self.assertIn("too large for it", birdhouse_guide.to_markdown(birdhouse_guide.guide_content(wide, "box")))
+
     def test_flat_roof_front_panel_is_bevelled_to_the_side_slope(self):
         flat = birdhouse_guide.Design(160, 1500, 20, 240, "flat", 3, 10, 28)
         self.assertAlmostEqual(flat.bevel, 3.75)

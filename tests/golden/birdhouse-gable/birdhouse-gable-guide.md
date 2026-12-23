@@ -36,7 +36,7 @@ Generated for boards **180 mm wide, 20 mm thick and 1200 mm long**. Only crosscu
 ## 1. What you need
 
 - **Wood:** 2 boards, 180 × 20 × 1200 mm, untreated. No preservative or paint inside.
-- **Tools:** hand circular saw, drill, hole saw or Forstner bit (28 mm), 3 mm bit (pilot holes), 5 and 6 mm bits, tape measure, square, pencil, clamps, a straightedge to guide the saw, a handsaw to finish the peak cuts.
+- **Tools:** hand circular saw, drill, hole saw or Forstner bit (28 mm), 3 mm bit (pilot holes), 5 and 6 mm bits, tape measure, square, pencil, clamps, a straightedge to guide the saw.
 - **Hardware:** about 32 exterior or stainless screws 4 × 40 mm (the build uses 28, the rest is spare) and 2 longer screws (5 × 60 mm) for hanging.
 
 ## 2. Cut list
@@ -70,7 +70,14 @@ The saw blade turns about **3 mm** of wood into sawdust at every cut. This is al
 
 1. On each of these two pieces, mark 240 mm from the bottom end on both long edges.
 2. Mark the center of the top end (90 mm from each edge).
-3. Join the two 240 mm marks to the center point and cut both slopes. The round blade overcuts on the underside near the peak, so stop just short and finish with a handsaw.
+3. Join the two 240 mm marks to the center point. Both lines run at **45°** to the long edges.
+4. With the panel already cut free from the board, saw along each line and out through the top end. Keep the blade upright (0° tilt): the angle is across the face, not through the thickness.
+
+The two roof boards need no angled cuts. Their square ends meet at the peak, where roof B covers the end of roof A.
+
+**Tip for repeatable angles:** a crosscut jig holds the board and guides the saw, so matching pieces come out the same. One example for hand circular saws is the Kreg Crosscut Station KMA4100. Its maker lists crosscuts up to 305 mm wide, angles from 0° to 45° and boards up to 38 mm thick. Your boards are 180 × 20 mm, within its square-cut limits. Set it to **45°** and make a test cut in scrap first, because an angled cut needs more travel than a square one.
+
+[Kreg Crosscut Station KMA4100](https://www.kregtool.com/de/produkte/saegesysteme/fuer-handkreissaegen/mobile-kappstation/KMA4100.html)
 
 **Holes:**
 

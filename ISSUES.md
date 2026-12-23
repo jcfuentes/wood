@@ -40,8 +40,8 @@ visual resources.
 
 ## ISSUE-005: Show roof cut angles and suggest a cutting jig
 
-**Status: partly done.** The flat-roof drawings and guide now give the slope and
-the front panel's bevel. The gable angles and the jig hint are still open.
+**Status: fixed.** Both roof styles show their cut angles on the drawings and in
+the guide, with a jig as a tip.
 
 The birdhouse drawings do not make the roof cuts and their angles clear. Show
 the relevant cut angle and orientation for both roof styles: the 45° gable
