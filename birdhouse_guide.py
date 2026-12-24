@@ -22,18 +22,16 @@ from dataclasses import dataclass, field
 from xml.sax.saxutils import escape
 
 from brand import sign_drawing
+from cutting_order import JIG_THICKNESS, JIG_WIDTH, add_cutting_order, stop_settings
 from guide_common import (design_folder, design_name, exact, fmt as f, require_millimetres,
                           svg_document, write_files)
 from guide_document import Guide, to_markdown, to_page
 from guide_settings import SUFFIX, setting, settings_file, settings_rows
 
-VERSION = "1.0"              # of this design; docs/birdhouse.md says when to raise it
+VERSION = "1.1"              # of this design; docs/birdhouse.md says when to raise it
 MODEL = f"Birdhouse model {VERSION}"
 TITLE = "Birdhouse for tits: build and maintenance guide"
 S2 = math.sqrt(0.5)          # sin/cos of 45 degrees
-JIG_URL = ("https://www.kregtool.com/de/produkte/saegesysteme/fuer-handkreissaegen/"
-           "mobile-kappstation/KMA4100.html")
-JIG_WIDTH, JIG_THICKNESS = 305, 38          # mm: square-cut limits on that page, read 2026-12-23
 FLOOR_RECESS = 10.0          # mm: floor sits this far above the bottom edge of the walls
 ROOF_OVERHANG = 20.0         # mm: roof overhang beyond the front and back walls
 FLAT_RISE = 30.0             # mm: back wall is this much higher than the front (flat roof)
@@ -186,6 +184,10 @@ class Design:
     def scrap(self, board: Board) -> float:
         return self.L - board.cursor
 
+    def board_pieces(self):
+        """The (name, length) pairs on each board, in cutting order."""
+        return [[(p.label.title(), p.length) for p in board.items] for board in self.boards]
+
     @property
     def lid_name(self):
         return "roof board B" if self.gable else "the roof board"
@@ -281,6 +283,7 @@ def svg_cut_plan(d: Design) -> str:
          f'Scale: 10 mm = {s * 10:.1f} px. Red strips are the saw kerf ({f(d.kerf)} mm).</text>']
 
     hp = d.H * s
+    settings = stop_settings(d.board_pieces())
     for bi, b in enumerate(d.boards):
         y0 = top + bi * block + 40
         o.append(f'<g transform="translate({left},{y0:.1f})">')
@@ -341,6 +344,8 @@ def svg_cut_plan(d: Design) -> str:
                      f'<line x1="{x0:.1f}" y1="-21" x2="{x0:.1f}" y2="-11"/>'
                      f'<line x1="{x0+ln:.1f}" y1="-21" x2="{x0+ln:.1f}" y2="-11"/>'
                      f'<text x="{x0+ln/2:.1f}" y="-22" stroke="none">{f(p.length)} mm</text></g>')
+            o.append(f'<text x="{x0+ln/2:.1f}" y="{bh+20:.1f}" text-anchor="middle" font-size="11" fill="#222">'
+                     f'setting {settings[round(p.length, 2)]}</text>')
 
         # scrap at the end
         sx = b.cursor * s
@@ -565,18 +570,22 @@ def guide_content(d: Design, name: str) -> Guide:
 
     g.heading(2, "3. How to cut")
     g.text(f"The saw blade turns about **{f(d.kerf)} mm** of wood into sawdust at every cut. "
-        "This is already counted in the plan, so you only have to place the blade correctly:")
+        "This is already counted in the plan, so you only have to place the blade correctly.")
+
+    g.heading(3, "Cutting order for the circular saw")
+    add_cutting_order(g, d.board_pieces(), width=W, thickness=T, kerf=d.kerf, angles=True,
+                      first=f"Cut {f(d.trim)} mm off one end of every board to get a clean square end."
+                      if d.trim else "Check that one end of every board is square. The plan has no allowance for trimming it.")
+
+    g.heading(3, "Without a jig")
+    g.text("Keep the same order, and mark each piece by hand:")
     g.step("Draw each cut line with the square.")
     g.step("Clamp the straightedge so the blade runs just **outside** the line, on the side of the waste "
         "or of the next piece. The pencil line must stay on the piece you are keeping.")
     g.step("After each cut the board has a fresh, square end. Measure the next piece from that new end, "
         "never from an old line, so the kerf does not add up.")
-    for i, b in enumerate(d.boards):
-        order = sorted(b.items, key=lambda p: p.start)
-        seq = ", ".join(f"{p.label.title()} {f(p.length)}" for p in order)
-        g.text(f"**Board {i+1}:** first cut {f(d.trim)} mm off the end to get a clean square end. "
-            f"Then cut, in this order (mm): {seq}.")
 
+    g.heading(3, "Angles and holes")
     if d.gable:
         g.text("**Gable peaks (front and back panels):**")
         g.step(f"On each of these two pieces, mark {f(H)} mm from the bottom end on both long edges.")
@@ -607,7 +616,6 @@ def guide_content(d: Design, name: str) -> Guide:
            else f"**Your boards are {f(W)} × {f(T)} mm, too large for it.** ")
         + f"Set it to **{f(45 if d.gable else d.roof_angle)}°** and make a test cut in scrap first, "
         "because an angled cut needs more travel than a square one.")
-    g.link("Kreg Crosscut Station KMA4100", JIG_URL)
 
     g.text("**Holes:**")
     g.bullet(f"Front: entrance hole Ø{f(d.entrance)} mm, centered across the width, {f(d.hole_center)} mm from the bottom end. "

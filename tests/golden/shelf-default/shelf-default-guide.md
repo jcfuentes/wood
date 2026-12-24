@@ -2,7 +2,7 @@
 
 > Keep this file and the `.svg` files in the same folder so the images show up.
 
-**Shoe shelf model 1.0**
+**Shoe shelf model 1.1**
 
 Generated for a shelf of **1000 mm wide, 320 mm deep and 740 mm high** with **3 levels**, built from one stock profile of **20 x 50 mm** (boards of 2400 mm). You need **11 boards**. All dimensions in mm.
 
@@ -79,6 +79,73 @@ python3 shoe_shelf.py -w 1000 -d 320 -n 3 --clear 250 --robot 120 --thickness 20
 - Rails are cut 1 mm shorter than the pocket (280 mm) so they slide in.
 
 ![Cutting plan](shelf-default-14_cutting_plan.svg)
+
+### Cutting order for the circular saw
+
+For a hand circular saw in a crosscut jig, such as the Kreg Crosscut Station KMA4100. Set the length once, cut every piece of that length from all the boards, and only then set the next length. This design needs **5 settings**, longest first.
+
+| Setting | Length (mm) | Pieces | From boards |
+|---|---|---|---|
+| 1 | **1000** | 13 | 1, 2, 3, 4, 5, 6, 7 |
+| 2 | **740** | 6 | 7, 8, 9 |
+| 3 | **279** | 9 | 1, 2, 3, 4, 5, 6, 7, 9 |
+| 4 | **270** | 12 | 9, 10, 11 |
+| 5 | **120** | 6 | 8, 10, 11 |
+
+[Kreg Crosscut Station KMA4100](https://www.kregtool.com/de/produkte/saegesysteme/fuer-handkreissaegen/mobile-kappstation/KMA4100.html)
+
+**Before the first cut**
+
+1. Number the boards as in the cutting plan. The numbers under the pieces there are the settings below.
+2. Check that one end of every board is square. The plan has no allowance for trimming it: the free length in the cutting plan is what each board can spare.
+3. The Kreg manual shows no length stop, so clamp a straight block to the bench, or to a long board fixed in line with the jig, as the stop. Support long pieces along their whole length.
+
+**At every setting**
+
+1. Measure from the stop to the **near** side of the saw's 3 mm cut line, so the sawdust comes off the rest of the board and not off your piece.
+2. Push the square end of the board against the stop, clamp the board on both sides of the cut, and saw. Let the blade stop before you lift the saw.
+3. Measure the first piece. Correct the stop if needed before you cut the others.
+4. Write the name on each piece straight away. Push the fresh end of the board against the stop for the next one.
+5. Put the rest of the board aside for the later settings. Do not cut a shorter piece early.
+
+**Setting 1: 1000 mm** (13 pieces)
+
+- [ ] Board 1: S1.1, S1.2
+- [ ] Board 2: S1.3, S1.4
+- [ ] Board 3: S2.1, S2.2
+- [ ] Board 4: S2.3, S2.4
+- [ ] Board 5: S3.1, S3.2
+- [ ] Board 6: S3.3, S3.4
+- [ ] Board 7: K
+
+**Setting 2: 740 mm** (6 pieces)
+
+- [ ] Board 7: L1
+- [ ] Board 8: L2, L3, L4
+- [ ] Board 9: L5, L6
+
+**Setting 3: 279 mm** (9 pieces)
+
+- [ ] Board 1: R1.1
+- [ ] Board 2: R1.2
+- [ ] Board 3: R1.3
+- [ ] Board 4: R2.1
+- [ ] Board 5: R2.2
+- [ ] Board 6: R2.3
+- [ ] Board 7: R3.1, R3.2
+- [ ] Board 9: R3.3
+
+**Setting 4: 270 mm** (12 pieces)
+
+- [ ] Board 9: L1.1, L1.2
+- [ ] Board 10: L2.1, L2.2, L3.1, L3.2, L4.1, L4.2, L5.1, L5.2
+- [ ] Board 11: L6.1, L6.2
+
+**Setting 5: 120 mm** (6 pieces)
+
+- [ ] Board 8: L1.0
+- [ ] Board 10: L2.0
+- [ ] Board 11: L3.0, L4.0, L5.0, L6.0
 
 ## 4. Hardware and glue
 
@@ -174,7 +241,7 @@ Write the ID of every part in pencil on the piece right after cutting it.
 
 ![Assembly sequence](shelf-default-13_flow.svg)
 
-**Stage 0. Prepare.** Cut everything with a stop block so equal parts are identical, write the IDs on the parts, ease all edges (2 mm chamfer on slat tops and leg corners, small chamfer on the feet), and dry-fit a frame before gluing.
+**Stage 0. Prepare.** Cut everything in the order of section 3 so equal parts are identical, write the IDs on the parts, ease all edges (2 mm chamfer on slat tops and leg corners, small chamfer on the feet), and dry-fit a frame before gluing.
 
 **Stage 1. Glue the legs.** See section 7. Build all legs the same way.
 

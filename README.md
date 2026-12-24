@@ -68,6 +68,10 @@ and figures, and writes that list as Markdown or HTML. To change a guide's
 wording, edit `guide_content` in `birdhouse_guide.py` or `build` in
 `shoe_shelf_guide.py`; both formats follow.
 
+`cutting_order.py` groups the pieces on all boards by length, longest first, and
+writes that as the cutting order both guides show: one setting of the saw jig's
+length stop per length.
+
 `brand.py` adds the woodpecker icon from `resources/` to the guides and drawings.
 If you change `woodpecker.svg`, export `woodpecker.png` again at 180 x 180 pixels.
 

@@ -186,3 +186,16 @@ after a change to a design it is unclear whether an older cut list still
 matches. Give the birdhouse and the shoe shelf their own version numbers and
 include them in everything generated: the guides, each separate drawing, the
 settings file, and the summary in the browser.
+
+## ISSUE-019: Give a cutting order with one jig setting per length
+
+**Status: fixed.** Both guides have a cutting order, and the cutting plans show
+the setting number of every piece.
+
+The guides list the pieces board by board, so with the circular saw in the
+[Kreg Crosscut Station](https://www.kregtool.com/de/produkte/saegesysteme/fuer-handkreissaegen/mobile-kappstation/KMA4100.html)
+the length has to be set again for almost every piece. Order the cuts by length
+instead: set the longest length, cut every piece of that length from all the
+boards, then set the next length, and so on. Name the board each piece comes
+from, so that enough is left on every board for the shorter pieces, and use no
+more boards than before.

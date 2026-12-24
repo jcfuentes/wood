@@ -64,6 +64,7 @@ the same commit as a change to the design:
 | Version | Change |
 |---|---|
 | 1.0 | First numbered version |
+| 1.1 | Cutting order by length, for a saw jig with a length stop |
 
 ## Code
 

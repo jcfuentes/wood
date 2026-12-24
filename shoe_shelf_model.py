@@ -6,7 +6,7 @@ from typing import Optional
 
 from guide_common import fmt, require_millimetres
 
-VERSION = "1.0"      # of this design; docs/shoe-shelf.md says when to raise it
+VERSION = "1.1"      # of this design; docs/shoe-shelf.md says when to raise it
 MODEL = f"Shoe shelf model {VERSION}"
 SCREW_LENGTHS = (16, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100, 120)   # mm, common 4 mm wood screws
 TIP_COVER = 4   # mm of wood left between a screw tip and the far face
@@ -278,6 +278,10 @@ class Shelf:
             else:
                 boards.append([(pid, code, L)])
         return boards
+
+    def board_pieces(self):
+        """The (part ID, length) pairs on each board, in cutting order."""
+        return [[(pid, length) for pid, _, length in board] for board in self.packing()]
 
     def screws(self):
         n, ncol = self.n, self.ncol

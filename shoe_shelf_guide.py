@@ -3,6 +3,7 @@
 import math
 import shlex
 
+from cutting_order import add_cutting_order
 from guide_common import exact, fmt
 from guide_document import Guide
 from guide_settings import setting, settings_rows
@@ -142,6 +143,13 @@ def build(sh, args):
           f"distance between the cuts along the edge **{fmt(d['L'], 1)} mm**; buy for {fmt(d['stock_len'], 1)} mm.")
     figure("14_cutting_plan", "Cutting plan")
 
+    g.heading(3, "Cutting order for the circular saw")
+    add_cutting_order(g, sh.board_pieces(), width=sh.w, thickness=sh.t, kerf=p.kerf, angles=bool(sh.diag),
+                      first="Check that one end of every board is square. The plan has no allowance for trimming it: "
+                      "the free length in the cutting plan is what each board can spare.")
+    if any(p.stock - sum(length for _, length in board) - p.kerf * (len(board) - 1) < 1e-6 for board in sh.board_pieces()):
+        g.text("On a board with nothing free, the last piece already has its length and needs no cut.")
+
     uses = {}
     for length, count, text in (
         (sh.block_screw, scr["block"], "block-to-leg"),
@@ -240,7 +248,7 @@ def build(sh, args):
 
     g.heading(2, "8. Mounting strategy")
     figure("13_flow", "Assembly sequence")
-    g.text("**Stage 0. Prepare.** Cut everything with a stop block so equal parts are identical, write the IDs on the "
+    g.text("**Stage 0. Prepare.** Cut everything in the order of section 3 so equal parts are identical, write the IDs on the "
       "parts, ease all edges (2 mm chamfer on slat tops and leg corners, small chamfer on the feet), and dry-fit "
       "a frame before gluing.")
     g.text("**Stage 1. Glue the legs.** See section 7. Build all legs the same way.")
