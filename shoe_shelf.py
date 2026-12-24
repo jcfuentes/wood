@@ -16,7 +16,7 @@ import sys
 
 from brand import sign_drawing
 from fewer_settings import LIMIT, suggest
-from guide_common import design_folder, design_name, fmt, write_files
+from guide_common import design_folder, design_name, fmt, run_main, write_files
 from guide_document import to_markdown, to_page
 from guide_settings import SUFFIX, settings_file
 from shoe_shelf_guide import build, design_settings, guide_title
@@ -107,4 +107,4 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(run_main(main))

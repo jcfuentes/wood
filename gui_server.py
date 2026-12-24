@@ -19,6 +19,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from brand import ICON_PNG, ICON_SVG
+from guide_common import TOO_LARGE
 from guide_document import Guide, to_html, to_markdown
 from guide_settings import SUFFIX, load_settings
 
@@ -230,8 +231,8 @@ def find_fewer_settings(script, params):
 def failure_message(stderr):
     """Turn a generator's stderr into something to show on the page."""
     text = stderr.strip()
-    if not text or "MemoryError" in text:            # stopped by HOSTED_LIMITS, or by the computer
-        return "This design is too large to calculate. Try smaller sizes."
+    if not text:                                     # stopped from outside, such as by HOSTED_LIMITS
+        return TOO_LARGE
     if "Traceback (most recent call last)" in text:
         return "The generator stopped unexpectedly. The details are in the terminal running the GUI."
     usage_error = re.search(r"^\S+\.py: error: (.*)", text, re.DOTALL | re.MULTILINE)

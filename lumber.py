@@ -15,7 +15,7 @@ import sys
 
 import birdhouse_guide
 import shoe_shelf
-from guide_common import fmt, markdown_table, warning_kinds
+from guide_common import fmt, markdown_table, run_main, warning_kinds
 
 SHOP = {
     "name": "Meine Holzhandlung: Fichte Glattkantbretter",
@@ -129,4 +129,4 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(run_main(main))

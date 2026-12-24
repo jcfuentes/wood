@@ -25,7 +25,7 @@ from brand import sign_drawing
 from cutting_order import JIG_THICKNESS, JIG_WIDTH, add_cutting_order, stop_settings
 from fewer_settings import LIMIT, add_suggestions, suggest
 from guide_common import (design_folder, design_name, exact, fmt as f, require_millimetres,
-                          svg_document, write_files)
+                          run_main, svg_document, write_files)
 from guide_document import Guide, to_markdown, to_page
 from guide_settings import SUFFIX, setting, settings_file, settings_rows
 
@@ -735,4 +735,4 @@ def main(argv=None) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(run_main(main))
