@@ -211,3 +211,11 @@ this and recommend a change to the parameters that brings the number of settings
 down, even if it gives up some of the original dimensions. Calculate it in the
 scripts. Show how far each suggestion moves from the chosen sizes, and never
 suggest a design that cannot be built or that gives a new warning.
+
+## ISSUE-021: Try the browser interface on a public host
+
+**Status: ready to deploy.** See "Hosted test" in the README.
+
+The server only accepted requests from the same computer. Allow a free public
+test on Render, without letting visitors choose where files are written, see each
+other's designs, or overload the server. Local use stays as it was.

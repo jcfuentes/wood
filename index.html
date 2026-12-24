@@ -83,7 +83,7 @@
     .source-card h3 { margin: 0 0 6px; font-size: 14px; }
     .source-card p { min-height: 36px; margin: 0 0 12px; color: var(--muted); font-size: 12px; line-height: 1.5; }
     .source-card span, .source-card a { color: var(--green); font-size: 11px; font-weight: 750; letter-spacing: .04em; text-transform: uppercase; }
-    [hidden] { display: none !important; }
+    [hidden], .hosted .local-only, body:not(.hosted) .hosted-only { display: none !important; }
     @media (max-width: 700px) {
       .shell { width: min(100% - 24px, 1040px); padding-top: 24px; }
       .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -141,9 +141,9 @@
         <h3 class="section-title">Generated files</h3>
         <div class="grid">
           <div class="field"><label for="bird-name">Design name</label><input id="bird-name" name="name" value="birdhouse" required><small>Letters, numbers, dots, underscores, hyphens.</small></div>
-          <div class="field"><label for="bird-out">Output folder</label><input id="bird-out" name="out" value=".artifacts" required><small>Each design gets its own folder inside it.</small></div>
+          <div class="field local-only"><label for="bird-out">Output folder</label><input id="bird-out" name="out" value=".artifacts" required><small>Each design gets its own folder inside it.</small></div>
         </div>
-        <div class="actions"><button type="submit">Generate birdhouse guide</button><span class="hint">Runs locally with birdhouse_guide.py</span></div>
+        <div class="actions"><button type="submit">Generate birdhouse guide</button><span class="hint local-only">Runs locally with birdhouse_guide.py</span><span class="hint hosted-only">The first guide can take a minute. Save it from your browser: this test site deletes guides.</span></div>
       </form>
       <div class="result" aria-live="polite"><p class="result-title"></p><a class="result-link" target="_blank" rel="noopener" hidden>Open the guide</a><pre></pre></div>
     </section>
@@ -185,9 +185,9 @@
         <h3 class="section-title">Generated files</h3>
         <div class="grid">
           <div class="field"><label for="shelf-name">Design name</label><input id="shelf-name" name="name" value="shoe-shelf" required><small>Letters, numbers, dots, underscores, hyphens.</small></div>
-          <div class="field"><label for="shelf-out">Output folder</label><input id="shelf-out" name="out" value=".artifacts" required><small>Each design gets its own folder inside it.</small></div>
+          <div class="field local-only"><label for="shelf-out">Output folder</label><input id="shelf-out" name="out" value=".artifacts" required><small>Each design gets its own folder inside it.</small></div>
         </div>
-        <div class="actions"><button type="submit">Generate shoe shelf guide</button><span class="hint">Runs locally with shoe_shelf.py</span></div>
+        <div class="actions"><button type="submit">Generate shoe shelf guide</button><span class="hint local-only">Runs locally with shoe_shelf.py</span><span class="hint hosted-only">The first guide can take a minute. Save it from your browser: this test site deletes guides.</span></div>
       </form>
       <div class="result" aria-live="polite"><p class="result-title"></p><a class="result-link" target="_blank" rel="noopener" hidden>Open the guide</a><pre></pre></div>
     </section>
@@ -209,7 +209,7 @@
       </div>
     </section>
 
-    <section class="panel saved-configurations" aria-labelledby="saved-configurations-title">
+    <section class="panel saved-configurations local-only" aria-labelledby="saved-configurations-title">
       <div class="panel-head">
         <h2 id="saved-configurations-title">Saved configurations</h2>
         <p>The settings of every design under <code>.artifacts/</code>.</p>
@@ -292,7 +292,8 @@
         markdownStatus.textContent = `Could not copy Markdown: ${error.message}`;
       }
     });
-    refreshConfigurations();
+    const hosted = document.body.classList.contains("hosted");
+    if (!hosted) refreshConfigurations();
 
     const tabs = [...document.querySelectorAll(".tab")];
     tabs.forEach((tab) => tab.addEventListener("click", () => {
@@ -468,10 +469,10 @@
             guideLink.href = data.guide;
             guideLink.hidden = false;
           }
-          if (data.ok) refreshConfigurations();
+          if (data.ok && !hosted) refreshConfigurations();
         } catch (error) {
           resultBox.classList.add("failure");
-          title.textContent = "Could not reach the local generator";
+          title.textContent = "Could not reach the generator";
           output.textContent = error.message;
         } finally {
           button.disabled = false;
