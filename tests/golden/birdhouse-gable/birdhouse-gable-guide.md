@@ -2,6 +2,8 @@
 
 > Keep this file and the `.svg` files in the same folder so the images show up.
 
+**Birdhouse model 1.0**
+
 Generated for boards **180 mm wide, 20 mm thick and 1200 mm long**. Only crosscuts are needed, so every piece keeps the full 180 mm width. You need **2 boards**.
 
 **Parameters given to the script**

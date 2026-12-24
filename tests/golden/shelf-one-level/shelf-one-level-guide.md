@@ -2,6 +2,8 @@
 
 > Keep this file and the `.svg` files in the same folder so the images show up.
 
+**Shoe shelf model 1.0**
+
 Generated for a shelf of **500 mm wide, 320 mm deep and 160 mm high** with **1 levels**, built from one stock profile of **20 x 50 mm** (boards of 2400 mm). You need **2 boards**. All dimensions in mm.
 
 ## 1. Parameters and derived dimensions

@@ -27,6 +27,8 @@ from guide_common import (design_folder, design_name, exact, fmt as f, require_m
 from guide_document import Guide, to_markdown, to_page
 from guide_settings import SUFFIX, setting, settings_file, settings_rows
 
+VERSION = "1.0"              # of this design; docs/birdhouse.md says when to raise it
+MODEL = f"Birdhouse model {VERSION}"
 TITLE = "Birdhouse for tits: build and maintenance guide"
 S2 = math.sqrt(0.5)          # sin/cos of 45 degrees
 JIG_URL = ("https://www.kregtool.com/de/produkte/saegesysteme/fuer-handkreissaegen/"
@@ -522,6 +524,7 @@ def guide_content(d: Design, name: str) -> Guide:
 
     g = Guide()
     g.heading(1, TITLE)
+    g.text(f"**{MODEL}**")
     g.text(f"Generated for boards **{f(W)} mm wide, {f(T)} mm thick and {f(L)} mm long**. "
         f"Only crosscuts are needed, so every piece keeps the full {f(W)} mm width. "
         f"You need **{n_boards} board{'s' if n_boards != 1 else ''}**.")
@@ -695,11 +698,11 @@ def main(argv=None) -> int:
 
     guide = guide_content(d, a.name)
     files = {
-        f"{a.name}-cut-plan.svg": sign_drawing(svg_cut_plan(d)),
-        f"{a.name}-views.svg": sign_drawing(svg_views(d)),
+        f"{a.name}-cut-plan.svg": sign_drawing(svg_cut_plan(d), MODEL),
+        f"{a.name}-views.svg": sign_drawing(svg_views(d), MODEL),
         f"{a.name}-guide.md": to_markdown(guide),
         f"{a.name}-guide.html": to_page(guide, TITLE),
-        a.name + SUFFIX: settings_file("birdhouse", TITLE, a, design_settings(d, a.name)),
+        a.name + SUFFIX: settings_file("birdhouse", VERSION, TITLE, a, design_settings(d, a.name)),
     }
     try:
         write_files(design_folder(a.out, "birdhouse", a.name), files)

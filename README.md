@@ -13,9 +13,10 @@ version need their sizes multiplied by 10; sizes that look like centimetres are
 rejected with a hint.
 
 Each design gets its own folder, `.artifacts/<birdhouse|shoe-shelf>/<name>/`,
-which can be moved or shared as a whole. Git ignores `.artifacts/`. Use `--name`
-to name a design, `--out` to replace `.artifacts`, and `--help` to list every
-option.
+which can be moved or shared as a whole. Every file in it names the version of
+the birdhouse or shoe shelf model that made it. Git ignores `.artifacts/`. Use
+`--name` to name a design, `--out` to replace `.artifacts`, and `--help` to list
+every option.
 
 ## Browser interface
 
@@ -84,8 +85,9 @@ python3 -m unittest discover -s tests
 ```
 
 `tests/golden/` holds approved copies of complete guides. A test fails when the
-output changes. If the change is intended, look at the new drawings, then update
-the copies and commit them with the code:
+output changes. If the change is intended, raise the model's version as described
+in its page under `docs/`, look at the new drawings, then update the copies and
+commit them with the code:
 
 ```sh
 python3 -m tests.test_golden --update

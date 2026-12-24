@@ -10,16 +10,17 @@ SVG = "{http://www.w3.org/2000/svg}"
 
 class BrandTests(unittest.TestCase):
     def test_mark_is_below_the_drawing(self):
-        root = ET.fromstring(sign_drawing(svg_document(300, 200, '<circle r="5"/>')).encode())
+        root = ET.fromstring(sign_drawing(svg_document(300, 200, '<circle r="5"/>'), "Box model 1.0").encode())
         self.assertEqual(root.get("viewBox"), f"0 0 300 {200 + STRIP}")
         self.assertEqual(root.get("height"), str(200 + STRIP))
         icon = root.find(SVG + "svg")
         self.assertGreaterEqual(float(icon.get("y")), 200)
         self.assertIsNotNone(root.find(SVG + "circle"))
+        self.assertEqual("".join(root.find(SVG + "text").itertext()), "Wood · Box model 1.0")
 
     def test_other_text_is_refused(self):
         with self.assertRaises(ValueError):
-            sign_drawing("<svg></svg>")
+            sign_drawing("<svg></svg>", "Box model 1.0")
 
     def test_guides_carry_the_icon(self):
         guide = Guide()

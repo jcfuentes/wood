@@ -19,7 +19,7 @@ from guide_common import design_folder, design_name, fmt, write_files
 from guide_document import to_markdown, to_page
 from guide_settings import SUFFIX, settings_file
 from shoe_shelf_guide import build, design_settings, guide_title
-from shoe_shelf_model import Params, Shelf
+from shoe_shelf_model import MODEL, VERSION, Params, Shelf
 
 
 def parse_arguments(argv=None):
@@ -77,10 +77,11 @@ def main(argv=None):
 
     files = {f"{a.name}-guide.md": to_markdown(guide, embed=a.inline),
              f"{a.name}-guide.html": to_page(guide, guide_title(sh)),
-             a.name + SUFFIX: settings_file("shoe-shelf", guide_title(sh), a, design_settings(sh, a))}
+             a.name + SUFFIX: settings_file("shoe-shelf", VERSION, guide_title(sh), a,
+                                           design_settings(sh, a))}
     if not a.inline:
         for key, fig in figs.items():
-            files[f"{a.name}-{key}.svg"] = sign_drawing(fig.render())
+            files[f"{a.name}-{key}.svg"] = sign_drawing(fig.render(), MODEL)
     try:
         write_files(design_folder(a.out, "shoe-shelf", a.name), files)
     except OSError as e:

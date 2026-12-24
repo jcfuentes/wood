@@ -176,3 +176,13 @@ saved settings while the GUI was running.
 Invalid values showed the command-line usage text on the page, and an unusable
 output folder showed a Python traceback. Show one plain message, and keep the
 technical details in the terminal.
+
+## ISSUE-018: Version the birdhouse and shoe shelf models
+
+**Status: fixed.** Both start at 1.0. The pages in `docs/` say when to raise it.
+
+A saved guide or drawing does not say which version of the model made it, so
+after a change to a design it is unclear whether an older cut list still
+matches. Give the birdhouse and the shoe shelf their own version numbers and
+include them in everything generated: the guides, each separate drawing, the
+settings file, and the summary in the browser.
