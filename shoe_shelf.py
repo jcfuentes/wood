@@ -14,6 +14,7 @@ The generated guide (Markdown and HTML) and SVG drawings are written to
 import argparse
 import sys
 
+from brand import sign_drawing
 from guide_common import design_folder, design_name, fmt, write_files
 from guide_document import to_markdown, to_page
 from guide_settings import SUFFIX, settings_file
@@ -79,7 +80,7 @@ def main(argv=None):
              a.name + SUFFIX: settings_file("shoe-shelf", guide_title(sh), a, design_settings(sh, a))}
     if not a.inline:
         for key, fig in figs.items():
-            files[f"{a.name}-{key}.svg"] = fig.render()
+            files[f"{a.name}-{key}.svg"] = sign_drawing(fig.render())
     try:
         write_files(design_folder(a.out, "shoe-shelf", a.name), files)
     except OSError as e:

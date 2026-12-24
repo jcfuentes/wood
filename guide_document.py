@@ -11,11 +11,13 @@ is literal, and to_html() escapes it.
 import re
 from html import escape
 
+from brand import icon_link, icon_markup
 from guide_common import markdown_table
 
 STYLE = """
 :root { color: #20271f; background: #f3f3ed; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
 body { max-width: 860px; margin: 0 auto; padding: 32px 24px 64px; background: #fff; }
+.brand { display: flex; align-items: center; gap: 12px; color: #315d42; font-size: 20px; font-weight: 700; }
 h1, h2, h3 { line-height: 1.25; text-wrap: balance; break-after: avoid; }
 h1 { font-size: 30px; } h2 { margin-top: 40px; padding-top: 16px; border-top: 1px solid #e1e4dc; font-size: 22px; }
 h3 { margin-top: 28px; font-size: 17px; }
@@ -103,6 +105,8 @@ def to_markdown(guide, embed=False):
             out.append(_bare_svg(svg) if embed else f"![{caption}]({filename})")
     if not embed and any(block[0] == "figure" for block in guide.blocks):
         out.insert(1, "> Keep this file and the `.svg` files in the same folder so the images show up.")
+    if embed:                                     # separate drawing files carry the icon themselves
+        out.insert(0, icon_markup(48))
     return "\n\n".join(out) + "\n"
 
 
@@ -163,5 +167,6 @@ def to_page(guide, title):
     """A complete HTML page with the drawings inside, so the one file can be shared or printed."""
     return (f'<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
             f'<meta name="viewport" content="width=device-width, initial-scale=1">\n'
-            f"<title>{escape(title)}</title>\n<style>{STYLE}</style>\n</head>\n<body>\n"
+            f"<title>{escape(title)}</title>\n{icon_link()}\n<style>{STYLE}</style>\n</head>\n<body>\n"
+            f'<div class="brand">{icon_markup(48)}<span>Wood</span></div>\n'
             f"{to_html(guide)}\n</body>\n</html>\n")

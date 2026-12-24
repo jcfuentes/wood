@@ -10,6 +10,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from brand import ICON_PNG, ICON_SVG
 from guide_document import Guide, to_html, to_markdown
 from guide_settings import SUFFIX, load_settings
 
@@ -61,9 +62,10 @@ FOLDERS = {
     "birdhouse": "birdhouse",
     "shoe_shelf": "shoe-shelf",
 }
+ICONS = {"/icon.svg": (ICON_SVG, "image/svg+xml"), "/icon.png": (ICON_PNG, "image/png")}
 NAME = r"[A-Za-z0-9][A-Za-z0-9._-]*"
 # A guide is drawings and text only: the browser runs no script and loads nothing for it.
-GUIDE_POLICY = "default-src 'none'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'"
+GUIDE_POLICY = "default-src 'none'; img-src data:; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'"
 
 
 class InvalidRequest(ValueError):
@@ -282,6 +284,10 @@ class GuiHandler(BaseHTTPRequestHandler):
                 return
             self._send(200, body, f"text/{'html' if as_page else 'markdown'}; charset=utf-8",
                        GUIDE_POLICY if as_page else None)
+            return
+        if request_path in ICONS:
+            path, content_type = ICONS[request_path]
+            self._send(200, path.read_bytes(), content_type)
             return
         guide = guide_file(request_path)
         if guide:

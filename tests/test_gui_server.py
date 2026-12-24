@@ -15,7 +15,7 @@ from gui_server import PARAMETERS, InvalidRequest, build_command, configuration_
 class GuiServerTests(unittest.TestCase):
     def test_page_has_wood_branding_and_sourcing_section(self):
         html = (Path(__file__).resolve().parents[1] / "index.html").read_text()
-        self.assertIn('id="wood-logo-title"', html)
+        self.assertIn('class="brand-mark" src="/icon.svg"', html)
         self.assertIn('id="wood-sources-title"', html)
         self.assertEqual(html.count("Retailer links coming soon"), 2)
         self.assertIn(lumber.SHOP["url"], html)

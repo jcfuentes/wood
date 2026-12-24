@@ -35,6 +35,8 @@ which options satisfy each design before presenting them as a match.
 
 ## ISSUE-004: Define Wood branding and a woodpecker icon
 
+**Status: fixed.** The icon is in `resources/`.
+
 Define the app's visual identity around the name **Wood**, including a
 woodpecker logo/icon. Use it as the browser app icon (favicon) and in the GUI
 and generated guide artifacts. Store the icon and any supporting assets in a

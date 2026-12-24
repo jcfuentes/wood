@@ -67,6 +67,9 @@ and figures, and writes that list as Markdown or HTML. To change a guide's
 wording, edit `guide_content` in `birdhouse_guide.py` or `build` in
 `shoe_shelf_guide.py`; both formats follow.
 
+`brand.py` adds the woodpecker icon from `resources/` to the guides and drawings.
+If you change `woodpecker.svg`, export `woodpecker.png` again at 180 x 180 pixels.
+
 `guide_settings.py` describes a design's settings. Each guide is saved with a
 `<name>-settings.json` file; the guide's settings table and the browser summary
 are both written from that data. Guides made without one are listed by name.

@@ -21,6 +21,7 @@ import sys
 from dataclasses import dataclass, field
 from xml.sax.saxutils import escape
 
+from brand import sign_drawing
 from guide_common import (design_folder, design_name, exact, fmt as f, require_millimetres,
                           svg_document, write_files)
 from guide_document import Guide, to_markdown, to_page
@@ -694,8 +695,8 @@ def main(argv=None) -> int:
 
     guide = guide_content(d, a.name)
     files = {
-        f"{a.name}-cut-plan.svg": svg_cut_plan(d),
-        f"{a.name}-views.svg": svg_views(d),
+        f"{a.name}-cut-plan.svg": sign_drawing(svg_cut_plan(d)),
+        f"{a.name}-views.svg": sign_drawing(svg_views(d)),
         f"{a.name}-guide.md": to_markdown(guide),
         f"{a.name}-guide.html": to_page(guide, TITLE),
         a.name + SUFFIX: settings_file("birdhouse", TITLE, a, design_settings(d, a.name)),

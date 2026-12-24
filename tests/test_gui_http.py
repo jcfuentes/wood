@@ -52,6 +52,17 @@ class GuiHttpTests(unittest.TestCase):
         self.assertEqual(headers["X-Content-Type-Options"], "nosniff")
         self.assertIn('<form data-script="birdhouse">', text)
 
+    def test_serves_the_icon(self):
+        connection = http.client.HTTPConnection("127.0.0.1", self.port, timeout=60)
+        self.addCleanup(connection.close)
+        for path, kind, start in (("/icon.svg", "image/svg+xml", b"<svg"), ("/icon.png", "image/png", b"\x89PNG")):
+            with self.subTest(path=path):
+                connection.request("GET", path)
+                response = connection.getresponse()
+                body = response.read()
+                self.assertEqual((response.status, response.headers["Content-Type"]), (200, kind))
+                self.assertTrue(body.startswith(start))
+
     def test_unknown_paths_are_not_found(self):
         self.assertEqual(self.request("GET", "/gui_server.py")[0], 404)
         self.assertEqual(self.request("GET", "/../README.md")[0], 404)
