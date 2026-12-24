@@ -39,8 +39,11 @@ def _names(names):
     return ", ".join(f"{count} × {name}" if count > 1 else name for name, count in Counter(names).items())
 
 
-def add_cutting_order(guide, boards, *, width, thickness, kerf, first, angles=False):
-    """Add the cutting order to a guide. first: how to prepare the board ends."""
+def add_cutting_order(guide, boards, *, width, thickness, kerf, first, angles=False, suggestions=None):
+    """Add the cutting order to a guide.
+
+    first: how to prepare the board ends. suggestions: called with the guide to add ideas for fewer settings.
+    """
     stages = cutting_order(boards)
     guide.text(f"For a hand circular saw in a crosscut jig, such as the {JIG_NAME}. Set the length once, cut every piece "
                "of that length from all the boards, and only then set the next length. "
@@ -51,6 +54,8 @@ def add_cutting_order(guide, boards, *, width, thickness, kerf, first, angles=Fa
     guide.table(["Setting", "Length (mm)", "Pieces", "From boards"], [
         (number, f"**{fmt(length, 2)}**", sum(len(names) for _, names in cuts), ", ".join(str(board) for board, _ in cuts))
         for number, (length, cuts) in enumerate(stages, 1)])
+    if suggestions:
+        suggestions(guide)
     guide.link(JIG_NAME, JIG_URL)
 
     guide.text("**Before the first cut**")

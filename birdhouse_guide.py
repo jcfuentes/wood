@@ -23,16 +23,18 @@ from xml.sax.saxutils import escape
 
 from brand import sign_drawing
 from cutting_order import JIG_THICKNESS, JIG_WIDTH, add_cutting_order, stop_settings
+from fewer_settings import LIMIT, add_suggestions, suggest
 from guide_common import (design_folder, design_name, exact, fmt as f, require_millimetres,
                           svg_document, write_files)
 from guide_document import Guide, to_markdown, to_page
 from guide_settings import SUFFIX, setting, settings_file, settings_rows
 
-VERSION = "1.1"              # of this design; docs/birdhouse.md says when to raise it
+VERSION = "1.2"              # of this design; docs/birdhouse.md says when to raise it
 MODEL = f"Birdhouse model {VERSION}"
 TITLE = "Birdhouse for tits: build and maintenance guide"
 S2 = math.sqrt(0.5)          # sin/cos of 45 degrees
 FLOOR_RECESS = 10.0          # mm: floor sits this far above the bottom edge of the walls
+ADJUSTABLE = {"height": "Wall height"}       # sizes that may change for fewer saw settings; boards are bought
 ROOF_OVERHANG = 20.0         # mm: roof overhang beyond the front and back walls
 FLAT_RISE = 30.0             # mm: back wall is this much higher than the front (flat roof)
 MIN_FLOOR = 120.0            # mm: smallest inside floor side for tits
@@ -183,6 +185,11 @@ class Design:
 
     def scrap(self, board: Board) -> float:
         return self.L - board.cursor
+
+    @property
+    def outside(self):
+        """Width, depth and height of the walls in mm, without the roof."""
+        return self.W, self.outer_d, self.H + self.apex + self.rise
 
     def board_pieces(self):
         """The (name, length) pairs on each board, in cutting order."""
@@ -510,7 +517,7 @@ def design_settings(d: Design, name: str) -> list:
     ]
 
 
-def guide_content(d: Design, name: str) -> Guide:
+def guide_content(d: Design, name: str, suggestions=None) -> Guide:
     W, T, H, L = d.W, d.T, d.H, d.L
     F = d.floor_len
     screws = d.screws_total
@@ -574,6 +581,7 @@ def guide_content(d: Design, name: str) -> Guide:
 
     g.heading(3, "Cutting order for the circular saw")
     add_cutting_order(g, d.board_pieces(), width=W, thickness=T, kerf=d.kerf, angles=True,
+                      suggestions=lambda guide: add_suggestions(guide, suggestions),
                       first=f"Cut {f(d.trim)} mm off one end of every board to get a clean square end."
                       if d.trim else "Check that one end of every board is square. The plan has no allowance for trimming it.")
 
@@ -696,6 +704,11 @@ def make_design(a) -> Design:
     return Design(a.width, a.length, a.thickness, a.height, a.roof, a.kerf, a.trim, a.entrance)
 
 
+def suggest_sizes(a, limit=LIMIT):
+    """Nearby sizes that need fewer length settings on the saw jig."""
+    return suggest(make_design, a, ADJUSTABLE, limit)
+
+
 def main(argv=None) -> int:
     a = parse_arguments(argv)
     try:
@@ -704,7 +717,7 @@ def main(argv=None) -> int:
         print("Cannot build this design:\n" + str(e), file=sys.stderr)
         return 1
 
-    guide = guide_content(d, a.name)
+    guide = guide_content(d, a.name, suggest_sizes(a))
     files = {
         f"{a.name}-cut-plan.svg": sign_drawing(svg_cut_plan(d), MODEL),
         f"{a.name}-views.svg": sign_drawing(svg_views(d), MODEL),

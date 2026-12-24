@@ -2,7 +2,7 @@
 
 > Keep this file and the `.svg` files in the same folder so the images show up.
 
-**Shoe shelf model 1.1**
+**Shoe shelf model 1.2**
 
 Generated for a shelf of **1000 mm wide, 320 mm deep and 740 mm high** with **3 levels**, built from one stock profile of **20 x 50 mm** (boards of 2400 mm). You need **11 boards**. All dimensions in mm.
 
@@ -91,6 +91,13 @@ For a hand circular saw in a crosscut jig, such as the Kreg Crosscut Station KMA
 | 3 | **279** | 9 | 1, 2, 3, 4, 5, 6, 7, 9 |
 | 4 | **270** | 12 | 9, 10, 11 |
 | 5 | **120** | 6 | 8, 10, 11 |
+
+> **Fewer settings are possible**
+>
+> - **4 instead of 5 settings** (1000, 740, 270, 120 mm): depth 311 instead of 320 mm (`--depth 311`). Outside size 1000 × 311 × 740 mm, 11 boards.
+> - **4 instead of 5 settings** (1000, 758, 279, 120 mm): clear height between levels 259 instead of 250 mm (`--clear 259`). Outside size 1000 × 320 × 758 mm, 11 boards.
+
+To use one of these, generate the guide again with that size. Everything else is recalculated.
 
 [Kreg Crosscut Station KMA4100](https://www.kregtool.com/de/produkte/saegesysteme/fuer-handkreissaegen/mobile-kappstation/KMA4100.html)
 

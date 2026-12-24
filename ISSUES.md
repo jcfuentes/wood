@@ -199,3 +199,15 @@ instead: set the longest length, cut every piece of that length from all the
 boards, then set the next length, and so on. Name the board each piece comes
 from, so that enough is left on every board for the shorter pieces, and use no
 more boards than before.
+
+## ISSUE-020: Suggest sizes that need fewer jig settings
+
+**Status: fixed.** `fewer_settings.py`, the guides and the browser page suggest
+them.
+
+Two parts can have almost the same length, such as the 279 mm rails and 270 mm
+blocks of the default shoe shelf, and still need separate settings. Recognize
+this and recommend a change to the parameters that brings the number of settings
+down, even if it gives up some of the original dimensions. Calculate it in the
+scripts. Show how far each suggestion moves from the chosen sizes, and never
+suggest a design that cannot be built or that gives a new warning.

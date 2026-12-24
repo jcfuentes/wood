@@ -51,6 +51,25 @@ that puts a board's sizes into the form. The list holds one product so far,
 Its prices and stock are a copy from the date shown, kept in `BOARDS`; update
 them there.
 
+## Fewer saw settings
+
+Each different length means setting the saw jig again. `fewer_settings.py` looks
+for small changes of size that make lengths equal, and lists what each one does to
+the outside size and the number of boards. It takes the same options as the
+generators:
+
+```sh
+python3 fewer_settings.py shoe_shelf
+python3 fewer_settings.py shoe_shelf --limit 50 --width 800
+```
+
+A size moves by at most 30 mm unless you set `--limit`. For the shelf it can change
+the width, depth, robot clearance and level spacing (or the total height, if you set
+that); for the birdhouse the wall height, because the other sizes follow from the
+boards. The guides show the same suggestions beside the cutting order, and the
+browser interface has them under "Fewer saw settings". Nothing changes until you
+generate a guide with the new size.
+
 ## Shared code
 
 `guide_common.py` holds the routines both generators use:

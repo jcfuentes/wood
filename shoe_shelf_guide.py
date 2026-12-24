@@ -4,6 +4,7 @@ import math
 import shlex
 
 from cutting_order import add_cutting_order
+from fewer_settings import add_suggestions
 from guide_common import exact, fmt
 from guide_document import Guide
 from guide_settings import setting, settings_rows
@@ -47,7 +48,7 @@ def design_settings(sh, args):
     ]
 
 
-def build(sh, args):
+def build(sh, args, suggestions=None):
     p = sh.p
     boards = sh.packing()
     scr = sh.screws()
@@ -145,6 +146,7 @@ def build(sh, args):
 
     g.heading(3, "Cutting order for the circular saw")
     add_cutting_order(g, sh.board_pieces(), width=sh.w, thickness=sh.t, kerf=p.kerf, angles=bool(sh.diag),
+                      suggestions=lambda guide: add_suggestions(guide, suggestions),
                       first="Check that one end of every board is square. The plan has no allowance for trimming it: "
                       "the free length in the cutting plan is what each board can spare.")
     if any(p.stock - sum(length for _, length in board) - p.kerf * (len(board) - 1) < 1e-6 for board in sh.board_pieces()):

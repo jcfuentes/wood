@@ -61,6 +61,7 @@
     .saved-configurations { margin-top: 22px; }
     .markdown-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 14px 26px 0; }
     .boards { padding: 0 26px 26px; }
+    .panel-head + .boards { padding-top: 22px; }
     .boards table { margin-top: 14px; border-collapse: collapse; font-size: 13px; }
     .boards th, .boards td { padding: 7px 14px 7px 0; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
     .boards .hint { line-height: 1.5; }
@@ -191,6 +192,23 @@
       <div class="result" aria-live="polite"><p class="result-title"></p><a class="result-link" target="_blank" rel="noopener" hidden>Open the guide</a><pre></pre></div>
     </section>
 
+    <section class="panel" aria-labelledby="settings-title">
+      <div class="panel-head">
+        <h2 id="settings-title">Fewer saw settings</h2>
+        <p>See whether a small change of size lets more pieces share one length, so you set the saw jig less often.</p>
+      </div>
+      <div class="boards">
+        <button id="find-settings" type="button">Check my birdhouse</button>
+        <span class="markdown-status" id="settings-status" role="status" aria-live="polite"></span>
+        <div id="settings-result" hidden>
+          <div class="table-scroll"><table>
+            <thead><tr><th>Settings</th><th>Lengths (mm)</th><th>Change</th><th>Outside (mm)</th><th>Boards</th><th></th></tr></thead>
+            <tbody></tbody>
+          </table></div>
+        </div>
+      </div>
+    </section>
+
     <section class="panel saved-configurations" aria-labelledby="saved-configurations-title">
       <div class="panel-head">
         <h2 id="saved-configurations-title">Saved configurations</h2>
@@ -284,6 +302,7 @@
         document.getElementById(item.getAttribute("aria-controls")).hidden = !selected;
       });
       clearBoards();
+      clearSettings();
     }));
 
     // A shelf has either a diagonal brace or no brace, never both.
@@ -308,6 +327,60 @@
       });
       return response.json();
     }
+
+    const settingsButton = document.getElementById("find-settings");
+    const settingsStatus = document.getElementById("settings-status");
+    const settingsResult = document.getElementById("settings-result");
+    const round = (value) => Number(value.toFixed(2));
+    function clearSettings() {
+      settingsResult.hidden = true;
+      settingsStatus.textContent = "";
+      settingsButton.textContent = openForm().dataset.script === "birdhouse" ? "Check my birdhouse" : "Check my shoe shelf";
+    }
+    function applySizes(form, choice) {
+      for (const change of choice.changes) form.elements[change.name].value = change.to;
+      clearSettings();
+      clearBoards();
+      settingsStatus.textContent = `The form now has ${choice.changes.map((change) =>
+        `${change.label.toLowerCase()} ${round(change.to)} mm`).join(" and ")}. Generate the guide to continue.`;
+    }
+    settingsButton.addEventListener("click", async () => {
+      const form = openForm();
+      if (!form.reportValidity()) return;
+      clearSettings();
+      settingsButton.disabled = true;
+      settingsStatus.textContent = "Calculating…";
+      try {
+        const data = await send("/settings", form);
+        if (!data.ok) throw new Error(data.message || data.error);
+        const addRow = (design, change) => {
+          const row = document.createElement("tr");
+          for (const text of [design.settings.length, design.settings.map(round).join(", "), change,
+            design.outside.map(round).join(" × "), design.boards]) row.insertCell().textContent = text;
+          return row;
+        };
+        const rows = data.suggestions.map((choice) => {
+          const row = addRow(choice, choice.changes.map((change) =>
+            `${change.label} ${round(change.from)} → ${round(change.to)}`).join(", "));
+          const use = document.createElement("button");
+          use.type = "button";
+          use.textContent = "Use these sizes";
+          use.addEventListener("click", () => applySizes(form, choice));
+          row.insertCell().append(use);
+          return row;
+        });
+        const now = addRow(data.now, "Your sizes");
+        now.insertCell();
+        settingsResult.querySelector("tbody").replaceChildren(now, ...rows);
+        settingsResult.hidden = false;
+        settingsStatus.textContent = rows.length ? "These sizes need fewer settings."
+          : `No change of up to ${data.limit} mm per size gives fewer settings.`;
+      } catch (error) {
+        settingsStatus.textContent = error.message;
+      } finally {
+        settingsButton.disabled = false;
+      }
+    });
 
     const boardsButton = document.getElementById("find-boards");
     const boardsStatus = document.getElementById("boards-status");
@@ -371,6 +444,7 @@
 
     document.querySelectorAll("form").forEach((form) => {
       form.addEventListener("input", clearBoards);
+      form.addEventListener("input", clearSettings);
       form.addEventListener("submit", async (event) => {
         event.preventDefault();
         const button = form.querySelector('button[type="submit"]');
