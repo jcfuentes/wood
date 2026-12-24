@@ -17,7 +17,7 @@ import sys
 from itertools import combinations
 
 from cutting_order import cutting_order
-from guide_common import fmt, markdown_table, warning_kinds
+from guide_common import fmt, markdown_table, run_main, warning_kinds
 
 LIMIT = 30.0        # mm: how far one size may move from what was asked for
 ROUNDS = 4          # changes tried one after another
@@ -174,4 +174,4 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(run_main(main))

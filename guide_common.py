@@ -1,8 +1,11 @@
 """Shared formatting and document helpers for woodworking guides."""
 
 import re
+import sys
 from pathlib import Path
 from xml.sax.saxutils import escape
+
+TOO_LARGE = "This design is too large to calculate. Try smaller sizes."
 
 
 def fmt(value, nd=1):
@@ -45,6 +48,19 @@ def design_name(text):
 
 
 design_name.__name__ = "name (use letters, numbers, dots, underscores and hyphens)"
+
+
+def run_main(main):
+    """Run a script's main function; say so plainly when a design needs more memory than there is.
+
+    Python itself can fail to report that, because printing a traceback needs memory too.
+    """
+    try:
+        return main()
+    except MemoryError:
+        pass                                      # leaving the except block frees the memory
+    print(TOO_LARGE, file=sys.stderr)
+    return 1
 
 
 def design_folder(out, generator, name):

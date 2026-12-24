@@ -1,0 +1,14 @@
+# A free public test of the browser interface on Render: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: wood-guides
+    runtime: python
+    plan: free
+    region: frankfurt
+    buildCommand: python --version      # nothing to install: only the standard library is used
+    startCommand: python gui_server.py
+    autoDeployTrigger: "off"           # use Manual Deploy on Render to publish a newer version
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.5

@@ -1,23 +1,38 @@
 #!/usr/bin/env python3
-"""Serve a local browser interface for the woodworking guide generators."""
+"""Serve a browser interface for the woodworking guide generators.
+
+Runs on your own computer by default. Render sets RENDER, and then the server is
+public: see "Hosted test" in the README for what is different.
+"""
 
 import json
 import math
+import os
 import re
+import secrets
+import shutil
 import subprocess
 import sys
+import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
 
 from brand import ICON_PNG, ICON_SVG
+from guide_common import TOO_LARGE
 from guide_document import Guide, to_html, to_markdown
 from guide_settings import SUFFIX, load_settings
 
 
 ROOT = Path(__file__).resolve().parent
 ARTIFACTS = ROOT / ".artifacts"
+HOSTED_ARTIFACTS = ARTIFACTS / "hosted"
 PORT = 8765
+TIME_LIMIT = 120                # seconds for one calculation
+# On a public server, anyone can ask for anything, so calculations are limited.
+HOSTED_LIMITS = "ulimit -t 5; ulimit -v 400000; ulimit -f 20000"    # CPU seconds, KB of memory, file size
+HOSTED_AT_ONCE = 2              # calculations at the same time
+HOSTED_DESIGNS = 100            # guides kept; the oldest are deleted
 PARAMETERS = {
     "birdhouse": {
         "width": ("-w", "float", 180.0),
@@ -66,6 +81,10 @@ ICONS = {"/icon.svg": (ICON_SVG, "image/svg+xml"), "/icon.png": (ICON_PNG, "imag
 NAME = r"[A-Za-z0-9][A-Za-z0-9._-]*"
 # A guide is drawings and text only: the browser runs no script and loads nothing for it.
 GUIDE_POLICY = "default-src 'none'; img-src data:; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'"
+
+
+class Busy(RuntimeError):
+    """Too many calculations are already running."""
 
 
 class InvalidRequest(ValueError):
@@ -138,17 +157,19 @@ def build_command(script, params):
 
 
 def _run(command):
+    if os.environ.get("RENDER"):
+        command = ["/bin/sh", "-c", HOSTED_LIMITS + '; exec "$@"', "sh", *command]
     try:
         return subprocess.run(
             command,
             cwd=ROOT,
             capture_output=True,
             text=True,
-            timeout=120,
+            timeout=TIME_LIMIT,
             check=False,
         )
     except subprocess.TimeoutExpired:
-        raise RuntimeError("The generator exceeded the 120-second time limit") from None
+        raise RuntimeError(f"The generator exceeded the {TIME_LIMIT}-second time limit") from None
     except OSError as error:
         raise RuntimeError(f"Could not start the generator: {error}") from error
 
@@ -163,6 +184,30 @@ def run_generator(script, params):
         name = params.get("name", PARAMETERS[script]["name"][2])
         answer["guide"] = f"/guides/{FOLDERS[script]}/{name}/{name}-guide.html"
     return answer
+
+
+def remove_oldest(directory, keep):
+    """Delete all but the newest folders in a directory."""
+    folders = sorted((path for path in Path(directory).iterdir() if path.is_dir()),
+                     key=lambda path: path.stat().st_mtime, reverse=True)
+    for folder in folders[keep:]:
+        shutil.rmtree(folder, ignore_errors=True)
+
+
+def run_hosted_generator(script, params):
+    """Generate a guide for a visitor, in a new folder whose name nobody can guess."""
+    if not isinstance(params, dict):
+        raise InvalidRequest("Parameters must be an object")
+    token = secrets.token_hex(16)
+    out = HOSTED_ARTIFACTS / token
+    result = _run(build_command(script, {**params, "out": str(out)}))
+    if result.returncode != 0:
+        print(f"[gui] generator failed:\n{result.stderr}", file=sys.stderr)
+        return {"ok": False, "message": failure_message(result.stderr)}
+    remove_oldest(HOSTED_ARTIFACTS, HOSTED_DESIGNS)
+    name = params.get("name", PARAMETERS[script]["name"][2])
+    message = "".join(line for line in result.stdout.splitlines(keepends=True) if not line.startswith("wrote "))
+    return {"ok": True, "message": message, "guide": f"/guides/{token}/{FOLDERS[script]}/{name}/{name}-guide.html"}
 
 
 def find_boards(script, params):
@@ -186,13 +231,15 @@ def find_fewer_settings(script, params):
 def failure_message(stderr):
     """Turn a generator's stderr into something to show on the page."""
     text = stderr.strip()
+    if not text:                                     # stopped from outside, such as by HOSTED_LIMITS
+        return TOO_LARGE
     if "Traceback (most recent call last)" in text:
         return "The generator stopped unexpectedly. The details are in the terminal running the GUI."
     usage_error = re.search(r"^\S+\.py: error: (.*)", text, re.DOTALL | re.MULTILINE)
     if usage_error:                                  # drop the command-line usage block
         text = usage_error.group(1).removeprefix("--")
         text = text[:1].upper() + text[1:] + "."
-    return text or "The generator failed without an explanation."
+    return text
 
 
 def _files(directory, pattern):
@@ -249,8 +296,15 @@ def guide_file(url_path, directory=ARTIFACTS):
     return path if path.is_file() and path.resolve() == path else None
 
 
+def hosted_guide_file(url_path):
+    """The guide a visitor's own address stands for, or None."""
+    match = re.fullmatch(r"/guides/([0-9a-f]{32})(/.*)", url_path)
+    return guide_file("/guides" + match[2], HOSTED_ARTIFACTS / match[1]) if match else None
+
+
 class GuiHandler(BaseHTTPRequestHandler):
     server_version = "WoodGuideGUI/1.0"
+    actions = {"/generate": run_generator, "/boards": find_boards, "/settings": find_fewer_settings}
 
     def _send(self, status, body, content_type, policy=None):
         self.send_response(status)
@@ -261,9 +315,10 @@ class GuiHandler(BaseHTTPRequestHandler):
         if policy:
             self.send_header("Content-Security-Policy", policy)
         self.end_headers()
-        self.wfile.write(body)
+        if self.command != "HEAD":
+            self.wfile.write(body)
 
-    def _is_local_request(self):
+    def _is_expected_host(self):
         """Refuse other host names, so a website cannot reach the GUI through its own DNS name."""
         host = self.headers.get("Host", "")
         try:
@@ -278,8 +333,17 @@ class GuiHandler(BaseHTTPRequestHandler):
             return False
         return True
 
+    def _is_own_origin(self, origin):
+        return origin == f"http://{self.headers.get('Host', '')}"
+
+    def _find_guide(self, request_path):
+        return guide_file(request_path)
+
+    def _page(self):
+        return (ROOT / "index.html").read_bytes()
+
     def do_GET(self):
-        if not self._is_local_request():
+        if not self._is_expected_host():
             return
         request_path = urlsplit(self.path).path
         if request_path in ("/configurations.md", "/configurations.html"):
@@ -298,27 +362,24 @@ class GuiHandler(BaseHTTPRequestHandler):
             path, content_type = ICONS[request_path]
             self._send(200, path.read_bytes(), content_type)
             return
-        guide = guide_file(request_path)
+        guide = self._find_guide(request_path)
         if guide:
             self._send(200, guide.read_bytes(), "text/html; charset=utf-8", GUIDE_POLICY)
             return
         if request_path != "/":
             self._send(404, b"Not found", "text/plain; charset=utf-8")
             return
-        body = (ROOT / "index.html").read_bytes()
-        self._send(200, body, "text/html; charset=utf-8")
+        self._send(200, self._page(), "text/html; charset=utf-8")
 
     def do_POST(self):
-        action = {"/generate": run_generator, "/boards": find_boards,
-                  "/settings": find_fewer_settings}.get(urlsplit(self.path).path)
+        action = self.actions.get(urlsplit(self.path).path)
         if action is None:
             self._send(404, b"Not found", "text/plain; charset=utf-8")
             return
-        if not self._is_local_request():
+        if not self._is_expected_host():
             return
-        host = self.headers.get("Host", "")
         origin = self.headers.get("Origin")
-        if origin and (urlsplit(origin).scheme != "http" or urlsplit(origin).netloc != host):
+        if origin and not self._is_own_origin(origin):
             self._send(403, b'{"error":"Cross-origin requests are not allowed"}',
                        "application/json; charset=utf-8")
             return
@@ -341,10 +402,60 @@ class GuiHandler(BaseHTTPRequestHandler):
             self._send(400, body, "application/json; charset=utf-8")
         except RuntimeError as error:
             body = json.dumps({"error": str(error)}).encode("utf-8")
-            self._send(500, body, "application/json; charset=utf-8")
+            self._send(503 if isinstance(error, Busy) else 500, body, "application/json; charset=utf-8")
 
     def log_message(self, format, *args):
-        print(f"[gui] {self.address_string()} {format % args}")
+        print(f"[gui] {self.address_string()} {format % args}", flush=True)
+
+
+class HostedHandler(GuiHandler):
+    """The same pages for the public. Visitors choose no folder and see only their own guides."""
+
+    timeout = 30                # seconds a silent connection may stay open
+    host = None                 # the public host name; set by make_hosted_server
+    actions = {**GuiHandler.actions, "/generate": run_hosted_generator}
+
+    def _is_expected_host(self):
+        if self.headers.get("Host", "").lower() == self.host:
+            return True
+        self._send(403, b'{"error":"Unknown host name"}', "application/json; charset=utf-8")
+        return False
+
+    def _is_own_origin(self, origin):
+        return origin == f"https://{self.host}"
+
+    def _find_guide(self, request_path):
+        return hosted_guide_file(request_path)
+
+    def _page(self):
+        return super()._page().replace(b"<body>", b'<body class="hosted">', 1)
+
+    def end_headers(self):
+        self.send_header("X-Robots-Tag", "noindex")
+        super().end_headers()
+
+    def do_GET(self):
+        path = urlsplit(self.path).path
+        if path == "/healthz":              # Render asks this, not always with the public host name
+            self._send(200, b"ok", "text/plain; charset=utf-8")
+        elif path.startswith("/configurations."):
+            self._send(404, b"Not found", "text/plain; charset=utf-8")
+        else:
+            super().do_GET()
+
+    do_HEAD = do_GET
+
+
+def limited(action, slots):
+    """Refuse a calculation when too many are running, rather than letting them pile up."""
+    def run(script, params):
+        if not slots.acquire(blocking=False):
+            raise Busy("The server is busy. Try again in a moment.")
+        try:
+            return action(script, params)
+        finally:
+            slots.release()
+    return run
 
 
 def make_server(port=PORT):
@@ -352,9 +463,24 @@ def make_server(port=PORT):
     return ThreadingHTTPServer(("127.0.0.1", port), GuiHandler)
 
 
+def make_hosted_server(host, port):
+    """Create the public server, reachable from outside under one host name."""
+    slots = threading.BoundedSemaphore(HOSTED_AT_ONCE)
+    handler = type("HostedHandler", (HostedHandler,), {
+        "host": host.lower(),
+        "actions": {path: limited(action, slots) for path, action in HostedHandler.actions.items()}})
+    return ThreadingHTTPServer(("0.0.0.0", port), handler)
+
+
 def main():
-    server = make_server()
-    print(f"Woodworking guide GUI: http://127.0.0.1:{PORT}")
+    if os.environ.get("RENDER"):
+        host, port = os.environ["RENDER_EXTERNAL_HOSTNAME"], int(os.environ.get("PORT", "10000"))
+        server = make_hosted_server(host, port)
+        address = f"https://{host} (port {port})"
+    else:
+        server = make_server()
+        address = f"http://127.0.0.1:{PORT}"
+    print(f"Woodworking guide GUI: {address}", flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

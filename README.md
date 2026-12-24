@@ -34,6 +34,25 @@ computer; stop it with Ctrl+C.
 The page also lists the settings of the designs saved in `.artifacts/`, opens
 their guides, and offers the list as Markdown to copy or download.
 
+## Hosted test
+
+`render.yaml` describes a free public copy of the browser interface on
+[Render](https://render.com/docs/free). To create one, sign in to Render and open
+`https://render.com/deploy?repo=https://github.com/jcfuentes/wood/tree/<branch>`,
+where `<branch>` has that file. Pushing does not update the site; use Manual
+Deploy on Render.
+
+Render sets the `RENDER` variable, which makes `gui_server.py` accept visitors
+from outside. The public site differs from the local one:
+
+- Visitors cannot choose an output folder, and saved designs are not listed.
+  Each guide gets an address that cannot be guessed.
+- Only the newest 100 guides are kept, and all are lost when the site sleeps or
+  restarts, so save a guide from the browser.
+- Each calculation has a time, memory and file size limit, and two run at once.
+
+Anyone who has the address can use the site.
+
 ## Boards you can buy
 
 `lumber.py` recalculates your design with each board a shop sells and lists the
