@@ -81,7 +81,7 @@ every pair of lengths and every size it may change. It rounds each change to hal
 <p>A change can have side effects: another pair can stop being equal, or a part can become too long for a board. So
 every change is calculated as a complete design, with its cutting plan. It is dropped when:</p>
 <ul>
-<li>a size moves by more than <strong>30 mm</strong> from what you entered,</li>
+<li>a size moves by more than the limit from what you entered: <strong>30 mm</strong>, unless you choose another,</li>
 <li>the design cannot be built,</li>
 <li>it gives a warning that your own sizes do not give, such as too little room for the robot vacuum,</li>
 <li>it needs more settings than before the change.</li>
@@ -110,8 +110,9 @@ imaginable design, because the search has limits:</p>
 <li><strong>Which sizes.</strong> For the shoe shelf: width, depth, robot clearance and clear height, or the total height if
 you entered that. For the birdhouse: only the wall height, because its other sizes follow from the boards you buy. Board
 sizes, the number of levels and the rail fit are never changed.</li>
-<li><strong>How far.</strong> Each size moves by at most 30 mm. To allow more, run for example
-<code>python3 fewer_settings.py shoe_shelf --limit 50</code> with the options of your design.</li>
+<li><strong>How far.</strong> Each size moves by at most the limit, which your guide names. It is 30 mm unless you choose another:
+fill in “Largest size change” on the browser page, or add for example <code>--limit 50</code> to the command. A larger limit
+finds more, but the result can be further from the sizes you wanted.</li>
 <li><strong>How thorough.</strong> The search only visits points where two lengths meet, not every possible size. The project's
 tests compare it with trying every whole millimetre on 13 designs, and it found the lowest number of settings each time.</li>
 </ul>

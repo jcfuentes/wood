@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 210" width="360" height="210" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#20271f">
+  <title>Largest size change</title>
+  <rect width="360" height="210" fill="#fff"/>
+  <rect x="78" y="84" width="204" height="26" fill="#d5efe4" stroke="#3f8f73"/>
+  <path d="M20 110L340 110" stroke="#20271f" stroke-width="1.5"/>
+  <path d="M44 110L44 116" stroke="#20271f" stroke-width="1"/>
+  <path d="M78 110L78 116" stroke="#20271f" stroke-width="1"/>
+  <path d="M112 110L112 116" stroke="#20271f" stroke-width="1"/>
+  <path d="M146 110L146 116" stroke="#20271f" stroke-width="1"/>
+  <path d="M180 110L180 116" stroke="#20271f" stroke-width="1"/>
+  <path d="M214 110L214 116" stroke="#20271f" stroke-width="1"/>
+  <path d="M248 110L248 116" stroke="#20271f" stroke-width="1"/>
+  <path d="M282 110L282 116" stroke="#20271f" stroke-width="1"/>
+  <path d="M316 110L316 116" stroke="#20271f" stroke-width="1"/>
+  <text x="78" y="130" text-anchor="middle">290</text>
+  <text x="282" y="130" text-anchor="middle">350</text>
+  <path d="M78 58L180 58M78 53L78 63M180 53L180 63" stroke="#c2410c" stroke-width="2" fill="none"/>
+  <path d="M180 58L282 58M180 53L180 63M282 53L282 63" stroke="#c2410c" stroke-width="2" fill="none"/>
+  <text x="129" y="48" text-anchor="middle" fill="#c2410c" font-weight="bold">30 mm less</text>
+  <text x="231" y="48" text-anchor="middle" fill="#c2410c" font-weight="bold">30 mm more</text>
+  <path d="M180 58L180 110" stroke="#20271f" stroke-width="1.5"/>
+  <text x="184" y="130" text-anchor="middle" font-weight="bold">320</text>
+  <text x="184" y="146" text-anchor="middle">your size</text>
+  <circle cx="149.4" cy="110" r="5" fill="#315d42"/>
+  <path d="M149.4 117L129.4 160" stroke="#20271f" stroke-width="1"/>
+  <text x="125.4" y="174" text-anchor="middle">311 mm saves one setting</text>
+  <text x="180" y="200" text-anchor="middle" font-size="11">Example: the depth of the standard shelf</text>
+</svg>

@@ -2,7 +2,7 @@
 
 > Keep this file and the `.svg` files in the same folder so the images show up.
 
-**Birdhouse model 1.3**
+**Birdhouse model 1.4**
 
 Generated for boards **180 mm wide, 20 mm thick and 1200 mm long**. Only crosscuts are needed, so every piece keeps the full 180 mm width. You need **2 boards**.
 
@@ -18,6 +18,7 @@ Generated for boards **180 mm wide, 20 mm thick and 1200 mm long**. Only crosscu
 | Entrance diameter | 28 mm |
 | Saw kerf | 3 mm |
 | End trim | 10 mm |
+| Largest size change for fewer saw settings | 30 mm |
 | Design name | birdhouse-gable |
 
 |  |  |

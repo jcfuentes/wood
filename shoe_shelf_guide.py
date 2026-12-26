@@ -4,7 +4,7 @@ import math
 import shlex
 
 from cutting_order import add_cutting_order
-from fewer_settings import add_suggestions
+from fewer_settings import add_suggestions, limit_setting
 from guide_common import exact, fmt
 from guide_document import Guide
 from guide_settings import setting, settings_rows
@@ -42,6 +42,7 @@ def design_settings(sh, args):
         setting("Saw kerf", p.kerf, "mm"),
         setting("Rail fit tolerance", p.fit, "mm"),
         setting("Load for the sag check", p.load, "kg per level"),
+        limit_setting(args.limit),
         setting("Back brace", "none" if p.no_brace else "diagonal" if sh.diag else "horizontal"),
         setting("Design name", args.name),
         setting("Drawings", "embedded in the guide" if args.inline else "separate files"),
@@ -101,6 +102,7 @@ def build(sh, args, suggestions=None):
            + f" --robot-height {exact(p.robot_height)}"
            + f" --slat-gap {exact(p.slat_gap)} --max-span {exact(p.max_span)} --stock {exact(p.stock)}"
            + f" --kerf {exact(p.kerf)} --fit {exact(p.fit)} --load {exact(p.load)}"
+           + f" --limit {exact(args.limit)}"
            + (" --no-brace" if p.no_brace else (" --diagonal" if p.diagonal else ""))
            + (" --inline" if args.inline else "") + f" --name {shlex.quote(args.name)}")
     g.text("To generate this guide again, or to change a value:")

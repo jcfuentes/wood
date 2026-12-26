@@ -74,6 +74,7 @@
     .panel-head + .boards { padding-top: 22px; }
     .boards table { margin-top: 14px; border-collapse: collapse; font-size: 13px; }
     .boards th, .boards td { padding: 7px 14px 7px 0; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+    #settings-result td:nth-child(3) { min-width: 190px; white-space: normal; }    /* several changes in one row */
     .boards .hint { line-height: 1.5; }
     .boards details { color: var(--muted); font-size: 12px; line-height: 1.5; }
     .table-scroll { overflow-x: auto; }
@@ -146,6 +147,7 @@
           <div class="field"><div class="label-row"><label for="bird-entrance">Entrance diameter (mm)</label><button class="help" type="button" popovertarget="help-entrance" aria-label="Explain entrance diameter">?</button></div><input id="bird-entrance" name="entrance" type="number" step="any" value="28" required><small>Diameter of the entrance hole.</small></div>
           <div class="field"><div class="label-row"><label for="bird-kerf">Saw kerf (mm)</label><button class="help" type="button" popovertarget="help-kerf" aria-label="Explain saw kerf">?</button></div><input id="bird-kerf" name="kerf" type="number" step="any" value="3" required><small>Width removed by the saw blade.</small></div>
           <div class="field"><div class="label-row"><label for="bird-trim">End trim (mm)</label><button class="help" type="button" popovertarget="help-end-trim" aria-label="Explain end trim">?</button></div><input id="bird-trim" name="trim" type="number" step="any" value="10" required><small>Cut off one end of each board first.</small></div>
+          <div class="field"><div class="label-row"><label for="bird-limit">Largest size change (mm)</label><button class="help" type="button" popovertarget="help-size-limit" aria-label="Explain largest size change">?</button></div><input id="bird-limit" name="limit" type="number" step="any" value="30" required><small>How far a size may move to save saw settings.</small></div>
         </div>
         <div class="divider"></div>
         <h3 class="section-title">Generated files</h3>
@@ -185,6 +187,7 @@
           <div class="field"><div class="label-row"><label for="shelf-kerf">Saw kerf (mm)</label><button class="help" type="button" popovertarget="help-kerf" aria-label="Explain saw kerf">?</button></div><input id="shelf-kerf" name="kerf" type="number" step="any" value="3" required><small>Width removed by the saw blade.</small></div>
           <div class="field"><div class="label-row"><label for="shelf-fit">Rail fit tolerance (mm)</label><button class="help" type="button" popovertarget="help-rail-fit" aria-label="Explain rail fit tolerance">?</button></div><input id="shelf-fit" name="fit" type="number" step="any" value="1" required><small>How much shorter rails are cut, so they slide in.</small></div>
           <div class="field"><div class="label-row"><label for="shelf-load">Load per level (kg)</label><button class="help" type="button" popovertarget="help-load" aria-label="Explain load per level">?</button></div><input id="shelf-load" name="load" type="number" step="any" value="15" required><small>Only used to check how far the slats bend.</small></div>
+          <div class="field"><div class="label-row"><label for="shelf-limit">Largest size change (mm)</label><button class="help" type="button" popovertarget="help-size-limit" aria-label="Explain largest size change">?</button></div><input id="shelf-limit" name="limit" type="number" step="any" value="30" required><small>How far a size may move to save saw settings.</small></div>
         </div>
         <div class="toggle-grid">
           <label class="check"><input name="diagonal" type="checkbox">Diagonal back brace</label>
@@ -206,10 +209,11 @@
     <section class="panel" aria-labelledby="settings-title">
       <div class="panel-head">
         <h2 id="settings-title">Fewer saw settings</h2>
-        <p>See whether a small change of size lets more pieces share one length, so you set the saw jig less often.</p>
+        <p>See whether a small change of size lets more pieces share one length, so you set the saw jig less often. Each size may move by up to <span id="settings-limit">30</span> mm.</p>
       </div>
       <div class="boards">
         <button id="find-settings" type="button">Check my birdhouse</button>
+        <button id="change-limit" type="button">Change the limit</button>
         <span class="markdown-status" id="settings-status" role="status" aria-live="polite"></span>
         <div id="settings-result" hidden>
           <div class="table-scroll"><table>
@@ -383,6 +387,11 @@
     <img src="/help/back-brace.svg" width="360" height="210" loading="lazy" alt="Three shelves seen from the back: with a straight brace, with a diagonal brace, and without a brace, which leans sideways.">
     <p>A board across the back that keeps the shelf from leaning sideways. The standard one is straight. The diagonal one runs across the levels and needs at least three of them; with fewer you get the straight one. You can also leave the brace out, but then the shelf is less stiff.</p>
   </div>
+  <div class="balloon" id="help-size-limit" popover role="dialog" aria-labelledby="help-size-limit-title">
+    <h3 id="help-size-limit-title">Largest size change</h3>
+    <img src="/help/size-limit.svg" width="360" height="210" loading="lazy" alt="A scale for the depth. You asked for 320 mm. The search looks from 290 to 350 mm, 30 mm to each side, and finds that 311 mm saves a setting.">
+    <p>The guide looks for sizes close to yours that make parts equally long, so you set the saw less often. This is how far each size may move up or down in that search. Use a small value if the piece must fit an exact space, and a larger one if you have room. Your own sizes only change if you choose a suggestion.</p>
+  </div>
   <script>
     // The browser opens and closes the balloons; this puts each one beside the button that was used.
     const helpButtons = [...document.querySelectorAll(".help")];
@@ -493,8 +502,14 @@
     function clearSettings() {
       settingsResult.hidden = true;
       settingsStatus.textContent = "";
+      document.getElementById("settings-limit").textContent = openForm().elements.limit.value || "…";
       settingsButton.textContent = openForm().dataset.script === "birdhouse" ? "Check my birdhouse" : "Check my shoe shelf";
     }
+    document.getElementById("change-limit").addEventListener("click", () => {
+      const field = openForm().elements.limit;
+      field.scrollIntoView({ block: "center" });
+      field.select();
+    });
     function applySizes(form, choice) {
       for (const change of choice.changes) form.elements[change.name].value = change.to;
       clearSettings();

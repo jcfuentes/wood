@@ -104,7 +104,7 @@ class GuiServerTests(unittest.TestCase):
         balloons = re.findall(r'<div class="balloon" id="([^"]+)" popover', html)
         self.assertEqual(len(balloons), len(set(balloons)))
         self.assertEqual(set(re.findall(r'popovertarget="([^"]+)"', html)), set(balloons))
-        for title, count in (("Design and materials", 8), ("Shelf dimensions", 7), ("Stock and construction", 8)):
+        for title, count in (("Design and materials", 9), ("Shelf dimensions", 7), ("Stock and construction", 9)):
             section = re.search(rf'>{title}</h3>(.*?)<div class="divider">', html, re.DOTALL).group(1)
             fields = section.split('<div class="field">')[1:]
             self.assertEqual(len(fields), count)

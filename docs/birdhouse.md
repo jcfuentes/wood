@@ -8,7 +8,8 @@ python3 birdhouse_guide.py
 python3 birdhouse_guide.py --width 190 --length 1500 --roof flat --name tit-box
 ```
 
-All dimensions are in millimetres.
+All dimensions are in millimetres. `--limit` sets how far the wall height may move in
+the search for fewer saw settings (30 mm by default).
 
 ## Output
 
@@ -68,6 +69,7 @@ the same commit as a change to the design:
 | 1.1 | Cutting order by length, for a saw jig with a length stop |
 | 1.2 | Suggests sizes that need fewer length settings |
 | 1.3 | Says when fewer length settings are not possible, and explains how that is calculated |
+| 1.4 | The largest size change in the search for fewer length settings can be chosen |
 
 ## Code
 

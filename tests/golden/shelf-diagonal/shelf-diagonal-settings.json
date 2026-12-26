@@ -1,7 +1,7 @@
 {
   "format": 1,
   "generator": "shoe-shelf",
-  "model_version": "1.3",
+  "model_version": "1.4",
   "title": "Shoe shelf with laminated 20x50 legs: build guide",
   "name": "shelf-diagonal",
   "settings": [
@@ -76,6 +76,11 @@
       "unit": "kg per level"
     },
     {
+      "label": "Largest size change for fewer saw settings",
+      "value": 30.0,
+      "unit": "mm"
+    },
+    {
       "label": "Back brace",
       "value": "diagonal",
       "unit": ""
@@ -107,6 +112,7 @@
     "kerf": 3.0,
     "fit": 1.0,
     "load": 15.0,
+    "limit": 30.0,
     "diagonal": true,
     "no_brace": false,
     "name": "shelf-diagonal",

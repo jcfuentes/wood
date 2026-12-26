@@ -2,7 +2,7 @@
 
 > Keep this file and the `.svg` files in the same folder so the images show up.
 
-**Birdhouse model 1.3**
+**Birdhouse model 1.4**
 
 Generated for boards **160 mm wide, 20 mm thick and 1500 mm long**. Only crosscuts are needed, so every piece keeps the full 160 mm width. You need **1 board**.
 
@@ -18,6 +18,7 @@ Generated for boards **160 mm wide, 20 mm thick and 1500 mm long**. Only crosscu
 | Entrance diameter | 28 mm |
 | Saw kerf | 3 mm |
 | End trim | 10 mm |
+| Largest size change for fewer saw settings | 30 mm |
 | Design name | birdhouse-flat |
 
 |  |  |
@@ -70,6 +71,7 @@ For a hand circular saw in a crosscut jig, such as the Kreg Crosscut Station KMA
 > **Fewer settings are not possible within 30 mm**
 >
 > - The script tried other values for the wall height, up to 30 mm more or less. It found no design with fewer than 3 settings that can be built without a new warning.
+> - To look further, generate the guide again with a larger limit (`--limit`, or "Largest size change" on the browser page).
 
 **How this is calculated**
 

@@ -15,7 +15,7 @@ import argparse
 import sys
 
 from brand import sign_drawing
-from fewer_settings import EXPLANATION, LIMIT, suggest
+from fewer_settings import EXPLANATION, add_limit_option, check_limit, suggest
 from guide_common import design_folder, design_name, fmt, write_files
 from guide_document import to_markdown, to_page
 from guide_settings import SUFFIX, settings_file
@@ -41,6 +41,7 @@ def parse_arguments(argv=None):
     ap.add_argument("--kerf", type=float, default=3.0, help="saw kerf in mm (default 3)")
     ap.add_argument("--fit", type=float, default=1.0, help="rails are cut this much shorter than the pocket, mm (default 1)")
     ap.add_argument("--load", type=float, default=15.0, help="kg per level for the sag check (default 15)")
+    add_limit_option(ap)
     brace = ap.add_mutually_exclusive_group()
     brace.add_argument("--diagonal", action="store_true", help="diagonal back brace (3 levels or more)")
     brace.add_argument("--no-brace", action="store_true", help="leave out the back brace")
@@ -55,6 +56,7 @@ def parse_arguments(argv=None):
             ap.error(f"--{label} must be positive")
     if a.height is not None and a.height <= 0:
         ap.error("--height must be positive")
+    check_limit(ap, a.limit)
     return a
 
 
@@ -67,7 +69,7 @@ def make_design(a):
     return Shelf(p)
 
 
-def suggest_sizes(a, limit=LIMIT):
+def suggest_sizes(a):
     """Nearby sizes that need fewer length settings on the saw jig."""
     adjustable = {"width": "Width", "depth": "Depth"}
     if a.levels > 1 or a.height is None:          # otherwise it follows from the total height
@@ -76,7 +78,7 @@ def suggest_sizes(a, limit=LIMIT):
         adjustable["height"] = "Total height"
     elif a.levels > 1:
         adjustable["clear"] = "Clear height between levels"
-    return suggest(make_design, a, adjustable, limit)
+    return suggest(make_design, a, adjustable, a.limit)
 
 
 def main(argv=None):
