@@ -43,6 +43,14 @@ and generated guide artifacts. Store the icon and any supporting assets in a
 top-level `resources/` folder so the project has a clear place for shared
 visual resources.
 
+## ISSUE-032: Show the logo and drawings in the README
+
+**Status: fixed.** The drawings are the approved copies in `tests/golden/`.
+
+The README has no pictures, not even the woodpecker logo, so it does not show
+what the project makes. Add the logo and a drawing of the shoe shelf and the
+birdhouse. Use drawings the scripts generate, so that they do not go out of date.
+
 ## ISSUE-005: Show roof cut angles and suggest a cutting jig
 
 **Status: fixed.** Both roof styles show their cut angles on the drawings and in

@@ -1,3 +1,5 @@
+<img src="resources/woodpecker.svg" alt="Wood logo: the head of a woodpecker" width="96">
+
 # wood
 
 Two Python generators that write woodworking build guides, as a web page and as
@@ -17,6 +19,19 @@ which can be moved or shared as a whole. Every file in it names the version of
 the birdhouse or shoe shelf model that made it. Git ignores `.artifacts/`. Use
 `--name` to name a design, `--out` to replace `.artifacts`, and `--help` to list
 every option.
+
+## What they draw
+
+A guide has drawings of the whole piece, its parts and the cuts. These two are
+from guides made with the default settings.
+
+### Birdhouse
+
+<img src="tests/golden/birdhouse-gable/birdhouse-gable-views.svg" alt="Front view and side section of the birdhouse with a gable roof, with sizes" width="700">
+
+### Shoe shelf
+
+<img src="tests/golden/shelf-default/shelf-default-05_exploded.svg" alt="Exploded view of the shoe shelf with the name of each part" width="700">
 
 ## Browser interface
 
@@ -125,5 +140,8 @@ commit them with the code:
 ```sh
 python3 -m tests.test_golden --update
 ```
+
+The drawings at the top of this page are two of these copies, so they always show
+the current designs.
 
 Open work is listed in [ISSUES.md](ISSUES.md).
