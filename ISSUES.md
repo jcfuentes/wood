@@ -232,3 +232,13 @@ The guides suggest sizes that need fewer jig settings, but not how they are foun
 Explain the calculation in a static HTML page and refer to it. When no suggestion is
 found, the guides say nothing, which looks the same as not having checked. State
 explicitly that fewer settings are not possible, and within which limits.
+
+## ISSUE-024: Explain the shelf dimensions with drawings
+
+**Status: fixed.** Each shelf dimension has a ? button with a drawing, like the other
+settings.
+
+ISSUE-022 explained the stock and construction settings, but not the dimensions of
+the shoe shelf. "Clear height" and "Floor to lowest rail", for example, do not say
+where to measure, and it is not clear that the back brace comes on top of the outer
+depth. Explain each entry in the same kind of balloon.

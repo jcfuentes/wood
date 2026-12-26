@@ -166,13 +166,13 @@
       <form data-script="shoe_shelf">
         <h3 class="section-title">Shelf dimensions</h3>
         <div class="grid">
-          <div class="field"><label for="shelf-width">Outer width (mm)</label><input id="shelf-width" name="width" type="number" step="any" value="1000" required><small>Overall left-to-right width.</small></div>
-          <div class="field"><label for="shelf-depth">Outer depth (mm)</label><input id="shelf-depth" name="depth" type="number" step="any" value="320" required><small>Overall front-to-back depth.</small></div>
-          <div class="field"><label for="shelf-levels">Number of levels</label><input id="shelf-levels" name="levels" type="number" step="1" value="3" required><small>Number of slatted shelf surfaces.</small></div>
-          <div class="field"><label for="shelf-clear">Clear height (mm)</label><input id="shelf-clear" name="clear" type="number" step="any" value="250" required><small>Space between levels; used unless total height is set.</small></div>
-          <div class="field"><label for="shelf-height">Total height (mm)</label><input id="shelf-height" name="height" type="number" step="any" placeholder="Use clear height"><small>Optional; overrides clear height.</small></div>
-          <div class="field"><label for="shelf-robot">Floor to lowest rail (mm)</label><input id="shelf-robot" name="robot" type="number" step="any" value="120" required><small>Clearance below the first rail.</small></div>
-          <div class="field"><label for="shelf-robot-height">Robot vacuum height (mm)</label><input id="shelf-robot-height" name="robot_height" type="number" step="any" value="100" required><small>Used for the clearance warning.</small></div>
+          <div class="field"><div class="label-row"><label for="shelf-width">Outer width (mm)</label><button class="help" type="button" popovertarget="help-shelf-width" aria-label="Explain outer width">?</button></div><input id="shelf-width" name="width" type="number" step="any" value="1000" required><small>Overall left-to-right width.</small></div>
+          <div class="field"><div class="label-row"><label for="shelf-depth">Outer depth (mm)</label><button class="help" type="button" popovertarget="help-shelf-depth" aria-label="Explain outer depth">?</button></div><input id="shelf-depth" name="depth" type="number" step="any" value="320" required><small>Overall front-to-back depth.</small></div>
+          <div class="field"><div class="label-row"><label for="shelf-levels">Number of levels</label><button class="help" type="button" popovertarget="help-shelf-levels" aria-label="Explain number of levels">?</button></div><input id="shelf-levels" name="levels" type="number" step="1" value="3" required><small>Number of slatted shelf surfaces.</small></div>
+          <div class="field"><div class="label-row"><label for="shelf-clear">Clear height (mm)</label><button class="help" type="button" popovertarget="help-shelf-clear" aria-label="Explain clear height">?</button></div><input id="shelf-clear" name="clear" type="number" step="any" value="250" required><small>Space between levels; used unless total height is set.</small></div>
+          <div class="field"><div class="label-row"><label for="shelf-height">Total height (mm)</label><button class="help" type="button" popovertarget="help-shelf-height" aria-label="Explain total height">?</button></div><input id="shelf-height" name="height" type="number" step="any" placeholder="Use clear height"><small>Optional; overrides clear height.</small></div>
+          <div class="field"><div class="label-row"><label for="shelf-robot">Floor to lowest rail (mm)</label><button class="help" type="button" popovertarget="help-shelf-robot" aria-label="Explain floor to lowest rail">?</button></div><input id="shelf-robot" name="robot" type="number" step="any" value="120" required><small>Clearance below the first rail.</small></div>
+          <div class="field"><div class="label-row"><label for="shelf-robot-height">Robot vacuum height (mm)</label><button class="help" type="button" popovertarget="help-shelf-robot-height" aria-label="Explain robot vacuum height">?</button></div><input id="shelf-robot-height" name="robot_height" type="number" step="any" value="100" required><small>Used for the clearance warning.</small></div>
         </div>
         <div class="divider"></div>
         <h3 class="section-title">Stock and construction</h3>
@@ -312,6 +312,41 @@
     <h3 id="help-end-trim-title">End trim</h3>
     <img src="/help/end-trim.svg" width="360" height="210" loading="lazy" alt="A board seen from above. A 10 mm strip at one end is cut off, and the first piece is measured from the clean end.">
     <p>The end of a new board is often rough, cracked or not square. This is how much you cut off one end of each board before you measure the first part. Use 0 if the ends are already clean and square.</p>
+  </div>
+  <div class="balloon" id="help-shelf-width" popover role="dialog" aria-labelledby="help-shelf-width-title">
+    <h3 id="help-shelf-width-title">Outer width</h3>
+    <img src="/help/shelf-width.svg" width="360" height="210" loading="lazy" alt="A shelf seen from the front. 1000 mm is marked from the outside of the left legs to the outside of the right legs.">
+    <p>From the outside of the left legs to the outside of the right legs. The slats are cut to this length, so your boards cannot be shorter than this. A wide shelf gets extra legs in between; the maximum rail span below decides when.</p>
+  </div>
+  <div class="balloon" id="help-shelf-depth" popover role="dialog" aria-labelledby="help-shelf-depth-title">
+    <h3 id="help-shelf-depth-title">Outer depth</h3>
+    <img src="/help/shelf-depth.svg" width="360" height="210" loading="lazy" alt="A shelf seen from above. 320 mm is marked from the front of the front legs to the back of the back legs. The back brace sticks out another 20 mm behind it.">
+    <p>From the front of the front legs to the back of the back legs. The back brace is screwed on behind that, so with a brace the shelf takes up one board thickness more. A deeper shelf gets more slats on each level.</p>
+  </div>
+  <div class="balloon" id="help-shelf-levels" popover role="dialog" aria-labelledby="help-shelf-levels-title">
+    <h3 id="help-shelf-levels-title">Number of levels</h3>
+    <img src="/help/shelf-levels.svg" width="360" height="210" loading="lazy" alt="Left, a shelf with three levels. Right, a taller shelf with four levels. The levels are numbered from the bottom.">
+    <p>How many surfaces for shoes the shelf has, counted from the lowest one. The floor below it does not count. Each extra level makes the shelf taller, unless you set a total height: then the levels move closer together.</p>
+  </div>
+  <div class="balloon" id="help-shelf-clear" popover role="dialog" aria-labelledby="help-shelf-clear-title">
+    <h3 id="help-shelf-clear-title">Clear height</h3>
+    <img src="/help/clear-height.svg" width="360" height="210" loading="lazy" alt="Two levels seen from the side. 250 mm is marked from the top of the lower slats to the underside of the rail above.">
+    <p>The free space for shoes: from the top of the slats to the underside of the rails above. Measure your tallest shoes and add a little to take them out easily. Below 150 mm the guide warns that only low shoes fit. This value is not used if you fill in a total height, or if the shelf has only one level.</p>
+  </div>
+  <div class="balloon" id="help-shelf-height" popover role="dialog" aria-labelledby="help-shelf-height-title">
+    <h3 id="help-shelf-height-title">Total height</h3>
+    <img src="/help/total-height.svg" width="360" height="210" loading="lazy" alt="A shelf seen from the front. 740 mm is marked from the floor to the top of the highest level. Between the levels, 250 mm is left each time.">
+    <p>From the floor to the top of the highest level. Leave it empty to let the height follow from the clear height. Fill it in if the shelf must fit under something: the space is then divided equally between the levels. With one level, it also sets the floor to lowest rail.</p>
+  </div>
+  <div class="balloon" id="help-shelf-robot" popover role="dialog" aria-labelledby="help-shelf-robot-title">
+    <h3 id="help-shelf-robot-title">Floor to lowest rail</h3>
+    <img src="/help/floor-to-rail.svg" width="360" height="210" loading="lazy" alt="The lowest level seen from the side. 120 mm is marked from the floor to the underside of the rail.">
+    <p>The free space under the shelf, from the floor to the underside of the lowest rails. A robot vacuum or a broom has to fit here. A larger value lifts all the levels, unless you set a total height: then the levels move closer together.</p>
+  </div>
+  <div class="balloon" id="help-shelf-robot-height" popover role="dialog" aria-labelledby="help-shelf-robot-height-title">
+    <h3 id="help-shelf-robot-height-title">Robot vacuum height</h3>
+    <img src="/help/robot-height.svg" width="360" height="210" loading="lazy" alt="A robot vacuum of 100 mm high drives under the lowest rail, which is 120 mm above the floor. That leaves 20 mm free.">
+    <p>How tall your robot vacuum is, including any bump on top. It does not change any part. It is only used to warn you when there is less than 10 mm of space between the robot and the lowest rail.</p>
   </div>
   <div class="balloon" id="help-shelf-thickness" popover role="dialog" aria-labelledby="help-shelf-thickness-title">
     <h3 id="help-shelf-thickness-title">Stock thickness</h3>

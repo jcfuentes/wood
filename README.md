@@ -31,7 +31,7 @@ Open <http://127.0.0.1:8765> and choose Birdhouse or Shoe shelf. The forms
 include all the generators' options. The server only listens on the local
 computer; stop it with Ctrl+C.
 
-The ? buttons beside the material and construction settings explain each one with a
+The ? buttons beside the size, material and construction settings explain each one with a
 drawing. The texts are at the end of `index.html` and the drawings in
 `resources/help/`; they show the default sizes, so update them if a default changes.
 
