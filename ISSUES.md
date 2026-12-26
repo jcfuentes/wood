@@ -285,6 +285,17 @@ own default, and the page's script knew the birdhouse and the shoe shelf by name
 the tab and form of each model from its description (ISSUE-027), so a new model appears
 on the page without any HTML. The page must look and work as before.
 
+## ISSUE-029: Move the routines any furniture needs out of the shoe shelf
+
+**Status: fixed.** `boards.py`, `strength.py` and `drawing.py` hold them, and
+`guide_common.py` has the check of the entered sizes.
+
+Laying parts on boards, the cut list, choosing screws, the bending check, the drawing
+canvas, the exploded view and the cutting plan drawing were written for the shoe shelf
+only, and the birdhouse had its own copy of the first. Move them into modules that a new
+model can use. The birdhouse keeps its own drawings, because their style is different and
+the guides must not change.
+
 ## ISSUE-031: Compare the shoe shelf with the golden ratio
 
 **Status: fixed.** `golden_ratio.py` and the browser page compare the shelf and list the

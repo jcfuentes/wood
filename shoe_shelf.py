@@ -41,7 +41,7 @@ def adjustable(a):
 
 
 def report(sh, a):
-    return (f"{len(sh.packing())} board(s) of {fmt(a.stock)} mm needed. "
+    return (f"{len(sh.plan().boards)} board(s) of {fmt(a.stock)} mm needed. "
             f"Shelf {fmt(sh.W)} x {fmt(sh.D)} x {fmt(sh.H)} mm, {sh.n} levels.")
 
 

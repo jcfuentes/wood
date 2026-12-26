@@ -20,10 +20,11 @@ import sys
 from dataclasses import dataclass, field
 from xml.sax.saxutils import escape
 
+from boards import pack
 from cutting_order import JIG_THICKNESS, JIG_WIDTH, add_cutting_order, stop_settings
 from fewer_settings import add_suggestions
 from furniture import Model, Option, file_options, kerf_option, limit_option, trim_option
-from guide_common import fmt as f, require_millimetres, svg_document
+from guide_common import check_sizes, fmt as f, svg_document
 from guide_document import Guide
 from guide_settings import settings_rows
 
@@ -69,15 +70,9 @@ class Board:
 
 class Design:
     def __init__(self, width, length, thickness, height, roof, kerf, trim, entrance):
-        for label, v in (("width", width), ("length", length), ("thickness", thickness), ("height", height),
-                         ("entrance", entrance), ("kerf", kerf), ("trim", trim)):
-            if not math.isfinite(v):
-                raise ValueError(f"{label} must be a finite number")
-            if v < 0 or (v == 0 and label not in ("kerf", "trim")):
-                raise ValueError(f"{label} must be positive")
-        for label, v, smallest in (("width", width, 60), ("length", length, 300), ("height", height, 60),
-                                   ("thickness", thickness, 5)):
-            require_millimetres(label, v, smallest)
+        check_sizes([("width", width, 60), ("length", length, 300), ("height", height, 60),
+                     ("thickness", thickness, 5), ("entrance", entrance, 0)],
+                    [("kerf", kerf), ("trim", trim)])
         self.W, self.L, self.T, self.H = width, length, thickness, height
         self.roof = roof
         self.warn = []
@@ -162,22 +157,17 @@ class Design:
 
     # ---- packing pieces on boards --------------------------------------
     def pack(self):
+        room = self.L - self.trim - 2 * self.kerf           # every board also gets a cut after its last piece
+        longest = max(self.pieces, key=lambda piece: piece.length)
+        if longest.length > room + 1e-9:
+            raise ValueError(f"The {longest.label.lower()} ({f(longest.length)} mm) does not fit on a {f(self.L)} mm board.")
         boards = []
-        for p in sorted(self.pieces, key=lambda q: -q.length):
-            if self.trim + self.kerf + p.length + self.kerf > self.L + 1e-9:
-                raise ValueError(
-                    f"The {p.label.lower()} ({f(p.length)} mm) does not fit on a {f(self.L)} mm board."
-                )
-            for b in boards:
-                if b.cursor + p.length + self.kerf <= self.L + 1e-9:
-                    break
-            else:
-                b = Board(cursor=self.trim + self.kerf)
-                boards.append(b)
-            p.start = b.cursor
-            p.board = boards.index(b) + 1
-            b.cursor += p.length + self.kerf
-            b.items.append(p)
+        for number, items in enumerate(pack(self.pieces, room, self.kerf), 1):
+            board = Board(items, cursor=self.trim + self.kerf)
+            for piece in items:
+                piece.start, piece.board = board.cursor, number
+                board.cursor += piece.length + self.kerf
+            boards.append(board)
         return boards
 
     def scrap(self, board: Board) -> float:

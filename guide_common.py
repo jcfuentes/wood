@@ -1,5 +1,6 @@
 """Shared formatting and document helpers for woodworking guides."""
 
+import math
 import re
 from pathlib import Path
 from xml.sax.saxutils import escape
@@ -23,6 +24,25 @@ def require_millimetres(label, value, smallest):
     if 0 < value < smallest:
         raise ValueError(f"{label} {exact(value)} mm is too small. Sizes are in millimetres: "
                          f"did you mean {exact(value * 10)}?")
+
+
+def check_sizes(sizes, allowances=()):
+    """Raise ValueError when a value cannot be right.
+
+    sizes: (label, value, smallest) of what must be more than 0. A value under smallest was probably
+    meant in centimetres; use 0 for no such check. allowances: (label, value) of what may also be 0.
+    """
+    for label, value, *_ in (*sizes, *allowances):
+        if not math.isfinite(value):
+            raise ValueError(f"{label} must be a finite number")
+    for label, value, _ in sizes:
+        if value <= 0:
+            raise ValueError(f"{label} must be positive")
+    for label, value, smallest in sizes:
+        require_millimetres(label, value, smallest)
+    for label, value in allowances:
+        if value < 0:
+            raise ValueError(f"{label} must not be negative")
 
 
 def markdown_table(headers, rows):

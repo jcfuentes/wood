@@ -9,11 +9,12 @@ from pathlib import Path
 
 import birdhouse_guide
 import shoe_shelf
+from drawing import paint_order
 from fewer_settings import EXPLANATION
 from guide_common import fmt, markdown_table
 from guide_document import to_markdown
 from shoe_shelf_model import VERSION as SHELF_VERSION, Params, Shelf, block_screws
-from shoe_shelf_views import exploded_boxes, paint_order
+from shoe_shelf_views import exploded_boxes
 
 
 class SharedHelperTests(unittest.TestCase):
@@ -42,7 +43,7 @@ class ShoeShelfGuideTests(unittest.TestCase):
         no_brace = Shelf(Params(no_brace=True))
         self.assertNotIn("K", [part[1] for part in no_brace.pieces()])
         with self.assertRaisesRegex(ValueError, "longest piece"):
-            Shelf(Params(stock=900)).packing()
+            Shelf(Params(stock=900)).plan()
 
     def test_cli_writes_linked_xml_svgs_and_inline_guide(self):
         with tempfile.TemporaryDirectory() as output:
@@ -151,15 +152,16 @@ class ShoeShelfGuideTests(unittest.TestCase):
             return sum(length for _, _, length in board) + shelf.p.kerf * (len(board) - 1)
 
         default, untrimmed = Shelf(Params()), Shelf(Params(trim=0))
-        self.assertEqual((default.p.trim, default.board_start, untrimmed.board_start), (10, 13, 0))
+        self.assertEqual((default.p.trim, default.plan().start, untrimmed.plan().start), (10, 13, 0))
         for shelf in (default, untrimmed, Shelf(Params(trim=60, width=1500, levels=4))):
-            for board in shelf.packing():
-                self.assertLessEqual(shelf.board_start + used(shelf, board), shelf.p.stock + 1e-6)
-        self.assertEqual(len(default.packing()), len(untrimmed.packing()))
-        Shelf(Params(stock=1013)).packing()                         # room for the trim, its cut and one slat
+            plan = shelf.plan()
+            for board in plan.boards:
+                self.assertLessEqual(plan.start + used(shelf, board), shelf.p.stock + 1e-6)
+        self.assertEqual(len(default.plan().boards), len(untrimmed.plan().boards))
+        Shelf(Params(stock=1013)).plan()                         # room for the trim, its cut and one slat
         with self.assertRaisesRegex(ValueError, "longest piece .* after the end trim"):
-            Shelf(Params(stock=1012)).packing()
-        Shelf(Params(stock=1000, trim=0)).packing()
+            Shelf(Params(stock=1012)).plan()
+        Shelf(Params(stock=1000, trim=0)).plan()
         with self.assertRaisesRegex(ValueError, "end trim must not be negative"):
             Shelf(Params(trim=-1))
 

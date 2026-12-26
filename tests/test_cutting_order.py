@@ -11,7 +11,7 @@ def designs():
     for options in ({}, {"width": 1500, "levels": 4, "diagonal": True}, {"width": 500, "levels": 1, "no_brace": True},
                     {"stock": 3000, "kerf": 2.5}, {"stock": 1000, "trim": 0}, {"trim": 40}, {"levels": 5, "clear": 200}):
         shelf = Shelf(Params(**options))
-        yield f"shelf {options}", shelf.board_pieces(), [p[2] for p in shelf.pieces()], shelf.p.stock - shelf.board_start, shelf.p.kerf, 0
+        yield f"shelf {options}", shelf.board_pieces(), [p[2] for p in shelf.pieces()], shelf.p.stock - shelf.plan().start, shelf.p.kerf, 0
     for args in ((180, 1200, 20, 240, "gable", 3, 10, 28), (160, 1500, 20, 240, "flat", 3, 10, 28),
                  (180, 600, 20, 240, "gable", 3, 10, 28), (180, 3000, 18, 240, "flat", 3, 0, 28)):
         box = birdhouse_guide.Design(*args)
