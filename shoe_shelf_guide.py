@@ -8,7 +8,7 @@ from fewer_settings import add_suggestions, limit_setting
 from guide_common import exact, fmt
 from guide_document import Guide
 from guide_settings import setting, settings_rows
-from shoe_shelf_model import MODEL, block_screws
+from shoe_shelf_model import NAME, VERSION, block_screws
 from shoe_shelf_views import (clamp_end_view, cutting_plan, flow_view, front_view, frame_view,
                               glue_guide, gauge_view, iso_view, leg_detail, leg_marking,
                               rear_view, side_view, stand_view, top_view)
@@ -52,7 +52,8 @@ def design_settings(sh, args):
 
 def build(sh, args, suggestions=None):
     p = sh.p
-    boards = sh.packing()
+    plan = sh.plan()
+    boards = plan.boards
     scr = sh.screws()
     cl = sh.cut_list()
 
@@ -70,7 +71,7 @@ def build(sh, args, suggestions=None):
         "11_stage_stand": stand_view(sh),
         "12_stage_gauge": gauge_view(sh),
         "13_flow": flow_view(sh),
-        "14_cutting_plan": cutting_plan(sh, boards),
+        "14_cutting_plan": cutting_plan(sh, plan),
     }
     def figure(key, caption):
         g.figure(caption, f"{args.name}-{key}.svg", figs[key].render())
@@ -84,7 +85,7 @@ def build(sh, args, suggestions=None):
 
     g = Guide()
     g.heading(1, guide_title(sh))
-    g.text(f"**{MODEL}**")
+    g.text(f"**{NAME} model {VERSION}**")
     g.text(f"Generated for a shelf of **{fmt(sh.W)} mm wide, {fmt(sh.D)} mm deep and {fmt(sh.H)} mm high** "
       f"with **{sh.n} levels**, built from one stock profile of **{fmt(sh.t)} x {fmt(sh.w)} mm** "
       f"(boards of {fmt(p.stock)} mm). You need **{len(boards)} boards**. All dimensions in mm.")
@@ -148,12 +149,12 @@ def build(sh, args, suggestions=None):
     figure("14_cutting_plan", "Cutting plan")
 
     g.heading(3, "Cutting order for the circular saw")
-    add_cutting_order(g, sh.board_pieces(), width=sh.w, thickness=sh.t, kerf=p.kerf, angles=bool(sh.diag),
+    add_cutting_order(g, plan.board_pieces(), width=sh.w, thickness=sh.t, kerf=p.kerf, angles=bool(sh.diag),
                       suggestions=lambda guide: add_suggestions(guide, suggestions),
                       first=f"Cut {fmt(p.trim)} mm off one end of every board to get a clean square end. The plan has room for this cut."
                       if p.trim else "Check that one end of every board is square. The plan has no allowance for trimming it: "
                       "the free length in the cutting plan is what each board can spare.")
-    if any(sh.free_length([length for _, length in board]) < 1e-6 for board in sh.board_pieces()):
+    if any(plan.free(board) < 1e-6 for board in boards):
         g.text("On a board with nothing free, the last piece already has its length and needs no cut.")
 
     uses = {}
@@ -283,6 +284,6 @@ def build(sh, args, suggestions=None):
                  "Back brace on, wall anchors fitted",
                  "Edges eased, finish applied"]:
         g.check(f"{item}")
-    return g, figs
+    return g
 
 

@@ -4,20 +4,12 @@ import math
 from dataclasses import dataclass
 from typing import Optional
 
-from guide_common import fmt, require_millimetres
+from boards import BoardPlan, Part, cut_list
+from guide_common import check_sizes, fmt, require_millimetres
+from strength import GRAVITY, longest_screw, sag, shortest_screw
 
 VERSION = "1.5"      # of this design; docs/shoe-shelf.md says when to raise it
-MODEL = f"Shoe shelf model {VERSION}"
-SCREW_LENGTHS = (16, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100, 120)   # mm, common 4 mm wood screws
-TIP_COVER = 4   # mm of wood left between a screw tip and the far face
-
-
-def longest_screw(stack):
-    """Longest common screw (mm) that stays inside a stack of this thickness."""
-    fitting = [length for length in SCREW_LENGTHS if length <= stack - TIP_COVER + 1e-6]
-    if not fitting:
-        raise ValueError(f"stock too thin: no common screw fits in {fmt(stack, 2)} mm of wood")
-    return fitting[-1]
+NAME = "Shoe shelf"
 
 
 def block_screws(length, spacing=120.0, edge=25.0):
@@ -63,7 +55,7 @@ class Shelf:
         # Screws in mm: block to leg and slat to rail (two layers), rail end (through the leg and
         # 30 mm into the end grain), and brace (through brace and leg into the block, three layers).
         self.block_screw = longest_screw(2 * t)
-        self.rail_screw = next((x for x in SCREW_LENGTHS if x >= t + 30 - 1e-6), None)
+        self.rail_screw = shortest_screw(t + 30)
         if self.rail_screw is None:
             raise ValueError("stock too thick: no common screw reaches through a leg into a rail")
         self.brace_screw = min(self.rail_screw, longest_screw(3 * t))
@@ -167,25 +159,17 @@ class Shelf:
 
     @staticmethod
     def validate(p):
-        values = {k: v for k, v in vars(p).items() if isinstance(v, (int, float)) and not isinstance(v, bool)}
-        for name, v in values.items():
+        heights = [("total height", p.height, 50)] if p.height is not None else []
+        clear = p.height is None and p.clear > 0             # otherwise not used, or explained by the design itself
+        check_sizes([("width", p.width, 150), ("depth", p.depth, 90), ("thickness", p.t, 5), ("stock width", p.w, 10),
+                     ("maximum span", p.max_span, 100), ("stock length", p.stock, 300), *heights],
+                    [("slat gap", p.slat_gap), ("saw kerf", p.kerf), ("end trim", p.trim), ("rail fit tolerance", p.fit),
+                     ("load", p.load), ("robot height", p.robot_height)])
+        for name, v in (("clear height", p.clear), ("robot clearance", p.robot)):
             if not math.isfinite(v):
                 raise ValueError(f"{name} must be a finite number")
-        for name, v in (("width", p.width), ("depth", p.depth), ("thickness", p.t), ("stock width", p.w),
-                        ("maximum span", p.max_span), ("stock length", p.stock)):
-            if v <= 0:
-                raise ValueError(f"{name} must be positive")
-        for name, v, smallest in (("width", p.width, 150), ("depth", p.depth, 90), ("thickness", p.t, 5),
-                                  ("stock width", p.w, 10), ("maximum span", p.max_span, 100),
-                                  ("stock length", p.stock, 300)):
-            require_millimetres(name, v, smallest)
-        for name, v in (("total height", p.height), ("clear height", p.clear if p.height is None else None)):
-            if v is not None:
-                require_millimetres(name, v, 50)
-        for name, v in (("slat gap", p.slat_gap), ("saw kerf", p.kerf), ("end trim", p.trim), ("rail fit tolerance", p.fit),
-                        ("load", p.load), ("robot height", p.robot_height)):
-            if v < 0:
-                raise ValueError(f"{name} must not be negative")
+        if clear:
+            require_millimetres("clear height", p.clear, 50)
 
     # --- geometry helpers --------------------------------------------------
     def brace_zone(self, xc):
@@ -236,60 +220,30 @@ class Shelf:
     def pieces(self):
         P = []
         for lg in self.legs:
-            P.append((lg["id"], "L", self.H))
+            P.append(Part(lg["id"], "L", self.H))
         for lg in self.legs:
-            P.append((f"{lg['id']}.0", "BL", self.robot))
+            P.append(Part(f"{lg['id']}.0", "BL", self.robot))
             for j in range(1, self.n):
-                P.append((f"{lg['id']}.{j}", "BM", self.pitch - self.t))
+                P.append(Part(f"{lg['id']}.{j}", "BM", self.pitch - self.t))
         for k in range(self.n):
             for c in range(self.ncol):
-                P.append((f"R{k + 1}.{c + 1}", "R", self.rail_len))
+                P.append(Part(f"R{k + 1}.{c + 1}", "R", self.rail_len))
         for k in range(self.n):
             for i in range(self.ns):
-                P.append((f"S{k + 1}.{i + 1}", "S", self.W))
+                P.append(Part(f"S{k + 1}.{i + 1}", "S", self.W))
         if self.brace:
-            P.append(("K", "K", self.brace_len))
+            P.append(Part("K", "K", self.brace_len))
         return P
 
     def cut_list(self):
         names = {"L": "Leg, long piece", "BL": "Ledge block (floor to lowest pocket)",
                  "BM": "Block between rails", "R": "Rail", "S": "Slat",
                  "K": "Diagonal back brace" if self.diag else "Back brace (on edge)"}
-        rows = []
-        for code in ("L", "BL", "BM", "R", "S", "K"):
-            ps = [p for p in self.pieces() if p[1] == code]
-            if not ps:
-                continue
-            ids = f"{ps[0][0]} ... {ps[-1][0]}" if len(ps) > 1 else ps[0][0]
-            rows.append((code, names[code], ps[0][2], len(ps), ids))
-        return rows
+        return cut_list(self.pieces(), names)
 
-    @property
-    def board_start(self):
-        """mm lost at the start of each board: the end trim and the cut that removes it."""
-        return self.p.trim + self.p.kerf if self.p.trim else 0.0
-
-    def free_length(self, lengths):
-        """mm left on a board after cutting pieces of these lengths."""
-        return self.p.stock - self.board_start - sum(lengths) - self.p.kerf * (len(lengths) - 1)
-
-    def packing(self):
-        pieces = self.pieces()
-        mx = max(p[2] for p in pieces)
-        usable = self.p.stock - self.board_start
-        if mx > usable + 1e-9:
-            after = f", which leaves {fmt(usable)} mm after the end trim" if self.p.trim else ""
-            raise ValueError(f"longest piece ({fmt(mx)} mm) is longer than the stock board ({fmt(self.p.stock)} mm{after})")
-        boards = []
-        for pid, code, L in sorted(pieces, key=lambda q: -q[2]):
-            for b in boards:
-                used = sum(x[2] for x in b) + self.p.kerf * len(b)
-                if used + L <= usable + 1e-9:
-                    b.append((pid, code, L))
-                    break
-            else:
-                boards.append([(pid, code, L)])
-        return boards
+    def plan(self):
+        """The parts laid out on boards; raises ValueError when one is longer than a board."""
+        return BoardPlan(self.pieces(), self.p.stock, self.p.kerf, self.p.trim)
 
     @property
     def outside(self):
@@ -298,7 +252,7 @@ class Shelf:
 
     def board_pieces(self):
         """The (part ID, length) pairs on each board, in cutting order."""
-        return [[(pid, length) for pid, _, length in board] for board in self.packing()]
+        return self.plan().board_pieces()
 
     def screws(self):
         n, ncol = self.n, self.ncol
@@ -321,13 +275,8 @@ class Shelf:
 
     def sag(self, span):
         """mm deflection of one slat, simply supported, uniform load; second value includes creep x2."""
-        E = 9000.0                      # N/mm2 softwood
-        I = self.w * self.t ** 3 / 12.0
-        W_slat = self.p.load * 9.81 / self.ns
-        q = W_slat / self.W
-        L = span
-        d = 5 * q * L ** 4 / (384 * E * I)
-        return d, 2 * d, L / 300.0
+        slat_load = self.p.load * GRAVITY / self.ns / self.W
+        return sag(span, slat_load, self.w, self.t)
 
     def check(self):
         p = self.p

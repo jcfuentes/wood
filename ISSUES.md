@@ -266,6 +266,45 @@ the saw jig, so an end that is not square makes the first piece wrong in both de
 Give the shelf the same setting, leave room for the strip and its saw cut in the cutting
 plan, and let 0 turn it off.
 
+## ISSUE-027: Describe each furniture model in one place
+
+**Status: fixed.** `furniture.py` has `Model` and `Option`, and `models.py` lists the models.
+
+Adding a piece of furniture meant repeating it in seven places: the command line, the
+file writing, the settings table, the board finder, the search for fewer saw settings,
+the browser server's list of parameters, and the page. The birdhouse and the shoe shelf
+had their own copies of the first three. Describe a model once and let everything read
+that description. The guides must not change.
+
+## ISSUE-028: Make the browser forms from the model descriptions
+
+**Status: fixed.** `gui_form.py` makes the tabs and forms.
+
+Every option of every model was written a second time as HTML in `index.html`, with its
+own default, and the page's script knew the birdhouse and the shoe shelf by name. Make
+the tab and form of each model from its description (ISSUE-027), so a new model appears
+on the page without any HTML. The page must look and work as before.
+
+## ISSUE-029: Move the routines any furniture needs out of the shoe shelf
+
+**Status: fixed.** `boards.py`, `strength.py` and `drawing.py` hold them, and
+`guide_common.py` has the check of the entered sizes.
+
+Laying parts on boards, the cut list, choosing screws, the bending check, the drawing
+canvas, the exploded view and the cutting plan drawing were written for the shoe shelf
+only, and the birdhouse had its own copy of the first. Move them into modules that a new
+model can use. The birdhouse keeps its own drawings, because their style is different and
+the guides must not change.
+
+## ISSUE-030: Show how to add a furniture model
+
+**Status: fixed.** `docs/new-model.md` explains it, and `examples/tray.py` is a complete
+small model to copy.
+
+The common routines only help if it is clear how to use them. Give a working example and
+short instructions, and test that following them gives a working command, guide, board
+list, saw settings search and browser form. The example is not on the browser page.
+
 ## ISSUE-031: Compare the shoe shelf with the golden ratio
 
 **Status: fixed.** `golden_ratio.py` and the browser page compare the shelf and list the

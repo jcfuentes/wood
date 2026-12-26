@@ -52,7 +52,7 @@ class GuiHttpTests(unittest.TestCase):
         self.assertEqual(headers["Content-Type"], "text/html; charset=utf-8")
         self.assertEqual(headers["Cache-Control"], "no-store")
         self.assertEqual(headers["X-Content-Type-Options"], "nosniff")
-        self.assertIn('<form data-script="birdhouse">', text)
+        self.assertIn('<form data-script="birdhouse"', text)
 
     def test_serves_the_icon(self):
         connection = http.client.HTTPConnection("127.0.0.1", self.port, timeout=60)

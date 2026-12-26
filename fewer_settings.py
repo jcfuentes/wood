@@ -29,12 +29,6 @@ EXPLANATION = Path(__file__).resolve().parent / "docs" / "fewer-settings.html"  
 SHOWN = 3           # suggestions with the same number of settings
 
 
-def add_limit_option(parser):
-    parser.add_argument("--limit", type=float, default=LIMIT,
-                        help="how far one size may change in the search for fewer saw settings, in mm "
-                             f"(default {fmt(LIMIT)})")
-
-
 def check_limit(parser, limit):
     if not 0 < limit < math.inf:
         parser.error("--limit must be a positive number")
@@ -58,7 +52,7 @@ class Outcome:
         self.lengths = {name: length for board in boards for name, length in board}
         self.settings = [length for length, _ in cutting_order(boards)]
         self.boards = len(boards)
-        self.warnings = warning_kinds(getattr(design, "warn", []))
+        self.warnings = warning_kinds(design.warn)
         self.outside = design.outside
 
 
@@ -221,17 +215,15 @@ def report(found):
 
 
 def main(argv=None):
-    import birdhouse_guide      # here, because the generators use this module too
-    import shoe_shelf
-    generators = {"birdhouse": birdhouse_guide, "shoe_shelf": shoe_shelf}
+    from models import MODELS        # here, because the models use this module too
     ap = argparse.ArgumentParser(allow_abbrev=False, epilog=f"All other options go to the generator, such as --limit (default {fmt(LIMIT)} mm).",
                                  description="Find small size changes that need fewer length settings on the saw jig.")
-    ap.add_argument("generator", choices=generators)
+    ap.add_argument("generator", choices=MODELS)
     ap.add_argument("--json", action="store_true", help="write the result as JSON")
     options, rest = ap.parse_known_args(argv)
-    generator = generators[options.generator]
+    model = MODELS[options.generator]
     try:
-        found = generator.suggest_sizes(generator.parse_arguments(rest))
+        found = model.suggest_sizes(model.parse_arguments(rest))
     except ValueError as error:
         print(f"Cannot build this design:\n{error}", file=sys.stderr)
         return 1

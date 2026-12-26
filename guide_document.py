@@ -74,6 +74,10 @@ class Guide:
     def figure(self, caption, filename, svg):
         self.blocks.append(("figure", caption, filename, svg))
 
+    def figures(self):
+        """{file name: SVG text} of the drawings."""
+        return {block[2]: block[3] for block in self.blocks if block[0] == "figure"}
+
 
 # ----------------------------------------------------------------------------
 # Markdown

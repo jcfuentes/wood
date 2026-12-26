@@ -97,17 +97,32 @@ as golden, and within that margin the size that needs the fewest boards is chose
 browser interface has this under "Golden ratio" when the shoe shelf is open. The guides do
 not mention it.
 
+## Adding a furniture model
+
+A model is one Python file and one line in `models.py`. Copy
+[examples/tray.py](examples/tray.py) to start, and follow
+[docs/new-model.md](docs/new-model.md).
+
 ## Shared code
 
-`guide_common.py` holds the routines both generators use:
+`furniture.py` has `Model` and `Option`. Each design describes itself once with them, and
+`models.py` lists the designs. The command lines, `lumber.py`, `fewer_settings.py` and the
+browser page all read that description. `gui_form.py` makes the tabs and forms from it and
+puts them into `index.html`.
+
+`boards.py` lays parts on boards and makes the cut list. `strength.py` chooses screw
+lengths and estimates how far a board bends. `drawing.py` has the drawing canvas, the
+exploded view and the cutting plan.
+
+`guide_common.py` holds small routines:
 
 - `fmt` formats dimensions consistently without unnecessary trailing zeroes.
 - `exact` formats input values without rounding, so a design can be reproduced.
+- `check_sizes` rejects sizes that cannot be right, or that look like centimetres.
 - `design_folder` and `write_files` decide where a design is saved.
 - `markdown_table` renders Markdown tables.
-- `svg_document` wraps each generator's drawing markup in an SVG document,
-  including the shared root element, metadata, definitions, and optional XML
-  header.
+- `svg_document` wraps drawing markup in an SVG document, including the shared root
+  element, metadata, definitions, and optional XML header.
 
 `guide_document.py` holds a guide's content as a list of headings, text, tables
 and figures, and writes that list as Markdown or HTML. To change a guide's
@@ -125,8 +140,8 @@ If you change `woodpecker.svg`, export `woodpecker.png` again at 180 x 180 pixel
 `<name>-settings.json` file; the guide's settings table and the browser summary
 are both written from that data. Guides made without one are listed by name.
 
-The drawing primitives and geometry stay specific to each design: the shelf's
-`Svg` class and the birdhouse's `Canvas` transform are separate.
+The birdhouse draws with its own `Canvas`, because its drawings have another style. New
+models should use `drawing.py`.
 
 ## Tests
 

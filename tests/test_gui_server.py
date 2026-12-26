@@ -10,13 +10,15 @@ import birdhouse_guide
 import lumber
 import shoe_shelf
 from brand import RESOURCES
-from gui_server import PARAMETERS, InvalidRequest, build_command, configuration_summary, run_generator
+from gui_form import page
+from gui_server import InvalidRequest, build_command, configuration_summary, run_generator
+from models import MODELS
 from shoe_shelf_model import Params, Shelf
 
 
 class GuiServerTests(unittest.TestCase):
     def test_page_has_wood_branding_and_sourcing_section(self):
-        html = (Path(__file__).resolve().parents[1] / "index.html").read_text()
+        html = page()
         self.assertIn('class="brand-mark" src="/icon.svg"', html)
         self.assertIn('id="wood-sources-title"', html)
         self.assertEqual(html.count("Retailer links coming soon"), 2)
@@ -87,20 +89,33 @@ class GuiServerTests(unittest.TestCase):
             self.assertIn("Generate a birdhouse", configuration_summary(Path(output) / "missing"))
 
     def test_html_forms_expose_every_supported_parameter(self):
-        html = (Path(__file__).resolve().parents[1] / "index.html").read_text()
-        for script, parameters in PARAMETERS.items():
+        html = page()
+        for script, model in MODELS.items():
             with self.subTest(script=script):
                 form = re.search(
-                    rf'<form data-script="{re.escape(script)}">(.*?)</form>',
+                    rf'<form data-script="{re.escape(script)}"[^>]*>(.*?)</form>',
                     html,
                     re.DOTALL,
                 )
                 self.assertIsNotNone(form)
                 names = set(re.findall(r'\bname="([^"]+)"', form.group(1)))
-                self.assertEqual(names, set(parameters))
+                self.assertEqual(names, {option.name for option in model.options})
+
+    def test_forms_start_with_the_default_values(self):
+        html = page()
+        for value in ('id="shoe-shelf-stock-width" name="stock_width" type="number" step="any" value="50" required',
+                      'id="shoe-shelf-levels" name="levels" type="number" step="1" value="3" required',
+                      'name="height" type="number" step="any" placeholder="Use clear height"',
+                      '<option value="gable" selected>', 'name="name" value="shoe-shelf"',
+                      'data-board="{&quot;thickness&quot;: &quot;thickness&quot;, &quot;width&quot;: &quot;stock_width&quot;'):
+            self.assertIn(value, html)
+        self.assertEqual(html.count('type="checkbox" data-group="Back brace"'), 2)
+        self.assertEqual(re.findall(r'aria-labelledby="[a-z-]+-tab"( hidden)?>', html), ["", " hidden"])
+        identifiers = re.findall(r' id="([^"]+)"', html)
+        self.assertEqual(len(identifiers), len(set(identifiers)))
 
     def test_size_and_construction_settings_are_explained(self):
-        html = (Path(__file__).resolve().parents[1] / "index.html").read_text(encoding="utf-8")
+        html = page()
         balloons = re.findall(r'<div class="balloon" id="([^"]+)" popover', html)
         self.assertEqual(len(balloons), len(set(balloons)))
         self.assertEqual(set(re.findall(r'popovertarget="([^"]+)"', html)), set(balloons))
@@ -132,8 +147,8 @@ class GuiServerTests(unittest.TestCase):
             "inline": True,
         })
         for flag, value in (
-            ("-w", "900.0"),
-            ("-n", "4"),
+            ("--width", "900.0"),
+            ("--levels", "4"),
             ("--clear", "250.0"),
             ("--height", "1100.0"),
             ("--robot-height", "80.0"),
