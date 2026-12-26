@@ -7,13 +7,13 @@ from io import StringIO
 from pathlib import Path
 
 import birdhouse_guide
-import lumber
-import shoe_shelf
-from brand import RESOURCES
+from common.brand import RESOURCES
 from gui_form import page
 from gui_server import InvalidRequest, build_command, configuration_summary, run_generator
+import lumber
 from models import MODELS
-from shoe_shelf_model import Params, Shelf
+from shelf.shoe_shelf_model import Params, Shelf
+import shoe_shelf
 
 
 class GuiServerTests(unittest.TestCase):

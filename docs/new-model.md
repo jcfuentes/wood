@@ -1,6 +1,6 @@
 # Adding a furniture model
 
-A model is one Python file and one line in `models.py`. From that it gets a command line,
+A model is one Python file in `src/` and one line in `src/models.py`. From that it gets a command line,
 guides in Markdown and HTML, a tab with a form on the browser page, the search for boards
 in the shop list, and the search for fewer saw settings.
 
@@ -8,8 +8,8 @@ in the shop list, and the search for fewer saw settings.
 
 `examples/tray.py` is a small but complete model. Try it:
 
-1. Copy it to the main folder: `cp examples/tray.py tray.py`.
-2. Add it to `models.py`:
+1. Copy it to `src/`: `cp examples/tray.py src/tray.py`.
+2. Add it to `src/models.py`:
 
    ```python
    from tray import TRAY
@@ -21,7 +21,7 @@ in the shop list, and the search for fewer saw settings.
    )}
    ```
 
-3. Run `python3 tray.py`, or start `python3 gui_server.py` and open the new tab.
+3. Run `python3 src/tray.py`, or start `python3 src/gui_server.py` and open the new tab.
 
 Then change the copy into your own furniture. Give it its own file name, `key`, `name`
 and `script`, use the key with hyphens in `file_options("...")`, and start its version at 1.0.
@@ -39,6 +39,9 @@ and `script`, use the key with hyphens in `file_options("...")`, and start its v
 4. **The description**, a `Model`, lists the options and connects the other three.
 
 ## Common routines
+
+These are in `src/common/`, so import them with `from common.boards import BoardPlan`. Only
+`fewer_settings.py` is in `src/` itself, because it is also a command.
 
 | For | Use | From |
 |---|---|---|
@@ -61,7 +64,7 @@ Things to know:
   into each other, so move the parts apart first. It cannot draw slanted parts.
 - `sag` is a rule of thumb for softwood boards resting on two supports. It does not check
   joints, tipping, or a load in one spot.
-- `KIND` in `drawing.py` lists the colours for parts.
+- `KIND` in `src/common/drawing.py` lists the colours for parts.
 
 ## Options
 
@@ -70,7 +73,7 @@ Each `Option` is a value to enter. Its kind decides how it is checked: `size` (m
 with the same `group`, only one can be switched on.
 
 For a ? button with an explanation, set `balloon="my-topic"`, then add a block with
-`id="help-my-topic"` at the end of `index.html` and its drawing in `resources/help/`.
+`id="help-my-topic"` at the end of `resources/index.html` and its drawing in `resources/help/`.
 
 ## Approve the result
 

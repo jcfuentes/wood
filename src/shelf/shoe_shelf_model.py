@@ -4,9 +4,9 @@ import math
 from dataclasses import dataclass
 from typing import Optional
 
-from boards import BoardPlan, Part, cut_list
-from guide_common import check_sizes, fmt, require_millimetres
-from strength import GRAVITY, longest_screw, sag, shortest_screw
+from common.boards import BoardPlan, Part, cut_list
+from common.guide_common import check_sizes, fmt, require_millimetres
+from common.strength import GRAVITY, longest_screw, sag, shortest_screw
 
 VERSION = "1.5"      # of this design; docs/shoe-shelf.md says when to raise it
 NAME = "Shoe shelf"

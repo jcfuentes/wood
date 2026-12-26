@@ -1,17 +1,17 @@
 """The browser page, with a tab and a form for every model.
 
-index.html holds the page itself and the texts of the ? balloons. The tabs and forms are
+resources/index.html holds the page itself and the texts of the ? balloons. The tabs and forms are
 made here from the options of each model, so they always match its command line.
 """
 
 import json
 from html import escape
-from pathlib import Path
 
-from furniture import FILES
+from common.brand import RESOURCES
+from common.furniture import FILES
 from models import MODELS
 
-PAGE = Path(__file__).resolve().parent / "index.html"
+PAGE = RESOURCES / "index.html"
 TABS = "      <!-- tabs: gui_form.py makes one for each model in models.py -->\n"
 FORMS = "    <!-- forms: gui_form.py makes one for each model in models.py -->\n"
 

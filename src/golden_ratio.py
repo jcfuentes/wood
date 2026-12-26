@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Compare the shape of a shoe shelf with the golden ratio, and find sizes that come closer to it.
 
-    python3 golden_ratio.py
-    python3 golden_ratio.py --width 800 --levels 4
+    python3 src/golden_ratio.py
+    python3 src/golden_ratio.py --width 800 --levels 4
 
 Takes the same options as shoe_shelf.py. Three sizes give three ratios: the front (width and
 height), the side (depth and height) and the top (width and depth). They cannot all be golden
@@ -21,9 +21,9 @@ import json
 import math
 import sys
 
-import shoe_shelf
+from common.guide_common import fmt, markdown_table, warning_kinds
 from fewer_settings import Outcome
-from guide_common import fmt, markdown_table, warning_kinds
+import shoe_shelf
 
 GOLDEN = (1 + math.sqrt(5)) / 2     # about 1.618
 MARGIN = 0.01       # a ratio this close to the golden ratio counts as golden

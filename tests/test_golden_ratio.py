@@ -3,11 +3,11 @@ import io
 import json
 import unittest
 
+from common.cutting_order import cutting_order
+from common.guide_common import warning_kinds
 import golden_ratio
-import shoe_shelf
-from cutting_order import cutting_order
 from golden_ratio import GOLDEN, MARGIN, check
-from guide_common import warning_kinds
+import shoe_shelf
 
 
 def shelf(*options):

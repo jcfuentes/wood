@@ -1,11 +1,11 @@
 # Birdhouse
 
-`birdhouse_guide.py` generates a build guide for a tit nest box made only with
+`src/birdhouse_guide.py` generates a build guide for a tit nest box made only with
 crosscuts, so every piece keeps the full board width.
 
 ```sh
-python3 birdhouse_guide.py
-python3 birdhouse_guide.py --width 190 --length 1500 --roof flat --name tit-box
+python3 src/birdhouse_guide.py
+python3 src/birdhouse_guide.py --width 190 --length 1500 --roof flat --name tit-box
 ```
 
 All dimensions are in millimetres. `--limit` sets how far the wall height may move in
@@ -54,7 +54,7 @@ height first.
 
 ## Model version
 
-`VERSION` in `birdhouse_guide.py` is the version of this design. It is shown in
+`VERSION` in `src/birdhouse_guide.py` is the version of this design. It is shown in
 the guides, below every separate drawing and in the settings file. Raise it in
 the same commit as a change to the design:
 
@@ -79,4 +79,4 @@ CLI. `Design` builds and validates the pieces, holes, and board cut plan.
 
 If the script grows further, a natural next step is to split it into
 `birdhouse_model.py`, `birdhouse_views.py`, `birdhouse_markdown.py`, and
-`birdhouse_cli.py`, as the shoe shelf already does.
+`birdhouse_cli.py`, as the shoe shelf already does in `src/shelf/`.

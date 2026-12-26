@@ -35,7 +35,7 @@ Generated for a shelf of **1000 mm wide, 320 mm deep and 740 mm high** with **3 
 To generate this guide again, or to change a value:
 
 ```
-python3 shoe_shelf.py -w 1000 -d 320 -n 3 --clear 250 --robot 120 --thickness 20 --stock-width 50 --robot-height 100 --slat-gap 10 --max-span 600 --stock 2400 --kerf 3 --trim 10 --fit 1 --load 15 --limit 30 --name shelf-default
+python3 src/shoe_shelf.py -w 1000 -d 320 -n 3 --clear 250 --robot 120 --thickness 20 --stock-width 50 --robot-height 100 --slat-gap 10 --max-span 600 --stock 2400 --kerf 3 --trim 10 --fit 1 --load 15 --limit 30 --name shelf-default
 ```
 
 **Derived dimensions**

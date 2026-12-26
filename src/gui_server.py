@@ -10,15 +10,16 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from brand import ICON_PNG, ICON_SVG, RESOURCES
-from gui_form import page
-from guide_document import Guide, to_html, to_markdown
-from guide_settings import SUFFIX, load_settings
+from common.brand import ICON_PNG, ICON_SVG, RESOURCES
+from common.guide_document import Guide, to_html, to_markdown
+from common.guide_settings import SUFFIX, load_settings
 from fewer_settings import EXPLANATION
+from gui_form import page
 from models import MODELS
 
 
-ROOT = Path(__file__).resolve().parent
+SCRIPTS = Path(__file__).resolve().parent
+ROOT = SCRIPTS.parent                             # relative output folders start here
 ARTIFACTS = ROOT / ".artifacts"
 PORT = 8765
 FOLDERS = "|".join(re.escape(model.folder) for model in MODELS.values())
@@ -88,7 +89,7 @@ def build_command(script, params):
     if unknown:
         raise InvalidRequest(f"Unsupported parameter(s): {', '.join(sorted(unknown))}")
 
-    command = [sys.executable, str(ROOT / model.script)]
+    command = [sys.executable, str(SCRIPTS / model.script)]
     for option in model.options:
         value = _coerce_value(option, params.get(option.name, option.default))
         if option.kind == "bool":
@@ -131,7 +132,7 @@ def run_generator(script, params):
 def find_boards(script, params):
     """Boards from the shop list that suit the design on the form."""
     python, _, *options = build_command(script, params)
-    result = _run([python, str(ROOT / "lumber.py"), script, "--json", *options])
+    result = _run([python, str(SCRIPTS / "lumber.py"), script, "--json", *options])
     if result.returncode != 0:
         return {"ok": False, "message": failure_message(result.stderr)}
     return {"ok": True, **json.loads(result.stdout)}
@@ -140,7 +141,7 @@ def find_boards(script, params):
 def find_fewer_settings(script, params):
     """Nearby sizes for the design on the form that need fewer length settings on the saw jig."""
     python, _, *options = build_command(script, params)
-    result = _run([python, str(ROOT / "fewer_settings.py"), script, "--json", *options])
+    result = _run([python, str(SCRIPTS / "fewer_settings.py"), script, "--json", *options])
     if result.returncode != 0:
         return {"ok": False, "message": failure_message(result.stderr)}
     return {"ok": True, **json.loads(result.stdout)}
@@ -151,7 +152,7 @@ def check_golden_ratio(script, params):
     python, _, *options = build_command(script, params)
     if script != "shoe_shelf":
         raise InvalidRequest("The golden ratio is only checked for the shoe shelf")
-    result = _run([python, str(ROOT / "golden_ratio.py"), "--json", *options])
+    result = _run([python, str(SCRIPTS / "golden_ratio.py"), "--json", *options])
     if result.returncode != 0:
         return {"ok": False, "message": failure_message(result.stderr)}
     return {"ok": True, **json.loads(result.stdout)}

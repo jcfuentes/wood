@@ -66,7 +66,7 @@ class GuiHttpTests(unittest.TestCase):
                 self.assertTrue(body.startswith(start))
 
     def test_every_balloon_drawing_is_served_and_used(self):
-        html = (gui_server.ROOT / "index.html").read_text(encoding="utf-8")
+        html = (gui_server.RESOURCES / "index.html").read_text(encoding="utf-8")
         used = set(re.findall(r'<img src="(/help/[^"]+)"', html))
         self.assertEqual(used, {path for path in gui_server.IMAGES if path.startswith("/help/")})
         for path in sorted(used):

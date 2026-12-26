@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Find small changes to a design that need fewer length settings on the saw jig.
 
-    python3 fewer_settings.py birdhouse --roof gable
-    python3 fewer_settings.py shoe_shelf --limit 50 -w 800 -n 4
+    python3 src/fewer_settings.py birdhouse --roof gable
+    python3 src/fewer_settings.py shoe_shelf --limit 50 -w 800 -n 4
 
 Takes the same options as the generators. When two parts have almost the same length, a
 few millimetres on one size of the design can make them equal, so they share a setting.
@@ -19,13 +19,13 @@ import sys
 from itertools import combinations
 from pathlib import Path
 
-from cutting_order import cutting_order
-from guide_common import fmt, markdown_table, warning_kinds
-from guide_settings import setting
+from common.cutting_order import cutting_order
+from common.guide_common import fmt, markdown_table, warning_kinds
+from common.guide_settings import setting
 
 LIMIT = 30.0        # mm: how far one size may move from what was asked for, unless --limit says otherwise
 ROUNDS = 4          # changes tried one after another
-EXPLANATION = Path(__file__).resolve().parent / "docs" / "fewer-settings.html"   # keep its numbers in step with these
+EXPLANATION = Path(__file__).resolve().parents[1] / "docs" / "fewer-settings.html"   # keep its numbers in step with these
 SHOWN = 3           # suggestions with the same number of settings
 
 

@@ -7,8 +7,8 @@ Markdown with SVG drawings:
 
 | Project | Run | Details |
 |---|---|---|
-| Birdhouse for tits, gable or flat roof | `python3 birdhouse_guide.py` | [docs/birdhouse.md](docs/birdhouse.md) |
-| Shoe shelf with laminated legs | `python3 shoe_shelf.py` | [docs/shoe-shelf.md](docs/shoe-shelf.md) |
+| Birdhouse for tits, gable or flat roof | `python3 src/birdhouse_guide.py` | [docs/birdhouse.md](docs/birdhouse.md) |
+| Shoe shelf with laminated legs | `python3 src/shoe_shelf.py` | [docs/shoe-shelf.md](docs/shoe-shelf.md) |
 
 All sizes are in millimetres. Commands written for the earlier centimetre
 version need their sizes multiplied by 10; sizes that look like centimetres are
@@ -19,6 +19,21 @@ which can be moved or shared as a whole. Every file in it names the version of
 the birdhouse or shoe shelf model that made it. Git ignores `.artifacts/`. Use
 `--name` to name a design, `--out` to replace `.artifacts`, and `--help` to list
 every option.
+
+## Where things are
+
+| Folder | What is in it |
+|---|---|
+| `src/` | The commands you run, `models.py` with the list of designs, and `gui_form.py` for the browser page |
+| `src/shelf/` | The parts of the shoe shelf design: sizes, drawings and guide text |
+| `src/common/` | Routines that every design uses |
+| `resources/` | The browser page, the woodpecker icon and the drawings behind the ? buttons |
+| `docs/` | A page for each design, how to add one, and the list of issues |
+| `examples/` | A small design to copy |
+| `tests/` | The tests, with approved copies of guides in `tests/golden/` |
+
+Run the commands from the main folder, as shown here. Guides are saved in `.artifacts/`
+in the folder you run them from.
 
 ## What they draw
 
@@ -39,7 +54,7 @@ To configure either guide in a browser, start the local interface from the
 repository directory:
 
 ```sh
-python3 gui_server.py
+python3 src/gui_server.py
 ```
 
 Open <http://127.0.0.1:8765> and choose Birdhouse or Shoe shelf. The forms
@@ -47,7 +62,7 @@ include all the generators' options. The server only listens on the local
 computer; stop it with Ctrl+C.
 
 The ? buttons beside the size, material and construction settings explain each one with a
-drawing. The texts are at the end of `index.html` and the drawings in
+drawing. The texts are at the end of `resources/index.html` and the drawings in
 `resources/help/`; they show the default sizes, so update them if a default changes.
 
 The page also lists the settings of the designs saved in `.artifacts/`, opens
@@ -60,8 +75,8 @@ ones it can be built from, with the number to buy and the price. It takes the
 same options as the generators:
 
 ```sh
-python3 lumber.py birdhouse --roof flat
-python3 lumber.py shoe_shelf --width 800
+python3 src/lumber.py birdhouse --roof flat
+python3 src/lumber.py shoe_shelf --width 800
 ```
 
 The browser interface has the same list under "Where to buy wood", with a button
@@ -78,8 +93,8 @@ the outside size and the number of boards. It takes the same options as the
 generators:
 
 ```sh
-python3 fewer_settings.py shoe_shelf
-python3 fewer_settings.py shoe_shelf --limit 50 --width 800
+python3 src/fewer_settings.py shoe_shelf
+python3 src/fewer_settings.py shoe_shelf --limit 50 --width 800
 ```
 
 A size moves by at most 30 mm unless you set `--limit`. The generators take that option too, so
@@ -102,7 +117,7 @@ guide keeps working when the folder is moved. Its numbers are checked by the tes
 about 1.618. It takes the same options as `shoe_shelf.py`:
 
 ```sh
-python3 golden_ratio.py --width 800
+python3 src/golden_ratio.py --width 800
 ```
 
 For the front it offers to change the width and keep the height, or the other way around;
@@ -114,16 +129,18 @@ not mention it.
 
 ## Adding a furniture model
 
-A model is one Python file and one line in `models.py`. Copy
+A model is one Python file in `src/` and one line in `src/models.py`. Copy
 [examples/tray.py](examples/tray.py) to start, and follow
 [docs/new-model.md](docs/new-model.md).
 
 ## Shared code
 
+The files in this section are in `src/common/`, unless another folder is named.
+
 `furniture.py` has `Model` and `Option`. Each design describes itself once with them, and
-`models.py` lists the designs. The command lines, `lumber.py`, `fewer_settings.py` and the
-browser page all read that description. `gui_form.py` makes the tabs and forms from it and
-puts them into `index.html`.
+`src/models.py` lists the designs. The command lines, `src/lumber.py`,
+`src/fewer_settings.py` and the browser page all read that description. `src/gui_form.py`
+makes the tabs and forms from it and puts them into `resources/index.html`.
 
 `boards.py` lays parts on boards and makes the cut list. `strength.py` chooses screw
 lengths and estimates how far a board bends. `drawing.py` has the drawing canvas, the
@@ -141,8 +158,8 @@ exploded view and the cutting plan.
 
 `guide_document.py` holds a guide's content as a list of headings, text, tables
 and figures, and writes that list as Markdown or HTML. To change a guide's
-wording, edit `guide_content` in `birdhouse_guide.py` or `build` in
-`shoe_shelf_guide.py`; both formats follow.
+wording, edit `guide_content` in `src/birdhouse_guide.py` or `build` in
+`src/shelf/shoe_shelf_guide.py`; both formats follow.
 
 `cutting_order.py` groups the pieces on all boards by length, longest first, and
 writes that as the cutting order both guides show: one setting of the saw jig's
@@ -161,7 +178,7 @@ models should use `drawing.py`.
 ## Tests
 
 ```sh
-python3 -m unittest discover -s tests
+python3 -m unittest
 ```
 
 `tests/golden/` holds approved copies of complete guides. A test fails when the
@@ -176,4 +193,4 @@ python3 -m tests.test_golden --update
 The drawings at the top of this page are two of these copies, so they always show
 the current designs.
 
-Open work is listed in [ISSUES.md](ISSUES.md).
+Open work is listed in [docs/ISSUES.md](docs/ISSUES.md).

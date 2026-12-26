@@ -7,12 +7,12 @@ import unittest
 from pathlib import Path
 
 import birdhouse_guide
+from common.cutting_order import cutting_order
+from common.guide_common import warning_kinds
+from common.guide_document import to_markdown
 import fewer_settings
-import shoe_shelf
-from cutting_order import cutting_order
 from fewer_settings import EXPLANATION, suggest
-from guide_common import warning_kinds
-from guide_document import to_markdown
+import shoe_shelf
 
 
 def shelf(*options):

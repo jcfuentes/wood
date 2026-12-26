@@ -2,10 +2,10 @@
 
 import math
 
-from drawing import CORAL, INK, KIND, MUTED, Isometric, Svg, label_column, legend, mix
-from drawing import cutting_plan as plan_drawing
-from guide_common import fmt
-from shoe_shelf_model import block_screws
+from common.drawing import CORAL, INK, KIND, MUTED, Isometric, Svg, label_column, legend, mix
+from common.drawing import cutting_plan as plan_drawing
+from common.guide_common import fmt
+from shelf.shoe_shelf_model import block_screws
 
 CODE_KIND = {"L": "leg", "BL": "leg", "BM": "leg", "R": "rail", "S": "slat", "K": "gray"}
 

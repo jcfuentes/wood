@@ -7,8 +7,8 @@ import math
 import re
 from xml.sax.saxutils import escape
 
-from cutting_order import stop_settings
-from guide_common import fmt, svg_document
+from common.cutting_order import stop_settings
+from common.guide_common import fmt, svg_document
 
 # ----------------------------------------------------------------------------
 # small helpers

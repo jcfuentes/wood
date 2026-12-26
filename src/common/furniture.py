@@ -10,11 +10,11 @@ import sys
 from dataclasses import dataclass, field
 from typing import Callable, Optional
 
-from brand import sign_drawing
+from common.brand import sign_drawing
+from common.guide_common import design_folder, design_name, write_files
+from common.guide_document import to_markdown, to_page
+from common.guide_settings import SUFFIX, setting, settings_file
 from fewer_settings import EXPLANATION, LIMIT, check_limit, suggest
-from guide_common import design_folder, design_name, write_files
-from guide_document import to_markdown, to_page
-from guide_settings import SUFFIX, setting, settings_file
 
 FILES = "Generated files"                        # form section with the name and the output folder
 TYPES = {"size": float, "optional_size": float, "float": float, "int": int, "name": design_name, "path": str}
@@ -34,7 +34,7 @@ class Option:
     short: str = ""                              # such as -w
     choices: dict = field(default_factory=dict)  # {value: text on the form}
     group: str = ""                              # of the options in one group, only one can be switched on
-    balloon: str = ""                            # explanation in index.html with id help-<balloon>
+    balloon: str = ""                            # explanation in resources/index.html with id help-<balloon>
     placeholder: str = ""
     saved_as: str = ""
 
@@ -99,7 +99,7 @@ class Model:
     key: str                                     # such as shoe_shelf, on the command line and in requests
     name: str                                    # such as Shoe shelf
     version: str                                 # of the design, not of the program
-    script: str                                  # file that runs this model
+    script: str                                  # file in src/ that runs this model
     description: str                             # for --help
     options: tuple                               # in the order of the form; limit_option and file_options are required
     board: dict                                  # options that hold a board's {"thickness", "width", "length"}

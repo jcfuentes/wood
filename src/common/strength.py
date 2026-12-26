@@ -1,6 +1,6 @@
 """Rules of thumb for screws and for how far boards bend. All sizes are in millimetres."""
 
-from guide_common import fmt
+from common.guide_common import fmt
 
 SCREW_LENGTHS = (16, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100, 120)   # common 4 mm wood screws
 TIP_COVER = 4            # wood left between a screw tip and the far face

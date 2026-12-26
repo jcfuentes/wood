@@ -51,6 +51,17 @@ The README has no pictures, not even the woodpecker logo, so it does not show
 what the project makes. Add the logo and a drawing of the shoe shelf and the
 birdhouse. Use drawings the scripts generate, so that they do not go out of date.
 
+## ISSUE-033: Put the files in folders
+
+**Status: fixed.** The README has a table of the folders.
+
+Almost every file was in the main folder. Put the code in `src/`, with the routines every
+design uses in `src/common/` and the parts of the shoe shelf in `src/shelf/`, the browser
+page in `resources/` and this list in `docs/`. The guides, the browser page and the options
+stay the same. Only the commands change: `python3 shoe_shelf.py` is now
+`python3 src/shoe_shelf.py`, and the shoe shelf guide quotes it that way. Issues before
+this one name files without their folder.
+
 ## ISSUE-005: Show roof cut angles and suggest a cutting jig
 
 **Status: fixed.** Both roof styles show their cut angles on the drawings and in
