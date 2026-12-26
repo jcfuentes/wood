@@ -154,6 +154,13 @@ class GuiHttpTests(unittest.TestCase):
                                        {"Content-Type": "application/json"})
         self.assertEqual((status, json.loads(text)["message"]), (422, "Width must be positive."))
 
+    def test_explains_the_fewer_settings_search(self):
+        for address in ("/fewer-settings.html", "/guides/shoe-shelf/any-design/fewer-settings.html"):
+            status, headers, text = self.request("GET", address)
+            self.assertEqual(status, 200, address)
+            self.assertIn("How fewer saw settings are found", text)
+        self.assertEqual(self.request("GET", "/guides/other/any-design/fewer-settings.html")[0], 404)
+
     def test_suggests_sizes_for_the_form(self):
         for script, expected in (("birdhouse", {"height": 260}), ("shoe_shelf", {"depth": 311})):
             with self.subTest(script=script):

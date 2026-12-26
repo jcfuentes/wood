@@ -2,7 +2,7 @@
 
 > Keep this file and the `.svg` files in the same folder so the images show up.
 
-**Birdhouse model 1.2**
+**Birdhouse model 1.3**
 
 Generated for boards **160 mm wide, 20 mm thick and 1500 mm long**. Only crosscuts are needed, so every piece keeps the full 160 mm width. You need **1 board**.
 
@@ -66,6 +66,21 @@ For a hand circular saw in a crosscut jig, such as the Kreg Crosscut Station KMA
 | 1 | **270** | 3 | 1 |
 | 2 | **240** | 2 | 1 |
 | 3 | **120** | 1 | 1 |
+
+> **Fewer settings are not possible within 30 mm**
+>
+> - The script tried other values for the wall height, up to 30 mm more or less. It found no design with fewer than 3 settings that can be built without a new warning.
+
+**How this is calculated**
+
+Your computer works this out with ordinary arithmetic when it makes the guide:
+
+1. **Measure.** Make one size 1 mm larger, calculate the design again, and see which lengths move and by how much.
+2. **Find matches.** From that, calculate which change makes two different lengths equal: the difference between the lengths, divided by the difference in how fast they grow.
+3. **Rebuild and check.** Calculate the complete design with that change. Drop it if a size moves by more than 30 mm, if it cannot be built, if it gives a new warning, or if it needs more settings.
+4. **Repeat.** Start again from the designs that are left, up to 4 rounds, to find combinations. Then show those that need the fewest settings.
+
+[The full explanation, with a drawing and the limits](fewer-settings.html)
 
 [Kreg Crosscut Station KMA4100](https://www.kregtool.com/de/produkte/saegesysteme/fuer-handkreissaegen/mobile-kappstation/KMA4100.html)
 

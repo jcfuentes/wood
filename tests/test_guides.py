@@ -9,6 +9,7 @@ from pathlib import Path
 
 import birdhouse_guide
 import shoe_shelf
+from fewer_settings import EXPLANATION
 from guide_common import fmt, markdown_table
 from shoe_shelf_model import VERSION as SHELF_VERSION, Params, Shelf, block_screws
 from shoe_shelf_views import exploded_boxes, paint_order
@@ -226,6 +227,8 @@ class ModelVersionTests(unittest.TestCase):
                 with contextlib.redirect_stdout(io.StringIO()):
                     self.assertEqual(main(["--name", "box", "--out", output]), 0)
                 for path in (path for path in Path(output).rglob("*") if path.is_file()):
+                    if path.name == EXPLANATION.name:           # not about one model
+                        continue
                     text = path.read_text(encoding="utf-8")
                     with self.subTest(file=path.name, model=label):
                         if path.suffix == ".json":

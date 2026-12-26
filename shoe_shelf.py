@@ -15,7 +15,7 @@ import argparse
 import sys
 
 from brand import sign_drawing
-from fewer_settings import LIMIT, suggest
+from fewer_settings import EXPLANATION, LIMIT, suggest
 from guide_common import design_folder, design_name, fmt, write_files
 from guide_document import to_markdown, to_page
 from guide_settings import SUFFIX, settings_file
@@ -69,11 +69,13 @@ def make_design(a):
 
 def suggest_sizes(a, limit=LIMIT):
     """Nearby sizes that need fewer length settings on the saw jig."""
-    adjustable = {"width": "Width", "depth": "Depth", "robot": "Robot clearance"}
-    if a.height is None:
-        adjustable["clear"] = "Clear height between levels"
-    else:                                         # the clear height follows from it
+    adjustable = {"width": "Width", "depth": "Depth"}
+    if a.levels > 1 or a.height is None:          # otherwise it follows from the total height
+        adjustable["robot"] = "Robot clearance"
+    if a.height is not None:                      # the clear height follows from it
         adjustable["height"] = "Total height"
+    elif a.levels > 1:
+        adjustable["clear"] = "Clear height between levels"
     return suggest(make_design, a, adjustable, limit)
 
 
@@ -88,6 +90,7 @@ def main(argv=None):
 
     files = {f"{a.name}-guide.md": to_markdown(guide, embed=a.inline),
              f"{a.name}-guide.html": to_page(guide, guide_title(sh)),
+             EXPLANATION.name: EXPLANATION.read_text(encoding="utf-8"),      # the guide links to it
              a.name + SUFFIX: settings_file("shoe-shelf", VERSION, guide_title(sh), a,
                                            design_settings(sh, a))}
     if not a.inline:

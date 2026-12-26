@@ -23,13 +23,13 @@ from xml.sax.saxutils import escape
 
 from brand import sign_drawing
 from cutting_order import JIG_THICKNESS, JIG_WIDTH, add_cutting_order, stop_settings
-from fewer_settings import LIMIT, add_suggestions, suggest
+from fewer_settings import EXPLANATION, LIMIT, add_suggestions, suggest
 from guide_common import (design_folder, design_name, exact, fmt as f, require_millimetres,
                           svg_document, write_files)
 from guide_document import Guide, to_markdown, to_page
 from guide_settings import SUFFIX, setting, settings_file, settings_rows
 
-VERSION = "1.2"              # of this design; docs/birdhouse.md says when to raise it
+VERSION = "1.3"              # of this design; docs/birdhouse.md says when to raise it
 MODEL = f"Birdhouse model {VERSION}"
 TITLE = "Birdhouse for tits: build and maintenance guide"
 S2 = math.sqrt(0.5)          # sin/cos of 45 degrees
@@ -723,6 +723,7 @@ def main(argv=None) -> int:
         f"{a.name}-views.svg": sign_drawing(svg_views(d), MODEL),
         f"{a.name}-guide.md": to_markdown(guide),
         f"{a.name}-guide.html": to_page(guide, TITLE),
+        EXPLANATION.name: EXPLANATION.read_text(encoding="utf-8"),     # the guide links to it
         a.name + SUFFIX: settings_file("birdhouse", VERSION, TITLE, a, design_settings(d, a.name)),
     }
     try:

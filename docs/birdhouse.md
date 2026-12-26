@@ -17,6 +17,7 @@ In `.artifacts/birdhouse/<name>/`:
 - `<name>-guide.html`: the whole guide with its drawings in one file, to open or print
 - `<name>-guide.md`: the same guide for Markdown readers: cut list, assembly, mounting, and maintenance
 - `<name>-settings.json`: the settings and model version, for the browser summary
+- `fewer-settings.html`: how the suggestions for fewer saw settings are calculated, the same page for every design
 - `<name>-cut-plan.svg`: where each piece sits on the boards
 - `<name>-views.svg`: front view and side section
 
@@ -66,6 +67,7 @@ the same commit as a change to the design:
 | 1.0 | First numbered version |
 | 1.1 | Cutting order by length, for a saw jig with a length stop |
 | 1.2 | Suggests sizes that need fewer length settings |
+| 1.3 | Says when fewer length settings are not possible, and explains how that is calculated |
 
 ## Code
 

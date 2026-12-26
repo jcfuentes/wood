@@ -16,6 +16,7 @@ from pathlib import Path
 
 import birdhouse_guide
 import shoe_shelf
+from fewer_settings import EXPLANATION
 
 GOLDEN = Path(__file__).resolve().parent / "golden"
 CASES = {
@@ -34,7 +35,10 @@ def generate(case, folder):
         if main([*arguments, "--name", case, "--out", str(folder)]) != 0:
             raise RuntimeError(f"{case} could not be generated")
     design, = Path(folder).glob("*/" + case)
-    return read(design)
+    files = read(design)
+    if files.pop(EXPLANATION.name) != EXPLANATION.read_text(encoding="utf-8"):     # the same for every design
+        raise RuntimeError(f"{case} has another copy of {EXPLANATION.name}")
+    return files
 
 
 def read(folder):
