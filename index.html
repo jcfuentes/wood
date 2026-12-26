@@ -217,6 +217,7 @@
             <tbody></tbody>
           </table></div>
         </div>
+        <p class="hint"><a href="/fewer-settings.html" target="_blank" rel="noopener">How fewer settings are calculated</a></p>
       </div>
     </section>
 
@@ -496,7 +497,7 @@
         settingsResult.querySelector("tbody").replaceChildren(now, ...rows);
         settingsResult.hidden = false;
         settingsStatus.textContent = rows.length ? "These sizes need fewer settings."
-          : `No change of up to ${data.limit} mm per size gives fewer settings.`;
+          : `No change of up to ${data.limit} mm per size gives fewer settings (checked: ${data.checked.join(", ").toLowerCase()}).`;
       } catch (error) {
         settingsStatus.textContent = error.message;
       } finally {

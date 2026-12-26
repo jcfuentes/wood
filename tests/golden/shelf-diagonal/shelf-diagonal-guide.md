@@ -2,7 +2,7 @@
 
 > Keep this file and the `.svg` files in the same folder so the images show up.
 
-**Shoe shelf model 1.2**
+**Shoe shelf model 1.3**
 
 Generated for a shelf of **1500 mm wide, 320 mm deep and 1030 mm high** with **4 levels**, built from one stock profile of **20 x 50 mm** (boards of 2400 mm). You need **21 boards**. All dimensions in mm.
 
@@ -100,6 +100,19 @@ For a hand circular saw in a crosscut jig, such as the Kreg Crosscut Station KMA
 > - **5 instead of 6 settings** (1634.74, 1500, 1057, 279, 120 mm): clear height between levels 259 instead of 250 mm (`--clear 259`). Outside size 1500 × 320 × 1057 mm, 21 boards.
 
 To use one of these, generate the guide again with that size. Everything else is recalculated.
+
+**How this is calculated**
+
+Your computer works this out with ordinary arithmetic when it makes the guide:
+
+1. **Measure.** Make one size 1 mm larger, calculate the design again, and see which lengths move and by how much.
+2. **Find matches.** From that, calculate which change makes two different lengths equal: the difference between the lengths, divided by the difference in how fast they grow.
+3. **Rebuild and check.** Calculate the complete design with that change. Drop it if a size moves by more than 30 mm, if it cannot be built, if it gives a new warning, or if it needs more settings.
+4. **Repeat.** Start again from the designs that are left, up to 4 rounds, to find combinations. Then show those that need the fewest settings.
+
+In this design: change the depth from 320 to 311 mm, and the parts of 279 and 270 mm all become 270 mm. They then share one setting.
+
+[The full explanation, with a drawing and the limits](fewer-settings.html)
 
 [Kreg Crosscut Station KMA4100](https://www.kregtool.com/de/produkte/saegesysteme/fuer-handkreissaegen/mobile-kappstation/KMA4100.html)
 

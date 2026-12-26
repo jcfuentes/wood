@@ -8,6 +8,7 @@ Takes the same options as the generators. When two parts have almost the same le
 few millimetres on one size of the design can make them equal, so they share a setting.
 Every suggestion is recalculated as a complete design. It is left out when it cannot be
 built, or when it gives a warning that your own sizes do not give.
+docs/fewer-settings.html explains the calculation with an example.
 """
 
 import argparse
@@ -15,12 +16,14 @@ import copy
 import json
 import sys
 from itertools import combinations
+from pathlib import Path
 
 from cutting_order import cutting_order
 from guide_common import fmt, markdown_table, warning_kinds
 
 LIMIT = 30.0        # mm: how far one size may move from what was asked for
 ROUNDS = 4          # changes tried one after another
+EXPLANATION = Path(__file__).resolve().parent / "docs" / "fewer-settings.html"   # keep its numbers in step with these
 SHOWN = 3           # suggestions with the same number of settings
 
 
@@ -74,6 +77,15 @@ def suggest(make_design, args, adjustable, limit=LIMIT):
     def total_change(outcome):
         return sum(abs(value - start.sizes[name]) for name, value in outcome.sizes.items())
 
+    def joined(outcome):
+        """The different lengths of now that are one length in the outcome."""
+        groups = {}
+        for part, length in start.lengths.items():
+            if part in outcome.lengths:
+                groups.setdefault(round(outcome.lengths[part], 2), set()).add(round(length, 2))
+        return [{"from": sorted(lengths, reverse=True), "to": to}
+                for to, lengths in sorted(groups.items(), reverse=True) if len(lengths) > 1]
+
     seen, better, latest = {tuple(start.sizes.values())}, [], [start]
     for _ in range(ROUNDS):
         found = []
@@ -107,12 +119,37 @@ def suggest(make_design, args, adjustable, limit=LIMIT):
     return {
         "now": {"settings": start.settings, "boards": start.boards, "outside": start.outside},
         "limit": limit,
+        "checked": list(adjustable.values()),
         "suggestions": [{
             "settings": outcome.settings, "boards": outcome.boards, "outside": outcome.outside,
+            "joined": joined(outcome),
             "changes": [{"name": name, "label": adjustable[name], "from": start.sizes[name], "to": value}
                         for name, value in changes(outcome).items()],
         } for outcome in chosen],
     }
+
+
+LINK_TEXT = "The full explanation, with a drawing and the limits"
+
+
+def explain(guide, found):
+    """Say in a guide how the search works, with this design's own lengths as the example."""
+    guide.text("**How this is calculated**")
+    guide.text("Your computer works this out with ordinary arithmetic when it makes the guide:")
+    guide.step("**Measure.** Make one size 1 mm larger, calculate the design again, and see which lengths move and by how much.")
+    guide.step("**Find matches.** From that, calculate which change makes two different lengths equal: the difference between "
+               "the lengths, divided by the difference in how fast they grow.")
+    guide.step("**Rebuild and check.** Calculate the complete design with that change. Drop it if a size moves by more than "
+               f"{fmt(found['limit'])} mm, if it cannot be built, if it gives a new warning, or if it needs more settings.")
+    guide.step(f"**Repeat.** Start again from the designs that are left, up to {ROUNDS} rounds, to find combinations. Then show those "
+               "that need the fewest settings.")
+    if found["suggestions"]:
+        first = found["suggestions"][0]
+        changed = " and ".join(f"{c['label'].lower()} from {fmt(c['from'], 2)} to {fmt(c['to'], 2)} mm" for c in first["changes"])
+        joined = "; ".join(f"the parts of {' and '.join(fmt(length, 2) for length in j['from'])} mm all become {fmt(j['to'], 2)} mm"
+                           for j in first["joined"])
+        guide.text(f"In this design: change the {changed}, and {joined}. They then share one setting.")
+    guide.link(LINK_TEXT, EXPLANATION.name)
 
 
 def size_text(outside):
@@ -124,8 +161,18 @@ def lengths_text(settings):
 
 
 def add_suggestions(guide, found):
-    """Add the suggestions to a guide, if there are any."""
-    if not found or not found["suggestions"]:
+    """Add the suggestions to a guide, or say that there are none. Without a search, add nothing."""
+    if not found:
+        return
+    if not found["suggestions"]:
+        *others, last = [label.lower() for label in found["checked"]]
+        sizes = f"{', '.join(others)} and {last}" if others else last
+        count = len(found["now"]["settings"])
+        guide.note(f"Fewer settings are not possible within {fmt(found['limit'])} mm", [
+            f"The script tried other values for the {sizes}, up to {fmt(found['limit'])} mm more or less"
+            f"{' for each' if others else ''}. It found no design with fewer than {count} setting{'s' if count != 1 else ''} "
+            "that can be built without a new warning."])
+        explain(guide, found)
         return
     guide.note("Fewer settings are possible", [
         f"**{len(s['settings'])} instead of {len(found['now']['settings'])} settings** ({lengths_text(s['settings'])}): "
@@ -134,6 +181,7 @@ def add_suggestions(guide, found):
         + f". Outside size {size_text(s['outside'])}, {s['boards']} board{'s' if s['boards'] != 1 else ''}."
         for s in found["suggestions"]])
     guide.text("To use one of these, generate the guide again with that size. Everything else is recalculated.")
+    explain(guide, found)
 
 
 def report(found):
@@ -141,12 +189,14 @@ def report(found):
     lines = [f"Now: {len(now['settings'])} settings ({lengths_text(now['settings'])}), {now['boards']} board(s), "
              f"outside {size_text(now['outside'])}", ""]
     if not found["suggestions"]:
-        lines.append(f"No change of up to {fmt(found['limit'])} mm per size gives fewer settings.")
+        lines.append(f"No change of up to {fmt(found['limit'])} mm per size gives fewer settings "
+                     f"(checked: {', '.join(found['checked']).lower()}).")
     else:
         lines.append(markdown_table(["Settings", "Lengths", "Change", "Outside", "Boards"], [
             (len(s["settings"]), lengths_text(s["settings"]),
              ", ".join(f"--{c['name']} {fmt(c['to'], 2)} (was {fmt(c['from'], 2)})" for c in s["changes"]),
              size_text(s["outside"]), s["boards"]) for s in found["suggestions"]]))
+    lines += ["", f"How this is calculated: {EXPLANATION}"]
     return "\n".join(lines)
 
 

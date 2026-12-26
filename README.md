@@ -72,7 +72,13 @@ the width, depth, robot clearance and level spacing (or the total height, if you
 that); for the birdhouse the wall height, because the other sizes follow from the
 boards. The guides show the same suggestions beside the cutting order, and the
 browser interface has them under "Fewer saw settings". Nothing changes until you
-generate a guide with the new size.
+generate a guide with the new size. If nothing is found, the guides say so and name
+the sizes that were checked. They also explain the search in short, with the design's
+own lengths as the example.
+
+[docs/fewer-settings.html](docs/fewer-settings.html) explains the calculation with
+an example. Open it in a browser. Each design folder gets a copy, so the link in the
+guide keeps working when the folder is moved. Its numbers are checked by the tests.
 
 ## Shared code
 

@@ -8,7 +8,7 @@ import birdhouse_guide
 import fewer_settings
 import shoe_shelf
 from cutting_order import cutting_order
-from fewer_settings import suggest
+from fewer_settings import EXPLANATION, suggest
 from guide_common import warning_kinds
 
 
@@ -54,6 +54,10 @@ class FewerSettingsTests(unittest.TestCase):
                     self.assertEqual([length for length, _ in cutting_order(boards)], s["settings"])
                     self.assertLess(len(s["settings"]), len(found["now"]["settings"]))
                     self.assertEqual(len(boards), s["boards"])
+                    self.assertTrue(s["joined"])
+                    for join in s["joined"]:
+                        self.assertIn(join["to"], s["settings"])
+                        self.assertLessEqual(set(join["from"]), set(found["now"]["settings"]))
                     self.assertLessEqual(warning_kinds(getattr(design, "warn", [])),
                                          warning_kinds(getattr(before, "warn", [])))
 
@@ -88,11 +92,56 @@ class FewerSettingsTests(unittest.TestCase):
         self.assertEqual(shoe_shelf.make_design(args).warn, [])
         self.assertFalse([c for c in changes(shoe_shelf.suggest_sizes(args)) if c.get("robot", 182) < 178])
 
-    def test_guides_show_suggestions_only_when_there_are_some(self):
+    def test_guides_say_whether_fewer_settings_are_possible(self):
         for options, shown in (([], True), (["--depth", "311"], False)):
             args = shelf(*options)
             guide, _ = shoe_shelf.build(shoe_shelf.make_design(args), args, shoe_shelf.suggest_sizes(args))
-            self.assertEqual("Fewer settings are possible" in shoe_shelf.to_markdown(guide), shown, options)
+            text = shoe_shelf.to_markdown(guide)
+            self.assertEqual("Fewer settings are possible" in text, shown, options)
+            self.assertEqual("Fewer settings are not possible within 30 mm" in text, not shown, options)
+            self.assertIn("(fewer-settings.html)", text)
+            self.assertIn("**How this is calculated**", text)
+            self.assertEqual("In this design: change the depth from 320 to 311 mm, and the parts of 279 and 270 mm "
+                             "all become 270 mm." in text, shown)
+        self.assertIn("other values for the width, depth, robot clearance and clear height between levels, "
+                      "up to 30 mm more or less for each. It found no design with fewer than 4 settings", text)
+
+        args = birdhouse_guide.parse_arguments(["-w", "160", "-l", "1500", "--roof", "flat"])
+        guide = birdhouse_guide.guide_content(birdhouse_guide.make_design(args), "box", birdhouse_guide.suggest_sizes(args))
+        self.assertIn("other values for the wall height, up to 30 mm more or less. It found no design with fewer than 3",
+                      birdhouse_guide.to_markdown(guide))
+
+    def test_only_sizes_that_matter_are_named_as_checked(self):
+        for options, checked in ((["-n", "1"], ["Width", "Depth", "Robot clearance"]),
+                                 (["-n", "1", "--height", "400"], ["Width", "Depth", "Total height"]),
+                                 (["--height", "750"], ["Width", "Depth", "Robot clearance", "Total height"])):
+            self.assertEqual(shoe_shelf.suggest_sizes(shelf(*options))["checked"], checked)
+
+    def test_explanation_page_matches_the_calculation(self):
+        page = EXPLANATION.read_text(encoding="utf-8")
+        self.assertNotRegex(page, r"<script|(src|href)=")                  # works on its own, anywhere
+        self.assertIn(f"more than <strong>{fewer_settings.LIMIT:g} mm</strong>", page)
+        self.assertIn(f"up to <strong>{fewer_settings.ROUNDS} rounds</strong>", page)
+        self.assertEqual(fewer_settings.SHOWN, 3)
+        parts = ("S1.1", "L1", "R1.1", "L1.1", "L1.0")                     # slat, leg, rail, block, ledge block
+
+        def lengths(**changed):
+            args = shelf()
+            for name, value in changed.items():
+                setattr(args, name, getattr(args, name) + value)
+            pieces = {name: length for board in shoe_shelf.make_design(args).board_pieces() for name, length in board}
+            return [pieces[part] for part in parts]
+
+        for length in lengths():
+            self.assertIn(f"<td>{length:g}</td></tr>", page)
+        for label, name in (("Width", "width"), ("Depth", "depth"), ("Clear height between levels", "clear"),
+                            ("Robot clearance", "robot")):
+            cells = "".join(f'<td class="changes">+{new - old:g}</td>' if new != old else "<td>0</td>"
+                            for old, new in zip(lengths(), lengths(**{name: 1})))
+            self.assertIn(f"<tr><td>{label}</td>{cells}</tr>", page)
+        for s in shoe_shelf.suggest_sizes(shelf())["suggestions"]:
+            self.assertIn(f"{s['changes'][0]['to']:g} instead of {s['changes'][0]['from']:g} mm</td>"
+                          f"<td>{len(s['settings'])}</td><td>{', '.join(f'{length:g}' for length in s['settings'])}</td>", page)
 
     def test_command_line(self):
         def run(*argv):

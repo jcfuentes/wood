@@ -222,3 +222,13 @@ understand. "Rail fit tolerance: amount rails are cut shorter than pockets", for
 example, does not say what a pocket is or why the rail must be shorter. Explain
 each setting in a balloon with an SVG drawing and plain words, for the shoe shelf
 and for the materials of the birdhouse.
+
+## ISSUE-023: Explain the search for fewer settings, and say when there are none
+
+**Status: fixed.** `docs/fewer-settings.html` explains it. The guides explain it in
+short, and they and the browser page link to it.
+
+The guides suggest sizes that need fewer jig settings, but not how they are found.
+Explain the calculation in a static HTML page and refer to it. When no suggestion is
+found, the guides say nothing, which looks the same as not having checked. State
+explicitly that fewer settings are not possible, and within which limits.

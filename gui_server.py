@@ -13,6 +13,7 @@ from urllib.parse import urlsplit
 from brand import ICON_PNG, ICON_SVG, RESOURCES
 from guide_document import Guide, to_html, to_markdown
 from guide_settings import SUFFIX, load_settings
+from fewer_settings import EXPLANATION
 
 
 ROOT = Path(__file__).resolve().parent
@@ -241,7 +242,12 @@ def configuration_summary(directory=ARTIFACTS):
 
 
 def guide_file(url_path, directory=ARTIFACTS):
-    """The saved HTML guide a /guides/ address stands for, or None. Nothing else can be read this way."""
+    """The saved HTML guide a /guides/ address stands for, or None. Nothing else can be read this way.
+
+    The page that explains the fewer-settings search is the same for every design, so it comes from docs/.
+    """
+    if re.fullmatch(rf"(/guides/({'|'.join(FOLDERS.values())})/{NAME})?/{re.escape(EXPLANATION.name)}", url_path):
+        return EXPLANATION
     match = re.fullmatch(rf"/guides/({'|'.join(FOLDERS.values())})/({NAME})/\2-guide\.html", url_path)
     if not match:
         return None
