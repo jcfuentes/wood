@@ -1,0 +1,127 @@
+{
+  "format": 1,
+  "generator": "shoe-shelf",
+  "model_version": "1.5",
+  "title": "Shoe shelf with laminated 20x50 legs: build guide",
+  "name": "shelf-one-level",
+  "settings": [
+    {
+      "label": "Width (left to right)",
+      "value": 500.0,
+      "unit": "mm"
+    },
+    {
+      "label": "Depth (front to back)",
+      "value": 320.0,
+      "unit": "mm"
+    },
+    {
+      "label": "Levels",
+      "value": 1,
+      "unit": ""
+    },
+    {
+      "label": "Clear height between levels",
+      "value": 250.0,
+      "unit": "mm (the total height is derived)"
+    },
+    {
+      "label": "Robot clearance (floor to rail underside)",
+      "value": 120.0,
+      "unit": "mm"
+    },
+    {
+      "label": "Robot vacuum height",
+      "value": 100.0,
+      "unit": "mm"
+    },
+    {
+      "label": "Stock thickness",
+      "value": 20.0,
+      "unit": "mm"
+    },
+    {
+      "label": "Stock width",
+      "value": 50.0,
+      "unit": "mm"
+    },
+    {
+      "label": "Minimum gap between slats",
+      "value": 10.0,
+      "unit": "mm"
+    },
+    {
+      "label": "Maximum span between rails",
+      "value": 600.0,
+      "unit": "mm"
+    },
+    {
+      "label": "Stock board length",
+      "value": 2400.0,
+      "unit": "mm"
+    },
+    {
+      "label": "Saw kerf",
+      "value": 3.0,
+      "unit": "mm"
+    },
+    {
+      "label": "End trim",
+      "value": 10.0,
+      "unit": "mm"
+    },
+    {
+      "label": "Rail fit tolerance",
+      "value": 1.0,
+      "unit": "mm"
+    },
+    {
+      "label": "Load for the sag check",
+      "value": 15.0,
+      "unit": "kg per level"
+    },
+    {
+      "label": "Largest size change for fewer saw settings",
+      "value": 30.0,
+      "unit": "mm"
+    },
+    {
+      "label": "Back brace",
+      "value": "none",
+      "unit": ""
+    },
+    {
+      "label": "Design name",
+      "value": "shelf-one-level",
+      "unit": ""
+    },
+    {
+      "label": "Drawings",
+      "value": "separate files",
+      "unit": ""
+    }
+  ],
+  "parameters": {
+    "width": 500.0,
+    "depth": 320.0,
+    "levels": 1,
+    "clear": 250.0,
+    "height": null,
+    "robot": 120.0,
+    "robot_height": 100.0,
+    "thickness": 20.0,
+    "stock_width": 50.0,
+    "slat_gap": 10.0,
+    "max_span": 600.0,
+    "stock": 2400.0,
+    "kerf": 3.0,
+    "trim": 10.0,
+    "fit": 1.0,
+    "load": 15.0,
+    "limit": 30.0,
+    "diagonal": false,
+    "no_brace": true,
+    "name": "shelf-one-level",
+    "inline": false
+  }
+}

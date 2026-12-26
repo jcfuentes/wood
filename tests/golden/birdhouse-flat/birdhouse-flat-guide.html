@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Birdhouse for tits: build and maintenance guide</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgeG1sbnM6YzJwYT0iaHR0cDovL2MycGEub3JnL21hbmlmZXN0Ij48dGl0bGU+V29vZCB3b29kcGVja2VyPC90aXRsZT4KPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9IiMzMTVkNDIiLz4KPHBhdGggZD0iTTE0IDY0YzAtMTAgMS0xNiAzLTIyIC0zLTE0IDQtMjcgMTctMjcgOCAwIDEzIDUgMTQgMTIgMSA5LTQgMTMtOCAxNyAtMiA2LTEgMTMgMSAyMFoiIGZpbGw9IiNmYmY3ZWUiLz4KPHBhdGggZD0iTTE0IDY0YzAtMTAgMS0xNiAzLTIybDgtNGM0IDcgNCAxNyAzIDI2WiIgZmlsbD0iIzIwMjcxZiIvPgo8cGF0aCBkPSJNNDQgMjAgNjIgMjkuNTAwIDQ1IDM0WiIgZmlsbD0iI2UwYTY0YSIvPgo8cGF0aCBkPSJNNDcgMjRDNDQgMTIgMzIgNyAyMSAxMEw2IDdsNyA5LTcgMyA5IDVjLTEgNS0xIDkgMSAxMyA0LTkgMTItMTQgMzEtMTNaIiBmaWxsPSIjZDE0MzJmIi8+CjxjaXJjbGUgY3g9IjM3IiBjeT0iMjgiIHI9IjMuNDAwIiBmaWxsPSIjMjAyNzFmIi8+PG1ldGFkYXRhPjxjMnBhOm1hbmlmZXN0PkFBQVdnbXAxYldJQUFBQWVhblZ0WkdNeWNHRUFFUUFRZ0FBQXFnQTRtM0VEWXpKd1lRQUFBQlpjYW5WdFlnQUFBRWRxZFcxa1l6SnRZUUFSQUJDQUFBQ3FBRGliY1FOMWNtNDZZekp3WVRvMU1tWmhNMlk1TlMwd1lqZ3lMVFJsT1RZdFltWTFaaTA1WldReVkyVXpNVEZrWWpJQUFBQURsMnAxYldJQUFBQXBhblZ0WkdNeVlYTUFFUUFRZ0FBQXFnQTRtM0VEWXpKd1lTNWhjM05sY25ScGIyNXpBQUFBQUx4cWRXMWlBQUFBUkdwMWJXUmpZbTl5QUJFQUVJQUFBS29BT0p0eEUyTXljR0V1YVc1bmNtVmthV1Z1ZEM1Mk13QUFBQUFZWXpKemFKRmg3TmNvbTBOM0Y5VHlIajBtcjBFQUFBQndZMkp2Y3FOcFpHTTZabTl5YldGMGJXbHRZV2RsTDNOMlp5dDRiV3hxYVc1emRHRnVZMlZKUkhnc2VHMXdPbWxwWkRvNU5HVXhaVGM1WXkxaU56bGtMVFF5TjJNdE9EVTJZUzFqTmpRM09XTXhaamcwT1dWc2NtVnNZWFJwYjI1emFHbHdhSEJoY21WdWRFOW1BQUFCNG1wMWJXSUFBQUJCYW5WdFpHTmliM0lBRVFBUWdBQUFxZ0E0bTNFVFl6SndZUzVoWTNScGIyNXpMbll5QUFBQUFCaGpNbk5vVTlVeDdhODNBUVIrN21zZlIzNDQvUUFBQVpsalltOXlvbWRoWTNScGIyNXpncUptWVdOMGFXOXVhMk15Y0dFdWIzQmxibVZrYW5CaGNtRnRaWFJsY25PaGEybHVaM0psWkdsbGJuUnpnYUpqZFhKc2VDMXpaV3htSTJwMWJXSm1QV015Y0dFdVlYTnpaWEowYVc5dWN5OWpNbkJoTG1sdVozSmxaR2xsYm5RdWRqTmthR0Z6YUZnZ29EVVVCMmlZLzBCWjNORzF3OG9wK2NsY3F2bkNXSzZQZjg5eFBPcXl2SVdrWm1GamRHbHZibmdkWTI5dExtRnVkR2h5YjNCcFl5NWpiR0YxWkdVdWNISnZkbWxrWldScWNHRnlZVzFsZEdWeWM2RjRIMk52YlM1aGJuUm9jbTl3YVdNdWIzSnBaMmx1TFdOdmJtWnBaR1Z1WTJWbmRXNXJibTkzYm10a1pYTmpjbWx3ZEdsdmJuaG1RMnhoZFdSbElIQnliM1pwWkdWa0lIUm9hWE1nWm1sc1pTQmhkQ0IwYUdVZ2NtVnhkV1Z6ZENCdlppQmhJSFZ6WlhJZ1lXNWtJRzFoZVNCb1lYWmxJR055WldGMFpXUWdiM0lnYlc5a2FXWnBaV1FnZEdobElHWnBiR1VnWTI5dWRHVnVkSE11YlhOdlpuUjNZWEpsUVdkbGJuU2haRzVoYldWbVEyeGhkV1JsY21Gc2JFRmpkR2x2Ym5OSmJtTnNkV1JsWlBVQUFBRElhblZ0WWdBQUFFQnFkVzFrWTJKdmNnQVJBQkNBQUFDcUFEaWJjUk5qTW5CaExtaGhjMmd1WkdGMFlRQUFBQUFZWXpKemFDSXpIT20yVjhqeFRjNWRlWWo4R3JBQUFBQ0FZMkp2Y3FWallXeG5abk5vWVRJMU5tTndZV1JNQUFBQUFBQUFBQUFBQUFBQVpHaGhjMmhZSU9kbHA5UUViQlZEK1g0UUd0YUZCaUhoelZWWisyVGNLQzVQM3BqNlArRFlaRzVoYldWdWFuVnRZbVlnYldGdWFXWmxjM1JxWlhoamJIVnphVzl1YzRHaVpYTjBZWEowR1FKUVpteGxibWQwYUJrZUJBQUFBajVxZFcxaUFBQUFKMnAxYldSak1tTnNBQkVBRUlBQUFLb0FPSnR4QTJNeWNHRXVZMnhoYVcwdWRqSUFBQUFDRDJOaWIzS2xZMkZzWjJaemFHRXlOVFpwYzJsbmJtRjBkWEpsZUUxelpXeG1JMnAxYldKbVBTOWpNbkJoTDNWeWJqcGpNbkJoT2pVeVptRXpaamsxTFRCaU9ESXROR1U1TmkxaVpqVm1MVGxsWkRKalpUTXhNV1JpTWk5ak1uQmhMbk5wWjI1aGRIVnlaV3BwYm5OMFlXNWpaVWxFZUN4NGJYQTZhV2xrT2pNeE5tRmlNMlJtTFRsaVpEVXRORGMzWXkxaE16WXhMVGd3WXpjMk1UVTJNMll3TjNKamNtVmhkR1ZrWDJGemMyVnlkR2x2Ym5PRG9tTjFjbXg0TFhObGJHWWphblZ0WW1ZOVl6SndZUzVoYzNObGNuUnBiMjV6TDJNeWNHRXVhVzVuY21Wa2FXVnVkQzUyTTJSb1lYTm9XQ0NnTlJRSGFKai9RRm5jMGJYRHlpbjV5VnlxK2NKWXJvOS96M0U4NnJLOGhhSmpkWEpzZUNwelpXeG1JMnAxYldKbVBXTXljR0V1WVhOelpYSjBhVzl1Y3k5ak1uQmhMbUZqZEdsdmJuTXVkakprYUdGemFGZ2crQUpWSFBkdkNyOHRycWJjQjJGZHp5TUw5SER0SDVmV2V1dVlUOE1uSmZPaVkzVnliSGdwYzJWc1ppTnFkVzFpWmoxak1uQmhMbUZ6YzJWeWRHbHZibk12WXpKd1lTNW9ZWE5vTG1SaGRHRmthR0Z6YUZnZ2xtWGRrRHNwNm9iRHowaGo4Z1QrcjdCYTRvdkh5bzdZczk4T3J4T05MTHQwWTJ4aGFXMWZaMlZ1WlhKaGRHOXlYMmx1Wm0ralpHNWhiV1Z2UVc1MGFISnZjR2xqSUVacGJHVnpaM1psY25OcGIyNWxNUzR3TGpCcmMzQmxZMVpsY25OcGIyNWxNaTQwTGpBQUFCQTRhblZ0WWdBQUFDaHFkVzFrWXpKamN3QVJBQkNBQUFDcUFEaWJjUU5qTW5CaExuTnBaMjVoZEhWeVpRQUFBQkFJWTJKdmN0S0VXUUlTb2dFbUdDRlpBZ293Z2dJR01JSUJqYUFEQWdFQ0FoUkE1YUFLN3NJNTBMNjRnL29HUWdVOVoxVVRBREFLQmdncWhrak9QUVFEQXpCSk1SY3dGUVlEVlFRS0V3NUJiblJvY205d2FXTXNJRkJDUXpFdU1Dd0dBMVVFQXhNbFFXNTBhSEp2Y0dsaklFTnZiblJsYm5RZ1EzSmxaR1Z1ZEdsaGJITWdVbTl2ZENCRFFUQWVGdzB5TmpBNE1EY3hPRFF6TlRaYUZ3MHlPREE0TURZeE9UUXpOVFphTUVReEZ6QVZCZ05WQkFvVERrRnVkR2h5YjNCcFl5d2dVRUpETVNrd0p3WURWUVFERXlCQmJuUm9jbTl3YVdNZ1EyeGhkV1JsSUVOdmJuUmxiblFnVTJsbmJtbHVaekJaTUJNR0J5cUdTTTQ5QWdFR0NDcUdTTTQ5QXdFSEEwSUFCSmg2Q212TFVCZ0ZGTlUwdlVLbE9WdEU2ZGpkMTdMNVN1d1gwTGVtRmlzQk0zZGtkLzNjeWp4RkEzUW81UzQ2ZlgwL2loWTBWWjdtZmI5S0Y3MDN0NU9qV0RCV01BNEdBMVVkRHdFQi93UUVBd0lIZ0RBVkJnTlZIU1VFRGpBTUJnb3JCZ0VFQVlQb1hnSUJNQXdHQTFVZEV3RUIvd1FDTUFBd0h3WURWUjBqQkJnd0ZvQVV6bEhpQklGT1pGc2orT1BFejVvK25NSFhYTUl3Q2dZSUtvWkl6ajBFQXdNRFp3QXdaQUl3TVhNZEZKNEJldExMVlk3T1J1RTlub3FiYkFaT1puL2FBclh5VHdGQVpmS3JQenhGMnZQb0pOZjErVUNkZzFYR0FqQndYMXpkOVdHcVlrcW1MNVNGcXcxUXlTanIxekpmcEpNOSsxcmREd1NQTE1PUE9qS3VpWGpvVS9wVVVlRzlSd21oWTNCaFpGa05uZ0FBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQVBaWVFDd0NFelFnMm9jYnk0M1Ewa2hYdmtXNjRxNWxPZURVc2tMS2pnYTJsUGNzS2tiaDZjeEdVRXlWOUkvcDlwRWdlNGdEek9rUTRWY251YXRCSUNrR2doRT08L2MycGE6bWFuaWZlc3Q+PC9tZXRhZGF0YT48L3N2Zz4K">
+<style>
+:root { color: #20271f; background: #f3f3ed; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+body { max-width: 860px; margin: 0 auto; padding: 32px 24px 64px; background: #fff; }
+.brand { display: flex; align-items: center; gap: 12px; color: #315d42; font-size: 20px; font-weight: 700; }
+h1, h2, h3 { line-height: 1.25; text-wrap: balance; break-after: avoid; }
+h1 { font-size: 30px; } h2 { margin-top: 40px; padding-top: 16px; border-top: 1px solid #e1e4dc; font-size: 22px; }
+h3 { margin-top: 28px; font-size: 17px; }
+.table { margin: 16px 0; overflow-x: auto; } table { border-collapse: collapse; font-size: 14px; }
+th, td { padding: 7px 12px; border: 1px solid #d7dcd2; text-align: left; vertical-align: top; }
+th { background: #f2f5ef; } tr { break-inside: avoid; }
+figure { margin: 20px 0; overflow-x: auto; break-inside: avoid; } figure svg { max-width: 100%; height: auto; }
+pre { overflow-x: auto; padding: 14px; border-radius: 8px; background: #f3f5f0; font-size: 13px; }
+aside { margin: 20px 0; padding: 12px 18px; border-left: 4px solid #c9803a; background: #fdf6ec; }
+aside p { margin: 0; } aside ul { margin: 6px 0 0; padding-left: 20px; }
+.checklist { padding-left: 0; list-style: none; } .checklist input { margin-right: 10px; }
+@media print { :root, body { background: none; } body { max-width: none; padding: 0; font-size: 12px; } }
+</style>
+</head>
+<body>
+<div class="brand"><svg width="48" height="48" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" xmlns:c2pa="http://c2pa.org/manifest"><title>Wood woodpecker</title>
+<rect width="64" height="64" rx="15" fill="#315d42"/>
+<path d="M14 64c0-10 1-16 3-22 -3-14 4-27 17-27 8 0 13 5 14 12 1 9-4 13-8 17 -2 6-1 13 1 20Z" fill="#fbf7ee"/>
+<path d="M14 64c0-10 1-16 3-22l8-4c4 7 4 17 3 26Z" fill="#20271f"/>
+<path d="M44 20 62 29.500 45 34Z" fill="#e0a64a"/>
+<path d="M47 24C44 12 32 7 21 10L6 7l7 9-7 3 9 5c-1 5-1 9 1 13 4-9 12-14 31-13Z" fill="#d1432f"/>
+<circle cx="37" cy="28" r="3.400" fill="#20271f"/><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo1MmZhM2Y5NS0wYjgyLTRlOTYtYmY1Zi05ZWQyY2UzMTFkYjIAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaJFh7Ncom0N3F9TyHj0mr0EAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo5NGUxZTc5Yy1iNzlkLTQyN2MtODU2YS1jNjQ3OWMxZjg0OWVscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoU9Ux7a83AQR+7msfR344/QAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggoDUUB2iY/0BZ3NG1w8op+clcqvnCWK6Pf89xPOqyvIWkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaCIzHOm2V8jxTc5deYj8GrAAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIOdlp9QEbBVD+X4QGtaFBiHhzVVZ+2TcKC5P3pj6P+DYZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQJQZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjUyZmEzZjk1LTBiODItNGU5Ni1iZjVmLTllZDJjZTMxMWRiMi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjMxNmFiM2RmLTliZDUtNDc3Yy1hMzYxLTgwYzc2MTU2M2YwN3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCgNRQHaJj/QFnc0bXDyin5yVyq+cJYro9/z3E86rK8haJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg+AJVHPdvCr8trqbcB2FdzyML9HDtH5fWeuuYT8MnJfOiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgglmXdkDsp6obDz0hj8gT+r7Ba4ovHyo7Ys98OrxONLLt0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQCwCEzQg2ocby43Q0khXvkW64q5lOeDUskLKjga2lPcsKkbh6cxGUEyV9I/p9pEge4gDzOkQ4VcnuatBICkGghE=</c2pa:manifest></metadata></svg><span>Wood</span></div>
+<h1>Birdhouse for tits: build and maintenance guide</h1>
+<p><strong>Birdhouse model 1.4</strong></p>
+<p>Generated for boards <strong>160 mm wide, 20 mm thick and 1500 mm long</strong>. Only crosscuts are needed, so every piece keeps the full 160 mm width. You need <strong>1 board</strong>.</p>
+<p><strong>Parameters given to the script</strong></p>
+<div class="table"><table><thead><tr><th>Parameter</th><th>Value</th></tr></thead><tbody>
+<tr><td>Board width</td><td>160 mm</td></tr>
+<tr><td>Board length</td><td>1500 mm</td></tr>
+<tr><td>Board thickness</td><td>20 mm</td></tr>
+<tr><td>Wall height</td><td>240 mm</td></tr>
+<tr><td>Roof</td><td>flat</td></tr>
+<tr><td>Entrance diameter</td><td>28 mm</td></tr>
+<tr><td>Saw kerf</td><td>3 mm</td></tr>
+<tr><td>End trim</td><td>10 mm</td></tr>
+<tr><td>Largest size change for fewer saw settings</td><td>30 mm</td></tr>
+<tr><td>Design name</td><td>birdhouse-flat</td></tr>
+</tbody></table></div>
+<div class="table"><table><tbody>
+<tr><td>Outside size</td><td>160 mm wide × 200 mm deep</td></tr>
+<tr><td>Wall height</td><td>240 mm (back wall 270 mm)</td></tr>
+<tr><td>Inside floor</td><td>120 × 160 mm</td></tr>
+<tr><td>Entrance</td><td>Ø28 mm, 200 mm from the bottom of the front</td></tr>
+<tr><td>Floor to bottom of entrance</td><td>156 mm</td></tr>
+<tr><td>Roof</td><td>flat, back 30 mm higher than the front, one removable board</td></tr>
+</tbody></table></div>
+<h2>Drawings</h2>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 366" width="820" height="366" font-family="Arial, Helvetica, sans-serif">
+<defs><pattern id="waste" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#c0392b" stroke-width="1.5"/></pattern><pattern id="scrap" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#999" stroke-width="1.5"/></pattern></defs>
+<rect width="820" height="366" fill="#ffffff"/>
+<text x="410" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#222">Cutting plan: boards 160 × 20 mm, length 1500 mm</text>
+<text x="410" y="50" text-anchor="middle" font-size="12" fill="#555">Scale: 10 mm = 4.8 px. Red strips are the saw kerf (3 mm).</text>
+<g transform="translate(60,120.0)">
+<text x="0" y="-42" font-size="14" font-weight="bold" fill="#222">Board 1 (1500 × 160 × 20 mm)</text>
+<rect x="0" y="0" width="720.0" height="76.8" fill="#f3e3c3" stroke="#5a3e1b" stroke-width="2"/>
+<rect x="0" y="0" width="4.8" height="76.8" fill="url(#scrap)" stroke="#999"/>
+<rect x="4.8" y="0" width="1.5" height="76.8" fill="#c0392b"/>
+<polygon points="6.2,0.0 135.8,0.0 135.8,76.8 6.2,76.8" fill="#e8c98f" stroke="#222" stroke-width="1.5"/>
+<circle cx="126.2" cy="21.5" r="2.5" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<circle cx="126.2" cy="55.3" r="2.5" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<text x="71.0" y="30.7" text-anchor="middle" font-size="14" font-weight="bold" fill="#222">BACK</text>
+<text x="71.0" y="44.5" text-anchor="middle" font-size="10" fill="#222">2 hanging holes</text>
+<text x="10.2" y="12" font-size="9" fill="#555">bottom</text>
+<rect x="135.8" y="0" width="1.5" height="76.8" fill="#c0392b"/>
+<line x1="135.8" y1="-8" x2="135.8" y2="84.8" stroke="#c0392b" stroke-width="1.2" stroke-dasharray="6 4"/>
+<g stroke="#222" stroke-width="1" fill="#222" font-size="12" text-anchor="middle"><line x1="6.2" y1="-16" x2="135.8" y2="-16"/><line x1="6.2" y1="-21" x2="6.2" y2="-11"/><line x1="135.8" y1="-21" x2="135.8" y2="-11"/><text x="71.0" y="-22" stroke="none">270 mm</text></g>
+<text x="71.0" y="96.8" text-anchor="middle" font-size="11" fill="#222">setting 1</text>
+<polygon points="137.3,0.0 252.5,0.0 266.9,76.8 137.3,76.8" fill="#e8c98f" stroke="#222" stroke-width="1.5"/>
+<polygon points="252.5,0.0 266.9,0.0 266.9,76.8" fill="url(#waste)" stroke="#c0392b" stroke-dasharray="5 3"/>
+<line x1="252.5" y1="0" x2="252.5" y2="76.8" stroke="#222" stroke-dasharray="3 3"/>
+<text x="247.5" y="70.8" text-anchor="end" font-size="10" font-weight="bold" fill="#222">10.6° off square</text>
+<circle cx="238.1" cy="19.2" r="2.5" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<circle cx="238.1" cy="57.6" r="2.5" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<text x="194.9" y="30.7" text-anchor="middle" font-size="14" font-weight="bold" fill="#222">SIDE</text>
+<text x="194.9" y="44.5" text-anchor="middle" font-size="10" fill="#222">2 vent holes Ø6</text>
+<text x="194.9" y="56.5" text-anchor="middle" font-size="10" fill="#222">slanted top</text>
+<text x="141.3" y="12" font-size="9" fill="#555">bottom</text>
+<rect x="266.9" y="0" width="1.5" height="76.8" fill="#c0392b"/>
+<line x1="266.9" y1="-8" x2="266.9" y2="84.8" stroke="#c0392b" stroke-width="1.2" stroke-dasharray="6 4"/>
+<g stroke="#222" stroke-width="1" fill="#222" font-size="12" text-anchor="middle"><line x1="137.3" y1="-16" x2="266.9" y2="-16"/><line x1="137.3" y1="-21" x2="137.3" y2="-11"/><line x1="266.9" y1="-21" x2="266.9" y2="-11"/><text x="202.1" y="-22" stroke="none">270 mm</text></g>
+<text x="202.1" y="96.8" text-anchor="middle" font-size="11" fill="#222">setting 1</text>
+<polygon points="268.3,0.0 383.5,0.0 397.9,76.8 268.3,76.8" fill="#e8c98f" stroke="#222" stroke-width="1.5"/>
+<polygon points="383.5,0.0 397.9,0.0 397.9,76.8" fill="url(#waste)" stroke="#c0392b" stroke-dasharray="5 3"/>
+<line x1="383.5" y1="0" x2="383.5" y2="76.8" stroke="#222" stroke-dasharray="3 3"/>
+<text x="378.5" y="70.8" text-anchor="end" font-size="10" font-weight="bold" fill="#222">10.6° off square</text>
+<circle cx="369.1" cy="19.2" r="2.5" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<circle cx="369.1" cy="57.6" r="2.5" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<text x="325.9" y="30.7" text-anchor="middle" font-size="14" font-weight="bold" fill="#222">SIDE</text>
+<text x="325.9" y="44.5" text-anchor="middle" font-size="10" fill="#222">2 vent holes Ø6</text>
+<text x="325.9" y="56.5" text-anchor="middle" font-size="10" fill="#222">slanted top</text>
+<text x="272.3" y="12" font-size="9" fill="#555">bottom</text>
+<rect x="397.9" y="0" width="1.5" height="76.8" fill="#c0392b"/>
+<line x1="397.9" y1="-8" x2="397.9" y2="84.8" stroke="#c0392b" stroke-width="1.2" stroke-dasharray="6 4"/>
+<g stroke="#222" stroke-width="1" fill="#222" font-size="12" text-anchor="middle"><line x1="268.3" y1="-16" x2="397.9" y2="-16"/><line x1="268.3" y1="-21" x2="268.3" y2="-11"/><line x1="397.9" y1="-21" x2="397.9" y2="-11"/><text x="333.1" y="-22" stroke="none">270 mm</text></g>
+<text x="333.1" y="96.8" text-anchor="middle" font-size="11" fill="#222">setting 1</text>
+<polygon points="399.4,0.0 514.6,0.0 514.6,76.8 399.4,76.8" fill="#e8c98f" stroke="#222" stroke-width="1.5"/>
+<circle cx="495.4" cy="38.4" r="6.7" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<text x="444.0" y="30.7" text-anchor="middle" font-size="14" font-weight="bold" fill="#222">FRONT</text>
+<text x="444.0" y="44.5" text-anchor="middle" font-size="10" fill="#222">entrance Ø28 mm</text>
+<text x="444.0" y="56.5" text-anchor="middle" font-size="10" fill="#222">200 mm from bottom</text>
+<text x="444.0" y="68.5" text-anchor="middle" font-size="10" fill="#222">bevel top 10.6°</text>
+<text x="403.4" y="12" font-size="9" fill="#555">bottom</text>
+<rect x="514.6" y="0" width="1.5" height="76.8" fill="#c0392b"/>
+<line x1="514.6" y1="-8" x2="514.6" y2="84.8" stroke="#c0392b" stroke-width="1.2" stroke-dasharray="6 4"/>
+<g stroke="#222" stroke-width="1" fill="#222" font-size="12" text-anchor="middle"><line x1="399.4" y1="-16" x2="514.6" y2="-16"/><line x1="399.4" y1="-21" x2="399.4" y2="-11"/><line x1="514.6" y1="-21" x2="514.6" y2="-11"/><text x="457.0" y="-22" stroke="none">240 mm</text></g>
+<text x="457.0" y="96.8" text-anchor="middle" font-size="11" fill="#222">setting 2</text>
+<polygon points="516.0,0.0 631.2,0.0 631.2,76.8 516.0,76.8" fill="#e8c98f" stroke="#222" stroke-width="1.5"/>
+<text x="573.6" y="30.7" text-anchor="middle" font-size="14" font-weight="bold" fill="#222">ROOF</text>
+<text x="573.6" y="44.5" text-anchor="middle" font-size="10" fill="#222">removable lid</text>
+<rect x="631.2" y="0" width="1.5" height="76.8" fill="#c0392b"/>
+<line x1="631.2" y1="-8" x2="631.2" y2="84.8" stroke="#c0392b" stroke-width="1.2" stroke-dasharray="6 4"/>
+<g stroke="#222" stroke-width="1" fill="#222" font-size="12" text-anchor="middle"><line x1="516.0" y1="-16" x2="631.2" y2="-16"/><line x1="516.0" y1="-21" x2="516.0" y2="-11"/><line x1="631.2" y1="-21" x2="631.2" y2="-11"/><text x="573.6" y="-22" stroke="none">240 mm</text></g>
+<text x="573.6" y="96.8" text-anchor="middle" font-size="11" fill="#222">setting 2</text>
+<polygon points="632.6,0.0 690.2,0.0 690.2,76.8 632.6,76.8" fill="#e8c98f" stroke="#222" stroke-width="1.5"/>
+<circle cx="651.8" cy="19.2" r="2.5" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<circle cx="651.8" cy="57.6" r="2.5" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<circle cx="671.0" cy="19.2" r="2.5" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<circle cx="671.0" cy="57.6" r="2.5" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<text x="661.4" y="39.9" text-anchor="middle" font-size="14" font-weight="bold" fill="#222">FLOOR</text>
+<rect x="690.2" y="0" width="1.5" height="76.8" fill="#c0392b"/>
+<line x1="690.2" y1="-8" x2="690.2" y2="84.8" stroke="#c0392b" stroke-width="1.2" stroke-dasharray="6 4"/>
+<g stroke="#222" stroke-width="1" fill="#222" font-size="12" text-anchor="middle"><line x1="632.6" y1="-16" x2="690.2" y2="-16"/><line x1="632.6" y1="-21" x2="632.6" y2="-11"/><line x1="690.2" y1="-21" x2="690.2" y2="-11"/><text x="661.4" y="-22" stroke="none">120 mm</text></g>
+<text x="661.4" y="96.8" text-anchor="middle" font-size="11" fill="#222">setting 3</text>
+<rect x="691.7" y="0" width="28.3" height="76.8" fill="url(#scrap)" stroke="#999"/>
+<g stroke="#222" stroke-width="1" fill="#222" font-size="12"><line x1="-14" y1="0" x2="-14" y2="76.8"/><line x1="-19" y1="0" x2="-9" y2="0"/><line x1="-19" y1="76.8" x2="-9" y2="76.8"/><text x="-22" y="38.4" stroke="none" text-anchor="middle" transform="rotate(-90 -22 38.4)">160 mm</text></g>
+</g>
+<g transform="translate(60,261.8)" font-size="12" fill="#222">
+<line x1="0" y1="8" x2="30" y2="8" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="38" y="12">saw cut: put the blade just outside this line, on the waste side; the line stays on your piece</text>
+<rect x="0" y="22" width="30" height="14" fill="url(#waste)" stroke="#c0392b"/>
+<text x="38" y="34">waste from the angled cuts</text>
+<rect x="0" y="44" width="30" height="14" fill="url(#scrap)" stroke="#999"/>
+<text x="38" y="56">trim (squares the board end, 10 mm) and leftover scrap</text>
+<circle cx="15" cy="74" r="5" fill="#fff" stroke="#222"/>
+<text x="38" y="78">drilled holes (entrance, hanging, vent, drain)</text>
+</g>
+</svg>
+</figure>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 435" width="820" height="435" font-family="Arial, Helvetica, sans-serif">
+<rect width="820" height="435" fill="#ffffff"/>
+<text x="410" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#222">Assembled box (flat roof, slightly tilted)</text>
+<text x="184.0" y="68" text-anchor="middle" font-size="15" font-weight="bold" fill="#222">Front view</text>
+<polygon points="120.0,335.0 248.0,335.0 248.0,143.0 120.0,143.0" fill="#e8c98f" stroke="#222" stroke-width="1.5" />
+<polygon points="136.0,327.0 232.0,327.0 232.0,311.0 136.0,311.0" fill="none" stroke="#777" stroke-width="1.5" stroke-dasharray="4 3"/>
+<circle cx="184.0" cy="175.0" r="11.2" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<text transform="translate(184.0 199.8) rotate(0)" text-anchor="middle" font-size="11" fill="#222">Ø28 mm</text>
+<polygon points="120.0,133.0 248.0,133.0 248.0,97.0 120.0,97.0" fill="#c9a56a" stroke="#222" stroke-width="1.5" />
+<polygon points="120.0,149.0 248.0,149.0 248.0,133.0 120.0,133.0" fill="#b38a4d" stroke="#222" stroke-width="1.5" />
+<text transform="translate(184.0 145.0) rotate(0)" text-anchor="middle" font-size="10" fill="#222">roof (lid)</text>
+<g stroke="#222" stroke-width="1" fill="#222" font-size="12" text-anchor="middle"><line x1="120.0" y1="365.0" x2="248.0" y2="365.0"/><line x1="120.0" y1="360.0" x2="120.0" y2="370.0"/><line x1="248.0" y1="360.0" x2="248.0" y2="370.0"/><text x="184.0" y="358.0" stroke="none">160 mm</text></g>
+<g stroke="#222" stroke-width="1" fill="#222" font-size="12" text-anchor="middle"><line x1="100.0" y1="335.0" x2="100.0" y2="143.0"/><line x1="95.0" y1="335.0" x2="105.0" y2="335.0"/><line x1="95.0" y1="143.0" x2="105.0" y2="143.0"/><text x="93.0" y="239.0" stroke="none" transform="rotate(-90 93.0 239.0)">240 mm</text></g>
+<g stroke="#222" stroke-width="1" fill="#222" font-size="12" text-anchor="middle"><line x1="225.0" y1="335.0" x2="225.0" y2="175.0"/><line x1="220.0" y1="335.0" x2="230.0" y2="335.0"/><line x1="220.0" y1="175.0" x2="230.0" y2="175.0"/><text x="218.0" y="255.0" stroke="none" transform="rotate(-90 218.0 255.0)">200 mm</text></g>
+<text x="610.0" y="68" text-anchor="middle" font-size="15" font-weight="bold" fill="#222">Side view, cut through the middle (side wall removed)</text>
+<polygon points="530.0,335.0 546.0,335.0 546.0,143.0 530.0,146.0" fill="#e8c98f" stroke="#222" stroke-width="1.5" />
+<polygon points="674.0,335.0 690.0,335.0 690.0,119.0 674.0,119.0" fill="#e8c98f" stroke="#222" stroke-width="1.5" />
+<polygon points="546.0,327.0 674.0,327.0 674.0,311.0 546.0,311.0" fill="#d2ac6a" stroke="#222" stroke-width="1.5" />
+<polygon points="530.0,186.2 546.0,186.2 546.0,163.8 530.0,163.8" fill="#fff" stroke="#222" stroke-width="1.5" stroke-dasharray="3 2"/>
+<polygon points="514.0,149.0 706.0,113.0 706.0,97.0 514.0,133.0" fill="#b38a4d" stroke="#222" stroke-width="1.5" />
+<text transform="translate(610.0 99.8) rotate(0)" text-anchor="middle" font-size="11" fill="#222">roof slopes 10.6° to the front</text>
+<text transform="translate(610.0 164.6) rotate(0)" text-anchor="middle" font-size="10" fill="#222">front top edge: 10.6° bevel</text>
+<g stroke="#222" stroke-width="1" fill="#222" font-size="12" text-anchor="middle"><line x1="610.0" y1="311.0" x2="610.0" y2="186.2"/><line x1="605.0" y1="311.0" x2="615.0" y2="311.0"/><line x1="605.0" y1="186.2" x2="615.0" y2="186.2"/><text x="603.0" y="248.6" stroke="none" transform="rotate(-90 603.0 248.6)">156 mm floor to entrance</text></g>
+<g stroke="#222" stroke-width="1" fill="#222" font-size="12" text-anchor="middle"><line x1="546.0" y1="365.0" x2="674.0" y2="365.0"/><line x1="546.0" y1="360.0" x2="546.0" y2="370.0"/><line x1="674.0" y1="360.0" x2="674.0" y2="370.0"/><text x="610.0" y="358.0" stroke="none">inside depth 160 mm</text></g>
+<g stroke="#222" stroke-width="1" fill="#222" font-size="12" text-anchor="middle"><line x1="530.0" y1="393.0" x2="690.0" y2="393.0"/><line x1="530.0" y1="388.0" x2="530.0" y2="398.0"/><line x1="690.0" y1="388.0" x2="690.0" y2="398.0"/><text x="610.0" y="386.0" stroke="none">outside depth 200 mm</text></g>
+<g stroke="#222" stroke-width="1" fill="#222" font-size="12" text-anchor="middle"><line x1="732.0" y1="335.0" x2="732.0" y2="119.0"/><line x1="727.0" y1="335.0" x2="737.0" y2="335.0"/><line x1="727.0" y1="119.0" x2="737.0" y2="119.0"/><text x="725.0" y="227.0" stroke="none" transform="rotate(-90 725.0 227.0)">270 mm</text></g>
+<text transform="translate(538.0 349.4) rotate(0)" text-anchor="middle" font-size="11" fill="#222">front</text>
+<text transform="translate(682.0 349.4) rotate(0)" text-anchor="middle" font-size="11" fill="#222">back</text>
+<text x="60" y="423" font-size="12" fill="#444">Inside floor 120 × 160 mm. The floor sits 10 mm above the bottom edge of the walls. Dashed line (left) = floor hidden behind the front panel.</text>
+</svg>
+</figure>
+<h2>1. What you need</h2>
+<ul>
+<li><strong>Wood:</strong> 1 board, 160 × 20 × 1500 mm, untreated. No preservative or paint inside.</li>
+<li><strong>Tools:</strong> hand circular saw, drill, hole saw or Forstner bit (28 mm), 3 mm bit (pilot holes), 5 and 6 mm bits, tape measure, square, pencil, clamps, a straightedge to guide the saw.</li>
+<li><strong>Hardware:</strong> about 28 exterior or stainless screws 4 × 40 mm (the build uses 24, the rest is spare) and 2 longer screws (5 × 60 mm) for hanging.</li>
+</ul>
+<h2>2. Cut list</h2>
+<div class="table"><table><thead><tr><th>Piece</th><th>Qty</th><th>Length (mm)</th><th>Width (mm)</th><th>Board</th></tr></thead><tbody>
+<tr><td>Front</td><td>1</td><td>240</td><td>160</td><td>1</td></tr>
+<tr><td>Back</td><td>1</td><td>270</td><td>160</td><td>1</td></tr>
+<tr><td>Side</td><td>2</td><td>270</td><td>160</td><td>1</td></tr>
+<tr><td>Floor</td><td>1</td><td>120</td><td>160</td><td>1</td></tr>
+<tr><td>Roof (removable lid)</td><td>1</td><td>240</td><td>160</td><td>1</td></tr>
+</tbody></table></div>
+<p>Board 1 uses 1410 mm of 1500 mm; about 59 mm is left as scrap (after the saw kerf and the 10 mm trim).</p>
+<h2>3. How to cut</h2>
+<p>The saw blade turns about <strong>3 mm</strong> of wood into sawdust at every cut. This is already counted in the plan, so you only have to place the blade correctly.</p>
+<h3>Cutting order for the circular saw</h3>
+<p>For a hand circular saw in a crosscut jig, such as the Kreg Crosscut Station KMA4100. Set the length once, cut every piece of that length from all the boards, and only then set the next length. This design needs <strong>3 settings</strong>, longest first.</p>
+<div class="table"><table><thead><tr><th>Setting</th><th>Length (mm)</th><th>Pieces</th><th>From boards</th></tr></thead><tbody>
+<tr><td>1</td><td><strong>270</strong></td><td>3</td><td>1</td></tr>
+<tr><td>2</td><td><strong>240</strong></td><td>2</td><td>1</td></tr>
+<tr><td>3</td><td><strong>120</strong></td><td>1</td><td>1</td></tr>
+</tbody></table></div>
+<aside><p><strong>Fewer settings are not possible within 30 mm</strong></p>
+<ul><li>The script tried other values for the wall height, up to 30 mm more or less. It found no design with fewer than 3 settings that can be built without a new warning.</li><li>To look further, generate the guide again with a larger limit (<code>--limit</code>, or &quot;Largest size change&quot; on the browser page).</li></ul></aside>
+<p><strong>How this is calculated</strong></p>
+<p>Your computer works this out with ordinary arithmetic when it makes the guide:</p>
+<ol>
+<li><strong>Measure.</strong> Make one size 1 mm larger, calculate the design again, and see which lengths move and by how much.</li>
+<li><strong>Find matches.</strong> From that, calculate which change makes two different lengths equal: the difference between the lengths, divided by the difference in how fast they grow.</li>
+<li><strong>Rebuild and check.</strong> Calculate the complete design with that change. Drop it if a size moves by more than 30 mm, if it cannot be built, if it gives a new warning, or if it needs more settings.</li>
+<li><strong>Repeat.</strong> Start again from the designs that are left, up to 4 rounds, to find combinations. Then show those that need the fewest settings.</li>
+</ol>
+<p><a href="fewer-settings.html">The full explanation, with a drawing and the limits</a></p>
+<p><a href="https://www.kregtool.com/de/produkte/saegesysteme/fuer-handkreissaegen/mobile-kappstation/KMA4100.html">Kreg Crosscut Station KMA4100</a></p>
+<p><strong>Before the first cut</strong></p>
+<ol>
+<li>Number the boards as in the cutting plan. The numbers under the pieces there are the settings below.</li>
+<li>Cut 10 mm off one end of every board to get a clean square end.</li>
+<li>The Kreg manual shows no length stop, so clamp a straight block to the bench, or to a long board fixed in line with the jig, as the stop. Support long pieces along their whole length.</li>
+</ol>
+<p><strong>At every setting</strong></p>
+<ol>
+<li>Measure from the stop to the <strong>near</strong> side of the saw&#x27;s 3 mm cut line, so the sawdust comes off the rest of the board and not off your piece.</li>
+<li>Push the square end of the board against the stop, clamp the board on both sides of the cut, and saw. Let the blade stop before you lift the saw.</li>
+<li>Measure the first piece. Correct the stop if needed before you cut the others.</li>
+<li>Write the name on each piece straight away. Push the fresh end of the board against the stop for the next one.</li>
+<li>Put the rest of the board aside for the later settings. Do not cut a shorter piece early.</li>
+</ol>
+<p><strong>Setting 1: 270 mm</strong> (3 pieces)</p>
+<ul class="checklist">
+<li><label><input type="checkbox">Board 1: Back, 2 × Side</label></li>
+</ul>
+<p><strong>Setting 2: 240 mm</strong> (2 pieces)</p>
+<ul class="checklist">
+<li><label><input type="checkbox">Board 1: Front, Roof</label></li>
+</ul>
+<p><strong>Setting 3: 120 mm</strong> (1 piece)</p>
+<ul class="checklist">
+<li><label><input type="checkbox">Board 1: Floor</label></li>
+</ul>
+<p>Make the angled cuts last, when every piece has its length.</p>
+<h3>Without a jig</h3>
+<p>Keep the same order, and mark each piece by hand:</p>
+<ol>
+<li>Draw each cut line with the square.</li>
+<li>Clamp the straightedge so the blade runs just <strong>outside</strong> the line, on the side of the waste or of the next piece. The pencil line must stay on the piece you are keeping.</li>
+<li>After each cut the board has a fresh, square end. Measure the next piece from that new end, never from an old line, so the kerf does not add up.</li>
+</ol>
+<h3>Angles and holes</h3>
+<p><strong>Slanted tops (side panels):</strong></p>
+<ol>
+<li>Mark 240 mm from the bottom end on one long edge and 270 mm on the other long edge.</li>
+<li>Join the two marks and cut off the corner, with the blade upright (0° tilt). Flip the board over for the second side so you get a mirror image. The cut is 10.6° off square.</li>
+</ol>
+<p><strong>Bevelled top edge (front panel):</strong></p>
+<p>The roof slopes, so a square top edge would hold it up at the outside by about 3.8 mm.</p>
+<ol>
+<li>Choose the outside face. On it, draw a line across the full width, <strong>3.8 mm</strong> below the top edge.</li>
+<li>Plane or sand the top edge down to that line, or saw it with the blade tilted to <strong>10.6°</strong>. The inside edge must stay at 240 mm; only the outside edge gets lower.</li>
+<li>Leave the top of the back panel square. The roof rests on its inside edge, and the thin gap that opens towards the outside is normal.</li>
+</ol>
+<p><strong>Tip for repeatable angles:</strong> a crosscut jig holds the board and guides the saw, so matching pieces come out the same. One example for hand circular saws is the Kreg Crosscut Station KMA4100. Its maker lists crosscuts up to 305 mm wide, angles from 0° to 45° and boards up to 38 mm thick. Your boards are 160 × 20 mm, within its square-cut limits. Set it to <strong>10.6°</strong> and make a test cut in scrap first, because an angled cut needs more travel than a square one.</p>
+<p><strong>Holes:</strong></p>
+<ul>
+<li>Front: entrance hole Ø28 mm, centered across the width, 200 mm from the bottom end. 28 mm suits blue and coal tits; 32 mm suits great tits but also lets in sparrows.</li>
+<li>Floor: four 5 mm drainage holes.</li>
+<li>Sides: two 6 mm ventilation holes near the top of each side.</li>
+<li>Back: two 5 mm holes near the top for the hanging screws.</li>
+<li>No perch. Optional: scratch a few horizontal grooves below the entrance on the inside of the front, so fledglings can climb out.</li>
+</ul>
+<h2>4. Assembly</h2>
+<p>Always drill 3 mm pilot holes first so the wood does not split. Use 40 mm screws.</p>
+<ol>
+<li>Lay the back panel flat (hanging holes at the top). Stand the two side panels on their long edges against it, flush with the outer edges of the back. Screw through the back into each side edge, 3 screws per side.</li>
+<li>Slide the floor between the sides, 10 mm up from the bottom edges, so the walls overhang and water cannot wick in. Screw through the back (2 screws) and through each side (1 screw).</li>
+<li>Fit the front panel the same way: 3 screws into each side edge and 2 into the floor. The low side of the bevel faces out, in line with the slanted tops of the sides.</li>
+<li><strong>Roof (lid):</strong> lay the board on top, flush at the sides and overhanging the front and back by 20 mm. Screw it down into the top edges of the front and back panels (2 screws at each end). These are the 4 screws you remove to open the house. The back is higher than the front, so the roof tilts and the water runs off the front.</li>
+</ol>
+<h2>5. Mounting</h2>
+<ul>
+<li>Height of 2–4 m, on a tree trunk, wall or post.</li>
+<li>Entrance facing north-east to south-east, away from the prevailing wind and the strong afternoon sun.</li>
+<li>Tilt it slightly forward so the rain runs off the front.</li>
+<li>Fix it with screws through the hanging holes in the back. Avoid wire around a growing tree.</li>
+<li>Keep it out of reach of cats and away from feeders.</li>
+</ul>
+<h2>6. Maintenance</h2>
+<p><strong>When to clean:</strong> once a year, after the breeding season (late autumn to the end of winter). Do not open the house from spring to summer while birds may be nesting.</p>
+<p><strong>How to clean:</strong></p>
+<ol>
+<li>Unscrew the 4 screws of the roof board and lift it off.</li>
+<li>Remove the old nest and droppings, with gloves (and a mask if it is dusty).</li>
+<li>Scrape the corners with a small brush or scraper. For more hygiene, wipe with hot water. Do not use chemicals or insecticide.</li>
+<li>Let it dry completely, then screw the roof board back on.</li>
+<li>Leave it empty, since tits sometimes use it as a winter shelter.</li>
+</ol>
+<p><strong>Check each year:</strong> loose or rusty screws, cracks or rot, blocked drain or vent holes, and the hanging screws.</p>
+</body>
+</html>

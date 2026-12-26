@@ -1,12 +1,18 @@
-"""Dimensions, parts, and checks for the shoe shelf design."""
+"""Dimensions, parts, and checks for the shoe shelf design. All sizes are in millimetres."""
 
 import math
 from dataclasses import dataclass
 from typing import Optional
 
-from guide_common import fmt
+from boards import BoardPlan, Part, cut_list
+from guide_common import check_sizes, fmt, require_millimetres
+from strength import GRAVITY, longest_screw, sag, shortest_screw
 
-def block_screws(length, spacing=12.0, edge=2.5):
+VERSION = "1.5"      # of this design; docs/shoe-shelf.md says when to raise it
+NAME = "Shoe shelf"
+
+
+def block_screws(length, spacing=120.0, edge=25.0):
     """z offsets (from the lower end of a block) of the screws holding it."""
     n = max(2, math.ceil((length - 2 * edge) / spacing) + 1)
     return [edge + i * (length - 2 * edge) / (n - 1) for i in range(n)]
@@ -17,20 +23,21 @@ def block_screws(length, spacing=12.0, edge=2.5):
 # ----------------------------------------------------------------------------
 @dataclass
 class Params:
-    width: float = 100.0       # outer width (left-right)
-    depth: float = 32.0        # outer depth (front-back), without back brace
+    width: float = 1000.0      # outer width (left-right)
+    depth: float = 320.0       # outer depth (front-back), without back brace
     levels: int = 3
-    clear: float = 25.0        # clear height between levels
+    clear: float = 250.0       # clear height between levels
     height: Optional[float] = None   # if set, overrides 'clear'
-    robot: float = 12.0        # floor to underside of the lowest rail
-    robot_height: float = 10.0  # robot cleaner height (only drawn)
-    t: float = 2.0             # stock thickness
-    w: float = 5.0             # stock width
-    slat_gap: float = 1.0      # minimum gap between slats
-    max_span: float = 60.0     # max centre distance between rails
-    stock: float = 240.0       # length of the boards you buy
-    kerf: float = 0.3          # saw kerf
-    fit: float = 0.1           # rails are cut this much shorter than the pocket
+    robot: float = 120.0       # floor to underside of the lowest rail
+    robot_height: float = 100.0 # robot cleaner height (only drawn)
+    t: float = 20.0            # stock thickness
+    w: float = 50.0            # stock width
+    slat_gap: float = 10.0     # minimum gap between slats
+    max_span: float = 600.0    # max centre distance between rails
+    stock: float = 2400.0      # length of the boards you buy
+    kerf: float = 3.0          # saw kerf
+    trim: float = 10.0         # cut off one end of each board first; 0 for none
+    fit: float = 1.0           # rails are cut this much shorter than the pocket
     load: float = 15.0         # kg per level for the sag check
     diagonal: bool = False
     no_brace: bool = False
@@ -39,10 +46,19 @@ class Params:
 class Shelf:
     def __init__(self, p: Params):
         self.p = p
+        self.validate(p)
         self.t, self.w = p.t, p.w
         self.W, self.D, self.n = p.width, p.depth, p.levels
         t, w, W, D, n = self.t, self.w, self.W, self.D, self.n
         self.warn = []
+        self.profile = f"{fmt(t, 2)}x{fmt(w, 2)}"
+        # Screws in mm: block to leg and slat to rail (two layers), rail end (through the leg and
+        # 30 mm into the end grain), and brace (through brace and leg into the block, three layers).
+        self.block_screw = longest_screw(2 * t)
+        self.rail_screw = shortest_screw(t + 30)
+        if self.rail_screw is None:
+            raise ValueError("stock too thick: no common screw reaches through a leg into a rail")
+        self.brace_screw = min(self.rail_screw, longest_screw(3 * t))
         if n < 1:
             raise ValueError("levels must be >= 1")
         if D < 4 * t + w:
@@ -60,9 +76,9 @@ class Shelf:
                 pitch = (p.height - (robot + self.struct)) / (n - 1)
         else:
             pitch = p.clear + self.struct
-        if n > 1 and pitch - self.struct < 5:
-            raise ValueError("levels are too close together (clear height < 5 cm)")
-        if robot < 1:
+        if n > 1 and pitch - self.struct < 50:
+            raise ValueError("levels are too close together (clear height < 50 mm)")
+        if robot < 10:
             raise ValueError("robot clearance too small")
         self.robot, self.pitch = robot, pitch
         self.clear = pitch - self.struct if n > 1 else float("nan")
@@ -82,6 +98,8 @@ class Shelf:
         self.xs = [i * (W - w) / (self.m + 1) for i in range(self.ncol)]
         self.span = (W - w) / (self.m + 1)
         self.bay = self.span - w
+        if self.bay <= 0:
+            raise ValueError("maximum span too small: the legs would overlap")
 
         # slats
         zone = D - 4 * t
@@ -92,6 +110,8 @@ class Shelf:
         self.slat_d = [2 * t + i * (w + self.gap) for i in range(self.ns)]
         self.rail_nom = D - 2 * t
         self.rail_len = self.rail_nom - p.fit
+        if self.rail_len <= 0:
+            raise ValueError("rail fit tolerance is larger than the rail")
 
         # legs
         self.legs = []
@@ -111,8 +131,8 @@ class Shelf:
                 zc = self.pocket_lo[0] / 2
             self.zc = zc
             blk = self.blocks[-1]
-            if (blk[2] - blk[1]) < w + 2:
-                self.warn.append("The block that carries the back brace is shorter than the brace + 2 cm; "
+            if (blk[2] - blk[1]) < w + 20:
+                self.warn.append("The block that carries the back brace is shorter than the brace + 20 mm; "
                                  "increase the clear height.")
             if p.diagonal:
                 if n >= 3:
@@ -131,10 +151,25 @@ class Shelf:
             self.brace_len = 0.0
 
         if self.brace:
-            self.anchor_z = min(self.brace_silhouette()[1] + 4.5, self.H - 6)
+            self.anchor_z = min(self.brace_silhouette()[1] + 45, self.H - 60)
         else:
-            self.anchor_z = self.H - 8
+            self.anchor_z = self.H - 80
+        self.anchor_z = max(self.anchor_z, self.H / 2)    # very low shelves
         self.check()
+
+    @staticmethod
+    def validate(p):
+        heights = [("total height", p.height, 50)] if p.height is not None else []
+        clear = p.height is None and p.clear > 0             # otherwise not used, or explained by the design itself
+        check_sizes([("width", p.width, 150), ("depth", p.depth, 90), ("thickness", p.t, 5), ("stock width", p.w, 10),
+                     ("maximum span", p.max_span, 100), ("stock length", p.stock, 300), *heights],
+                    [("slat gap", p.slat_gap), ("saw kerf", p.kerf), ("end trim", p.trim), ("rail fit tolerance", p.fit),
+                     ("load", p.load), ("robot height", p.robot_height)])
+        for name, v in (("clear height", p.clear), ("robot clearance", p.robot)):
+            if not math.isfinite(v):
+                raise ValueError(f"{name} must be a finite number")
+        if clear:
+            require_millimetres("clear height", p.clear, 50)
 
     # --- geometry helpers --------------------------------------------------
     def brace_zone(self, xc):
@@ -159,10 +194,22 @@ class Shelf:
                 z = z0 + off
                 if row == "B":
                     zone = self.brace_zone(xc)
-                    if zone and zone[0] - 0.8 < z < zone[1] + 0.8:
+                    if zone and zone[0] - 8 < z < zone[1] + 8:
                         continue
                 out.append((bi, z))
         return out
+
+    def skipped_screws(self):
+        """[(z, [leg ids])] of the marked block screws left out because the back brace sits there."""
+        skipped = {}
+        for lg in self.legs:
+            driven = {round(z, 6) for _, z in self.leg_block_screws(lg["row"], lg["x"] + self.w / 2)}
+            for _, z0, z1 in self.blocks:
+                for off in block_screws(z1 - z0):
+                    z = round(z0 + off, 6)
+                    if z not in driven:
+                        skipped.setdefault(z, []).append(lg["id"])
+        return sorted(skipped.items())
 
     def brace_screw_z(self, xc):
         zone = self.brace_zone(xc)
@@ -173,49 +220,39 @@ class Shelf:
     def pieces(self):
         P = []
         for lg in self.legs:
-            P.append((lg["id"], "L", self.H))
+            P.append(Part(lg["id"], "L", self.H))
         for lg in self.legs:
-            P.append((f"{lg['id']}.0", "BL", self.robot))
+            P.append(Part(f"{lg['id']}.0", "BL", self.robot))
             for j in range(1, self.n):
-                P.append((f"{lg['id']}.{j}", "BM", self.pitch - self.t))
+                P.append(Part(f"{lg['id']}.{j}", "BM", self.pitch - self.t))
         for k in range(self.n):
             for c in range(self.ncol):
-                P.append((f"R{k + 1}.{c + 1}", "R", self.rail_len))
+                P.append(Part(f"R{k + 1}.{c + 1}", "R", self.rail_len))
         for k in range(self.n):
             for i in range(self.ns):
-                P.append((f"S{k + 1}.{i + 1}", "S", self.W))
+                P.append(Part(f"S{k + 1}.{i + 1}", "S", self.W))
         if self.brace:
-            P.append(("K", "K", self.brace_len))
+            P.append(Part("K", "K", self.brace_len))
         return P
 
     def cut_list(self):
         names = {"L": "Leg, long piece", "BL": "Ledge block (floor to lowest pocket)",
                  "BM": "Block between rails", "R": "Rail", "S": "Slat",
                  "K": "Diagonal back brace" if self.diag else "Back brace (on edge)"}
-        rows = []
-        for code in ("L", "BL", "BM", "R", "S", "K"):
-            ps = [p for p in self.pieces() if p[1] == code]
-            if not ps:
-                continue
-            ids = f"{ps[0][0]} ... {ps[-1][0]}" if len(ps) > 1 else ps[0][0]
-            rows.append((code, names[code], ps[0][2], len(ps), ids))
-        return rows
+        return cut_list(self.pieces(), names)
 
-    def packing(self):
-        pieces = self.pieces()
-        mx = max(p[2] for p in pieces)
-        if mx > self.p.stock + 1e-9:
-            raise ValueError(f"longest piece ({fmt(mx)} cm) is longer than the stock board ({fmt(self.p.stock)} cm)")
-        boards = []
-        for pid, code, L in sorted(pieces, key=lambda q: -q[2]):
-            for b in boards:
-                used = sum(x[2] for x in b) + self.p.kerf * len(b)
-                if used + L <= self.p.stock + 1e-9:
-                    b.append((pid, code, L))
-                    break
-            else:
-                boards.append([(pid, code, L)])
-        return boards
+    def plan(self):
+        """The parts laid out on boards; raises ValueError when one is longer than a board."""
+        return BoardPlan(self.pieces(), self.p.stock, self.p.kerf, self.p.trim)
+
+    @property
+    def outside(self):
+        """Width, depth and height in mm."""
+        return self.W, self.D, self.H
+
+    def board_pieces(self):
+        """The (part ID, length) pairs on each board, in cutting order."""
+        return self.plan().board_pieces()
 
     def screws(self):
         n, ncol = self.n, self.ncol
@@ -226,8 +263,7 @@ class Shelf:
         slat = 2 * n * self.ns * ncol
         rail_end = 2 * n * ncol
         brace = 2 * ncol if self.brace else 0
-        return {"4x35": blk + slat, "4x50": rail_end + brace,
-                "block": blk, "slat": slat, "rail_end": rail_end, "brace": brace,
+        return {"block": blk, "slat": slat, "rail_end": rail_end, "brace": brace,
                 "anchors": 2}
 
     def glue_area(self):
@@ -237,24 +273,19 @@ class Shelf:
         a += self.n * self.ncol * 2 * 2 * self.w * self.t
         return a
 
-    def sag(self, span_cm):
+    def sag(self, span):
         """mm deflection of one slat, simply supported, uniform load; second value includes creep x2."""
-        E = 9000.0                      # N/mm2 softwood
-        I = (self.w * 10) * (self.t * 10) ** 3 / 12.0
-        W_slat = self.p.load * 9.81 / self.ns
-        q = W_slat / (self.W * 10)
-        L = span_cm * 10
-        d = 5 * q * L ** 4 / (384 * E * I)
-        return d, 2 * d, L / 300.0
+        slat_load = self.p.load * GRAVITY / self.ns / self.W
+        return sag(span, slat_load, self.w, self.t)
 
     def check(self):
         p = self.p
-        if self.n > 1 and self.clear < 15:
-            self.warn.append(f"Clear height between levels is only {fmt(self.clear)} cm: low shoes only.")
-        if self.bay < 35:
-            self.warn.append(f"Gap between legs is {fmt(self.bay)} cm: a robot vacuum (about 33 cm) may not pass.")
-        if self.robot < p.robot_height + 1:
-            self.warn.append("Robot clearance is less than robot height + 1 cm.")
+        if self.n > 1 and self.clear < 150:
+            self.warn.append(f"Clear height between levels is only {fmt(self.clear)} mm: low shoes only.")
+        if self.bay < 350:
+            self.warn.append(f"Gap between legs is {fmt(self.bay)} mm: a robot vacuum (about 330 mm) may not pass.")
+        if self.robot < p.robot_height + 10:
+            self.warn.append("Robot clearance is less than robot height + 10 mm.")
         if self.ns < 2:
             self.warn.append("Only one slat per level: increase the depth.")
         d, dcr, lim = self.sag(self.span)

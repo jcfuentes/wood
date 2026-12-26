@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 210" width="360" height="210" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#20271f">
+  <title>Roof style</title>
+  <rect width="360" height="210" fill="#fff"/>
+  <text x="100" y="18" text-anchor="middle" font-weight="bold">Gable (45°)</text>
+  <polygon points="64,170 64,74 100,38 136,74 136,170" fill="#faecd8" stroke="#a87f45"/>
+  <circle cx="100" cy="90" r="5.6" fill="#4b3b28"/>
+  <polygon points="100,38 100,26.7 51,75.7 56.7,81.3" fill="#f0d3a4" stroke="#a87f45"/>
+  <polygon points="94.3,32.3 100,26.7 149,75.7 143.3,81.3" fill="#f0d3a4" stroke="#a87f45"/>
+  <text x="100" y="190" text-anchor="middle" font-size="11">two roof boards</text>
+  <text x="100" y="204" text-anchor="middle" font-size="11">seen from the front</text>
+  <text x="270" y="18" text-anchor="middle" font-weight="bold">Flat, tilted</text>
+  <rect x="234" y="74" width="72" height="96" fill="#fdf6ea" stroke="#a87f45" stroke-dasharray="3 3"/>
+  <rect x="226" y="74" width="8" height="96" fill="#faecd8" stroke="#a87f45"/>
+  <rect x="306" y="62" width="8" height="108" fill="#faecd8" stroke="#a87f45"/>
+  <polygon points="218,76.6667 322,59.3333 322,51.3333 218,68.6667" fill="#f0d3a4" stroke="#a87f45"/>
+  <text x="270" y="190" text-anchor="middle" font-size="11">one roof board, slopes to the front</text>
+  <text x="270" y="204" text-anchor="middle" font-size="11">seen from the side</text>
+</svg>

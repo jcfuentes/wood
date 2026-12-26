@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Wood: build guide generator</title>
+  <link rel="icon" href="/icon.png" type="image/png" sizes="180x180">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #20271f;
+      background: #f3f3ed;
+      font-synthesis: none;
+      --green: #315d42;
+      --green-dark: #244633;
+      --muted: #687269;
+      --line: #e1e4dc;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 320px; }
+    .shell { width: min(100% - 40px, 1040px); margin: 0 auto; padding: 38px 0 64px; }
+    header { margin-bottom: 28px; }
+    .brand-lockup { display: flex; align-items: center; gap: 15px; }
+    .brand-mark { width: 56px; height: 56px; flex: 0 0 auto; }
+    .brand-copy { min-width: 0; }
+    .eyebrow { color: var(--green); font-size: 12px; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; }
+    h1 { margin: 8px 0; font-family: Georgia, serif; font-size: clamp(32px, 5vw, 48px); font-weight: 500; letter-spacing: -.04em; }
+    header p { max-width: 620px; margin: 0; color: var(--muted); line-height: 1.6; }
+    .tabs { display: flex; gap: 8px; border-bottom: 1px solid #d7dcd2; margin-bottom: 22px; }
+    .tab { padding: 12px 17px; border: 0; border-bottom: 3px solid transparent; background: transparent; color: var(--muted); font: inherit; font-weight: 700; cursor: pointer; }
+    .tab[aria-selected="true"] { border-bottom-color: var(--green); color: var(--green-dark); }
+    .panel { overflow: hidden; border: 1px solid #e0e3da; border-radius: 16px; background: white; box-shadow: 0 14px 38px #33432b0b; }
+    .panel-head { padding: 23px 26px 18px; border-bottom: 1px solid var(--line); }
+    .panel-head h2 { margin: 0 0 5px; font-family: Georgia, serif; font-size: 25px; font-weight: 500; }
+    .panel-head p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+    form { padding: 22px 26px 26px; }
+    .section-title { margin: 0 0 14px; color: var(--green-dark); font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .field { display: flex; min-width: 0; flex-direction: column; gap: 6px; }
+    .field label { font-size: 13px; font-weight: 700; }
+    .label-row { display: flex; align-items: center; gap: 6px; min-height: 24px; }
+    .help { width: 24px; height: 24px; flex: 0 0 auto; padding: 0; border: 1px solid #b9c7bb; border-radius: 50%; background: #f3f6f1; color: var(--green-dark); font: inherit; font-size: 13px; font-weight: 750; line-height: 1; cursor: pointer; }
+    .help:hover, .help.open { background: var(--green); color: white; }
+    .help:focus-visible { outline: 3px solid #315d4255; outline-offset: 1px; }
+    .balloon { position: absolute; margin: 0; width: min(394px, calc(100vw - 24px)); padding: 0; overflow: visible; border: 1px solid #b9c7bb; border-radius: 12px; background: white; color: inherit; box-shadow: 0 14px 38px #20271f33; }
+    .balloon::before { content: ""; position: absolute; top: -8px; left: calc(var(--tail, 50%) - 7px); width: 14px; height: 14px; border: solid #b9c7bb; border-width: 1px 0 0 1px; background: white; transform: rotate(45deg); }
+    .balloon.above::before { top: auto; bottom: -8px; transform: rotate(225deg); }
+    .balloon h3 { margin: 14px 16px 6px; font-size: 14px; }
+    .balloon img { display: block; width: calc(100% - 32px); height: auto; aspect-ratio: 360 / 210; margin: 0 16px; }
+    .balloon p { margin: 8px 16px 16px; font-size: 13px; line-height: 1.5; }
+    .balloon a { color: var(--green-dark); font-weight: 700; }
+    .field small { min-height: 17px; color: var(--muted); font-size: 11px; line-height: 1.4; }
+    input, select { width: 100%; min-height: 42px; padding: 9px 11px; border: 1px solid #ccd2c8; border-radius: 8px; background: #fff; color: inherit; font: inherit; font-size: 14px; }
+    input:focus, select:focus { outline: 3px solid #315d4225; border-color: var(--green); }
+    .toggle-grid { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+    .check { display: inline-flex; align-items: center; gap: 9px; min-height: 42px; padding: 9px 12px; border: 1px solid #ccd2c8; border-radius: 8px; font-size: 13px; font-weight: 650; cursor: pointer; }
+    .check input { width: 16px; min-height: 16px; height: 16px; margin: 0; accent-color: var(--green); }
+    .divider { height: 1px; margin: 22px 0; background: var(--line); }
+    .actions { display: flex; align-items: center; gap: 14px; margin-top: 24px; }
+    button[type="submit"] { min-height: 45px; padding: 0 19px; border: 0; border-radius: 8px; background: var(--green); color: white; font: inherit; font-weight: 750; cursor: pointer; }
+    button[type="submit"]:hover { background: var(--green-dark); }
+    button:disabled { cursor: wait; opacity: .65; }
+    .hint { color: var(--muted); font-size: 12px; }
+    .result { display: none; margin: 0 26px 26px; padding: 16px; border: 1px solid var(--line); border-radius: 10px; background: #f7f8f5; }
+    .result.visible { display: block; }
+    .result.success { border-color: #bbd7c2; background: #f2f8f3; }
+    .result.failure { border-color: #e8c5bd; background: #fff6f3; }
+    .result-title { margin: 0 0 8px; font-size: 14px; font-weight: 800; }
+    .result pre { overflow: auto; max-height: 280px; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; color: #354039; font: 12px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .saved-configurations, .golden-panel { margin-top: 22px; }
+    .golden-panel .label-row h2 { margin: 0; }
+    .golden-panel .label-row { margin-bottom: 5px; }
+    #golden-choices td:nth-child(2) { min-width: 220px; white-space: normal; }
+    #golden-choices .reason { color: var(--muted); }
+    .markdown-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 14px 26px 0; }
+    .boards { padding: 0 26px 26px; }
+    .panel-head + .boards { padding-top: 22px; }
+    .boards table { margin-top: 14px; border-collapse: collapse; font-size: 13px; }
+    .boards th, .boards td { padding: 7px 14px 7px 0; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+    #settings-result td:nth-child(3) { min-width: 190px; white-space: normal; }    /* several changes in one row */
+    .boards .hint { line-height: 1.5; }
+    .boards details { color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .table-scroll { overflow-x: auto; }
+    .markdown-toolbar button, .boards button { padding: 8px 12px; border: 1px solid #ccd2c8; border-radius: 7px; background: white; color: var(--green-dark); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .markdown-toolbar button:hover, .boards button:hover { background: #f3f6f1; }
+    .markdown-status { color: var(--muted); font-size: 12px; }
+    .result-link { display: inline-block; margin-bottom: 10px; color: var(--green-dark); font-size: 14px; font-weight: 700; }
+    .summary { overflow: auto; max-height: 520px; margin: 14px 26px 26px; padding: 4px 18px 18px; border: 1px solid var(--line); border-radius: 10px; background: #f7f8f5; overflow-wrap: anywhere; font-size: 13px; line-height: 1.5; }
+    .summary h2 { margin: 24px 0 4px; font-size: 16px; }
+    .summary p { margin: 8px 0; }
+    .summary a { color: var(--green-dark); font-weight: 700; }
+    .summary table { border-collapse: collapse; background: white; }
+    .summary th, .summary td { padding: 5px 12px; border: 1px solid var(--line); text-align: left; }
+    .sourcing-panel { margin-top: 22px; }
+    .sourcing-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 20px 26px 26px; }
+    .source-card { padding: 16px; border: 1px solid var(--line); border-radius: 10px; background: #fbfcfa; }
+    .source-card h3 { margin: 0 0 6px; font-size: 14px; }
+    .source-card p { min-height: 36px; margin: 0 0 12px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .source-card span, .source-card a { color: var(--green); font-size: 11px; font-weight: 750; letter-spacing: .04em; text-transform: uppercase; }
+    [hidden] { display: none !important; }
+    @media (max-width: 700px) {
+      .shell { width: min(100% - 24px, 1040px); padding-top: 24px; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      form, .panel-head { padding-right: 18px; padding-left: 18px; }
+      .sourcing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-right: 18px; padding-left: 18px; }
+      .result { margin-right: 18px; margin-left: 18px; }
+      .markdown-toolbar { padding-right: 18px; padding-left: 18px; }
+      .summary { margin-right: 18px; margin-left: 18px; }
+      .boards { padding-right: 18px; padding-left: 18px; }
+    }
+    @media (max-width: 450px) {
+      .grid { grid-template-columns: 1fr; }
+      .sourcing-grid { grid-template-columns: 1fr; }
+      .tab { flex: 1; padding-right: 8px; padding-left: 8px; font-size: 13px; }
+      .actions { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div class="brand-lockup">
+        <img class="brand-mark" src="/icon.svg" alt="">
+        <div class="brand-copy">
+          <div class="eyebrow">Wood</div>
+          <h1>Build guide generator</h1>
+          <p>Choose a project, tune its dimensions and materials, then generate a build guide with drawings, as a web page and as Markdown.</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="tabs" role="tablist" aria-label="Guide type">
+      <!-- tabs: gui_form.py makes one for each model in models.py -->
+    </div>
+
+    <!-- forms: gui_form.py makes one for each model in models.py -->
+
+    <section class="panel" aria-labelledby="settings-title">
+      <div class="panel-head">
+        <h2 id="settings-title">Fewer saw settings</h2>
+        <p>See whether a small change of size lets more pieces share one length, so you set the saw jig less often. Each size may move by up to <span id="settings-limit">30</span> mm.</p>
+      </div>
+      <div class="boards">
+        <button id="find-settings" type="button">Check my design</button>
+        <button id="change-limit" type="button">Change the limit</button>
+        <span class="markdown-status" id="settings-status" role="status" aria-live="polite"></span>
+        <div id="settings-result" hidden>
+          <div class="table-scroll"><table>
+            <thead><tr><th>Settings</th><th>Lengths (mm)</th><th>Change</th><th>Outside (mm)</th><th>Boards</th><th></th></tr></thead>
+            <tbody></tbody>
+          </table></div>
+        </div>
+        <p class="hint"><a href="/fewer-settings.html" target="_blank" rel="noopener">How fewer settings are calculated</a></p>
+      </div>
+    </section>
+
+    <section class="panel golden-panel" id="golden-panel" aria-labelledby="golden-title" hidden>
+      <div class="panel-head">
+        <div class="label-row"><h2 id="golden-title">Golden ratio</h2><button class="help" type="button" popovertarget="help-golden-ratio" aria-label="Explain the golden ratio">?</button></div>
+        <p>See how far the shape of your shoe shelf is from the golden ratio, about 1.618, and which sizes would reach it.</p>
+      </div>
+      <div class="boards">
+        <button id="check-golden" type="button">Check my shoe shelf</button>
+        <span class="markdown-status" id="golden-status" role="status" aria-live="polite"></span>
+        <div id="golden-result" hidden>
+          <div class="table-scroll"><table id="golden-views">
+            <thead><tr><th>Seen from</th><th>Sizes (mm)</th><th>Longer ÷ shorter</th><th>Compared with 1.618</th></tr></thead>
+            <tbody></tbody>
+          </table></div>
+          <div class="table-scroll"><table id="golden-choices">
+            <thead><tr><th>Make golden</th><th>Change</th><th>Front</th><th>Side</th><th>Settings</th><th>Boards</th><th></th></tr></thead>
+            <tbody></tbody>
+          </table></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel saved-configurations" aria-labelledby="saved-configurations-title">
+      <div class="panel-head">
+        <h2 id="saved-configurations-title">Saved configurations</h2>
+        <p>The settings of every design under <code>.artifacts/</code>.</p>
+      </div>
+      <div class="markdown-toolbar">
+        <button id="refresh-configurations" type="button">Refresh summary</button>
+        <button id="copy-configurations" type="button">Copy Markdown</button>
+        <a href="/configurations.md" download="saved-configurations.md">Download Markdown</a>
+        <span class="markdown-status" id="configurations-status" role="status" aria-live="polite">Loading saved guides…</span>
+      </div>
+      <div class="summary" id="configurations-summary"></div>
+    </section>
+
+    <section class="panel sourcing-panel" aria-labelledby="wood-sources-title">
+      <div class="panel-head">
+        <h2 id="wood-sources-title">Where to buy wood</h2>
+        <p>See which boards from the shop list suit the project that is open above, using your current settings.</p>
+      </div>
+      <div class="sourcing-grid">
+        <article class="source-card">
+          <h3>Local lumberyards</h3>
+          <p>Nearby suppliers for project-ready boards and timber.</p>
+          <span>Retailer links coming soon</span>
+        </article>
+        <article class="source-card">
+          <h3>Home improvement stores</h3>
+          <p>Local stores with common construction lumber in stock.</p>
+          <span>Retailer links coming soon</span>
+        </article>
+        <article class="source-card">
+          <h3>Online wood suppliers</h3>
+          <p>Dried and planed spruce boards, 18 and 27 mm thick.</p>
+          <a href="https://meineholzhandlung.de/products/fichte-glattkantbretter-18mm" target="_blank" rel="noopener">Meine Holzhandlung</a>
+        </article>
+      </div>
+      <div class="boards">
+        <button id="find-boards" type="button">Find boards for my design</button>
+        <span class="markdown-status" id="boards-status" role="status" aria-live="polite"></span>
+        <div id="boards-result" hidden>
+          <div class="table-scroll"><table>
+            <thead><tr><th>Board (mm)</th><th>Buy</th><th>Each</th><th>Total</th><th></th></tr></thead>
+            <tbody></tbody>
+          </table></div>
+          <p class="hint" id="boards-note"></p>
+          <details><summary>Boards that do not suit this design</summary><ul></ul></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Explanations opened by the ? buttons. Their drawings are in resources/help/. -->
+  <div class="balloon" id="help-bird-width" popover role="dialog" aria-labelledby="help-bird-width-title">
+    <h3 id="help-bird-width-title">Board width</h3>
+    <img src="/help/board-width.svg" width="360" height="210" loading="lazy" alt="A board with its width marked, from one long edge to the other.">
+    <p>The wide side of the boards you buy. Every part of the birdhouse keeps this full width, so it is also the width of the box. The room inside is this width minus two board thicknesses, and tits need at least 120 mm.</p>
+  </div>
+  <div class="balloon" id="help-bird-thickness" popover role="dialog" aria-labelledby="help-bird-thickness-title">
+    <h3 id="help-bird-thickness-title">Board thickness</h3>
+    <img src="/help/board-thickness.svg" width="360" height="210" loading="lazy" alt="A board with its thickness marked, from the bottom face to the top face.">
+    <p>The thin side of the boards you buy. Measure it, because planed boards are often thinner than their name says. Thicker boards leave less room inside the box.</p>
+  </div>
+  <div class="balloon" id="help-board-length" popover role="dialog" aria-labelledby="help-board-length-title">
+    <h3 id="help-board-length-title">Board length</h3>
+    <img src="/help/board-length.svg" width="360" height="210" loading="lazy" alt="A board with its length marked, from end to end.">
+    <p>How long each board is when you buy it, before any cut. The plan divides the parts over boards of this length and tells you how many to buy. No part can be longer than what is left after the end trim.</p>
+  </div>
+  <div class="balloon" id="help-wall-height" popover role="dialog" aria-labelledby="help-wall-height-title">
+    <h3 id="help-wall-height-title">Wall height</h3>
+    <img src="/help/wall-height.svg" width="360" height="210" loading="lazy" alt="Left, a box with a gable roof seen from the front. Right, a box with a flat roof seen from the side. On both, 240 mm is marked from the bottom of the wall to where the roof starts.">
+    <p>From the bottom of the box to where the roof starts at the front. The roof comes on top of this. With a gable roof the front and back also have a peak. With a flat roof the back wall is 30 mm higher than the front.</p>
+  </div>
+  <div class="balloon" id="help-roof-style" popover role="dialog" aria-labelledby="help-roof-style-title">
+    <h3 id="help-roof-style-title">Roof style</h3>
+    <img src="/help/roof-style.svg" width="360" height="210" loading="lazy" alt="Left, a gable roof with two sloping boards. Right, a flat roof with one board that slopes to the front.">
+    <p>Gable: two boards meet at a peak, and one of them is the lid. Flat: a single board is the lid and slopes to the front, so the rain runs off.</p>
+  </div>
+  <div class="balloon" id="help-entrance" popover role="dialog" aria-labelledby="help-entrance-title">
+    <h3 id="help-entrance-title">Entrance diameter</h3>
+    <img src="/help/entrance.svg" width="360" height="210" loading="lazy" alt="The front panel with the entrance hole. 28 mm is marked across the hole.">
+    <p>The size of the round hole, measured straight across. It decides which birds fit: 28 mm suits blue and coal tits, 32 mm suits great tits but also lets in sparrows.</p>
+  </div>
+  <div class="balloon" id="help-kerf" popover role="dialog" aria-labelledby="help-kerf-title">
+    <h3 id="help-kerf-title">Saw kerf</h3>
+    <img src="/help/kerf.svg" width="360" height="210" loading="lazy" alt="A saw blade between two pieces of a board. The strip that the blade turns into sawdust is marked as 3 mm.">
+    <p>A saw does not only divide the wood: it turns a strip as wide as its teeth into sawdust. That strip is the kerf. The plan leaves this much between the parts, so that the last part on a board is not too short. The width is often printed on the blade. If not, make one cut in scrap wood and measure the slot.</p>
+  </div>
+  <div class="balloon" id="help-end-trim" popover role="dialog" aria-labelledby="help-end-trim-title">
+    <h3 id="help-end-trim-title">End trim</h3>
+    <img src="/help/end-trim.svg" width="360" height="210" loading="lazy" alt="A board seen from above. A 10 mm strip at one end is cut off, and the first piece is measured from the clean end.">
+    <p>The end of a new board is often rough, cracked or not square. This is how much you cut off one end of each board before you measure the first part. Use 0 if the ends are already clean and square.</p>
+  </div>
+  <div class="balloon" id="help-shelf-width" popover role="dialog" aria-labelledby="help-shelf-width-title">
+    <h3 id="help-shelf-width-title">Outer width</h3>
+    <img src="/help/shelf-width.svg" width="360" height="210" loading="lazy" alt="A shelf seen from the front. 1000 mm is marked from the outside of the left legs to the outside of the right legs.">
+    <p>From the outside of the left legs to the outside of the right legs. The slats are cut to this length, so your boards cannot be shorter than this. A wide shelf gets extra legs in between; the maximum rail span below decides when.</p>
+  </div>
+  <div class="balloon" id="help-shelf-depth" popover role="dialog" aria-labelledby="help-shelf-depth-title">
+    <h3 id="help-shelf-depth-title">Outer depth</h3>
+    <img src="/help/shelf-depth.svg" width="360" height="210" loading="lazy" alt="A shelf seen from above. 320 mm is marked from the front of the front legs to the back of the back legs. The back brace sticks out another 20 mm behind it.">
+    <p>From the front of the front legs to the back of the back legs. The back brace is screwed on behind that, so with a brace the shelf takes up one board thickness more. A deeper shelf gets more slats on each level.</p>
+  </div>
+  <div class="balloon" id="help-shelf-levels" popover role="dialog" aria-labelledby="help-shelf-levels-title">
+    <h3 id="help-shelf-levels-title">Number of levels</h3>
+    <img src="/help/shelf-levels.svg" width="360" height="210" loading="lazy" alt="Left, a shelf with three levels. Right, a taller shelf with four levels. The levels are numbered from the bottom.">
+    <p>How many surfaces for shoes the shelf has, counted from the lowest one. The floor below it does not count. Each extra level makes the shelf taller, unless you set a total height: then the levels move closer together.</p>
+  </div>
+  <div class="balloon" id="help-shelf-clear" popover role="dialog" aria-labelledby="help-shelf-clear-title">
+    <h3 id="help-shelf-clear-title">Clear height</h3>
+    <img src="/help/clear-height.svg" width="360" height="210" loading="lazy" alt="Two levels seen from the side. 250 mm is marked from the top of the lower slats to the underside of the rail above.">
+    <p>The free space for shoes: from the top of the slats to the underside of the rails above. Measure your tallest shoes and add a little to take them out easily. Below 150 mm the guide warns that only low shoes fit. This value is not used if you fill in a total height, or if the shelf has only one level.</p>
+  </div>
+  <div class="balloon" id="help-shelf-height" popover role="dialog" aria-labelledby="help-shelf-height-title">
+    <h3 id="help-shelf-height-title">Total height</h3>
+    <img src="/help/total-height.svg" width="360" height="210" loading="lazy" alt="A shelf seen from the front. 740 mm is marked from the floor to the top of the highest level. Between the levels, 250 mm is left each time.">
+    <p>From the floor to the top of the highest level. Leave it empty to let the height follow from the clear height. Fill it in if the shelf must fit under something: the space is then divided equally between the levels. With one level, it also sets the floor to lowest rail.</p>
+  </div>
+  <div class="balloon" id="help-shelf-robot" popover role="dialog" aria-labelledby="help-shelf-robot-title">
+    <h3 id="help-shelf-robot-title">Floor to lowest rail</h3>
+    <img src="/help/floor-to-rail.svg" width="360" height="210" loading="lazy" alt="The lowest level seen from the side. 120 mm is marked from the floor to the underside of the rail.">
+    <p>The free space under the shelf, from the floor to the underside of the lowest rails. A robot vacuum or a broom has to fit here. A larger value lifts all the levels, unless you set a total height: then the levels move closer together.</p>
+  </div>
+  <div class="balloon" id="help-shelf-robot-height" popover role="dialog" aria-labelledby="help-shelf-robot-height-title">
+    <h3 id="help-shelf-robot-height-title">Robot vacuum height</h3>
+    <img src="/help/robot-height.svg" width="360" height="210" loading="lazy" alt="A robot vacuum of 100 mm high drives under the lowest rail, which is 120 mm above the floor. That leaves 20 mm free.">
+    <p>How tall your robot vacuum is, including any bump on top. It does not change any part. It is only used to warn you when there is less than 10 mm of space between the robot and the lowest rail.</p>
+  </div>
+  <div class="balloon" id="help-shelf-thickness" popover role="dialog" aria-labelledby="help-shelf-thickness-title">
+    <h3 id="help-shelf-thickness-title">Stock thickness</h3>
+    <img src="/help/board-thickness.svg" width="360" height="210" loading="lazy" alt="A board with its thickness marked, from the bottom face to the top face.">
+    <p>The thin side of the boards you buy. The whole shelf is made from one size of board. Each leg is two layers thick, and so is each level: a slat on top of a rail. Thicker boards bend less.</p>
+  </div>
+  <div class="balloon" id="help-shelf-stock-width" popover role="dialog" aria-labelledby="help-shelf-stock-width-title">
+    <h3 id="help-shelf-stock-width-title">Stock width</h3>
+    <img src="/help/board-width.svg" width="360" height="210" loading="lazy" alt="A board with its width marked, from one long edge to the other.">
+    <p>The wide side of the boards you buy. Legs, rails, slats and the back brace all have this width. With wider boards, fewer slats fit on each level.</p>
+  </div>
+  <div class="balloon" id="help-slat-gap" popover role="dialog" aria-labelledby="help-slat-gap-title">
+    <h3 id="help-slat-gap-title">Minimum slat gap</h3>
+    <img src="/help/slat-gap.svg" width="360" height="210" loading="lazy" alt="One level seen from the side: four slats lie on a rail, with three equal gaps of 13.3 mm between them.">
+    <p>The slats are the strips the shoes stand on. This is the smallest space you accept between two of them. The guide fits as many slats as it can and divides the space that is left equally, so the real gap is usually a little larger.</p>
+  </div>
+  <div class="balloon" id="help-rail-span" popover role="dialog" aria-labelledby="help-rail-span-title">
+    <h3 id="help-rail-span-title">Maximum rail span</h3>
+    <img src="/help/rail-span.svg" width="360" height="210" loading="lazy" alt="Two shelves of 1000 mm wide. With a maximum of 600 mm there is an extra row of legs in the middle and 475 mm between the rails. With a maximum of 1000 mm there are no legs in the middle and 950 mm between the rails.">
+    <p>The slats rest on rails, and every rail sits between a front leg and a back leg. This is the longest distance you allow from the middle of one rail to the middle of the next. If the shelf is wider, the guide adds rows of legs. A smaller value gives a stiffer shelf with more parts.</p>
+  </div>
+  <div class="balloon" id="help-rail-fit" popover role="dialog" aria-labelledby="help-rail-fit-title">
+    <h3 id="help-rail-fit-title">Rail fit tolerance</h3>
+    <img src="/help/rail-fit.svg" width="360" height="210" loading="lazy" alt="One rail between a front leg and a back leg, seen from the side. The space between the legs is 280 mm and the rail is cut to 279 mm, which leaves 1 mm of play.">
+    <p>The ends of each rail slide into slots in the legs, called pockets. A rail of exactly the same length as the space can jam, so each rail is cut a little shorter. With 1 mm, a space of 280 mm gets a rail of 279 mm. Use a larger value if your cuts are less exact. Use 0 for no play at all.</p>
+  </div>
+  <div class="balloon" id="help-load" popover role="dialog" aria-labelledby="help-load-title">
+    <h3 id="help-load-title">Load per level</h3>
+    <img src="/help/load.svg" width="360" height="210" loading="lazy" alt="A slat resting on two rails. Arrows show 15 kg pressing down, and the slat bends in the middle.">
+    <p>The weight you expect on one level, spread evenly. It is only used to check how far the slats bend, and it does not change any part. If they would bend too much, the guide warns you and suggests a smaller rail span.</p>
+  </div>
+  <div class="balloon" id="help-back-brace" popover role="dialog" aria-labelledby="help-back-brace-title">
+    <h3 id="help-back-brace-title">Back brace</h3>
+    <img src="/help/back-brace.svg" width="360" height="210" loading="lazy" alt="Three shelves seen from the back: with a straight brace, with a diagonal brace, and without a brace, which leans sideways.">
+    <p>A board across the back that keeps the shelf from leaning sideways. The standard one is straight. The diagonal one runs across the levels and needs at least three of them; with fewer you get the straight one. You can also leave the brace out, but then the shelf is less stiff.</p>
+  </div>
+  <div class="balloon" id="help-size-limit" popover role="dialog" aria-labelledby="help-size-limit-title">
+    <h3 id="help-size-limit-title">Largest size change</h3>
+    <img src="/help/size-limit.svg" width="360" height="210" loading="lazy" alt="A scale for the depth. You asked for 320 mm. The search looks from 290 to 350 mm, 30 mm to each side, and finds that 311 mm saves a setting.">
+    <p>The guide looks for sizes close to yours that make parts equally long, so you set the saw less often. This is how far each size may move up or down in that search. Use a small value if the piece must fit an exact space, and a larger one if you have room. Your own sizes only change if you choose a suggestion.</p>
+  </div>
+  <div class="balloon" id="help-golden-ratio" popover role="dialog" aria-labelledby="help-golden-ratio-title">
+    <h3 id="help-golden-ratio-title">Golden ratio</h3>
+    <img src="/help/golden-ratio.svg" width="360" height="210" loading="lazy" alt="A rectangle 1.618 long and 1 high. A line cuts it into a square of 1 by 1 and a smaller rectangle of 0.618 by 1, which has the same shape as the whole.">
+    <p>Two sizes have the golden ratio when the longer one is about 1.618 times the shorter one. Cut a square off such a rectangle, and the piece that is left has the same shape again.</p>
+    <p>Why would it please the eye? In 1876 Gustav Fechner showed people ten rectangles, and 35% liked the golden one best. Some say it resembles our field of view, others that we are used to it from art and everyday things. None of this is proven, and later tests disagree: some found the same, others no preference at all. Take it as a starting point and trust your own eye.</p>
+    <p>Sources: <a href="https://www.uv.es/revispsi/articulos2.16/5Vico.pdf" target="_blank" rel="noopener">Fechner's numbers and later tests</a>, <a href="https://journals.sagepub.com/doi/10.1068/p240937" target="_blank" rel="noopener">a review from 1995</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3485848" target="_blank" rel="noopener">a study from 2012</a>.</p>
+  </div>
+  <script>
+    // The browser opens and closes the balloons; this puts each one beside the button that was used.
+    const helpButtons = [...document.querySelectorAll(".help")];
+    let helpButton = null;
+    function placeBalloon(balloon) {
+      const button = helpButton.getBoundingClientRect();
+      const { offsetWidth: width, offsetHeight: height } = balloon;
+      const page = document.documentElement.clientWidth;
+      const middle = button.left + button.width / 2;
+      const left = Math.max(12, Math.min(middle - width / 2, page - width - 12));
+      const above = button.bottom + 12 + height > window.innerHeight && button.top - 12 - height >= 0;
+      balloon.classList.toggle("above", above);
+      balloon.style.setProperty("--tail", `${middle - left}px`);
+      balloon.style.left = `${left + window.scrollX}px`;
+      balloon.style.top = `${(above ? button.top - 12 - height : button.bottom + 12) + window.scrollY}px`;
+    }
+    helpButtons.forEach((button) => button.addEventListener("click", () => { helpButton = button; }));
+    document.querySelectorAll(".balloon").forEach((balloon) => {
+      balloon.addEventListener("beforetoggle", (event) => {
+        if (event.newState === "open") balloon.style.visibility = "hidden";    // until it is in place
+      });
+      balloon.addEventListener("toggle", (event) => {
+        const open = event.newState === "open";
+        helpButtons.forEach((button) => {
+          if (button.popoverTargetElement === balloon) button.classList.toggle("open", open && button === helpButton);
+        });
+        if (open) placeBalloon(balloon);
+        balloon.style.visibility = "";
+      });
+    });
+    window.addEventListener("resize", () => {
+      const balloon = document.querySelector(".balloon:popover-open");
+      if (balloon) placeBalloon(balloon);
+    });
+
+    const summary = document.getElementById("configurations-summary");
+    let summaryMarkdown = "";
+    const markdownStatus = document.getElementById("configurations-status");
+    async function load(address) {
+      const response = await fetch(address, { cache: "no-store" });
+      const text = await response.text();
+      if (!response.ok) throw new Error(text || `Request failed (${response.status})`);
+      return text;
+    }
+    async function refreshConfigurations() {
+      markdownStatus.textContent = "Loading saved guides…";
+      try {
+        const [html, markdown] = await Promise.all([load("/configurations.html"), load("/configurations.md")]);
+        summary.innerHTML = html;            // the server escapes all saved text
+        summary.querySelectorAll("a").forEach((link) => { link.target = "_blank"; link.rel = "noopener"; });
+        summaryMarkdown = markdown;
+        markdownStatus.textContent = "Summary is up to date.";
+      } catch (error) {
+        summary.textContent = summaryMarkdown = "";
+        markdownStatus.textContent = `Could not load saved guides: ${error.message}`;
+      }
+    }
+    document.getElementById("refresh-configurations")
+      .addEventListener("click", refreshConfigurations);
+    document.getElementById("copy-configurations").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(summaryMarkdown);
+        markdownStatus.textContent = "Markdown copied to clipboard.";
+      } catch (error) {
+        markdownStatus.textContent = `Could not copy Markdown: ${error.message}`;
+      }
+    });
+    refreshConfigurations();
+
+    const tabs = [...document.querySelectorAll(".tab")];
+    tabs.forEach((tab) => tab.addEventListener("click", () => {
+      tabs.forEach((item) => {
+        const selected = item === tab;
+        item.setAttribute("aria-selected", String(selected));
+        document.getElementById(item.getAttribute("aria-controls")).hidden = !selected;
+      });
+      clearBoards();
+      clearSettings();
+      clearGolden();
+    }));
+
+    // Of the boxes in one group, such as the two choices for a back brace, only one can be on.
+    const groupedChoices = [...document.querySelectorAll("input[data-group]")];
+    groupedChoices.forEach((choice) => choice.addEventListener("change", () => {
+      if (choice.checked) groupedChoices.forEach((other) => {
+        if (other !== choice && other.form === choice.form && other.dataset.group === choice.dataset.group) other.checked = false;
+      });
+    }));
+
+    async function send(address, form) {
+      const params = {};
+      for (const [key, value] of new FormData(form)) params[key] = value;
+      form.querySelectorAll('input[type="checkbox"]').forEach((input) => {
+        params[input.name] = input.checked;
+      });
+      for (const input of form.querySelectorAll('input[type="number"]')) {
+        if (input.value === "") params[input.name] = null;
+      }
+      const response = await fetch(address, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ script: form.dataset.script, params }),
+      });
+      return response.json();
+    }
+
+    const settingsButton = document.getElementById("find-settings");
+    const settingsStatus = document.getElementById("settings-status");
+    const settingsResult = document.getElementById("settings-result");
+    const round = (value) => Number(value.toFixed(2));
+    function clearSettings() {
+      settingsResult.hidden = true;
+      settingsStatus.textContent = "";
+      document.getElementById("settings-limit").textContent = openForm().elements.limit.value || "…";
+      settingsButton.textContent = `Check my ${openForm().dataset.name}`;
+    }
+    document.getElementById("change-limit").addEventListener("click", () => {
+      const field = openForm().elements.limit;
+      field.scrollIntoView({ block: "center" });
+      field.select();
+    });
+    function applySizes(form, choice, status) {
+      for (const change of choice.changes) form.elements[change.name].value = change.to;
+      clearSettings();
+      clearGolden();
+      clearBoards();
+      status.textContent = `The form now has ${choice.changes.map((change) =>
+        `${change.label.toLowerCase()} ${round(change.to)} mm`).join(" and ")}. Generate the guide to continue.`;
+    }
+    settingsButton.addEventListener("click", async () => {
+      const form = openForm();
+      if (!form.reportValidity()) return;
+      clearSettings();
+      settingsButton.disabled = true;
+      settingsStatus.textContent = "Calculating…";
+      try {
+        const data = await send("/settings", form);
+        if (!data.ok) throw new Error(data.message || data.error);
+        const addRow = (design, change) => {
+          const row = document.createElement("tr");
+          for (const text of [design.settings.length, design.settings.map(round).join(", "), change,
+            design.outside.map(round).join(" × "), design.boards]) row.insertCell().textContent = text;
+          return row;
+        };
+        const rows = data.suggestions.map((choice) => {
+          const row = addRow(choice, choice.changes.map((change) =>
+            `${change.label} ${round(change.from)} → ${round(change.to)}`).join(", "));
+          const use = document.createElement("button");
+          use.type = "button";
+          use.textContent = "Use these sizes";
+          use.addEventListener("click", () => applySizes(form, choice, settingsStatus));
+          row.insertCell().append(use);
+          return row;
+        });
+        const now = addRow(data.now, "Your sizes");
+        now.insertCell();
+        settingsResult.querySelector("tbody").replaceChildren(now, ...rows);
+        settingsResult.hidden = false;
+        settingsStatus.textContent = rows.length ? "These sizes need fewer settings."
+          : `No change of up to ${data.limit} mm per size gives fewer settings (checked: ${data.checked.join(", ").toLowerCase()}).`;
+      } catch (error) {
+        settingsStatus.textContent = error.message;
+      } finally {
+        settingsButton.disabled = false;
+      }
+    });
+
+    const goldenButton = document.getElementById("check-golden");
+    const goldenStatus = document.getElementById("golden-status");
+    const goldenResult = document.getElementById("golden-result");
+    function clearGolden() {
+      document.getElementById("golden-panel").hidden = openForm().dataset.script !== "shoe_shelf";
+      goldenResult.hidden = true;
+      goldenStatus.textContent = "";
+    }
+    function goldenDifference(view) {
+      if (view.golden) return "golden, within 1%";
+      return `${Math.abs(view.difference).toFixed(0)}% ${view.difference > 0 ? "above" : "below"}`;
+    }
+    function tableRow(texts) {
+      const row = document.createElement("tr");
+      for (const text of texts) row.insertCell().textContent = text;
+      return row;
+    }
+    goldenButton.addEventListener("click", async () => {
+      const form = openForm();
+      if (!form.reportValidity()) return;
+      clearGolden();
+      goldenButton.disabled = true;
+      goldenStatus.textContent = "Calculating…";
+      try {
+        const data = await send("/golden", form);
+        if (!data.ok) throw new Error(data.message || data.error);
+        const ratios = (design) => [design.views.Front, design.views.Side].map((view) => view.ratio.toFixed(2));
+        document.querySelector("#golden-views tbody").replaceChildren(...Object.entries(data.now.views).map(([name, view]) =>
+          tableRow([`${name} (${view.pair.join(" and ")})`, view.sizes.map(round).join(" × "), view.ratio.toFixed(2), goldenDifference(view)])));
+        const now = tableRow(["", "Your sizes", ...ratios(data.now), data.now.settings, data.now.boards, ""]);
+        document.querySelector("#golden-choices tbody").replaceChildren(now, ...data.choices.map((choice) => {
+          if (choice.reason) {
+            const row = tableRow([choice.view, `Keep the ${choice.keep}: not practical. ${choice.reason}`]);
+            row.cells[1].colSpan = 6;
+            row.cells[1].className = "reason";
+            return row;
+          }
+          const [setting] = choice.changes;
+          const how = setting.name === choice.change ? "" : ` (${setting.label.toLowerCase()} ${round(setting.from)} → ${round(setting.to)})`;
+          const row = tableRow([choice.view, `Keep the ${choice.keep}, ${choice.change} ${round(choice.from)} → ${round(choice.to)}${how}`,
+            ...ratios(choice), choice.settings, choice.boards]);
+          const use = document.createElement("button");
+          use.type = "button";
+          use.textContent = "Use this size";
+          use.addEventListener("click", () => applySizes(form, choice, goldenStatus));
+          row.insertCell().append(use);
+          return row;
+        }));
+        document.getElementById("golden-choices").hidden = data.choices.length === 0;
+        goldenResult.hidden = false;
+        goldenStatus.textContent = data.choices.length ? "" : "The front and the side already have the golden ratio.";
+      } catch (error) {
+        goldenStatus.textContent = error.message;
+      } finally {
+        goldenButton.disabled = false;
+      }
+    });
+
+    const boardsButton = document.getElementById("find-boards");
+    const boardsStatus = document.getElementById("boards-status");
+    const boardsResult = document.getElementById("boards-result");
+    const openForm = () => document.querySelector('[role="tabpanel"]:not([hidden]) form');
+    function clearBoards() {
+      boardsResult.hidden = true;
+      boardsStatus.textContent = "";
+      boardsButton.textContent = `Find boards for my ${openForm().dataset.name}`;
+    }
+    function applyBoard(form, board) {
+      const fields = JSON.parse(form.dataset.board);
+      for (const [key, name] of Object.entries(fields)) form.elements[name].value = board[key];
+      boardsStatus.textContent = `The form now uses ${board.thickness} × ${board.width} × ${board.length} mm boards. Generate the guide to continue.`;
+    }
+    boardsButton.addEventListener("click", async () => {
+      const form = openForm();
+      if (!form.reportValidity()) return;
+      clearBoards();
+      boardsButton.disabled = true;
+      boardsStatus.textContent = "Checking boards…";
+      try {
+        const data = await send("/boards", form);
+        if (!data.ok) throw new Error(data.message || data.error);
+        const rows = data.matches.map((board) => {
+          const row = document.createElement("tr");
+          for (const text of [`${board.thickness} × ${board.width}${board.sharp ? " (sharp-edged)" : ""}`,
+            `${board.count} × ${board.length} mm`, `${board.price.toFixed(2)} €`, `${board.total.toFixed(2)} €`]) {
+            row.insertCell().textContent = text;
+          }
+          const use = document.createElement("button");
+          use.type = "button";
+          use.textContent = "Use this board";
+          use.addEventListener("click", () => applyBoard(form, board));
+          row.insertCell().append(use);
+          return row;
+        });
+        boardsResult.querySelector("tbody").replaceChildren(...rows);
+        boardsResult.querySelector("table").hidden = rows.length === 0;
+        document.getElementById("boards-note").textContent = `Prices and stock from ${data.shop.checked}, without delivery; `
+          + "check them at the shop. Most of these boards have rounded long edges, which leaves small grooves where they meet.";
+        boardsResult.querySelector("details").hidden = data.rejected.length === 0;
+        boardsResult.querySelector("ul").replaceChildren(...data.rejected.map((board) => {
+          const item = document.createElement("li");
+          item.textContent = `${board.thickness} × ${board.width}: ${board.reason}`;
+          return item;
+        }));
+        boardsResult.hidden = false;
+        boardsStatus.textContent = rows.length ? `${rows.length} choices suit this design, cheapest first.` : "None of these boards suit this design.";
+      } catch (error) {
+        boardsStatus.textContent = error.message;
+      } finally {
+        boardsButton.disabled = false;
+      }
+    });
+
+    clearBoards();
+    clearSettings();
+    clearGolden();
+    document.querySelectorAll("form").forEach((form) => {
+      form.addEventListener("input", clearBoards);
+      form.addEventListener("input", clearSettings);
+      form.addEventListener("input", clearGolden);
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const button = form.querySelector('button[type="submit"]');
+        const panel = form.closest(".panel");
+        const resultBox = panel.querySelector(".result");
+        const title = resultBox.querySelector(".result-title");
+        const output = resultBox.querySelector("pre");
+        const guideLink = resultBox.querySelector(".result-link");
+        button.disabled = true;
+        button.textContent = "Generating…";
+        resultBox.className = "result visible";
+        title.textContent = "Generating guide…";
+        output.textContent = "";
+        guideLink.hidden = true;
+        try {
+          const data = await send("/generate", form);
+          resultBox.classList.add(data.ok ? "success" : "failure");
+          title.textContent = data.ok ? "Guide generated" : "Could not generate the guide";
+          output.textContent = data.message || data.error || "";
+          if (data.guide) {
+            guideLink.href = data.guide;
+            guideLink.hidden = false;
+          }
+          if (data.ok) refreshConfigurations();
+        } catch (error) {
+          resultBox.classList.add("failure");
+          title.textContent = "Could not reach the local generator";
+          output.textContent = error.message;
+        } finally {
+          button.disabled = false;
+          button.textContent = `Generate ${form.dataset.name} guide`;
+        }
+      });
+    });
+  </script>
+</body>
+</html>

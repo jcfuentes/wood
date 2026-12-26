@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 210" width="360" height="210" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#20271f">
+  <title>Golden ratio</title>
+  <rect width="360" height="210" fill="#fff"/>
+  <rect x="79" y="42" width="130" height="130" fill="#faecd8" stroke="#a87f45"/>
+  <rect x="209" y="42" width="80.3" height="130" fill="#d5efe4" stroke="#3f8f73"/>
+  <path d="M79 28L289.3 28M79 23L79 33M289.3 23L289.3 33" stroke="#c2410c" stroke-width="2" fill="none"/>
+  <text x="184" y="18" text-anchor="middle" fill="#c2410c" font-weight="bold">1.618</text>
+  <path d="M63 42L63 172M58 42L68 42M58 172L68 172" stroke="#c2410c" stroke-width="2" fill="none"/>
+  <text x="50" y="111" text-anchor="middle" fill="#c2410c" font-weight="bold">1</text>
+  <text x="144" y="111" text-anchor="middle">square</text>
+  <text x="249" y="104" text-anchor="middle">same shape</text>
+  <text x="249" y="119" text-anchor="middle">as the whole</text>
+  <text x="144" y="190" text-anchor="middle">1</text>
+  <text x="249" y="190" text-anchor="middle">0.618</text>
+</svg>

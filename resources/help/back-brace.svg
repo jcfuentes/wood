@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 210" width="360" height="210" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#20271f">
+  <title>Back brace</title>
+  <rect width="360" height="210" fill="#fff"/>
+  <text x="65" y="30" text-anchor="middle" font-weight="bold">Standard</text>
+  <rect x="20" y="50" width="8" height="100" fill="#faecd8" stroke="#a87f45"/>
+  <rect x="102" y="50" width="8" height="100" fill="#faecd8" stroke="#a87f45"/>
+  <rect x="20" y="50" width="90" height="5" fill="#d5efe4" stroke="#3f8f73"/>
+  <rect x="20" y="90" width="90" height="5" fill="#d5efe4" stroke="#3f8f73"/>
+  <rect x="20" y="130" width="90" height="5" fill="#d5efe4" stroke="#3f8f73"/>
+  <rect x="20" y="66" width="90" height="9" fill="#c2410c" fill-opacity=".85"/>
+  <text x="65" y="170" text-anchor="middle">straight brace</text>
+  <text x="180" y="30" text-anchor="middle" font-weight="bold">Diagonal</text>
+  <rect x="135" y="50" width="8" height="100" fill="#faecd8" stroke="#a87f45"/>
+  <rect x="217" y="50" width="8" height="100" fill="#faecd8" stroke="#a87f45"/>
+  <rect x="135" y="50" width="90" height="5" fill="#d5efe4" stroke="#3f8f73"/>
+  <rect x="135" y="90" width="90" height="5" fill="#d5efe4" stroke="#3f8f73"/>
+  <rect x="135" y="130" width="90" height="5" fill="#d5efe4" stroke="#3f8f73"/>
+  <polygon points="135,66 135,76 225,116 225,106" fill="#c2410c" fill-opacity=".85"/>
+  <text x="180" y="170" text-anchor="middle">diagonal brace</text>
+  <text x="295" y="30" text-anchor="middle" font-weight="bold">Omitted</text>
+  <g transform="translate(18 0) skewX(-10)">
+  <rect x="250" y="50" width="8" height="100" fill="#faecd8" stroke="#a87f45"/>
+  <rect x="332" y="50" width="8" height="100" fill="#faecd8" stroke="#a87f45"/>
+  <rect x="250" y="50" width="90" height="5" fill="#d5efe4" stroke="#3f8f73"/>
+  <rect x="250" y="90" width="90" height="5" fill="#d5efe4" stroke="#3f8f73"/>
+  <rect x="250" y="130" width="90" height="5" fill="#d5efe4" stroke="#3f8f73"/>
+  </g>
+  <text x="295" y="170" text-anchor="middle">can lean sideways</text>
+  <text x="180" y="198" text-anchor="middle" font-size="11">Shelf seen from the back</text>
+</svg>

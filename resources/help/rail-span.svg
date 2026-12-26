@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 210" width="360" height="210" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#20271f">
+  <title>Distance between rails</title>
+  <rect width="360" height="210" fill="#fff"/>
+  <text x="90" y="24" text-anchor="middle" font-weight="bold">Maximum 600 mm</text>
+  <rect x="15" y="58" width="8" height="92" fill="#faecd8" stroke="#a87f45"/>
+  <rect x="86" y="58" width="8" height="92" fill="#faecd8" stroke="#a87f45"/>
+  <rect x="157" y="58" width="8" height="92" fill="#faecd8" stroke="#a87f45"/>
+  <rect x="15" y="58" width="150" height="5" fill="#d5efe4" stroke="#3f8f73"/>
+  <rect x="15" y="95" width="150" height="5" fill="#d5efe4" stroke="#3f8f73"/>
+  <rect x="15" y="131" width="150" height="5" fill="#d5efe4" stroke="#3f8f73"/>
+  <path d="M19 166L90 166M19 161L19 171M90 161L90 171" stroke="#c2410c" stroke-width="2" fill="none"/>
+  <text x="54" y="184" text-anchor="middle" fill="#c2410c" font-weight="bold">475 mm</text>
+  <text x="90" y="44" text-anchor="middle" font-size="11">extra row of legs in the middle</text>
+  <text x="270" y="24" text-anchor="middle" font-weight="bold">Maximum 1000 mm</text>
+  <rect x="195" y="58" width="8" height="92" fill="#faecd8" stroke="#a87f45"/>
+  <rect x="337" y="58" width="8" height="92" fill="#faecd8" stroke="#a87f45"/>
+  <rect x="195" y="58" width="150" height="5" fill="#d5efe4" stroke="#3f8f73"/>
+  <rect x="195" y="95" width="150" height="5" fill="#d5efe4" stroke="#3f8f73"/>
+  <rect x="195" y="131" width="150" height="5" fill="#d5efe4" stroke="#3f8f73"/>
+  <path d="M199 166L341 166M199 161L199 171M341 161L341 171" stroke="#c2410c" stroke-width="2" fill="none"/>
+  <text x="270" y="184" text-anchor="middle" fill="#c2410c" font-weight="bold">950 mm</text>
+  <text x="270" y="44" text-anchor="middle" font-size="11">no legs in the middle</text>
+  <text x="180" y="204" text-anchor="middle" font-size="11">Shelf 1000 mm wide, seen from the front</text>
+</svg>

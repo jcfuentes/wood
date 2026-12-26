@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 210" width="360" height="210" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#20271f">
+  <title>Outer depth</title>
+  <rect width="360" height="210" fill="#fff"/>
+  <rect x="100" y="62" width="240" height="4.8" fill="#e5e3da" stroke="#5f5e5a"/>
+  <rect x="102" y="71.6" width="11.04" height="67.2" fill="#e4e2fb" stroke="#6f68c4"/>
+  <rect x="216" y="71.6" width="11.04" height="67.2" fill="#e4e2fb" stroke="#6f68c4"/>
+  <rect x="330" y="71.6" width="11.04" height="67.2" fill="#e4e2fb" stroke="#6f68c4"/>
+  <rect x="100" y="122" width="240" height="12" fill="#d5efe4" stroke="#3f8f73"/>
+  <rect x="100" y="106.8" width="240" height="12" fill="#d5efe4" stroke="#3f8f73"/>
+  <rect x="100" y="91.6" width="240" height="12" fill="#d5efe4" stroke="#3f8f73"/>
+  <rect x="100" y="76.4" width="240" height="12" fill="#d5efe4" stroke="#3f8f73"/>
+  <rect x="100" y="138.8" width="12" height="4.8" fill="#faecd8" stroke="#a87f45"/>
+  <rect x="100" y="66.8" width="12" height="4.8" fill="#faecd8" stroke="#a87f45"/>
+  <rect x="214" y="138.8" width="12" height="4.8" fill="#faecd8" stroke="#a87f45"/>
+  <rect x="214" y="66.8" width="12" height="4.8" fill="#faecd8" stroke="#a87f45"/>
+  <rect x="328" y="138.8" width="12" height="4.8" fill="#faecd8" stroke="#a87f45"/>
+  <rect x="328" y="66.8" width="12" height="4.8" fill="#faecd8" stroke="#a87f45"/>
+  <path d="M74 66.8L100 66.8" stroke="#c2410c" stroke-width="1" stroke-dasharray="3 3"/>
+  <path d="M74 143.6L100 143.6" stroke="#c2410c" stroke-width="1" stroke-dasharray="3 3"/>
+  <path d="M80 66.8L80 143.6M75 66.8L85 66.8M75 143.6L85 143.6" stroke="#c2410c" stroke-width="2" fill="none"/>
+  <text x="70" y="109.2" text-anchor="end" fill="#c2410c" font-weight="bold">320 mm</text>
+  <path d="M250 63.92L262 48" stroke="#20271f" stroke-width="1"/>
+  <text x="266" y="46" text-anchor="middle">back brace: 20 mm more</text>
+  <text x="220" y="165.6" text-anchor="middle">front of the shelf, where you stand</text>
+  <text x="180" y="198" text-anchor="middle" font-size="11">Seen from above</text>
+</svg>

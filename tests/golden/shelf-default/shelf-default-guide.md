@@ -1,0 +1,291 @@
+# Shoe shelf with laminated 20x50 legs: build guide
+
+> Keep this file and the `.svg` files in the same folder so the images show up.
+
+**Shoe shelf model 1.5**
+
+Generated for a shelf of **1000 mm wide, 320 mm deep and 740 mm high** with **3 levels**, built from one stock profile of **20 x 50 mm** (boards of 2400 mm). You need **11 boards**. All dimensions in mm.
+
+## 1. Parameters and derived dimensions
+
+**Parameters given to the script**
+
+| Parameter | Value |
+|---|---|
+| Width (left to right) | 1000 mm |
+| Depth (front to back) | 320 mm |
+| Levels | 3 |
+| Clear height between levels | 250 mm (the total height is derived) |
+| Robot clearance (floor to rail underside) | 120 mm |
+| Robot vacuum height | 100 mm |
+| Stock thickness | 20 mm |
+| Stock width | 50 mm |
+| Minimum gap between slats | 10 mm |
+| Maximum span between rails | 600 mm |
+| Stock board length | 2400 mm |
+| Saw kerf | 3 mm |
+| End trim | 10 mm |
+| Rail fit tolerance | 1 mm |
+| Load for the sag check | 15 kg per level |
+| Largest size change for fewer saw settings | 30 mm |
+| Back brace | horizontal |
+| Design name | shelf-default |
+| Drawings | separate files |
+
+To generate this guide again, or to change a value:
+
+```
+python3 shoe_shelf.py -w 1000 -d 320 -n 3 --clear 250 --robot 120 --thickness 20 --stock-width 50 --robot-height 100 --slat-gap 10 --max-span 600 --stock 2400 --kerf 3 --trim 10 --fit 1 --load 15 --limit 30 --name shelf-default
+```
+
+**Derived dimensions**
+
+| Item | Value |
+|---|---|
+| Outside size (width x depth x height) | 1000 x 320 x 740 |
+| Clear height between levels | 250 |
+| Level surface heights | 160, 450, 740 |
+| Rail pockets (underside to top) | 120-140; 410-430; 700-720 |
+| Leg columns (front and back) | 3 (1 centre pair(s)), rail span 475 |
+| Free gap between legs | 425 |
+| Slats per level | 4, real gap 13.33 |
+| Edge strips (no slats) | 40 each, front and back |
+| Rail length | 279 (pocket 280 minus fit) |
+
+## 2. Part names
+
+| Name | What it is |
+|---|---|
+| Leg (L) | one long 20x50 piece, full height, plus glued blocks |
+| Ledge block (BL) | block from the floor up to the lowest pocket; it carries the lowest rail |
+| Block between rails (BM) | block between two pockets |
+| Pocket | the 20 mm gap between two blocks, sized by a rail offcut |
+| Rail (R) | flat piece in the pockets running front to back; it carries the slats |
+| Slat (S) | flat piece on the rails running left to right; this is where shoes stand |
+| Back brace (K) | piece on edge, screwed to the outside of the back legs |
+| Edge strip | the 40 mm at front and back that stays free of slats |
+
+## 3. Cut list
+
+| Code | Part | Length (mm) | Qty | IDs |
+|---|---|---|---|---|
+| L | Leg, long piece | 740 | 6 | L1 ... L6 |
+| BL | Ledge block (floor to lowest pocket) | 120 | 6 | L1.0 ... L6.0 |
+| BM | Block between rails | 270 | 12 | L1.1 ... L6.2 |
+| R | Rail | 279 | 9 | R1.1 ... R3.3 |
+| S | Slat | 1000 | 12 | S1.1 ... S3.4 |
+| K | Back brace (on edge) | 1000 | 1 | K |
+
+- Total length of all parts: **23.91 m**.
+- Boards to buy (2400 mm each): **11** (26.4 m), offcut, trim and kerf about 2.49 m.
+- Rails are cut 1 mm shorter than the pocket (280 mm) so they slide in.
+
+![Cutting plan](shelf-default-14_cutting_plan.svg)
+
+### Cutting order for the circular saw
+
+For a hand circular saw in a crosscut jig, such as the Kreg Crosscut Station KMA4100. Set the length once, cut every piece of that length from all the boards, and only then set the next length. This design needs **5 settings**, longest first.
+
+| Setting | Length (mm) | Pieces | From boards |
+|---|---|---|---|
+| 1 | **1000** | 13 | 1, 2, 3, 4, 5, 6, 7 |
+| 2 | **740** | 6 | 7, 8, 9 |
+| 3 | **279** | 9 | 1, 2, 3, 4, 5, 6, 7, 9 |
+| 4 | **270** | 12 | 9, 10, 11 |
+| 5 | **120** | 6 | 8, 10, 11 |
+
+> **Fewer settings are possible**
+>
+> - **4 instead of 5 settings** (1000, 740, 270, 120 mm): depth 311 instead of 320 mm (`--depth 311`). Outside size 1000 × 311 × 740 mm, 11 boards.
+> - **4 instead of 5 settings** (1000, 758, 279, 120 mm): clear height between levels 259 instead of 250 mm (`--clear 259`). Outside size 1000 × 320 × 758 mm, 11 boards.
+
+To use one of these, generate the guide again with that size. Everything else is recalculated.
+
+**How this is calculated**
+
+Your computer works this out with ordinary arithmetic when it makes the guide:
+
+1. **Measure.** Make one size 1 mm larger, calculate the design again, and see which lengths move and by how much.
+2. **Find matches.** From that, calculate which change makes two different lengths equal: the difference between the lengths, divided by the difference in how fast they grow.
+3. **Rebuild and check.** Calculate the complete design with that change. Drop it if a size moves by more than 30 mm, if it cannot be built, if it gives a new warning, or if it needs more settings.
+4. **Repeat.** Start again from the designs that are left, up to 4 rounds, to find combinations. Then show those that need the fewest settings.
+
+In this design: change the depth from 320 to 311 mm, and the parts of 279 and 270 mm all become 270 mm. They then share one setting.
+
+[The full explanation, with a drawing and the limits](fewer-settings.html)
+
+[Kreg Crosscut Station KMA4100](https://www.kregtool.com/de/produkte/saegesysteme/fuer-handkreissaegen/mobile-kappstation/KMA4100.html)
+
+**Before the first cut**
+
+1. Number the boards as in the cutting plan. The numbers under the pieces there are the settings below.
+2. Cut 10 mm off one end of every board to get a clean square end. The plan has room for this cut.
+3. The Kreg manual shows no length stop, so clamp a straight block to the bench, or to a long board fixed in line with the jig, as the stop. Support long pieces along their whole length.
+
+**At every setting**
+
+1. Measure from the stop to the **near** side of the saw's 3 mm cut line, so the sawdust comes off the rest of the board and not off your piece.
+2. Push the square end of the board against the stop, clamp the board on both sides of the cut, and saw. Let the blade stop before you lift the saw.
+3. Measure the first piece. Correct the stop if needed before you cut the others.
+4. Write the name on each piece straight away. Push the fresh end of the board against the stop for the next one.
+5. Put the rest of the board aside for the later settings. Do not cut a shorter piece early.
+
+**Setting 1: 1000 mm** (13 pieces)
+
+- [ ] Board 1: S1.1, S1.2
+- [ ] Board 2: S1.3, S1.4
+- [ ] Board 3: S2.1, S2.2
+- [ ] Board 4: S2.3, S2.4
+- [ ] Board 5: S3.1, S3.2
+- [ ] Board 6: S3.3, S3.4
+- [ ] Board 7: K
+
+**Setting 2: 740 mm** (6 pieces)
+
+- [ ] Board 7: L1
+- [ ] Board 8: L2, L3, L4
+- [ ] Board 9: L5, L6
+
+**Setting 3: 279 mm** (9 pieces)
+
+- [ ] Board 1: R1.1
+- [ ] Board 2: R1.2
+- [ ] Board 3: R1.3
+- [ ] Board 4: R2.1
+- [ ] Board 5: R2.2
+- [ ] Board 6: R2.3
+- [ ] Board 7: R3.1, R3.2
+- [ ] Board 9: R3.3
+
+**Setting 4: 270 mm** (12 pieces)
+
+- [ ] Board 9: L1.1, L1.2
+- [ ] Board 10: L2.1, L2.2, L3.1, L3.2, L4.1, L4.2, L5.1, L5.2
+- [ ] Board 11: L6.1, L6.2
+
+**Setting 5: 120 mm** (6 pieces)
+
+- [ ] Board 8: L1.0
+- [ ] Board 10: L2.0
+- [ ] Board 11: L3.0, L4.0, L5.0, L6.0
+
+## 4. Hardware and glue
+
+| Item | Qty | Used for |
+|---|---|---|
+| Wood screw 4 x 35 mm, countersunk | 117 | 45 block-to-leg, 72 slat-to-rail (2 per crossing) |
+| Wood screw 4 x 50 mm, countersunk | 24 | 18 rail ends, 6 back brace |
+| Wall anchor (tip-over protection) | 2 | top of the outer back legs |
+| PVA wood glue, D3 | about 53 g | legs and rail pockets (one small bottle) |
+| Packing tape | 1 roll | wrap the spacers so they do not stick |
+| Clamps (G or F, opening 60 mm or more) | 4 | move them along; two per block end |
+
+Pilot holes 2.5 to 3 mm for every screw, countersink the heads. Slats are screwed, never glued, so the wood can move.
+
+## 5. Checks
+
+- **Slat sag**, 15 kg per level, span 475 mm: about 0.08 mm, after years of creep about 0.16 mm (limit L/300 = 1.6 mm).
+- Without the centre legs the span would be 950 mm: 1.3 mm, 2.6 mm after creep.
+- **Tipping**: with the load centred, the shelf tips at about 23 degrees. Fix it to the wall anyway.
+- **Robot**: clearance 120 mm under the rails, free gap between legs 425 mm.
+
+## 6. Views
+
+### 6.1 Front view
+
+![Front view](shelf-default-01_front.svg)
+
+### 6.2 Side view
+
+Dark screws are 4x35, coral screws 4x50, dashed lines are hidden slat screws.
+
+![Side view](shelf-default-02_side.svg)
+
+### 6.3 Rear view
+
+![Rear view](shelf-default-03_rear.svg)
+
+### 6.4 Top view
+
+![Top view](shelf-default-04_top.svg)
+
+### 6.5 Exploded view with part IDs
+
+Write the ID of every part in pencil on the piece right after cutting it.
+
+![Exploded view](shelf-default-05_exploded.svg)
+
+### 6.6 Leg detail
+
+![Leg detail](shelf-default-06_leg_detail.svg)
+
+### 6.7 Leg marking sheet
+
+![Leg marking sheet](shelf-default-07_leg_marking.svg)
+
+| Block | From z | To z | Length | Screw heights z |
+|---|---|---|---|---|
+| ledge | 0 | 120 | 120 | 25, 95 |
+| between 1-2 | 140 | 410 | 270 | 165, 275, 385 |
+| between 2-3 | 430 | 700 | 270 | 455, 565, 675 |
+
+**Leave out where the back brace sits**: z 565 on L4, L5, L6. The brace covers these spots and its own screws go there. The hardware list already leaves them out.
+
+**Story stick**: mark all these heights once on a spare piece of 20x50 and transfer them to every leg with a square.
+
+## 7. Glue and clamping guide for the legs
+
+![Glue-up steps](shelf-default-08_glue_steps.svg)
+
+![Clamping on the bench edge](shelf-default-09_clamp_end_view.svg)
+
+**Before you start**
+
+1. Sight along each long piece and pick the straight edge; put the best face up. All legs are identical.
+2. Mark the heights from the marking sheet on the long piece, one line at each block end.
+3. Wrap every spacer (a rail offcut) in packing tape, so glue does not bond it.
+4. Work at 10 degrees or warmer. Keep a damp cloth ready.
+
+**Steps**
+
+1. **Dry fit.** Lay the long piece flat, put the blocks and the spacers on it. Nothing may be loose or stand proud. Fix problems now.
+2. **Glue.** Run a thin zig-zag bead of PVA D3 on the long piece in the block zones only. Spread it with a stick to a thin even film up to the edges. No glue in the pockets. Work block by block; the open time is about 5 to 10 minutes.
+3. **Assemble.** Put the blocks on, slide each one tight against its spacers, and align the edges flush with the long piece. Check with a square.
+4. **Clamp.** Let the leg lie along the bench edge so its width overhangs by 30 mm; the clamps grip the overhang (see the end view). Two clamps per block, near the block ends, so 6 clamp positions per leg; with 4 clamps you move them along.
+5. **Screw.** Drill 2.5 to 3 mm pilot holes from the outside of the long piece, countersink, and drive the 4x35 screws in a zig-zag, starting at the block ends, except where the marking sheet leaves one out for the back brace. The screws are a second clamp that stays in the wood.
+6. **Wipe.** After about 10 minutes the squeeze-out turns into rubbery beads: scrape it off with a chisel or damp cloth. Dried glue in the pockets stops the rails from sliding in.
+7. **Wait.** Keep the clamps on for at least 30 to 45 minutes. Pull the spacers while the glue is still soft or after the clamps come off. Leave the leg for 24 hours before it carries load.
+8. **Check.** A rail offcut must slide into every pocket with light friction. If it is tight, take off 0.2 mm with a scraper or sandpaper; do not force it.
+
+**Common mistakes**: glue in the pockets, blocks not tight to the spacers, screws too long (a 4x35 screw must not come out of a 40 mm stack), and blocks put on the wrong face of the long piece.
+
+## 8. Mounting strategy
+
+![Assembly sequence](shelf-default-13_flow.svg)
+
+**Stage 0. Prepare.** Cut everything in the order of section 3 so equal parts are identical, write the IDs on the parts, ease all edges (2 mm chamfer on slat tops and leg corners, small chamfer on the feet), and dry-fit a frame before gluing.
+
+**Stage 1. Glue the legs.** See section 7. Build all legs the same way.
+
+**Stage 2. Side frames.** Lay two legs flat facing each other, put glue on the top and bottom faces of the rail ends only, push the rails into the pockets and add one 4x50 screw into every rail end. Measure the two diagonals (806.2 mm nominal) and equalise them to within 2 mm. You build 3 identical frames.
+
+![Side frame](shelf-default-10_stage_frame.svg)
+
+**Stage 3. Stand up and tie.** Stand the frames upright with a spacer stick between them (425 mm). Screw the front and back slat of the lowest and the highest level first; they hold everything square. Then fill the other slats level by level with the gap gauge, two 4x35 screws per rail crossing. Measure the diagonals once more.
+
+![Standing frames](shelf-default-11_stage_stand.svg)
+
+![Slat gauges](shelf-default-12_stage_gauge.svg)
+
+**Stage 4. Finish.** Screw the back brace on while the shelf is square. Fit the wall anchors, oil or wax the wood, and put the rear weight low on the bottom level. Wait a full day before loading it.
+
+## 9. Checklist
+
+- [ ] All parts cut and labelled with their ID
+- [ ] Pencil marks on all legs from the story stick
+- [ ] Legs glued, screwed and cured; spacer test passed in every pocket
+- [ ] 3 side frames square (diagonals equal)
+- [ ] Frames tied with the end slats, shelf square
+- [ ] All slats screwed, gaps even
+- [ ] Back brace on, wall anchors fitted
+- [ ] Edges eased, finish applied

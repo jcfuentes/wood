@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 210" width="360" height="210" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#20271f">
+  <title>Robot vacuum height</title>
+  <rect width="360" height="210" fill="#fff"/>
+  <rect x="55" y="105" width="198" height="60" rx="8" fill="#e5e3da" stroke="#5f5e5a"/>
+  <rect x="125" y="36" width="12" height="129" fill="#faecd8" stroke="#a87f45"/>
+  <rect x="137" y="93" width="12" height="72" fill="#f0d3a4" stroke="#a87f45"/>
+  <rect x="137" y="36" width="12" height="45" fill="#f0d3a4" stroke="#a87f45"/>
+  <rect x="305" y="36" width="12" height="129" fill="#faecd8" stroke="#a87f45"/>
+  <rect x="293" y="93" width="12" height="72" fill="#f0d3a4" stroke="#a87f45"/>
+  <rect x="293" y="36" width="12" height="45" fill="#f0d3a4" stroke="#a87f45"/>
+  <rect x="137" y="81" width="168" height="12" fill="#e4e2fb" stroke="#6f68c4"/>
+  <rect x="149" y="69" width="30" height="12" fill="#d5efe4" stroke="#3f8f73"/>
+  <rect x="187" y="69" width="30" height="12" fill="#d5efe4" stroke="#3f8f73"/>
+  <rect x="225" y="69" width="30" height="12" fill="#d5efe4" stroke="#3f8f73"/>
+  <rect x="263" y="69" width="30" height="12" fill="#d5efe4" stroke="#3f8f73"/>
+  <path d="M30 165L335 165" stroke="#20271f" stroke-width="1.5"/>
+  <path d="M40 105L55 105" stroke="#c2410c" stroke-width="1" stroke-dasharray="3 3"/>
+  <path d="M45 165L45 105M40 165L50 165M40 105L50 105" stroke="#c2410c" stroke-width="2" fill="none"/>
+  <text x="37" y="139" text-anchor="end" fill="#c2410c" font-weight="bold">100</text>
+  <text x="97" y="139" text-anchor="middle">robot</text>
+  <path d="M275 105L275 93M270 105L280 105M270 93L280 93" stroke="#555" stroke-width="1" fill="none"/>
+  <text x="270.8" y="102.6" text-anchor="end" font-size="11">20 mm free</text>
+  <path d="M327 165L327 93M322 165L332 165M322 93L332 93" stroke="#555" stroke-width="1" fill="none"/>
+  <text x="335" y="133" text-anchor="start">120</text>
+  <text x="180" y="196" text-anchor="middle" font-size="11">Seen from the side</text>
+</svg>

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How fewer saw settings are found</title>
+<style>
+:root { color: #20271f; background: #f3f3ed; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+body { max-width: 760px; margin: 0 auto; padding: 32px 24px 64px; background: #fff; }
+.brand { color: #315d42; font-size: 20px; font-weight: 700; }
+h1, h2 { line-height: 1.25; text-wrap: balance; break-after: avoid; }
+h1 { font-size: 30px; } h2 { margin-top: 40px; padding-top: 16px; border-top: 1px solid #e1e4dc; font-size: 22px; }
+.table { margin: 16px 0; overflow-x: auto; } table { border-collapse: collapse; font-size: 14px; }
+th, td { padding: 7px 12px; border: 1px solid #d7dcd2; text-align: left; }
+th { background: #f2f5ef; } td.changes { background: #fdf6ec; font-weight: 700; }
+figure { margin: 20px 0; break-inside: avoid; } figure svg { display: block; width: 100%; height: auto; }
+figcaption { color: #5f5e5a; font-size: 14px; }
+.sum { padding: 12px 18px; border-left: 4px solid #c9803a; background: #fdf6ec; }
+li { margin: 6px 0; }
+@media print { :root, body { background: none; } body { max-width: none; padding: 0; font-size: 12px; } }
+</style>
+</head>
+<body>
+<div class="brand">Wood</div>
+<h1>How fewer saw settings are found</h1>
+<p>Every different length means setting the saw jig again. When two parts have almost the same length, a small change
+to one size of the design can make them equal, and one setting disappears. The script <code>fewer_settings.py</code>
+looks for such changes. It is ordinary arithmetic on your own computer, without AI.</p>
+<p>In short: it works out <strong>which change makes two lengths equal</strong>, builds the complete design again with
+that change, and keeps it if the design really needs fewer settings.</p>
+
+<h2>1. List the lengths</h2>
+<p>The example on this page is the standard shoe shelf. Its lengths follow from the sizes you enter:</p>
+<div class="table"><table>
+<thead><tr><th>Part</th><th>How its length follows</th><th>Length (mm)</th></tr></thead>
+<tbody>
+<tr><td>Slat and back brace</td><td>width</td><td>1000</td></tr>
+<tr><td>Leg</td><td>total height</td><td>740</td></tr>
+<tr><td>Rail</td><td>depth − 2 × thickness − rail fit = 320 − 40 − 1</td><td>279</td></tr>
+<tr><td>Block between rails</td><td>clear height + thickness = 250 + 20</td><td>270</td></tr>
+<tr><td>Ledge block</td><td>robot clearance</td><td>120</td></tr>
+</tbody></table></div>
+<p>That is five different lengths, so five settings.</p>
+
+<h2>2. Change each size by 1 mm and see what moves</h2>
+<p>The script makes one size 1 mm larger, calculates the design again and compares the lengths:</p>
+<div class="table"><table>
+<thead><tr><th>1 mm more of</th><th>Slat</th><th>Leg</th><th>Rail</th><th>Block</th><th>Ledge block</th></tr></thead>
+<tbody>
+<tr><td>Width</td><td class="changes">+1</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>Depth</td><td>0</td><td>0</td><td class="changes">+1</td><td>0</td><td>0</td></tr>
+<tr><td>Clear height between levels</td><td>0</td><td class="changes">+2</td><td>0</td><td class="changes">+1</td><td>0</td></tr>
+<tr><td>Robot clearance</td><td>0</td><td class="changes">+1</td><td>0</td><td>0</td><td class="changes">+1</td></tr>
+</tbody></table></div>
+<p>The leg grows by 2 mm because the shelf has two spaces between its three levels.</p>
+
+<h2>3. Calculate where two lengths meet</h2>
+<p>Lengths change evenly, so each one is a straight line. Two lines that are not parallel meet at one point, and that
+point can be calculated instead of tried:</p>
+<p class="sum"><strong>change = difference between the lengths ÷ difference in how fast they grow</strong><br>
+Rail and block, by changing the clear height: (279 − 270) ÷ (1 − 0) = <strong>9 mm more</strong>, so 259 mm.</p>
+<figure>
+<svg viewBox="0 0 680 290" role="img" aria-label="As the clear height grows from 240 to 270 mm, the rail stays at 279 mm and the block grows from 260 to 290 mm. The lines meet at a clear height of 259 mm.">
+<g stroke="#d7dcd2"><path d="M70 230H550M70 155H550M70 55H550"/></g>
+<g font-size="12" fill="#5f5e5a"><g text-anchor="end"><text x="62" y="234">255</text><text x="62" y="159">270</text><text x="62" y="114">279</text><text x="62" y="59">290</text></g>
+<g text-anchor="middle"><text x="70" y="250">240</text><text x="230" y="250">250 (now)</text><text x="374" y="250">259</text><text x="550" y="250">270</text><text x="310" y="276">Clear height between levels (mm)</text></g>
+<text x="20" y="30">Length of the part (mm)</text></g>
+<g stroke="#5f5e5a" stroke-dasharray="4 4"><path d="M230 155V230M374 110V230"/></g>
+<path d="M70 110H550" stroke="#534ab7" stroke-width="3"/><path d="M70 205L550 55" stroke="#854f0b" stroke-width="3"/>
+<g fill="#fff" stroke-width="3"><circle cx="230" cy="110" r="5" stroke="#534ab7"/><circle cx="230" cy="155" r="5" stroke="#854f0b"/></g>
+<circle cx="374" cy="110" r="7" fill="#315d42"/>
+<g font-size="13" font-weight="700"><text x="560" y="114" fill="#534ab7">Rail</text><text x="560" y="59" fill="#854f0b">Block</text>
+<text x="374" y="86" text-anchor="end" fill="#315d42">equal: one setting</text></g>
+</svg>
+<figcaption>The two lengths are 9 mm apart now. At a clear height of 259 mm they are both 279 mm.</figcaption>
+</figure>
+<p>The same sum with the depth gives 9 mm less: at a depth of 311 mm, both parts are 270 mm. The script does this for
+every pair of lengths and every size it may change. It rounds each change to half a millimetre, so that you can measure it.</p>
+
+<h2>4. Build the design again and check it</h2>
+<p>A change can have side effects: another pair can stop being equal, or a part can become too long for a board. So
+every change is calculated as a complete design, with its cutting plan. It is dropped when:</p>
+<ul>
+<li>a size moves by more than the limit from what you entered: <strong>30 mm</strong>, unless you choose another,</li>
+<li>the design cannot be built,</li>
+<li>it gives a warning that your own sizes do not give, such as too little room for the robot vacuum,</li>
+<li>it needs more settings than before the change.</li>
+</ul>
+
+<h2>5. Repeat with the results</h2>
+<p>What is left is the start for a next round, up to <strong>4 rounds</strong>. This finds combinations, such as a
+different depth together with a different width. In computing this is called a breadth-first search: first all single
+changes, then all changes that build on those.</p>
+
+<h2>6. Choose what to show</h2>
+<p>The results are ordered by the number of settings, then by the number of boards to buy, then by how far the sizes
+moved in total. You see up to three choices for each number of settings. A choice that changes the same sizes as a
+better one is left out. For the standard shelf, two remain:</p>
+<div class="table"><table>
+<thead><tr><th>Change</th><th>Settings</th><th>Lengths (mm)</th></tr></thead>
+<tbody>
+<tr><td>Depth 311 instead of 320 mm</td><td>4</td><td>1000, 740, 270, 120</td></tr>
+<tr><td>Clear height 259 instead of 250 mm</td><td>4</td><td>1000, 758, 279, 120</td></tr>
+</tbody></table></div>
+
+<h2>What “not possible” means</h2>
+<p>When a guide says that fewer settings are not possible, the search above found nothing. It is not a promise for every
+imaginable design, because the search has limits:</p>
+<ul>
+<li><strong>Which sizes.</strong> For the shoe shelf: width, depth, robot clearance and clear height, or the total height if
+you entered that. For the birdhouse: only the wall height, because its other sizes follow from the boards you buy. Board
+sizes, the number of levels and the rail fit are never changed.</li>
+<li><strong>How far.</strong> Each size moves by at most the limit, which your guide names. It is 30 mm unless you choose another:
+fill in “Largest size change” on the browser page, or add for example <code>--limit 50</code> to the command. A larger limit
+finds more, but the result can be further from the sizes you wanted.</li>
+<li><strong>How thorough.</strong> The search only visits points where two lengths meet, not every possible size. The project's
+tests compare it with trying every whole millimetre on 13 designs, and it found the lowest number of settings each time.</li>
+</ul>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 210" width="360" height="210" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#20271f">
+  <title>Rail fit tolerance</title>
+  <rect width="360" height="210" fill="#fff"/>
+  <rect x="20" y="62" width="20" height="103" fill="#faecd8" stroke="#a87f45"/>
+  <rect x="40" y="120" width="20" height="45" fill="#f0d3a4" stroke="#a87f45"/>
+  <rect x="40" y="62" width="20" height="38" fill="#f0d3a4" stroke="#a87f45"/>
+  <rect x="320" y="62" width="20" height="103" fill="#faecd8" stroke="#a87f45"/>
+  <rect x="300" y="120" width="20" height="45" fill="#f0d3a4" stroke="#a87f45"/>
+  <rect x="300" y="62" width="20" height="38" fill="#f0d3a4" stroke="#a87f45"/>
+  <path d="M40 28L40 62" stroke="#999" stroke-width="1" stroke-dasharray="3 3"/>
+  <path d="M320 28L320 62" stroke="#999" stroke-width="1" stroke-dasharray="3 3"/>
+  <path d="M40 36L320 36M40 31L40 41M320 31L320 41" stroke="#555" stroke-width="1" fill="none"/>
+  <text x="180" y="28" text-anchor="middle">space between the legs: 280 mm</text>
+  <rect x="40" y="100" width="270" height="20" fill="#e4e2fb" stroke="#6f68c4"/>
+  <text x="170" y="114" text-anchor="middle">rail</text>
+  <rect x="310" y="100" width="10" height="20" fill="#c2410c"/>
+  <path d="M40 138L310 138M40 133L40 143M310 133L310 143" stroke="#555" stroke-width="1" fill="none"/>
+  <text x="170" y="155" text-anchor="middle">rail is cut to 279 mm</text>
+  <path d="M315 98L278 78" stroke="#c2410c" stroke-width="1.5"/>
+  <text x="274" y="78" text-anchor="end" fill="#c2410c" font-weight="bold">1 mm of play</text>
+  <path d="M50 103L72 82" stroke="#20271f" stroke-width="1"/>
+  <text x="75" y="82" text-anchor="start">pocket</text>
+  <text x="30" y="183" text-anchor="middle">front leg</text>
+  <text x="330" y="183" text-anchor="middle">back leg</text>
+  <text x="180" y="202" text-anchor="middle" font-size="11">Seen from the side. The gap is drawn larger than it is.</text>
+</svg>

@@ -1,0 +1,327 @@
+# Issue backlog
+
+Open items captured from project feedback.
+
+## ISSUE-001: Standardize dimensions on millimeters
+
+**Status: fixed.**
+
+Measurements currently mix centimeters and millimeters across the birdhouse
+and shoe shelf interfaces, scripts, and generated guides. Use millimeters
+consistently throughout both projects, including inputs, labels, validation,
+calculations, derived dimensions, and generated documentation.
+
+## ISSUE-002: Make guide content work in HTML and Markdown
+
+**Status: fixed.** Guides are described once and written as both formats.
+
+The Markdown guide text does not render well when shown in the HTML interface.
+Find a representation and rendering approach that supports both HTML and
+Markdown cleanly, without making the guide content dependent on either format.
+
+## ISSUE-003: Match configured designs to purchasable lumber
+
+**Status: fixed** for this product, with prices and stock of 2026-12-23. More
+shops can be added to `lumber.py`.
+
+Add the lumberyard product found by the user to the local wood-sourcing
+section:
+
+- [Fichte Glattkantbretter, 18 mm](https://meineholzhandlung.de/products/fichte-glattkantbretter-18mm)
+
+Investigate the product's selectable dimensions and provide a way to match
+available stock to the configured shoe shelf and birdhouse designs. Confirm
+which options satisfy each design before presenting them as a match.
+
+## ISSUE-004: Define Wood branding and a woodpecker icon
+
+**Status: fixed.** The icon is in `resources/`.
+
+Define the app's visual identity around the name **Wood**, including a
+woodpecker logo/icon. Use it as the browser app icon (favicon) and in the GUI
+and generated guide artifacts. Store the icon and any supporting assets in a
+top-level `resources/` folder so the project has a clear place for shared
+visual resources.
+
+## ISSUE-032: Show the logo and drawings in the README
+
+**Status: fixed.** The drawings are the approved copies in `tests/golden/`.
+
+The README has no pictures, not even the woodpecker logo, so it does not show
+what the project makes. Add the logo and a drawing of the shoe shelf and the
+birdhouse. Use drawings the scripts generate, so that they do not go out of date.
+
+## ISSUE-005: Show roof cut angles and suggest a cutting jig
+
+**Status: fixed.** Both roof styles show their cut angles on the drawings and in
+the guide, with a jig as a tip.
+
+The birdhouse drawings do not make the roof cuts and their angles clear. Show
+the relevant cut angle and orientation for both roof styles: the 45° gable
+and the sloped flat roof. Add a practical hint in the guide to use a suitable
+jig for accurate, repeatable cuts, with the [Kreg Mobile Project Center
+Crosscut Station](https://www.kregtool.com/de/produkte/saegesysteme/fuer-handkreissaegen/mobile-kappstation/KMA4100.html)
+as an example reference.
+
+## ISSUE-006: Organize generated artifacts into per-design folders
+
+**Status: fixed.** Guides made earlier stay where they are and still show in the
+summary.
+
+All generated guides and drawings currently share the `.artifacts/` folder.
+Use a structure such as `.artifacts/<generator>/<design-name>/` to keep each
+design's files together, for example:
+
+```text
+.artifacts/
+  birdhouse/
+    tit-box/
+      tit-box-guide.md
+      tit-box-cut-plan.svg
+      tit-box-views.svg
+  shoe-shelf/
+    entryway/
+      entryway-guide.md
+      entryway-01_front.svg
+      ...
+```
+
+Keep each Markdown guide beside its referenced figures and retain relative
+figure links (for example, `tit-box-cut-plan.svg`) so links continue to work
+when the whole design folder is moved or shared. Update the GUI's artifact
+summary to discover Markdown files recursively and show their paths relative
+to `.artifacts/`.
+
+## ISSUE-007: Refresh saved configurations after generating a guide
+
+**Status: fixed.**
+
+The saved-configuration summary is loaded at page startup and only refreshed
+when its refresh button is clicked. Refresh it automatically after successful
+guide generation so the displayed summary does not remain stale.
+
+## ISSUE-008: Avoid recording absolute output paths in shared guides
+
+**Status: fixed.**
+
+The generated configuration tables include the output folder selected in the
+GUI or CLI. An absolute path can disclose a local username and filesystem
+layout when a guide is shared. Omit this value or store a safe, normalized
+path that does not reveal machine-specific directories.
+
+## ISSUE-009: Make shoe-shelf brace controls mutually exclusive
+
+**Status: fixed.**
+
+The GUI allows both "Diagonal back brace" and "Omit the back brace" to be
+selected at once. The model silently omits the brace, ignoring the diagonal
+selection. Present these as mutually exclusive choices or reject conflicting
+input with a clear validation message.
+
+## ISSUE-010: Make saved-configuration parsing robust
+
+**Status: fixed.** Guides without a settings file are listed by name only.
+
+The GUI summary currently extracts configuration from human-readable Markdown
+using exact English headings, regular expressions, and simple pipe splitting.
+This is brittle when guide wording or formatting changes, and values
+containing `|` can break the generated summary table. Prefer structured
+configuration metadata as the source of truth and generate Markdown from that
+data. Coordinate with ISSUE-006 for recursive discovery of nested guides.
+
+## ISSUE-011: Add HTTP integration tests for the GUI server
+
+**Status: fixed.**
+
+Most GUI tests call helper functions directly or inspect HTML strings. Add
+request-level tests for the summary and generation endpoints, including
+successful responses and representative invalid-request/error cases, so
+handler behavior is covered independently of the helpers.
+
+## ISSUE-012: Catch unintended changes to guides and drawings
+
+**Status: fixed.**
+
+The tests checked that files exist and parse, not what they show, so a drawing
+could be badly wrong and still pass. Compare complete generated guides with
+approved copies. Drawings must be identical on every run for this to work.
+
+## ISSUE-013: Run the tests on GitHub
+
+**Status: fixed.**
+
+Nothing runs the tests automatically. Run them on every push and pull request.
+
+## ISSUE-014: Match the shelf's screw count to its marking sheet
+
+**Status: fixed.**
+
+The marking sheet showed every block screw, but the hardware list left out the
+ones under the back brace, and the guide never said to skip them. Mark those
+holes on the sheet and name the legs they apply to.
+
+## ISSUE-015: Describe the shelf that was actually configured
+
+**Status: fixed.**
+
+The shelf guide said "2x5" and used 4x35 screws for every stock size. In 18 mm
+boards that left 1 mm of wood over the screw tip. A one-level shelf with a set
+total height also gave two different robot clearances. Use the real profile and
+clearance, and choose screw lengths from the stock thickness.
+
+## ISSUE-016: Check the host name on every GUI request
+
+**Status: fixed.**
+
+Generating a guide refused requests for another host name, but reading the
+saved-configuration summary did not. A website could have used that to read
+saved settings while the GUI was running.
+
+## ISSUE-017: Show readable errors in the browser
+
+**Status: fixed.**
+
+Invalid values showed the command-line usage text on the page, and an unusable
+output folder showed a Python traceback. Show one plain message, and keep the
+technical details in the terminal.
+
+## ISSUE-018: Version the birdhouse and shoe shelf models
+
+**Status: fixed.** Both start at 1.0. The pages in `docs/` say when to raise it.
+
+A saved guide or drawing does not say which version of the model made it, so
+after a change to a design it is unclear whether an older cut list still
+matches. Give the birdhouse and the shoe shelf their own version numbers and
+include them in everything generated: the guides, each separate drawing, the
+settings file, and the summary in the browser.
+
+## ISSUE-019: Give a cutting order with one jig setting per length
+
+**Status: fixed.** Both guides have a cutting order, and the cutting plans show
+the setting number of every piece.
+
+The guides list the pieces board by board, so with the circular saw in the
+[Kreg Crosscut Station](https://www.kregtool.com/de/produkte/saegesysteme/fuer-handkreissaegen/mobile-kappstation/KMA4100.html)
+the length has to be set again for almost every piece. Order the cuts by length
+instead: set the longest length, cut every piece of that length from all the
+boards, then set the next length, and so on. Name the board each piece comes
+from, so that enough is left on every board for the shorter pieces, and use no
+more boards than before.
+
+## ISSUE-020: Suggest sizes that need fewer jig settings
+
+**Status: fixed.** `fewer_settings.py`, the guides and the browser page suggest
+them.
+
+Two parts can have almost the same length, such as the 279 mm rails and 270 mm
+blocks of the default shoe shelf, and still need separate settings. Recognize
+this and recommend a change to the parameters that brings the number of settings
+down, even if it gives up some of the original dimensions. Calculate it in the
+scripts. Show how far each suggestion moves from the chosen sizes, and never
+suggest a design that cannot be built or that gives a new warning.
+
+## ISSUE-022: Explain the stock and construction settings with drawings
+
+**Status: fixed.** A ? button beside each of these settings opens a balloon with
+a drawing. The drawings are in `resources/help/`.
+
+The stock and construction settings on the browser page are not always easy to
+understand. "Rail fit tolerance: amount rails are cut shorter than pockets", for
+example, does not say what a pocket is or why the rail must be shorter. Explain
+each setting in a balloon with an SVG drawing and plain words, for the shoe shelf
+and for the materials of the birdhouse.
+
+## ISSUE-023: Explain the search for fewer settings, and say when there are none
+
+**Status: fixed.** `docs/fewer-settings.html` explains it. The guides explain it in
+short, and they and the browser page link to it.
+
+The guides suggest sizes that need fewer jig settings, but not how they are found.
+Explain the calculation in a static HTML page and refer to it. When no suggestion is
+found, the guides say nothing, which looks the same as not having checked. State
+explicitly that fewer settings are not possible, and within which limits.
+
+## ISSUE-024: Explain the shelf dimensions with drawings
+
+**Status: fixed.** Each shelf dimension has a ? button with a drawing, like the other
+settings.
+
+ISSUE-022 explained the stock and construction settings, but not the dimensions of
+the shoe shelf. "Clear height" and "Floor to lowest rail", for example, do not say
+where to measure, and it is not clear that the back brace comes on top of the outer
+depth. Explain each entry in the same kind of balloon.
+
+## ISSUE-025: Choose how far a size may move for fewer saw settings
+
+**Status: fixed.** `--limit` works with both generators, and the browser page has
+"Largest size change" for each project.
+
+The search for fewer saw settings moves each size by at most 30 mm. Some projects have
+room for more, and others must fit an exact space. Only the command line of
+`fewer_settings.py` could change this, and the guides always used 30 mm. Make it a
+setting of each design, save it with the other settings, and name the chosen value in
+the guide.
+
+## ISSUE-026: Trim one end of the boards for the shoe shelf too
+
+**Status: fixed.** The shelf has the same end trim setting as the birdhouse, 10 mm by
+default.
+
+The birdhouse plan cuts a strip off one end of every board, but the shoe shelf plan
+started at the end as delivered and only said to check that it is square. That has
+nothing to do with the width of the pieces: the end of a board goes against the stop of
+the saw jig, so an end that is not square makes the first piece wrong in both designs.
+Give the shelf the same setting, leave room for the strip and its saw cut in the cutting
+plan, and let 0 turn it off.
+
+## ISSUE-027: Describe each furniture model in one place
+
+**Status: fixed.** `furniture.py` has `Model` and `Option`, and `models.py` lists the models.
+
+Adding a piece of furniture meant repeating it in seven places: the command line, the
+file writing, the settings table, the board finder, the search for fewer saw settings,
+the browser server's list of parameters, and the page. The birdhouse and the shoe shelf
+had their own copies of the first three. Describe a model once and let everything read
+that description. The guides must not change.
+
+## ISSUE-028: Make the browser forms from the model descriptions
+
+**Status: fixed.** `gui_form.py` makes the tabs and forms.
+
+Every option of every model was written a second time as HTML in `index.html`, with its
+own default, and the page's script knew the birdhouse and the shoe shelf by name. Make
+the tab and form of each model from its description (ISSUE-027), so a new model appears
+on the page without any HTML. The page must look and work as before.
+
+## ISSUE-029: Move the routines any furniture needs out of the shoe shelf
+
+**Status: fixed.** `boards.py`, `strength.py` and `drawing.py` hold them, and
+`guide_common.py` has the check of the entered sizes.
+
+Laying parts on boards, the cut list, choosing screws, the bending check, the drawing
+canvas, the exploded view and the cutting plan drawing were written for the shoe shelf
+only, and the birdhouse had its own copy of the first. Move them into modules that a new
+model can use. The birdhouse keeps its own drawings, because their style is different and
+the guides must not change.
+
+## ISSUE-030: Show how to add a furniture model
+
+**Status: fixed.** `docs/new-model.md` explains it, and `examples/tray.py` is a complete
+small model to copy.
+
+The common routines only help if it is clear how to use them. Give a working example and
+short instructions, and test that following them gives a working command, guide, board
+list, saw settings search and browser form. The example is not on the browser page.
+
+## ISSUE-031: Compare the shoe shelf with the golden ratio
+
+**Status: fixed.** `golden_ratio.py` and the browser page compare the shelf and list the
+sizes that reach the golden ratio.
+
+Show how far the width, depth and height of the shoe shelf are from the golden ratio, in
+the same way as the search for fewer saw settings. For the front, offer to change the
+width and keep the height, or the other way around, and do the same with the depth and
+the height for the side. Where that is not practical, say why. Show what each change does
+to the saw settings and the boards. Explain in a balloon what the golden ratio is and why
+it is said to please the eye, including that the evidence for it is mixed. The birdhouse
+does not need this.
