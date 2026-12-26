@@ -145,6 +145,32 @@ class ShoeShelfGuideTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "too thin"):
             Shelf(Params(t=8))
 
+    def test_end_trim_is_allowed_for_on_every_board(self):
+        def used(shelf, board):
+            return sum(length for _, _, length in board) + shelf.p.kerf * (len(board) - 1)
+
+        default, untrimmed = Shelf(Params()), Shelf(Params(trim=0))
+        self.assertEqual((default.p.trim, default.board_start, untrimmed.board_start), (10, 13, 0))
+        for shelf in (default, untrimmed, Shelf(Params(trim=60, width=1500, levels=4))):
+            for board in shelf.packing():
+                self.assertLessEqual(shelf.board_start + used(shelf, board), shelf.p.stock + 1e-6)
+        self.assertEqual(len(default.packing()), len(untrimmed.packing()))
+        Shelf(Params(stock=1013)).packing()                         # room for the trim, its cut and one slat
+        with self.assertRaisesRegex(ValueError, "longest piece .* after the end trim"):
+            Shelf(Params(stock=1012)).packing()
+        Shelf(Params(stock=1000, trim=0)).packing()
+        with self.assertRaisesRegex(ValueError, "end trim must not be negative"):
+            Shelf(Params(trim=-1))
+
+        for trim, expected in (("12", "Cut 12 mm off one end of every board"), ("0", "no allowance for trimming")):
+            args = shoe_shelf.parse_arguments(["--trim", trim])
+            guide, figures = shoe_shelf.build(shoe_shelf.make_design(args), args)
+            text = shoe_shelf.to_markdown(guide)
+            self.assertIn(expected, text)
+            self.assertIn(f"| End trim | {trim} mm |", text)
+            self.assertIn(f" --trim {trim} ", text)
+            self.assertEqual("end trim" in figures["14_cutting_plan"].render(), trim != "0")
+
     def test_guide_text_uses_the_real_stock_and_clearance(self):
         with tempfile.TemporaryDirectory() as output:
             with contextlib.redirect_stdout(io.StringIO()):

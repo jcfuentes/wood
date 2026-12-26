@@ -253,3 +253,15 @@ room for more, and others must fit an exact space. Only the command line of
 `fewer_settings.py` could change this, and the guides always used 30 mm. Make it a
 setting of each design, save it with the other settings, and name the chosen value in
 the guide.
+
+## ISSUE-026: Trim one end of the boards for the shoe shelf too
+
+**Status: fixed.** The shelf has the same end trim setting as the birdhouse, 10 mm by
+default.
+
+The birdhouse plan cuts a strip off one end of every board, but the shoe shelf plan
+started at the end as delivered and only said to check that it is square. That has
+nothing to do with the width of the pieces: the end of a board goes against the stop of
+the saw jig, so an end that is not square makes the first piece wrong in both designs.
+Give the shelf the same setting, leave room for the strip and its saw cut in the cutting
+plan, and let 0 turn it off.

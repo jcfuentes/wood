@@ -39,6 +39,7 @@ def parse_arguments(argv=None):
     ap.add_argument("--max-span", type=float, default=600.0, help="maximum span between rails in mm (default 600)")
     ap.add_argument("-l", "--stock", type=float, default=2400.0, help="length of the boards you buy in mm (default 2400)")
     ap.add_argument("--kerf", type=float, default=3.0, help="saw kerf in mm (default 3)")
+    ap.add_argument("--trim", type=float, default=10.0, help="mm cut off one end of each board first, 0 for none (default 10)")
     ap.add_argument("--fit", type=float, default=1.0, help="rails are cut this much shorter than the pocket, mm (default 1)")
     ap.add_argument("--load", type=float, default=15.0, help="kg per level for the sag check (default 15)")
     add_limit_option(ap)
@@ -65,7 +66,7 @@ def make_design(a):
     p = Params(width=a.width, depth=a.depth, levels=a.levels, clear=a.clear, height=a.height,
                robot=a.robot, robot_height=a.robot_height, t=a.thickness, w=a.stock_width,
                slat_gap=a.slat_gap, max_span=a.max_span,
-               stock=a.stock, kerf=a.kerf, fit=a.fit, load=a.load, diagonal=a.diagonal, no_brace=a.no_brace)
+               stock=a.stock, kerf=a.kerf, trim=a.trim, fit=a.fit, load=a.load, diagonal=a.diagonal, no_brace=a.no_brace)
     return Shelf(p)
 
 
