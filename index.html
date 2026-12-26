@@ -50,6 +50,7 @@
     .balloon h3 { margin: 14px 16px 6px; font-size: 14px; }
     .balloon img { display: block; width: calc(100% - 32px); height: auto; aspect-ratio: 360 / 210; margin: 0 16px; }
     .balloon p { margin: 8px 16px 16px; font-size: 13px; line-height: 1.5; }
+    .balloon a { color: var(--green-dark); font-weight: 700; }
     .field small { min-height: 17px; color: var(--muted); font-size: 11px; line-height: 1.4; }
     input, select { width: 100%; min-height: 42px; padding: 9px 11px; border: 1px solid #ccd2c8; border-radius: 8px; background: #fff; color: inherit; font: inherit; font-size: 14px; }
     input:focus, select:focus { outline: 3px solid #315d4225; border-color: var(--green); }
@@ -68,7 +69,11 @@
     .result.failure { border-color: #e8c5bd; background: #fff6f3; }
     .result-title { margin: 0 0 8px; font-size: 14px; font-weight: 800; }
     .result pre { overflow: auto; max-height: 280px; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; color: #354039; font: 12px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; }
-    .saved-configurations { margin-top: 22px; }
+    .saved-configurations, .golden-panel { margin-top: 22px; }
+    .golden-panel .label-row h2 { margin: 0; }
+    .golden-panel .label-row { margin-bottom: 5px; }
+    #golden-choices td:nth-child(2) { min-width: 220px; white-space: normal; }
+    #golden-choices .reason { color: var(--muted); }
     .markdown-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 14px 26px 0; }
     .boards { padding: 0 26px 26px; }
     .panel-head + .boards { padding-top: 22px; }
@@ -223,6 +228,27 @@
           </table></div>
         </div>
         <p class="hint"><a href="/fewer-settings.html" target="_blank" rel="noopener">How fewer settings are calculated</a></p>
+      </div>
+    </section>
+
+    <section class="panel golden-panel" id="golden-panel" aria-labelledby="golden-title" hidden>
+      <div class="panel-head">
+        <div class="label-row"><h2 id="golden-title">Golden ratio</h2><button class="help" type="button" popovertarget="help-golden-ratio" aria-label="Explain the golden ratio">?</button></div>
+        <p>See how far the shape of your shoe shelf is from the golden ratio, about 1.618, and which sizes would reach it.</p>
+      </div>
+      <div class="boards">
+        <button id="check-golden" type="button">Check my shoe shelf</button>
+        <span class="markdown-status" id="golden-status" role="status" aria-live="polite"></span>
+        <div id="golden-result" hidden>
+          <div class="table-scroll"><table id="golden-views">
+            <thead><tr><th>Seen from</th><th>Sizes (mm)</th><th>Longer ÷ shorter</th><th>Compared with 1.618</th></tr></thead>
+            <tbody></tbody>
+          </table></div>
+          <div class="table-scroll"><table id="golden-choices">
+            <thead><tr><th>Make golden</th><th>Change</th><th>Front</th><th>Side</th><th>Settings</th><th>Boards</th><th></th></tr></thead>
+            <tbody></tbody>
+          </table></div>
+        </div>
       </div>
     </section>
 
@@ -393,6 +419,13 @@
     <img src="/help/size-limit.svg" width="360" height="210" loading="lazy" alt="A scale for the depth. You asked for 320 mm. The search looks from 290 to 350 mm, 30 mm to each side, and finds that 311 mm saves a setting.">
     <p>The guide looks for sizes close to yours that make parts equally long, so you set the saw less often. This is how far each size may move up or down in that search. Use a small value if the piece must fit an exact space, and a larger one if you have room. Your own sizes only change if you choose a suggestion.</p>
   </div>
+  <div class="balloon" id="help-golden-ratio" popover role="dialog" aria-labelledby="help-golden-ratio-title">
+    <h3 id="help-golden-ratio-title">Golden ratio</h3>
+    <img src="/help/golden-ratio.svg" width="360" height="210" loading="lazy" alt="A rectangle 1.618 long and 1 high. A line cuts it into a square of 1 by 1 and a smaller rectangle of 0.618 by 1, which has the same shape as the whole.">
+    <p>Two sizes have the golden ratio when the longer one is about 1.618 times the shorter one. Cut a square off such a rectangle, and the piece that is left has the same shape again.</p>
+    <p>Why would it please the eye? In 1876 Gustav Fechner showed people ten rectangles, and 35% liked the golden one best. Some say it resembles our field of view, others that we are used to it from art and everyday things. None of this is proven, and later tests disagree: some found the same, others no preference at all. Take it as a starting point and trust your own eye.</p>
+    <p>Sources: <a href="https://www.uv.es/revispsi/articulos2.16/5Vico.pdf" target="_blank" rel="noopener">Fechner's numbers and later tests</a>, <a href="https://journals.sagepub.com/doi/10.1068/p240937" target="_blank" rel="noopener">a review from 1995</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3485848" target="_blank" rel="noopener">a study from 2012</a>.</p>
+  </div>
   <script>
     // The browser opens and closes the balloons; this puts each one beside the button that was used.
     const helpButtons = [...document.querySelectorAll(".help")];
@@ -471,6 +504,7 @@
       });
       clearBoards();
       clearSettings();
+      clearGolden();
     }));
 
     // A shelf has either a diagonal brace or no brace, never both.
@@ -511,11 +545,12 @@
       field.scrollIntoView({ block: "center" });
       field.select();
     });
-    function applySizes(form, choice) {
+    function applySizes(form, choice, status) {
       for (const change of choice.changes) form.elements[change.name].value = change.to;
       clearSettings();
+      clearGolden();
       clearBoards();
-      settingsStatus.textContent = `The form now has ${choice.changes.map((change) =>
+      status.textContent = `The form now has ${choice.changes.map((change) =>
         `${change.label.toLowerCase()} ${round(change.to)} mm`).join(" and ")}. Generate the guide to continue.`;
     }
     settingsButton.addEventListener("click", async () => {
@@ -539,7 +574,7 @@
           const use = document.createElement("button");
           use.type = "button";
           use.textContent = "Use these sizes";
-          use.addEventListener("click", () => applySizes(form, choice));
+          use.addEventListener("click", () => applySizes(form, choice, settingsStatus));
           row.insertCell().append(use);
           return row;
         });
@@ -553,6 +588,64 @@
         settingsStatus.textContent = error.message;
       } finally {
         settingsButton.disabled = false;
+      }
+    });
+
+    const goldenButton = document.getElementById("check-golden");
+    const goldenStatus = document.getElementById("golden-status");
+    const goldenResult = document.getElementById("golden-result");
+    function clearGolden() {
+      document.getElementById("golden-panel").hidden = openForm().dataset.script !== "shoe_shelf";
+      goldenResult.hidden = true;
+      goldenStatus.textContent = "";
+    }
+    function goldenDifference(view) {
+      if (view.golden) return "golden, within 1%";
+      return `${Math.abs(view.difference).toFixed(0)}% ${view.difference > 0 ? "above" : "below"}`;
+    }
+    function tableRow(texts) {
+      const row = document.createElement("tr");
+      for (const text of texts) row.insertCell().textContent = text;
+      return row;
+    }
+    goldenButton.addEventListener("click", async () => {
+      const form = openForm();
+      if (!form.reportValidity()) return;
+      clearGolden();
+      goldenButton.disabled = true;
+      goldenStatus.textContent = "Calculating…";
+      try {
+        const data = await send("/golden", form);
+        if (!data.ok) throw new Error(data.message || data.error);
+        const ratios = (design) => [design.views.Front, design.views.Side].map((view) => view.ratio.toFixed(2));
+        document.querySelector("#golden-views tbody").replaceChildren(...Object.entries(data.now.views).map(([name, view]) =>
+          tableRow([`${name} (${view.pair.join(" and ")})`, view.sizes.map(round).join(" × "), view.ratio.toFixed(2), goldenDifference(view)])));
+        const now = tableRow(["", "Your sizes", ...ratios(data.now), data.now.settings, data.now.boards, ""]);
+        document.querySelector("#golden-choices tbody").replaceChildren(now, ...data.choices.map((choice) => {
+          if (choice.reason) {
+            const row = tableRow([choice.view, `Keep the ${choice.keep}: not practical. ${choice.reason}`]);
+            row.cells[1].colSpan = 6;
+            row.cells[1].className = "reason";
+            return row;
+          }
+          const [setting] = choice.changes;
+          const how = setting.name === choice.change ? "" : ` (${setting.label.toLowerCase()} ${round(setting.from)} → ${round(setting.to)})`;
+          const row = tableRow([choice.view, `Keep the ${choice.keep}, ${choice.change} ${round(choice.from)} → ${round(choice.to)}${how}`,
+            ...ratios(choice), choice.settings, choice.boards]);
+          const use = document.createElement("button");
+          use.type = "button";
+          use.textContent = "Use this size";
+          use.addEventListener("click", () => applySizes(form, choice, goldenStatus));
+          row.insertCell().append(use);
+          return row;
+        }));
+        document.getElementById("golden-choices").hidden = data.choices.length === 0;
+        goldenResult.hidden = false;
+        goldenStatus.textContent = data.choices.length ? "" : "The front and the side already have the golden ratio.";
+      } catch (error) {
+        goldenStatus.textContent = error.message;
+      } finally {
+        goldenButton.disabled = false;
       }
     });
 
@@ -619,6 +712,7 @@
     document.querySelectorAll("form").forEach((form) => {
       form.addEventListener("input", clearBoards);
       form.addEventListener("input", clearSettings);
+      form.addEventListener("input", clearGolden);
       form.addEventListener("submit", async (event) => {
         event.preventDefault();
         const button = form.querySelector('button[type="submit"]');

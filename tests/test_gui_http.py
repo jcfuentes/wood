@@ -176,6 +176,17 @@ class GuiHttpTests(unittest.TestCase):
                                        {"Content-Type": "application/json"})
         self.assertEqual((status, json.loads(text)["message"]), (422, "Width must be positive."))
 
+    def test_golden_ratio_is_checked_for_the_shelf_only(self):
+        json_type = {"Content-Type": "application/json"}
+        status, _, text = self.request("POST", "/golden", json.dumps({"script": "shoe_shelf", "params": {}}), json_type)
+        result = json.loads(text)
+        self.assertEqual((status, result["ok"], round(result["now"]["views"]["Front"]["ratio"], 2)), (200, True, 1.35))
+        self.assertEqual(len(result["choices"]), 4)
+        status, _, text = self.request("POST", "/golden", json.dumps({"script": "shoe_shelf", "params": {"width": -3}}), json_type)
+        self.assertEqual((status, json.loads(text)["message"]), (422, "Width must be positive."))
+        status, _, text = self.request("POST", "/golden", json.dumps({"script": "birdhouse", "params": {}}), json_type)
+        self.assertEqual((status, json.loads(text)["error"]), (400, "The golden ratio is only checked for the shoe shelf"))
+
     def test_impossible_design_is_unprocessable(self):
         status, result = self.generate(
             {"script": "birdhouse", "params": {"width": 100, "out": str(self.out)}})

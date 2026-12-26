@@ -81,6 +81,22 @@ own lengths as the example.
 an example. Open it in a browser. Each design folder gets a copy, so the link in the
 guide keeps working when the folder is moved. Its numbers are checked by the tests.
 
+## Golden ratio
+
+`golden_ratio.py` compares the front, side and top of the shoe shelf with the golden ratio,
+about 1.618. It takes the same options as `shoe_shelf.py`:
+
+```sh
+python3 golden_ratio.py --width 800
+```
+
+For the front it offers to change the width and keep the height, or the other way around;
+for the side it does the same with the depth and the height. Each choice shows the number
+of saw settings and boards, or the reason why it is not practical. A ratio within 1% counts
+as golden, and within that margin the size that needs the fewest boards is chosen. The
+browser interface has this under "Golden ratio" when the shoe shelf is open. The guides do
+not mention it.
+
 ## Shared code
 
 `guide_common.py` holds the routines both generators use:

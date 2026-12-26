@@ -265,3 +265,16 @@ nothing to do with the width of the pieces: the end of a board goes against the 
 the saw jig, so an end that is not square makes the first piece wrong in both designs.
 Give the shelf the same setting, leave room for the strip and its saw cut in the cutting
 plan, and let 0 turn it off.
+
+## ISSUE-031: Compare the shoe shelf with the golden ratio
+
+**Status: fixed.** `golden_ratio.py` and the browser page compare the shelf and list the
+sizes that reach the golden ratio.
+
+Show how far the width, depth and height of the shoe shelf are from the golden ratio, in
+the same way as the search for fewer saw settings. For the front, offer to change the
+width and keep the height, or the other way around, and do the same with the depth and
+the height for the side. Where that is not practical, say why. Show what each change does
+to the saw settings and the boards. Explain in a balloon what the golden ratio is and why
+it is said to please the eye, including that the evidence for it is mixed. The birdhouse
+does not need this.
