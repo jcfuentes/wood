@@ -62,6 +62,17 @@ stay the same. Only the commands change: `python3 shoe_shelf.py` is now
 `python3 src/shoe_shelf.py`, and the shoe shelf guide quotes it that way. Issues before
 this one name files without their folder.
 
+## ISSUE-034: Make the tray a real design
+
+**Status: fixed.** `src/tray.py`, with its page in `docs/tray.md`.
+
+The tray was only a sample in `examples/`, so it was not on the browser page or in the README,
+and nothing showed what it looks like. Make it a design like the birdhouse and the shoe shelf,
+with full assembly instructions, and use it as the example for more complex designs.
+
+Its first version drilled the screws of the corners and of the bottom without a fixed place,
+and they could meet inside the ends. Their places are now calculated, drawn and tested.
+
 ## ISSUE-005: Show roof cut angles and suggest a cutting jig
 
 **Status: fixed.** Both roof styles show their cut angles on the drawings and in
@@ -317,8 +328,8 @@ the guides must not change.
 
 ## ISSUE-030: Show how to add a furniture model
 
-**Status: fixed.** `docs/new-model.md` explains it, and `examples/tray.py` is a complete
-small model to copy.
+**Status: fixed.** `docs/new-model.md` explains it. The tray it uses as the example became a
+real design in ISSUE-034.
 
 The common routines only help if it is clear how to use them. Give a working example and
 short instructions, and test that following them gives a working command, guide, board

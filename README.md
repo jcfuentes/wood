@@ -2,21 +2,22 @@
 
 # wood
 
-Two Python generators that write woodworking build guides, as a web page and as
+Three Python generators that write woodworking build guides, as a web page and as
 Markdown with SVG drawings:
 
 | Project | Run | Details |
 |---|---|---|
 | Birdhouse for tits, gable or flat roof | `python3 src/birdhouse_guide.py` | [docs/birdhouse.md](docs/birdhouse.md) |
 | Shoe shelf with laminated legs | `python3 src/shoe_shelf.py` | [docs/shoe-shelf.md](docs/shoe-shelf.md) |
+| Open tray with a slatted bottom | `python3 src/tray.py` | [docs/tray.md](docs/tray.md) |
 
 All sizes are in millimetres. Commands written for the earlier centimetre
 version need their sizes multiplied by 10; sizes that look like centimetres are
 rejected with a hint.
 
-Each design gets its own folder, `.artifacts/<birdhouse|shoe-shelf>/<name>/`,
+Each design gets its own folder, `.artifacts/<birdhouse|shoe-shelf|tray>/<name>/`,
 which can be moved or shared as a whole. Every file in it names the version of
-the birdhouse or shoe shelf model that made it. Git ignores `.artifacts/`. Use
+the model that made it. Git ignores `.artifacts/`. Use
 `--name` to name a design, `--out` to replace `.artifacts`, and `--help` to list
 every option.
 
@@ -29,7 +30,6 @@ every option.
 | `src/common/` | Routines that every design uses |
 | `resources/` | The browser page, the woodpecker icon and the drawings behind the ? buttons |
 | `docs/` | A page for each design, how to add one, and the list of issues |
-| `examples/` | A small design to copy |
 | `tests/` | The tests, with approved copies of guides in `tests/golden/` |
 
 Run the commands from the main folder, as shown here. Guides are saved in `.artifacts/`
@@ -37,7 +37,7 @@ in the folder you run them from.
 
 ## What they draw
 
-A guide has drawings of the whole piece, its parts and the cuts. These two are
+A guide has drawings of the whole piece, its parts and the cuts. These are
 from guides made with the default settings.
 
 ### Birdhouse
@@ -48,16 +48,20 @@ from guides made with the default settings.
 
 <img src="tests/golden/shelf-default/shelf-default-05_exploded.svg" alt="Exploded view of the shoe shelf with the name of each part" width="700">
 
+### Tray
+
+<img src="tests/golden/tray-default/tray-default-exploded-view.svg" alt="Exploded view of the tray with the name of each part" width="650">
+
 ## Browser interface
 
-To configure either guide in a browser, start the local interface from the
+To configure a guide in a browser, start the local interface from the
 repository directory:
 
 ```sh
 python3 src/gui_server.py
 ```
 
-Open <http://127.0.0.1:8765> and choose Birdhouse or Shoe shelf. The forms
+Open <http://127.0.0.1:8765> and choose Birdhouse, Shoe shelf or Tray. The forms
 include all the generators' options. The server only listens on the local
 computer; stop it with Ctrl+C.
 
@@ -129,9 +133,9 @@ not mention it.
 
 ## Adding a furniture model
 
-A model is one Python file in `src/` and one line in `src/models.py`. Copy
-[examples/tray.py](examples/tray.py) to start, and follow
-[docs/new-model.md](docs/new-model.md).
+A model is one Python file in `src/` and one line in `src/models.py`. The
+tray is the example to start from: [docs/new-model.md](docs/new-model.md) shows how to copy it
+and how to grow it into a more complex design.
 
 ## Shared code
 

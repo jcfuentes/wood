@@ -16,6 +16,7 @@ from pathlib import Path
 
 import birdhouse_guide
 import shoe_shelf
+import tray
 from fewer_settings import EXPLANATION
 
 GOLDEN = Path(__file__).resolve().parent / "golden"
@@ -25,6 +26,8 @@ CASES = {
     "shelf-default": (shoe_shelf.main, []),
     "shelf-diagonal": (shoe_shelf.main, ["--width", "1500", "--levels", "4", "--diagonal"]),
     "shelf-one-level": (shoe_shelf.main, ["--width", "500", "--levels", "1", "--no-brace"]),
+    "tray-default": (tray.TRAY.main, []),
+    "tray-wide-boards": (tray.TRAY.main, ["--width", "600", "--depth", "420", "--stock-width", "120"]),
 }
 
 
