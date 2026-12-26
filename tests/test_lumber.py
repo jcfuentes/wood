@@ -14,6 +14,7 @@ class LumberTests(unittest.TestCase):
         for generator, names in (
             ("birdhouse", ("--thickness", "--width", "--length")),
             ("shoe_shelf", ("--thickness", "--stock-width", "--stock")),
+            ("tray", ("--thickness", "--stock-width", "--stock")),
         ):
             model = MODELS[generator]
             found = lumber.find_boards(generator, [])

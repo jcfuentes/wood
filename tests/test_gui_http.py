@@ -132,8 +132,8 @@ class GuiHttpTests(unittest.TestCase):
         self.assertNotIn("guide", result)
 
     # --- generating ----------------------------------------------------------
-    def test_generates_both_guides(self):
-        for script in ("birdhouse", "shoe_shelf"):
+    def test_generates_every_guide(self):
+        for script in ("birdhouse", "shoe_shelf", "tray"):
             with self.subTest(script=script):
                 status, result = self.generate(
                     {"script": script, "params": {"name": script, "out": str(self.out)}},
@@ -143,7 +143,7 @@ class GuiHttpTests(unittest.TestCase):
                 self.assertTrue(list(self.out.rglob(f"{script}-guide.md")))
 
     def test_finds_boards_for_the_form(self):
-        for script, params in (("birdhouse", {"roof": "flat"}), ("shoe_shelf", {"width": 800})):
+        for script, params in (("birdhouse", {"roof": "flat"}), ("shoe_shelf", {"width": 800}), ("tray", {"depth": 400})):
             with self.subTest(script=script):
                 status, _, text = self.request("POST", "/boards", json.dumps({"script": script, "params": params}),
                                                {"Content-Type": "application/json"})

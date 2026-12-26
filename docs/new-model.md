@@ -4,27 +4,41 @@ A model is one Python file in `src/` and one line in `src/models.py`. From that 
 guides in Markdown and HTML, a tab with a form on the browser page, the search for boards
 in the shop list, and the search for fewer saw settings.
 
-## Start from the example
+## Start from the tray
 
-`examples/tray.py` is a small but complete model. Try it:
+The [tray](tray.md) is the smallest complete design, all in one file. Copy it and change the
+copy. These steps make a crate:
 
-1. Copy it to `src/`: `cp examples/tray.py src/tray.py`.
-2. Add it to `src/models.py`:
+1. Copy the file: `cp src/tray.py src/crate.py`.
+2. In `src/crate.py`, replace `TRAY` with `CRATE` everywhere, and change these four in the
+   description at the end:
 
    ```python
-   from tray import TRAY
+   key="crate",
+   name="Crate",
+   script="crate.py",
+   *file_options("crate"),
+   ```
+
+   A key of two words has an underscore, such as `shoe_shelf`; `file_options` then takes it
+   with a hyphen, `shoe-shelf`.
+3. Add it to `src/models.py`:
+
+   ```python
+   from crate import CRATE
 
    MODELS = {model.key: model for model in (
        BIRDHOUSE,
        SHOE_SHELF,
        TRAY,
+       CRATE,
    )}
    ```
 
-3. Run `python3 src/tray.py`, or start `python3 src/gui_server.py` and open the new tab.
+4. Run `python3 src/crate.py`, or start `python3 src/gui_server.py` and open the new tab.
 
-Then change the copy into your own furniture. Give it its own file name, `key`, `name`
-and `script`, use the key with hyphens in `file_options("...")`, and start its version at 1.0.
+It still draws a tray. Now change the sizes, parts, drawings and text, one at a time, and look
+at the guide after each change. Start its version at 1.0.
 
 ## The four parts of a model
 
@@ -37,6 +51,32 @@ and `script`, use the key with hyphens in `file_options("...")`, and start its v
 3. **The guide** puts headings, text, tables, steps and drawings into a `Guide`. Each
    drawing added with `figure` is also saved as a file.
 4. **The description**, a `Model`, lists the options and connects the other three.
+
+In the tray these are the class `Tray`, the functions from `top_view` to `exploded_view`, the
+function `guide`, and `TRAY`.
+
+## From the tray to a more complex design
+
+Add one thing at a time. For each, there is code to look at:
+
+| You want | How | Look at |
+|---|---|---|
+| Another kind of part | Give it a letter in `NAMES` and `KINDS`, and add it to `self.parts` | `Tray.__init__` in `src/tray.py` |
+| A number of parts that follows from the sizes | Calculate it in the design, and loop over it in the drawings and the guide | `self.slats` in `src/tray.py` |
+| Screws that stay clear of each other | Calculate their places in the design, so that the drawing, the text and the tests use the same numbers | `corner_screws` and `slat_screws` in `src/tray.py` |
+| A size you can leave empty | An `optional_size` option, worked out in `make_design` | `height` in `src/shoe_shelf.py` |
+| Two styles of one design | A `choice` option, and a branch where the parts differ | `roof` in `src/birdhouse_guide.py` |
+| Parts you can leave out | `bool` options; put those that exclude each other in one `group` | `diagonal` and `no_brace` in `src/shoe_shelf.py` |
+| Slanted cuts or holes | Your own shapes for the pieces and your own cutting plan | `Piece` and `svg_cut_plan` in `src/birdhouse_guide.py` |
+| Drawings of each step | One function for each drawing, placed beside its step with `figure` | `src/shelf/shoe_shelf_views.py` |
+
+Split the file when it gets hard to find your way, at around 500 lines. The shoe shelf shows
+how: `src/shoe_shelf.py` keeps the description and the command, and `src/shelf/` has a file
+for the design, one for the drawings and one for the guide. Give your design a folder of its
+own beside it.
+
+Test the calculations that could go wrong in the workshop. `tests/test_tray.py` checks that
+the parts add up to the outside size and that no two screws meet.
 
 ## Common routines
 
@@ -77,6 +117,7 @@ For a ? button with an explanation, set `balloon="my-topic"`, then add a block w
 
 ## Approve the result
 
-Look at the drawings, then add the model to `CASES` in `tests/test_golden.py` and run
+Look at the drawings, and write a page for it in `docs/`, like [tray.md](tray.md). Then add the
+model to `CASES` in `tests/test_golden.py` and run
 `python3 -m tests.test_golden --update`. From then on a test fails when a change alters
 the guide. Raise the model's `VERSION` whenever the design itself changes.

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 210" width="360" height="210" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#20271f">
+  <title>Load in the tray</title>
+  <rect width="360" height="210" fill="#fff"/>
+  <rect x="40" y="70" width="280" height="50" fill="#faecd8" stroke="#a87f45" fill-opacity=".5"/>
+  <path d="M70 80V106M65 99L70 107L75 99" stroke="#c2410c" stroke-width="2" fill="none"/>
+  <path d="M114 80V106M109 99L114 107L119 99" stroke="#c2410c" stroke-width="2" fill="none"/>
+  <path d="M158 80V106M153 99L158 107L163 99" stroke="#c2410c" stroke-width="2" fill="none"/>
+  <path d="M202 80V106M197 99L202 107L207 99" stroke="#c2410c" stroke-width="2" fill="none"/>
+  <path d="M246 80V106M241 99L246 107L251 99" stroke="#c2410c" stroke-width="2" fill="none"/>
+  <path d="M290 80V106M285 99L290 107L295 99" stroke="#c2410c" stroke-width="2" fill="none"/>
+  <text x="180" y="30" text-anchor="middle" fill="#c2410c" font-weight="bold">10 kg spread over the tray</text>
+  <path d="M40 120Q180 146 320 120V134Q180 160 40 134Z" fill="#d5efe4" stroke="#3f8f73"/>
+  <rect x="40" y="70" width="14" height="50" fill="#e4e2fb" stroke="#6f68c4"/>
+  <rect x="306" y="70" width="14" height="50" fill="#e4e2fb" stroke="#6f68c4"/>
+  <path d="M40 134H320" stroke="#777" stroke-width="1" stroke-dasharray="4 3"/>
+  <path d="M180 134V147M176 134H184M176 147H184" stroke="#c2410c" stroke-width="2" fill="none"/>
+  <text x="180" y="166" text-anchor="middle" fill="#c2410c" font-weight="bold">sag</text>
+  <text x="34" y="98" text-anchor="end">end</text>
+  <text x="326" y="98" text-anchor="start">end</text>
+  <text x="180" y="196" text-anchor="middle" font-size="11">Seen from the front. The bend is drawn larger than it is.</text>
+</svg>

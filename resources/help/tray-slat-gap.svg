@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 210" width="360" height="210" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#20271f">
+  <title>Gap between the bottom slats</title>
+  <rect width="360" height="210" fill="#fff"/>
+  <rect x="61.2" y="70" width="237.6" height="63.7" fill="#e4e2fb" stroke="#6f68c4"/>
+  <rect x="45" y="70" width="16.2" height="63.7" fill="#faecd8" stroke="#a87f45"/>
+  <rect x="298.8" y="70" width="16.2" height="63.7" fill="#faecd8" stroke="#a87f45"/>
+  <rect x="45" y="133.7" width="83.7" height="16.2" fill="#d5efe4" stroke="#3f8f73"/>
+  <text x="86.85" y="146.2" text-anchor="middle">slat</text>
+  <rect x="138.15" y="133.7" width="83.7" height="16.2" fill="#d5efe4" stroke="#3f8f73"/>
+  <text x="180" y="146.2" text-anchor="middle">slat</text>
+  <rect x="231.3" y="133.7" width="83.7" height="16.2" fill="#d5efe4" stroke="#3f8f73"/>
+  <text x="273.15" y="146.2" text-anchor="middle">slat</text>
+  <rect x="128.70" y="133.7" width="9.45" height="16.2" fill="#c2410c" fill-opacity=".25"/>
+  <rect x="221.85" y="133.7" width="9.45" height="16.2" fill="#c2410c" fill-opacity=".25"/>
+  <path d="M133.4 153.7L160 172M226.5 153.7L200 172" stroke="#c2410c" stroke-width="1.5" fill="none"/>
+  <text x="180" y="186" text-anchor="middle" fill="#c2410c" font-weight="bold">gap: at least 5 mm, here 10.5 mm</text>
+  <text x="180" y="108" text-anchor="middle">end</text>
+  <text x="53" y="62" text-anchor="middle">front</text>
+  <text x="307" y="62" text-anchor="middle">back</text>
+  <text x="180" y="204" text-anchor="middle" font-size="11">Seen from the side</text>
+</svg>

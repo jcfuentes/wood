@@ -2,8 +2,10 @@
 
 from birdhouse_guide import BIRDHOUSE
 from shoe_shelf import SHOE_SHELF
+from tray import TRAY
 
 MODELS = {model.key: model for model in (
     BIRDHOUSE,
     SHOE_SHELF,
+    TRAY,
 )}

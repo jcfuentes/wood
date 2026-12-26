@@ -1,0 +1,77 @@
+{
+  "format": 1,
+  "generator": "tray",
+  "model_version": "1.0",
+  "title": "Tray of 600 x 420 x 138 mm: build guide",
+  "name": "tray-wide-boards",
+  "settings": [
+    {
+      "label": "Outer width",
+      "value": 600.0,
+      "unit": "mm"
+    },
+    {
+      "label": "Outer depth",
+      "value": 420.0,
+      "unit": "mm"
+    },
+    {
+      "label": "Load",
+      "value": 10.0,
+      "unit": "kg"
+    },
+    {
+      "label": "Board thickness",
+      "value": 18.0,
+      "unit": "mm"
+    },
+    {
+      "label": "Board width",
+      "value": 120.0,
+      "unit": "mm"
+    },
+    {
+      "label": "Board length",
+      "value": 3000.0,
+      "unit": "mm"
+    },
+    {
+      "label": "Minimum slat gap",
+      "value": 5.0,
+      "unit": "mm"
+    },
+    {
+      "label": "Saw kerf",
+      "value": 3.0,
+      "unit": "mm"
+    },
+    {
+      "label": "End trim",
+      "value": 10.0,
+      "unit": "mm"
+    },
+    {
+      "label": "Largest size change for fewer saw settings",
+      "value": 30.0,
+      "unit": "mm"
+    },
+    {
+      "label": "Design name",
+      "value": "tray-wide-boards",
+      "unit": ""
+    }
+  ],
+  "parameters": {
+    "width": 600.0,
+    "depth": 420.0,
+    "load": 10.0,
+    "thickness": 18.0,
+    "stock_width": 120.0,
+    "stock": 3000.0,
+    "slat_gap": 5.0,
+    "kerf": 3.0,
+    "trim": 10.0,
+    "limit": 30.0,
+    "name": "tray-wide-boards"
+  }
+}
