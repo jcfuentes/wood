@@ -11,6 +11,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from brand import ICON_PNG, ICON_SVG, RESOURCES
+from gui_form import page
 from guide_document import Guide, to_html, to_markdown
 from guide_settings import SUFFIX, load_settings
 from fewer_settings import EXPLANATION
@@ -283,8 +284,7 @@ class GuiHandler(BaseHTTPRequestHandler):
         if request_path != "/":
             self._send(404, b"Not found", "text/plain; charset=utf-8")
             return
-        body = (ROOT / "index.html").read_bytes()
-        self._send(200, body, "text/html; charset=utf-8")
+        self._send(200, page().encode("utf-8"), "text/html; charset=utf-8")
 
     def do_POST(self):
         action = {"/generate": run_generator, "/boards": find_boards,

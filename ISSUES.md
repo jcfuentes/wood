@@ -276,6 +276,15 @@ the browser server's list of parameters, and the page. The birdhouse and the sho
 had their own copies of the first three. Describe a model once and let everything read
 that description. The guides must not change.
 
+## ISSUE-028: Make the browser forms from the model descriptions
+
+**Status: fixed.** `gui_form.py` makes the tabs and forms.
+
+Every option of every model was written a second time as HTML in `index.html`, with its
+own default, and the page's script knew the birdhouse and the shoe shelf by name. Make
+the tab and form of each model from its description (ISSUE-027), so a new model appears
+on the page without any HTML. The page must look and work as before.
+
 ## ISSUE-031: Compare the shoe shelf with the golden ratio
 
 **Status: fixed.** `golden_ratio.py` and the browser page compare the shelf and list the
