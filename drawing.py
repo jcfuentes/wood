@@ -236,7 +236,7 @@ def cutting_plan(plan, kinds, legend_items):
     svg = Svg(680, 70 + rowh * len(plan.boards) + 60, "Cutting plan",
               "One bar per stock board with the parts to cut from it, in order. The number under a part is its length setting.")
     settings = stop_settings(plan.board_pieces())
-    svg.text(340, 24, f"Cutting plan: {len(plan.boards)} boards of {fmt(plan.stock)} mm", 15, "middle", "bold")
+    svg.text(340, 24, f"Cutting plan: {len(plan.boards)} board{'s' if len(plan.boards) != 1 else ''} of {fmt(plan.stock)} mm", 15, "middle", "bold")
     y = 50
     for i, board in enumerate(plan.boards):
         svg.text(10, y + 11, f"Board {i + 1}", 12)

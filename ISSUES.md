@@ -296,6 +296,15 @@ only, and the birdhouse had its own copy of the first. Move them into modules th
 model can use. The birdhouse keeps its own drawings, because their style is different and
 the guides must not change.
 
+## ISSUE-030: Show how to add a furniture model
+
+**Status: fixed.** `docs/new-model.md` explains it, and `examples/tray.py` is a complete
+small model to copy.
+
+The common routines only help if it is clear how to use them. Give a working example and
+short instructions, and test that following them gives a working command, guide, board
+list, saw settings search and browser form. The example is not on the browser page.
+
 ## ISSUE-031: Compare the shoe shelf with the golden ratio
 
 **Status: fixed.** `golden_ratio.py` and the browser page compare the shelf and list the
