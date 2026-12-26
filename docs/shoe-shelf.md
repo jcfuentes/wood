@@ -30,6 +30,8 @@ files.
   levels.
 - `--diagonal` uses a diagonal back brace (3 levels or more) and `--no-brace`
   leaves the brace out. They cannot be combined.
+- `--limit` sets how far a size may move in the search for fewer saw settings (30 mm
+  by default).
 - `--robot-height` sets the robot vacuum height used by the clearance warning.
 
 The guide warns about designs that can be built but may cause trouble, such as
@@ -55,6 +57,7 @@ the same commit as a change to the design:
 | 1.1 | Cutting order by length, for a saw jig with a length stop |
 | 1.2 | Suggests sizes that need fewer length settings |
 | 1.3 | Says when fewer length settings are not possible, and explains how that is calculated |
+| 1.4 | The largest size change in the search for fewer length settings can be chosen |
 
 ## Code
 

@@ -23,13 +23,13 @@ from xml.sax.saxutils import escape
 
 from brand import sign_drawing
 from cutting_order import JIG_THICKNESS, JIG_WIDTH, add_cutting_order, stop_settings
-from fewer_settings import EXPLANATION, LIMIT, add_suggestions, suggest
+from fewer_settings import EXPLANATION, LIMIT, add_limit_option, add_suggestions, check_limit, limit_setting, suggest
 from guide_common import (design_folder, design_name, exact, fmt as f, require_millimetres,
                           svg_document, write_files)
 from guide_document import Guide, to_markdown, to_page
 from guide_settings import SUFFIX, setting, settings_file, settings_rows
 
-VERSION = "1.3"              # of this design; docs/birdhouse.md says when to raise it
+VERSION = "1.4"              # of this design; docs/birdhouse.md says when to raise it
 MODEL = f"Birdhouse model {VERSION}"
 TITLE = "Birdhouse for tits: build and maintenance guide"
 S2 = math.sqrt(0.5)          # sin/cos of 45 degrees
@@ -503,7 +503,7 @@ def svg_views(d: Design) -> str:
 # --------------------------------------------------------------------------
 # Guide content
 # --------------------------------------------------------------------------
-def design_settings(d: Design, name: str) -> list:
+def design_settings(d: Design, name: str, limit: float = LIMIT) -> list:
     return [
         setting("Board width", d.W, "mm"),
         setting("Board length", d.L, "mm"),
@@ -513,6 +513,7 @@ def design_settings(d: Design, name: str) -> list:
         setting("Entrance diameter", d.entrance, "mm"),
         setting("Saw kerf", d.kerf, "mm"),
         setting("End trim", d.trim, "mm"),
+        limit_setting(limit),
         setting("Design name", name),
     ]
 
@@ -541,7 +542,7 @@ def guide_content(d: Design, name: str, suggestions=None) -> Guide:
         f"Only crosscuts are needed, so every piece keeps the full {f(W)} mm width. "
         f"You need **{n_boards} board{'s' if n_boards != 1 else ''}**.")
     g.text("**Parameters given to the script**")
-    g.table(["Parameter", "Value"], settings_rows(design_settings(d, name)))
+    g.table(["Parameter", "Value"], settings_rows(design_settings(d, name, suggestions["limit"] if suggestions else LIMIT)))
     summary_rows = [
         ("Outside size", f"{f(W)} mm wide × {f(d.outer_d)} mm deep"),
         ("Wall height", f"{f(H)} mm" + (f" ({f(H + d.apex)} mm to the peak)" if d.gable else f" (back wall {f(H + d.rise)} mm)")),
@@ -689,6 +690,7 @@ def parse_arguments(argv=None):
     ap.add_argument("--entrance", type=float, default=28.0, help="entrance hole diameter in mm (default 28)")
     ap.add_argument("--kerf", type=float, default=3.0, help="saw blade width in mm (default 3)")
     ap.add_argument("--trim", type=float, default=10.0, help="mm cut off each board end first (default 10)")
+    add_limit_option(ap)
     ap.add_argument("--name", type=design_name, default="birdhouse", help="design name, used for its folder and files (default birdhouse)")
     ap.add_argument("-o", "--out", default=".artifacts", help="output folder; files go to <folder>/birdhouse/<name>/ (default .artifacts)")
     a = ap.parse_args(argv)
@@ -696,6 +698,7 @@ def parse_arguments(argv=None):
     for label, v in (("width", a.width), ("length", a.length), ("thickness", a.thickness), ("height", a.height)):
         if v <= 0:
             ap.error(f"--{label} must be positive")
+    check_limit(ap, a.limit)
     return a
 
 
@@ -704,9 +707,9 @@ def make_design(a) -> Design:
     return Design(a.width, a.length, a.thickness, a.height, a.roof, a.kerf, a.trim, a.entrance)
 
 
-def suggest_sizes(a, limit=LIMIT):
+def suggest_sizes(a):
     """Nearby sizes that need fewer length settings on the saw jig."""
-    return suggest(make_design, a, ADJUSTABLE, limit)
+    return suggest(make_design, a, ADJUSTABLE, a.limit)
 
 
 def main(argv=None) -> int:
@@ -724,7 +727,7 @@ def main(argv=None) -> int:
         f"{a.name}-guide.md": to_markdown(guide),
         f"{a.name}-guide.html": to_page(guide, TITLE),
         EXPLANATION.name: EXPLANATION.read_text(encoding="utf-8"),     # the guide links to it
-        a.name + SUFFIX: settings_file("birdhouse", VERSION, TITLE, a, design_settings(d, a.name)),
+        a.name + SUFFIX: settings_file("birdhouse", VERSION, TITLE, a, design_settings(d, a.name, a.limit)),
     }
     try:
         write_files(design_folder(a.out, "birdhouse", a.name), files)

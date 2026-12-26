@@ -2,7 +2,7 @@
 
 > Keep this file and the `.svg` files in the same folder so the images show up.
 
-**Shoe shelf model 1.3**
+**Shoe shelf model 1.4**
 
 Generated for a shelf of **1500 mm wide, 320 mm deep and 1030 mm high** with **4 levels**, built from one stock profile of **20 x 50 mm** (boards of 2400 mm). You need **21 boards**. All dimensions in mm.
 
@@ -26,6 +26,7 @@ Generated for a shelf of **1500 mm wide, 320 mm deep and 1030 mm high** with **4
 | Saw kerf | 3 mm |
 | Rail fit tolerance | 1 mm |
 | Load for the sag check | 15 kg per level |
+| Largest size change for fewer saw settings | 30 mm |
 | Back brace | diagonal |
 | Design name | shelf-diagonal |
 | Drawings | separate files |
@@ -33,7 +34,7 @@ Generated for a shelf of **1500 mm wide, 320 mm deep and 1030 mm high** with **4
 To generate this guide again, or to change a value:
 
 ```
-python3 shoe_shelf.py -w 1500 -d 320 -n 4 --clear 250 --robot 120 --thickness 20 --stock-width 50 --robot-height 100 --slat-gap 10 --max-span 600 --stock 2400 --kerf 3 --fit 1 --load 15 --diagonal --name shelf-diagonal
+python3 shoe_shelf.py -w 1500 -d 320 -n 4 --clear 250 --robot 120 --thickness 20 --stock-width 50 --robot-height 100 --slat-gap 10 --max-span 600 --stock 2400 --kerf 3 --fit 1 --load 15 --limit 30 --diagonal --name shelf-diagonal
 ```
 
 **Derived dimensions**

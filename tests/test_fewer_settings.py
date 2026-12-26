@@ -2,7 +2,9 @@ import contextlib
 import io
 import itertools
 import json
+import tempfile
 import unittest
+from pathlib import Path
 
 import birdhouse_guide
 import fewer_settings
@@ -111,6 +113,36 @@ class FewerSettingsTests(unittest.TestCase):
         self.assertIn("other values for the wall height, up to 30 mm more or less. It found no design with fewer than 3",
                       birdhouse_guide.to_markdown(guide))
 
+    def test_the_limit_can_be_set_for_each_design(self):
+        self.assertEqual(changes(shoe_shelf.suggest_sizes(shelf("--limit", "5"))), [])
+        wider = shoe_shelf.suggest_sizes(shelf("--limit", "150"))
+        moved = [abs(c["to"] - c["from"]) for s in wider["suggestions"] for c in s["changes"]]
+        self.assertTrue(fewer_settings.LIMIT < max(moved) <= 150)
+        self.assertLess(len(wider["suggestions"][0]["settings"]), 4)
+
+        for module, options, folder in ((shoe_shelf, [], "shoe-shelf"),
+                                        (birdhouse_guide, ["-w", "160", "-l", "1500", "--roof", "flat"], "birdhouse")):
+            with self.subTest(design=folder), tempfile.TemporaryDirectory() as output:
+                with contextlib.redirect_stdout(io.StringIO()):
+                    self.assertEqual(module.main([*options, "--limit", "5", "--name", "box", "--out", output]), 0)
+                design = Path(output) / folder / "box"
+                text = (design / "box-guide.md").read_text(encoding="utf-8")
+                self.assertIn("Fewer settings are not possible within 5 mm", text)
+                self.assertIn("moves by more than 5 mm", text)
+                self.assertIn("| Largest size change for fewer saw settings | 5 mm |", text)
+                self.assertNotIn("30 mm more or less", text)
+                self.assertEqual(json.loads((design / "box-settings.json").read_text())["parameters"]["limit"], 5)
+                if module is shoe_shelf:                    # the command to make the guide again
+                    self.assertIn(" --limit 5 ", text)
+
+    def test_a_limit_must_be_a_positive_number(self):
+        for module in (shoe_shelf, birdhouse_guide):
+            for limit in ("0", "-5", "nan", "inf"):
+                with self.subTest(limit=limit), contextlib.redirect_stderr(io.StringIO()) as err:
+                    with self.assertRaises(SystemExit):
+                        module.parse_arguments(["--limit", limit])
+                    self.assertIn("--limit must be a positive number", err.getvalue())
+
     def test_only_sizes_that_matter_are_named_as_checked(self):
         for options, checked in ((["-n", "1"], ["Width", "Depth", "Robot clearance"]),
                                  (["-n", "1", "--height", "400"], ["Width", "Depth", "Total height"]),
@@ -120,7 +152,7 @@ class FewerSettingsTests(unittest.TestCase):
     def test_explanation_page_matches_the_calculation(self):
         page = EXPLANATION.read_text(encoding="utf-8")
         self.assertNotRegex(page, r"<script|(src|href)=")                  # works on its own, anywhere
-        self.assertIn(f"more than <strong>{fewer_settings.LIMIT:g} mm</strong>", page)
+        self.assertIn(f"from what you entered: <strong>{fewer_settings.LIMIT:g} mm</strong>, unless", page)
         self.assertIn(f"up to <strong>{fewer_settings.ROUNDS} rounds</strong>", page)
         self.assertEqual(fewer_settings.SHOWN, 3)
         parts = ("S1.1", "L1", "R1.1", "L1.1", "L1.0")                     # slat, leg, rail, block, ledge block

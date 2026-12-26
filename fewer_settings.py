@@ -14,17 +14,35 @@ docs/fewer-settings.html explains the calculation with an example.
 import argparse
 import copy
 import json
+import math
 import sys
 from itertools import combinations
 from pathlib import Path
 
 from cutting_order import cutting_order
 from guide_common import fmt, markdown_table, warning_kinds
+from guide_settings import setting
 
-LIMIT = 30.0        # mm: how far one size may move from what was asked for
+LIMIT = 30.0        # mm: how far one size may move from what was asked for, unless --limit says otherwise
 ROUNDS = 4          # changes tried one after another
 EXPLANATION = Path(__file__).resolve().parent / "docs" / "fewer-settings.html"   # keep its numbers in step with these
 SHOWN = 3           # suggestions with the same number of settings
+
+
+def add_limit_option(parser):
+    parser.add_argument("--limit", type=float, default=LIMIT,
+                        help="how far one size may change in the search for fewer saw settings, in mm "
+                             f"(default {fmt(LIMIT)})")
+
+
+def check_limit(parser, limit):
+    if not 0 < limit < math.inf:
+        parser.error("--limit must be a positive number")
+
+
+def limit_setting(limit):
+    """The limit as a line of the settings table."""
+    return setting("Largest size change for fewer saw settings", limit, "mm")
 
 
 class Outcome:
@@ -61,10 +79,10 @@ def _steps(outcome, build, name):
             if abs(rate_a - rate_b) > 1e-6 and round(a, 2) != round(b, 2)}
 
 
-def suggest(make_design, args, adjustable, limit=LIMIT):
+def suggest(make_design, args, adjustable, limit):
     """Designs near this one that need fewer settings, fewest first.
 
-    adjustable: {name of a size in args: its label}. Raises ValueError if the design itself cannot be built.
+    adjustable: {name of a size in args: its label}. limit: mm one size may move. Raises ValueError if the design itself cannot be built.
     """
     def build(sizes):
         return Outcome(make_design, args, sizes)
@@ -171,7 +189,9 @@ def add_suggestions(guide, found):
         guide.note(f"Fewer settings are not possible within {fmt(found['limit'])} mm", [
             f"The script tried other values for the {sizes}, up to {fmt(found['limit'])} mm more or less"
             f"{' for each' if others else ''}. It found no design with fewer than {count} setting{'s' if count != 1 else ''} "
-            "that can be built without a new warning."])
+            "that can be built without a new warning.",
+            "To look further, generate the guide again with a larger limit (`--limit`, or \"Largest size change\" on the "
+            "browser page)."])
         explain(guide, found)
         return
     guide.note("Fewer settings are possible", [
@@ -204,18 +224,14 @@ def main(argv=None):
     import birdhouse_guide      # here, because the generators use this module too
     import shoe_shelf
     generators = {"birdhouse": birdhouse_guide, "shoe_shelf": shoe_shelf}
-    ap = argparse.ArgumentParser(allow_abbrev=False, epilog="All other options go to the generator.",
+    ap = argparse.ArgumentParser(allow_abbrev=False, epilog=f"All other options go to the generator, such as --limit (default {fmt(LIMIT)} mm).",
                                  description="Find small size changes that need fewer length settings on the saw jig.")
     ap.add_argument("generator", choices=generators)
-    ap.add_argument("--limit", type=float, default=LIMIT,
-                    help=f"how far one size may change, in mm (default {fmt(LIMIT)})")
     ap.add_argument("--json", action="store_true", help="write the result as JSON")
     options, rest = ap.parse_known_args(argv)
-    if not options.limit > 0:
-        ap.error("--limit must be positive")
     generator = generators[options.generator]
     try:
-        found = generator.suggest_sizes(generator.parse_arguments(rest), options.limit)
+        found = generator.suggest_sizes(generator.parse_arguments(rest))
     except ValueError as error:
         print(f"Cannot build this design:\n{error}", file=sys.stderr)
         return 1

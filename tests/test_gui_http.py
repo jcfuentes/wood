@@ -169,6 +169,9 @@ class GuiHttpTests(unittest.TestCase):
                 result = json.loads(text)
                 self.assertEqual((status, result["ok"]), (200, True))
                 self.assertEqual({c["name"]: c["to"] for c in result["suggestions"][0]["changes"]}, expected)
+                _, _, text = self.request("POST", "/settings", json.dumps({"script": script, "params": {"limit": 5}}),
+                                          {"Content-Type": "application/json"})
+                self.assertEqual((json.loads(text)["limit"], json.loads(text)["suggestions"]), (5, []))
         status, _, text = self.request("POST", "/settings", json.dumps({"script": "shoe_shelf", "params": {"width": -3}}),
                                        {"Content-Type": "application/json"})
         self.assertEqual((status, json.loads(text)["message"]), (422, "Width must be positive."))

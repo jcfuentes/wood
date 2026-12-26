@@ -242,3 +242,14 @@ ISSUE-022 explained the stock and construction settings, but not the dimensions 
 the shoe shelf. "Clear height" and "Floor to lowest rail", for example, do not say
 where to measure, and it is not clear that the back brace comes on top of the outer
 depth. Explain each entry in the same kind of balloon.
+
+## ISSUE-025: Choose how far a size may move for fewer saw settings
+
+**Status: fixed.** `--limit` works with both generators, and the browser page has
+"Largest size change" for each project.
+
+The search for fewer saw settings moves each size by at most 30 mm. Some projects have
+room for more, and others must fit an exact space. Only the command line of
+`fewer_settings.py` could change this, and the guides always used 30 mm. Make it a
+setting of each design, save it with the other settings, and name the chosen value in
+the guide.

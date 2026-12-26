@@ -67,7 +67,8 @@ python3 fewer_settings.py shoe_shelf
 python3 fewer_settings.py shoe_shelf --limit 50 --width 800
 ```
 
-A size moves by at most 30 mm unless you set `--limit`. For the shelf it can change
+A size moves by at most 30 mm unless you set `--limit`. The generators take that option too, so
+each design can have its own limit; on the browser page it is "Largest size change". For the shelf it can change
 the width, depth, robot clearance and level spacing (or the total height, if you set
 that); for the birdhouse the wall height, because the other sizes follow from the
 boards. The guides show the same suggestions beside the cutting order, and the
