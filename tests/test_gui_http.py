@@ -141,6 +141,18 @@ class GuiHttpTests(unittest.TestCase):
                                        {"Content-Type": "application/json"})
         self.assertEqual((status, json.loads(text)["message"]), (422, "Width must be positive."))
 
+    def test_suggests_sizes_for_the_form(self):
+        for script, expected in (("birdhouse", {"height": 260}), ("shoe_shelf", {"depth": 311})):
+            with self.subTest(script=script):
+                status, _, text = self.request("POST", "/settings", json.dumps({"script": script, "params": {}}),
+                                               {"Content-Type": "application/json"})
+                result = json.loads(text)
+                self.assertEqual((status, result["ok"]), (200, True))
+                self.assertEqual({c["name"]: c["to"] for c in result["suggestions"][0]["changes"]}, expected)
+        status, _, text = self.request("POST", "/settings", json.dumps({"script": "shoe_shelf", "params": {"width": -3}}),
+                                       {"Content-Type": "application/json"})
+        self.assertEqual((status, json.loads(text)["message"]), (422, "Width must be positive."))
+
     def test_impossible_design_is_unprocessable(self):
         status, result = self.generate(
             {"script": "birdhouse", "params": {"width": 100, "out": str(self.out)}})

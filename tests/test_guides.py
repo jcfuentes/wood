@@ -1,5 +1,6 @@
 import contextlib
 import io
+import json
 import os
 import tempfile
 import unittest
@@ -9,7 +10,7 @@ from pathlib import Path
 import birdhouse_guide
 import shoe_shelf
 from guide_common import fmt, markdown_table
-from shoe_shelf_model import Params, Shelf, block_screws
+from shoe_shelf_model import VERSION as SHELF_VERSION, Params, Shelf, block_screws
 from shoe_shelf_views import exploded_boxes, paint_order
 
 
@@ -214,6 +215,23 @@ class BirdhouseGuideTests(unittest.TestCase):
                 for svg_name in (f"{name}-cut-plan.svg", f"{name}-views.svg"):
                     root = ET.parse(files[svg_name]).getroot()
                     self.assertEqual(root.tag, "{http://www.w3.org/2000/svg}svg")
+
+
+class ModelVersionTests(unittest.TestCase):
+    def test_every_generated_file_names_the_model_version(self):
+        cases = ((birdhouse_guide.main, f"Birdhouse model {birdhouse_guide.VERSION}", birdhouse_guide.VERSION),
+                 (shoe_shelf.main, f"Shoe shelf model {SHELF_VERSION}", SHELF_VERSION))
+        for main, label, version in cases:
+            with tempfile.TemporaryDirectory() as output:
+                with contextlib.redirect_stdout(io.StringIO()):
+                    self.assertEqual(main(["--name", "box", "--out", output]), 0)
+                for path in (path for path in Path(output).rglob("*") if path.is_file()):
+                    text = path.read_text(encoding="utf-8")
+                    with self.subTest(file=path.name, model=label):
+                        if path.suffix == ".json":
+                            self.assertEqual(json.loads(text)["model_version"], version)
+                        else:
+                            self.assertIn(label, text)
 
 
 class DefaultOutputDirectoryTests(unittest.TestCase):

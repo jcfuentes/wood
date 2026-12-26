@@ -176,3 +176,38 @@ saved settings while the GUI was running.
 Invalid values showed the command-line usage text on the page, and an unusable
 output folder showed a Python traceback. Show one plain message, and keep the
 technical details in the terminal.
+
+## ISSUE-018: Version the birdhouse and shoe shelf models
+
+**Status: fixed.** Both start at 1.0. The pages in `docs/` say when to raise it.
+
+A saved guide or drawing does not say which version of the model made it, so
+after a change to a design it is unclear whether an older cut list still
+matches. Give the birdhouse and the shoe shelf their own version numbers and
+include them in everything generated: the guides, each separate drawing, the
+settings file, and the summary in the browser.
+
+## ISSUE-019: Give a cutting order with one jig setting per length
+
+**Status: fixed.** Both guides have a cutting order, and the cutting plans show
+the setting number of every piece.
+
+The guides list the pieces board by board, so with the circular saw in the
+[Kreg Crosscut Station](https://www.kregtool.com/de/produkte/saegesysteme/fuer-handkreissaegen/mobile-kappstation/KMA4100.html)
+the length has to be set again for almost every piece. Order the cuts by length
+instead: set the longest length, cut every piece of that length from all the
+boards, then set the next length, and so on. Name the board each piece comes
+from, so that enough is left on every board for the shorter pieces, and use no
+more boards than before.
+
+## ISSUE-020: Suggest sizes that need fewer jig settings
+
+**Status: fixed.** `fewer_settings.py`, the guides and the browser page suggest
+them.
+
+Two parts can have almost the same length, such as the 279 mm rails and 270 mm
+blocks of the default shoe shelf, and still need separate settings. Recognize
+this and recommend a change to the parameters that brings the number of settings
+down, even if it gives up some of the original dimensions. Calculate it in the
+scripts. Show how far each suggestion moves from the chosen sizes, and never
+suggest a design that cannot be built or that gives a new warning.

@@ -11,12 +11,11 @@ warning that your own settings do not give.
 """
 
 import json
-import re
 import sys
 
 import birdhouse_guide
 import shoe_shelf
-from guide_common import fmt, markdown_table
+from guide_common import fmt, markdown_table, warning_kinds
 
 SHOP = {
     "name": "Meine Holzhandlung: Fichte Glattkantbretter",
@@ -68,12 +67,9 @@ def find_boards(generator, argv):
     """Matching boards, cheapest first, and the reason the other sizes do not match."""
     build = GENERATORS[generator]
 
-    def kinds(warnings):                          # the same warning can quote another size
-        return {re.sub(r"[\d.]+", "#", warning) for warning in warnings}
-
     problem, accepted = None, set()
     try:
-        accepted = kinds(build(argv)[1])
+        accepted = warning_kinds(build(argv)[1])
     except ValueError as error:                   # your own boards do not work; others still may
         problem = error
     matches, rejected = [], []
@@ -85,7 +81,7 @@ def find_boards(generator, argv):
             except ValueError as error:
                 reason = str(error)
                 continue
-            new = [warning for warning in warnings if kinds([warning]) - accepted]
+            new = [warning for warning in warnings if warning_kinds([warning]) - accepted]
             if new:
                 reason = " ".join(new)
             else:

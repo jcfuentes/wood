@@ -2,6 +2,8 @@
 
 > Keep this file and the `.svg` files in the same folder so the images show up.
 
+**Shoe shelf model 1.2**
+
 Generated for a shelf of **1500 mm wide, 320 mm deep and 1030 mm high** with **4 levels**, built from one stock profile of **20 x 50 mm** (boards of 2400 mm). You need **21 boards**. All dimensions in mm.
 
 ## 1. Parameters and derived dimensions
@@ -78,6 +80,101 @@ python3 shoe_shelf.py -w 1500 -d 320 -n 4 --clear 250 --robot 120 --thickness 20
 - Diagonal brace: both ends cut parallel at **21.1 degrees** off square, distance between the cuts along the edge **1608.2 mm**; buy for 1627.6 mm.
 
 ![Cutting plan](shelf-diagonal-14_cutting_plan.svg)
+
+### Cutting order for the circular saw
+
+For a hand circular saw in a crosscut jig, such as the Kreg Crosscut Station KMA4100. Set the length once, cut every piece of that length from all the boards, and only then set the next length. This design needs **6 settings**, longest first.
+
+| Setting | Length (mm) | Pieces | From boards |
+|---|---|---|---|
+| 1 | **1627.56** | 1 | 1 |
+| 2 | **1500** | 16 | 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17 |
+| 3 | **1030** | 8 | 18, 19, 20, 21 |
+| 4 | **279** | 16 | 1, 2, 3, 4, 5, 6 |
+| 5 | **270** | 24 | 6, 7, 8, 9, 10, 11, 12, 13, 14 |
+| 6 | **120** | 8 | 1, 14, 15 |
+
+> **Fewer settings are possible**
+>
+> - **5 instead of 6 settings** (1627.56, 1500, 1030, 270, 120 mm): depth 311 instead of 320 mm (`--depth 311`). Outside size 1500 × 311 × 1030 mm, 21 boards.
+> - **5 instead of 6 settings** (1634.74, 1500, 1057, 279, 120 mm): clear height between levels 259 instead of 250 mm (`--clear 259`). Outside size 1500 × 320 × 1057 mm, 21 boards.
+
+To use one of these, generate the guide again with that size. Everything else is recalculated.
+
+[Kreg Crosscut Station KMA4100](https://www.kregtool.com/de/produkte/saegesysteme/fuer-handkreissaegen/mobile-kappstation/KMA4100.html)
+
+**Before the first cut**
+
+1. Number the boards as in the cutting plan. The numbers under the pieces there are the settings below.
+2. Check that one end of every board is square. The plan has no allowance for trimming it: the free length in the cutting plan is what each board can spare.
+3. The Kreg manual shows no length stop, so clamp a straight block to the bench, or to a long board fixed in line with the jig, as the stop. Support long pieces along their whole length.
+
+**At every setting**
+
+1. Measure from the stop to the **near** side of the saw's 3 mm cut line, so the sawdust comes off the rest of the board and not off your piece.
+2. Push the square end of the board against the stop, clamp the board on both sides of the cut, and saw. Let the blade stop before you lift the saw.
+3. Measure the first piece. Correct the stop if needed before you cut the others.
+4. Write the name on each piece straight away. Push the fresh end of the board against the stop for the next one.
+5. Put the rest of the board aside for the later settings. Do not cut a shorter piece early.
+
+**Setting 1: 1627.56 mm** (1 piece)
+
+- [ ] Board 1: K
+
+**Setting 2: 1500 mm** (16 pieces)
+
+- [ ] Board 2: S1.1
+- [ ] Board 3: S1.2
+- [ ] Board 4: S1.3
+- [ ] Board 5: S1.4
+- [ ] Board 6: S2.1
+- [ ] Board 7: S2.2
+- [ ] Board 8: S2.3
+- [ ] Board 9: S2.4
+- [ ] Board 10: S3.1
+- [ ] Board 11: S3.2
+- [ ] Board 12: S3.3
+- [ ] Board 13: S3.4
+- [ ] Board 14: S4.1
+- [ ] Board 15: S4.2
+- [ ] Board 16: S4.3
+- [ ] Board 17: S4.4
+
+**Setting 3: 1030 mm** (8 pieces)
+
+- [ ] Board 18: L1, L2
+- [ ] Board 19: L3, L4
+- [ ] Board 20: L5, L6
+- [ ] Board 21: L7, L8
+
+**Setting 4: 279 mm** (16 pieces)
+
+- [ ] Board 1: R1.1, R1.2
+- [ ] Board 2: R1.3, R1.4, R2.1
+- [ ] Board 3: R2.2, R2.3, R2.4
+- [ ] Board 4: R3.1, R3.2, R3.3
+- [ ] Board 5: R3.4, R4.1, R4.2
+- [ ] Board 6: R4.3, R4.4
+
+**Setting 5: 270 mm** (24 pieces)
+
+- [ ] Board 6: L1.1
+- [ ] Board 7: L1.2, L1.3, L2.1
+- [ ] Board 8: L2.2, L2.3, L3.1
+- [ ] Board 9: L3.2, L3.3, L4.1
+- [ ] Board 10: L4.2, L4.3, L5.1
+- [ ] Board 11: L5.2, L5.3, L6.1
+- [ ] Board 12: L6.2, L6.3, L7.1
+- [ ] Board 13: L7.2, L7.3, L8.1
+- [ ] Board 14: L8.2, L8.3
+
+**Setting 6: 120 mm** (8 pieces)
+
+- [ ] Board 1: L1.0
+- [ ] Board 14: L2.0, L3.0
+- [ ] Board 15: L4.0, L5.0, L6.0, L7.0, L8.0
+
+Make the angled cuts last, when every piece has its length.
 
 ## 4. Hardware and glue
 
@@ -174,7 +271,7 @@ Write the ID of every part in pencil on the piece right after cutting it.
 
 ![Assembly sequence](shelf-diagonal-13_flow.svg)
 
-**Stage 0. Prepare.** Cut everything with a stop block so equal parts are identical, write the IDs on the parts, ease all edges (2 mm chamfer on slat tops and leg corners, small chamfer on the feet), and dry-fit a frame before gluing.
+**Stage 0. Prepare.** Cut everything in the order of section 3 so equal parts are identical, write the IDs on the parts, ease all edges (2 mm chamfer on slat tops and leg corners, small chamfer on the feet), and dry-fit a frame before gluing.
 
 **Stage 1. Glue the legs.** See section 7. Build all legs the same way.
 

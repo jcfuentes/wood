@@ -16,7 +16,7 @@ In `.artifacts/birdhouse/<name>/`:
 
 - `<name>-guide.html`: the whole guide with its drawings in one file, to open or print
 - `<name>-guide.md`: the same guide for Markdown readers: cut list, assembly, mounting, and maintenance
-- `<name>-settings.json`: the settings, for the browser summary
+- `<name>-settings.json`: the settings and model version, for the browser summary
 - `<name>-cut-plan.svg`: where each piece sits on the boards
 - `<name>-views.svg`: front view and side section
 
@@ -49,6 +49,23 @@ thick boards:
 
 The bevel does not change the cut list: the front is still cut to the full wall
 height first.
+
+## Model version
+
+`VERSION` in `birdhouse_guide.py` is the version of this design. It is shown in
+the guides, below every separate drawing and in the settings file. Raise it in
+the same commit as a change to the design:
+
+- First number (1.0 to 2.0): the same settings now give different parts, sizes,
+  holes or screws, so do not mix pieces from the old and new cut lists.
+- Second number (1.0 to 1.1): the parts are the same, but the instructions or
+  drawings changed, or there is a new option.
+
+| Version | Change |
+|---|---|
+| 1.0 | First numbered version |
+| 1.1 | Cutting order by length, for a saw jig with a length stop |
+| 1.2 | Suggests sizes that need fewer length settings |
 
 ## Code
 

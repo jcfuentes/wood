@@ -4,6 +4,7 @@ import math
 import re
 from xml.sax.saxutils import escape
 
+from cutting_order import stop_settings
 from guide_common import fmt, svg_document
 from shoe_shelf_model import block_screws
 
@@ -834,7 +835,8 @@ def cutting_plan(sh, boards):
     sc = 560.0 / stock
     rowh = 46
     svg = Svg(680, 70 + rowh * len(boards) + 60, "Cutting plan",
-              "One bar per stock board with the parts to cut from it, in order, with part IDs and lengths.")
+              "One bar per stock board with the parts to cut from it, in order. The number under a part is its length setting.")
+    settings = stop_settings([[(pid, length) for pid, _, length in board] for board in boards])
     svg.text(340, 24, f"Cutting plan: {len(boards)} boards of {fmt(stock)} mm", 15, "middle", "bold")
     y = 50
     for i, b in enumerate(boards):
@@ -845,14 +847,16 @@ def cutting_plan(sh, boards):
             svg.rect(x, y, wpx, 22, CODE_KIND[code], 0.8)
             if wpx > 8 * len(pid) * 0.62 + 6:
                 svg.text(x + wpx / 2, y + 11, pid, 9, "middle")
+            svg.text(x + wpx / 2, y + 30, settings[round(L, 2)], 10, "middle", "bold", MUTED)
             x += wpx + sh.p.kerf * sc
         used = sum(q[2] for q in b) + sh.p.kerf * (len(b) - 1)
-        svg.text(644, y + 34, f"free: {fmt(stock - used)} mm", 11, "end", fill=MUTED)
+        svg.text(10, y + 27, f"{fmt(stock - used)} mm free", 10, fill=MUTED)
         y += rowh
     lx = 80
     for kind, label in (("leg", "L legs, BL/BM blocks"), ("rail", "R rails"), ("slat", "S slats"), ("gray", "K brace")):
         svg.swatch(lx, y + 6, kind, label)
         lx += 40 + 7.0 * len(label)
+    svg.text(80, y + 30, "Number under a part: its length setting. Cut all the 1s first, from every board, then the 2s.", 11, fill=MUTED)
     return svg
 
 

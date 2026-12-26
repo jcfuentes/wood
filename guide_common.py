@@ -32,6 +32,11 @@ def markdown_table(headers, rows):
     return "\n".join([line(headers), "|" + "|".join("---" for _ in headers) + "|", *map(line, rows)])
 
 
+def warning_kinds(warnings):
+    """Warnings without their numbers, because the same warning can quote another size."""
+    return {re.sub(r"[\d.]+", "#", warning) for warning in warnings}
+
+
 def design_name(text):
     """argparse type for --name: safe as a folder name, a file prefix and a link."""
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", text):

@@ -174,6 +174,15 @@ def find_boards(script, params):
     return {"ok": True, **json.loads(result.stdout)}
 
 
+def find_fewer_settings(script, params):
+    """Nearby sizes for the design on the form that need fewer length settings on the saw jig."""
+    python, _, *options = build_command(script, params)
+    result = _run([python, str(ROOT / "fewer_settings.py"), script, "--json", *options])
+    if result.returncode != 0:
+        return {"ok": False, "message": failure_message(result.stderr)}
+    return {"ok": True, **json.loads(result.stdout)}
+
+
 def failure_message(stderr):
     """Turn a generator's stderr into something to show on the page."""
     text = stderr.strip()
@@ -300,7 +309,8 @@ class GuiHandler(BaseHTTPRequestHandler):
         self._send(200, body, "text/html; charset=utf-8")
 
     def do_POST(self):
-        action = {"/generate": run_generator, "/boards": find_boards}.get(urlsplit(self.path).path)
+        action = {"/generate": run_generator, "/boards": find_boards,
+                  "/settings": find_fewer_settings}.get(urlsplit(self.path).path)
         if action is None:
             self._send(404, b"Not found", "text/plain; charset=utf-8")
             return

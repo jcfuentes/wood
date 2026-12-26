@@ -3,6 +3,7 @@
 import re
 from base64 import b64encode
 from pathlib import Path
+from xml.sax.saxutils import escape
 
 RESOURCES = Path(__file__).resolve().parent / "resources"
 ICON_SVG = RESOURCES / "woodpecker.svg"
@@ -22,8 +23,8 @@ def icon_link():
     return f'<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,{data}">'
 
 
-def sign_drawing(svg):
-    """Add the icon and name in a strip below a drawing, where they cannot cover any of it."""
+def sign_drawing(svg, model):
+    """Add the icon, name and model version in a strip below a drawing, where they cannot cover any of it."""
     size = re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)" width="\1" height="\2"', svg)
     if not size or not svg.endswith("</svg>"):
         raise ValueError("not a drawing made by svg_document")
@@ -32,6 +33,6 @@ def sign_drawing(svg):
     mark = (f'<rect y="{height:g}" width="{width:g}" height="{STRIP}" fill="#ffffff"/>\n'
             + icon_markup(24, f'x="{width - 34:g}" y="{height:g}"')
             + f'\n<text x="{width - 41:g}" y="{height + 16:g}" text-anchor="end" font-size="12" '
-              'font-weight="bold" fill="#315d42">Wood</text>\n</svg>')
+              f'fill="#315d42"><tspan font-weight="bold">Wood</tspan> · {escape(model)}</text>\n</svg>')
     signed = svg.replace(size[0], f'viewBox="0 0 {size[1]} {taller}" width="{size[1]}" height="{taller}"', 1)
     return signed.removesuffix("</svg>") + mark

@@ -3,10 +3,12 @@
 import math
 import shlex
 
+from cutting_order import add_cutting_order
+from fewer_settings import add_suggestions
 from guide_common import exact, fmt
 from guide_document import Guide
 from guide_settings import setting, settings_rows
-from shoe_shelf_model import block_screws
+from shoe_shelf_model import MODEL, block_screws
 from shoe_shelf_views import (clamp_end_view, cutting_plan, flow_view, front_view, frame_view,
                               glue_guide, gauge_view, iso_view, leg_detail, leg_marking,
                               rear_view, side_view, stand_view, top_view)
@@ -46,7 +48,7 @@ def design_settings(sh, args):
     ]
 
 
-def build(sh, args):
+def build(sh, args, suggestions=None):
     p = sh.p
     boards = sh.packing()
     scr = sh.screws()
@@ -80,6 +82,7 @@ def build(sh, args):
 
     g = Guide()
     g.heading(1, guide_title(sh))
+    g.text(f"**{MODEL}**")
     g.text(f"Generated for a shelf of **{fmt(sh.W)} mm wide, {fmt(sh.D)} mm deep and {fmt(sh.H)} mm high** "
       f"with **{sh.n} levels**, built from one stock profile of **{fmt(sh.t)} x {fmt(sh.w)} mm** "
       f"(boards of {fmt(p.stock)} mm). You need **{len(boards)} boards**. All dimensions in mm.")
@@ -140,6 +143,14 @@ def build(sh, args):
         g.bullet(f"Diagonal brace: both ends cut parallel at **{fmt(math.degrees(abs(d['theta'])))} degrees** off square, "
           f"distance between the cuts along the edge **{fmt(d['L'], 1)} mm**; buy for {fmt(d['stock_len'], 1)} mm.")
     figure("14_cutting_plan", "Cutting plan")
+
+    g.heading(3, "Cutting order for the circular saw")
+    add_cutting_order(g, sh.board_pieces(), width=sh.w, thickness=sh.t, kerf=p.kerf, angles=bool(sh.diag),
+                      suggestions=lambda guide: add_suggestions(guide, suggestions),
+                      first="Check that one end of every board is square. The plan has no allowance for trimming it: "
+                      "the free length in the cutting plan is what each board can spare.")
+    if any(p.stock - sum(length for _, length in board) - p.kerf * (len(board) - 1) < 1e-6 for board in sh.board_pieces()):
+        g.text("On a board with nothing free, the last piece already has its length and needs no cut.")
 
     uses = {}
     for length, count, text in (
@@ -239,7 +250,7 @@ def build(sh, args):
 
     g.heading(2, "8. Mounting strategy")
     figure("13_flow", "Assembly sequence")
-    g.text("**Stage 0. Prepare.** Cut everything with a stop block so equal parts are identical, write the IDs on the "
+    g.text("**Stage 0. Prepare.** Cut everything in the order of section 3 so equal parts are identical, write the IDs on the "
       "parts, ease all edges (2 mm chamfer on slat tops and leg corners, small chamfer on the feet), and dry-fit "
       "a frame before gluing.")
     g.text("**Stage 1. Glue the legs.** See section 7. Build all legs the same way.")

@@ -45,6 +45,7 @@ class GuiServerTests(unittest.TestCase):
             self.assertIn("Source: `birdhouse/custom-house/custom-house-settings.json`", summary)
             self.assertIn("Source: `shoe-shelf/custom-shelf/custom-shelf-settings.json`", summary)
             for setting in (
+                f"| Model version | {birdhouse_guide.VERSION} |",
                 "| Board width | 190 mm |",
                 "| Roof | flat |",
                 "| Saw kerf | 2.5 mm |",
@@ -76,6 +77,7 @@ class GuiServerTests(unittest.TestCase):
             summary = configuration_summary(output)
         self.assertEqual(summary.count("was skipped"), 3)
         self.assertIn("| Roof\\|style | a\\|b |", summary)
+        self.assertIn("| Model version | not recorded |", summary)
 
     def test_empty_summary(self):
         with tempfile.TemporaryDirectory() as output:

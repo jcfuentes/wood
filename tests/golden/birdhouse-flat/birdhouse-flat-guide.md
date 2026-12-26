@@ -2,6 +2,8 @@
 
 > Keep this file and the `.svg` files in the same folder so the images show up.
 
+**Birdhouse model 1.2**
+
 Generated for boards **160 mm wide, 20 mm thick and 1500 mm long**. Only crosscuts are needed, so every piece keeps the full 160 mm width. You need **1 board**.
 
 **Parameters given to the script**
@@ -53,13 +55,57 @@ Board 1 uses 1410 mm of 1500 mm; about 59 mm is left as scrap (after the saw ker
 
 ## 3. How to cut
 
-The saw blade turns about **3 mm** of wood into sawdust at every cut. This is already counted in the plan, so you only have to place the blade correctly:
+The saw blade turns about **3 mm** of wood into sawdust at every cut. This is already counted in the plan, so you only have to place the blade correctly.
+
+### Cutting order for the circular saw
+
+For a hand circular saw in a crosscut jig, such as the Kreg Crosscut Station KMA4100. Set the length once, cut every piece of that length from all the boards, and only then set the next length. This design needs **3 settings**, longest first.
+
+| Setting | Length (mm) | Pieces | From boards |
+|---|---|---|---|
+| 1 | **270** | 3 | 1 |
+| 2 | **240** | 2 | 1 |
+| 3 | **120** | 1 | 1 |
+
+[Kreg Crosscut Station KMA4100](https://www.kregtool.com/de/produkte/saegesysteme/fuer-handkreissaegen/mobile-kappstation/KMA4100.html)
+
+**Before the first cut**
+
+1. Number the boards as in the cutting plan. The numbers under the pieces there are the settings below.
+2. Cut 10 mm off one end of every board to get a clean square end.
+3. The Kreg manual shows no length stop, so clamp a straight block to the bench, or to a long board fixed in line with the jig, as the stop. Support long pieces along their whole length.
+
+**At every setting**
+
+1. Measure from the stop to the **near** side of the saw's 3 mm cut line, so the sawdust comes off the rest of the board and not off your piece.
+2. Push the square end of the board against the stop, clamp the board on both sides of the cut, and saw. Let the blade stop before you lift the saw.
+3. Measure the first piece. Correct the stop if needed before you cut the others.
+4. Write the name on each piece straight away. Push the fresh end of the board against the stop for the next one.
+5. Put the rest of the board aside for the later settings. Do not cut a shorter piece early.
+
+**Setting 1: 270 mm** (3 pieces)
+
+- [ ] Board 1: Back, 2 × Side
+
+**Setting 2: 240 mm** (2 pieces)
+
+- [ ] Board 1: Front, Roof
+
+**Setting 3: 120 mm** (1 piece)
+
+- [ ] Board 1: Floor
+
+Make the angled cuts last, when every piece has its length.
+
+### Without a jig
+
+Keep the same order, and mark each piece by hand:
 
 1. Draw each cut line with the square.
 2. Clamp the straightedge so the blade runs just **outside** the line, on the side of the waste or of the next piece. The pencil line must stay on the piece you are keeping.
 3. After each cut the board has a fresh, square end. Measure the next piece from that new end, never from an old line, so the kerf does not add up.
 
-**Board 1:** first cut 10 mm off the end to get a clean square end. Then cut, in this order (mm): Back 270, Side 270, Side 270, Front 240, Roof 240, Floor 120.
+### Angles and holes
 
 **Slanted tops (side panels):**
 
@@ -75,8 +121,6 @@ The roof slopes, so a square top edge would hold it up at the outside by about 3
 3. Leave the top of the back panel square. The roof rests on its inside edge, and the thin gap that opens towards the outside is normal.
 
 **Tip for repeatable angles:** a crosscut jig holds the board and guides the saw, so matching pieces come out the same. One example for hand circular saws is the Kreg Crosscut Station KMA4100. Its maker lists crosscuts up to 305 mm wide, angles from 0° to 45° and boards up to 38 mm thick. Your boards are 160 × 20 mm, within its square-cut limits. Set it to **10.6°** and make a test cut in scrap first, because an angled cut needs more travel than a square one.
-
-[Kreg Crosscut Station KMA4100](https://www.kregtool.com/de/produkte/saegesysteme/fuer-handkreissaegen/mobile-kappstation/KMA4100.html)
 
 **Holes:**
 

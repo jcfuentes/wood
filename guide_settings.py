@@ -28,11 +28,12 @@ def settings_rows(settings):
     return rows
 
 
-def settings_file(generator, title, args, settings):
+def settings_file(generator, version, title, args, settings):
     """JSON text describing a design. The output folder is left out: it can hold private paths."""
     parameters = {key: value for key, value in vars(args).items() if key != "out"}
-    return json.dumps({"format": FORMAT, "generator": generator, "title": title, "name": args.name,
-                       "settings": settings, "parameters": parameters},
+    return json.dumps({"format": FORMAT, "generator": generator, "model_version": version,
+                       "title": title, "name": args.name, "settings": settings,
+                       "parameters": parameters},
                       indent=2, ensure_ascii=False) + "\n"
 
 
@@ -42,7 +43,8 @@ def load_settings(path):
         data = json.loads(Path(path).read_text(encoding="utf-8"))
         if data["format"] != FORMAT:
             raise ValueError("made by another version")
+        version = str(data.get("model_version", "not recorded"))      # files from before models had versions
         return {"title": str(data["title"]), "name": str(data["name"]), "generator": str(data["generator"]),
-                "rows": settings_rows(data["settings"])}
+                "rows": [("Model version", version), *settings_rows(data["settings"])]}
     except (KeyError, TypeError, ValueError) as error:       # includes invalid JSON and encoding
         raise ValueError(f"not a readable settings file: {error}") from None

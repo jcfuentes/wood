@@ -17,7 +17,7 @@ In `.artifacts/shoe-shelf/<name>/`:
 
 - `<name>-guide.html`: the whole guide with its drawings in one file, to open or print
 - `<name>-guide.md`: the same guide for Markdown readers: parameters, cut list, hardware, checks, and assembly
-- `<name>-settings.json`: the settings, for the browser summary
+- `<name>-settings.json`: the settings and model version, for the browser summary
 - `<name>-01_front.svg` to `<name>-14_cutting_plan.svg`: the drawings
 
 `--inline` embeds the drawings in the Markdown instead of writing separate SVG
@@ -36,6 +36,23 @@ too much slat sag.
 
 Screw lengths follow the stock thickness: block and slat screws keep at least
 4 mm of wood over the tip, and rail screws reach 30 mm into the end grain.
+
+## Model version
+
+`VERSION` in `shoe_shelf_model.py` is the version of this design. It is shown in
+the guides, below every separate drawing and in the settings file. Raise it in
+the same commit as a change to the design:
+
+- First number (1.0 to 2.0): the same settings now give different parts, sizes,
+  holes or screws, so do not mix pieces from the old and new cut lists.
+- Second number (1.0 to 1.1): the parts are the same, but the instructions or
+  drawings changed, or there is a new option.
+
+| Version | Change |
+|---|---|
+| 1.0 | First numbered version |
+| 1.1 | Cutting order by length, for a saw jig with a length stop |
+| 1.2 | Suggests sizes that need fewer length settings |
 
 ## Code
 
