@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 210" width="360" height="210" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#20271f">
+  <title>Clear height</title>
+  <rect width="360" height="210" fill="#fff"/>
+  <rect x="130" y="28" width="6" height="150" fill="#faecd8" stroke="#a87f45"/>
+  <rect x="136" y="142" width="6" height="36" fill="#f0d3a4" stroke="#a87f45"/>
+  <rect x="136" y="55" width="6" height="81" fill="#f0d3a4" stroke="#a87f45"/>
+  <rect x="136" y="28" width="6" height="21" fill="#f0d3a4" stroke="#a87f45"/>
+  <rect x="220" y="28" width="6" height="150" fill="#faecd8" stroke="#a87f45"/>
+  <rect x="214" y="142" width="6" height="36" fill="#f0d3a4" stroke="#a87f45"/>
+  <rect x="214" y="55" width="6" height="81" fill="#f0d3a4" stroke="#a87f45"/>
+  <rect x="214" y="28" width="6" height="21" fill="#f0d3a4" stroke="#a87f45"/>
+  <rect x="136" y="136" width="84" height="6" fill="#e4e2fb" stroke="#6f68c4"/>
+  <rect x="142" y="130" width="15" height="6" fill="#d5efe4" stroke="#3f8f73"/>
+  <rect x="161" y="130" width="15" height="6" fill="#d5efe4" stroke="#3f8f73"/>
+  <rect x="180" y="130" width="15" height="6" fill="#d5efe4" stroke="#3f8f73"/>
+  <rect x="199" y="130" width="15" height="6" fill="#d5efe4" stroke="#3f8f73"/>
+  <rect x="136" y="49" width="84" height="6" fill="#e4e2fb" stroke="#6f68c4"/>
+  <rect x="142" y="43" width="15" height="6" fill="#d5efe4" stroke="#3f8f73"/>
+  <rect x="161" y="43" width="15" height="6" fill="#d5efe4" stroke="#3f8f73"/>
+  <rect x="180" y="43" width="15" height="6" fill="#d5efe4" stroke="#3f8f73"/>
+  <rect x="199" y="43" width="15" height="6" fill="#d5efe4" stroke="#3f8f73"/>
+  <path d="M110 178L250 178" stroke="#20271f" stroke-width="1.5"/>
+  <path d="M214 130L266 130" stroke="#c2410c" stroke-width="1" stroke-dasharray="3 3"/>
+  <path d="M220 55L266 55" stroke="#c2410c" stroke-width="1" stroke-dasharray="3 3"/>
+  <path d="M260 130L260 55M255 130L265 130M255 55L265 55" stroke="#c2410c" stroke-width="2" fill="none"/>
+  <text x="270" y="96.5" text-anchor="start" fill="#c2410c" font-weight="bold">250 mm</text>
+  <text x="122" y="53.5" text-anchor="end">rail above</text>
+  <text x="122" y="133" text-anchor="end">top of the slats</text>
+  <path d="M124 49.3L136 52M124 129.1L143.2 130" stroke="#20271f" stroke-width="1" fill="none"/>
+  <text x="178" y="94" text-anchor="middle">room for</text>
+  <text x="178" y="109" text-anchor="middle">shoes</text>
+  <text x="180" y="200" text-anchor="middle" font-size="11">Seen from the side</text>
+</svg>

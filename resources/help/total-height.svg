@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 210" width="360" height="210" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#20271f">
+  <title>Total height</title>
+  <rect width="360" height="210" fill="#fff"/>
+  <rect x="95" y="140" width="200" height="4" fill="#d5efe4" stroke="#3f8f73"/>
+  <rect x="95" y="82" width="200" height="4" fill="#d5efe4" stroke="#3f8f73"/>
+  <rect x="95" y="24" width="200" height="4" fill="#d5efe4" stroke="#3f8f73"/>
+  <rect x="95" y="24" width="10" height="148" fill="#faecd8" stroke="#a87f45"/>
+  <rect x="190" y="24" width="10" height="148" fill="#faecd8" stroke="#a87f45"/>
+  <rect x="285" y="24" width="10" height="148" fill="#faecd8" stroke="#a87f45"/>
+  <path d="M75 172L325 172" stroke="#20271f" stroke-width="1.5"/>
+  <path d="M72 24L95 24" stroke="#c2410c" stroke-width="1" stroke-dasharray="3 3"/>
+  <path d="M76 172L76 24M71 172L81 172M71 24L81 24" stroke="#c2410c" stroke-width="2" fill="none"/>
+  <text x="66" y="102" text-anchor="end" fill="#c2410c" font-weight="bold">740 mm</text>
+  <path d="M147.4 140L147.4 90M142.4 140L152.4 140M142.4 90L152.4 90" stroke="#555" stroke-width="1" fill="none"/>
+  <path d="M147.4 82L147.4 32M142.4 82L152.4 82M142.4 32L152.4 32" stroke="#555" stroke-width="1" fill="none"/>
+  <text x="152" y="117" text-anchor="start">250</text>
+  <text x="152" y="59" text-anchor="start">250</text>
+  <text x="180" y="198" text-anchor="middle" font-size="11">The space between the levels follows from it</text>
+</svg>
