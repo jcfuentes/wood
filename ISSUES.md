@@ -266,6 +266,16 @@ the saw jig, so an end that is not square makes the first piece wrong in both de
 Give the shelf the same setting, leave room for the strip and its saw cut in the cutting
 plan, and let 0 turn it off.
 
+## ISSUE-027: Describe each furniture model in one place
+
+**Status: fixed.** `furniture.py` has `Model` and `Option`, and `models.py` lists the models.
+
+Adding a piece of furniture meant repeating it in seven places: the command line, the
+file writing, the settings table, the board finder, the search for fewer saw settings,
+the browser server's list of parameters, and the page. The birdhouse and the shoe shelf
+had their own copies of the first three. Describe a model once and let everything read
+that description. The guides must not change.
+
 ## ISSUE-031: Compare the shoe shelf with the golden ratio
 
 **Status: fixed.** `golden_ratio.py` and the browser page compare the shelf and list the

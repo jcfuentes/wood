@@ -14,58 +14,13 @@ from brand import ICON_PNG, ICON_SVG, RESOURCES
 from guide_document import Guide, to_html, to_markdown
 from guide_settings import SUFFIX, load_settings
 from fewer_settings import EXPLANATION
+from models import MODELS
 
 
 ROOT = Path(__file__).resolve().parent
 ARTIFACTS = ROOT / ".artifacts"
 PORT = 8765
-PARAMETERS = {
-    "birdhouse": {
-        "width": ("-w", "float", 180.0),
-        "length": ("-l", "float", 1200.0),
-        "thickness": ("-t", "float", 20.0),
-        "height": ("--height", "float", 240.0),
-        "roof": ("--roof", "choice", "gable"),
-        "entrance": ("--entrance", "float", 28.0),
-        "kerf": ("--kerf", "float", 3.0),
-        "trim": ("--trim", "float", 10.0),
-        "limit": ("--limit", "float", 30.0),
-        "name": ("--name", "name", "birdhouse"),
-        "out": ("-o", "path", ".artifacts"),
-    },
-    "shoe_shelf": {
-        "width": ("-w", "float", 1000.0),
-        "depth": ("-d", "float", 320.0),
-        "levels": ("-n", "int", 3),
-        "clear": ("--clear", "float", 250.0),
-        "height": ("--height", "optional_float", None),
-        "robot": ("--robot", "float", 120.0),
-        "robot_height": ("--robot-height", "float", 100.0),
-        "thickness": ("-t", "float", 20.0),
-        "stock_width": ("--stock-width", "float", 50.0),
-        "slat_gap": ("--slat-gap", "float", 10.0),
-        "max_span": ("--max-span", "float", 600.0),
-        "stock": ("-l", "float", 2400.0),
-        "kerf": ("--kerf", "float", 3.0),
-        "trim": ("--trim", "float", 10.0),
-        "fit": ("--fit", "float", 1.0),
-        "load": ("--load", "float", 15.0),
-        "limit": ("--limit", "float", 30.0),
-        "diagonal": ("--diagonal", "bool", False),
-        "no_brace": ("--no-brace", "bool", False),
-        "name": ("--name", "name", "shoe-shelf"),
-        "out": ("-o", "path", ".artifacts"),
-        "inline": ("--inline", "bool", False),
-    },
-}
-SCRIPTS = {
-    "birdhouse": "birdhouse_guide.py",
-    "shoe_shelf": "shoe_shelf.py",
-}
-FOLDERS = {
-    "birdhouse": "birdhouse",
-    "shoe_shelf": "shoe-shelf",
-}
+FOLDERS = "|".join(re.escape(model.folder) for model in MODELS.values())
 IMAGES = {"/icon.svg": (ICON_SVG, "image/svg+xml"), "/icon.png": (ICON_PNG, "image/png")}
 IMAGES.update({f"/help/{path.name}": (path, "image/svg+xml") for path in (RESOURCES / "help").glob("*.svg")})
 NAME = r"[A-Za-z0-9][A-Za-z0-9._-]*"
@@ -77,7 +32,8 @@ class InvalidRequest(ValueError):
     """A browser request contains an unsupported or malformed parameter."""
 
 
-def _coerce_value(name, value, kind):
+def _coerce_value(option, value):
+    name, kind = option.name, option.kind
     if kind == "bool":
         if not isinstance(value, bool):
             raise InvalidRequest(f"{name} must be a boolean")
@@ -91,10 +47,10 @@ def _coerce_value(name, value, kind):
             raise InvalidRequest(f"{name} must be a non-empty folder path")
         return value
     if kind == "choice":
-        if value not in ("gable", "flat"):
-            raise InvalidRequest(f"{name} must be gable or flat")
+        if value not in option.choices:
+            raise InvalidRequest(f"{name} must be {' or '.join(option.choices)}")
         return value
-    if kind == "optional_float" and (value is None or value == ""):
+    if kind == "optional_size" and (value is None or value == ""):
         return None
     if kind == "int":
         if isinstance(value, bool):
@@ -106,7 +62,7 @@ def _coerce_value(name, value, kind):
         if str(parsed) != str(value).strip():
             raise InvalidRequest(f"{name} must be an integer")
         return parsed
-    if kind in ("float", "optional_float"):
+    if kind in ("float", "size", "optional_size"):
         if isinstance(value, bool):
             raise InvalidRequest(f"{name} must be a number")
         try:
@@ -121,24 +77,24 @@ def _coerce_value(name, value, kind):
 
 def build_command(script, params):
     """Validate form values and return an argument vector for a generator."""
-    if not isinstance(script, str) or script not in PARAMETERS:
+    if not isinstance(script, str) or script not in MODELS:
         raise InvalidRequest("Choose a supported guide generator")
     if not isinstance(params, dict):
         raise InvalidRequest("Parameters must be an object")
 
-    specs = PARAMETERS[script]
-    unknown = set(params) - set(specs)
+    model = MODELS[script]
+    unknown = set(params) - {option.name for option in model.options}
     if unknown:
         raise InvalidRequest(f"Unsupported parameter(s): {', '.join(sorted(unknown))}")
 
-    command = [sys.executable, str(ROOT / SCRIPTS[script])]
-    for name, (flag, kind, default) in specs.items():
-        value = _coerce_value(name, params.get(name, default), kind)
-        if kind == "bool":
+    command = [sys.executable, str(ROOT / model.script)]
+    for option in model.options:
+        value = _coerce_value(option, params.get(option.name, option.default))
+        if option.kind == "bool":
             if value:
-                command.append(flag)
+                command.append(option.long)
         elif value is not None:
-            command.extend((flag, str(value)))
+            command.extend((option.long, str(value)))
     return command
 
 
@@ -165,8 +121,9 @@ def run_generator(script, params):
         print(f"[gui] generator failed:\n{result.stderr}", file=sys.stderr)
     answer = {"ok": ok, "message": result.stdout if ok else failure_message(result.stderr)}
     if ok and (ROOT / params.get("out", ".artifacts")).resolve() == ARTIFACTS.resolve():
-        name = params.get("name", PARAMETERS[script]["name"][2])
-        answer["guide"] = f"/guides/{FOLDERS[script]}/{name}/{name}-guide.html"
+        model = MODELS[script]
+        name = params.get("name", next(option.default for option in model.options if option.name == "name"))
+        answer["guide"] = f"/guides/{model.folder}/{name}/{name}-guide.html"
     return answer
 
 
@@ -226,7 +183,7 @@ def configuration_guide(directory=ARTIFACTS, for_page=False):
         summary.heading(1, "Saved guide configurations")
     summary.text(f"Found {len(saved)} saved design(s) in `.artifacts/`.")
     if not saved and not without:
-        summary.text("Generate a birdhouse or shoe shelf guide to see its configuration here.")
+        summary.text(f"Generate a {' or '.join(model.name.lower() for model in MODELS.values())} guide to see its configuration here.")
 
     for path in saved:
         source = path.relative_to(directory).as_posix()
@@ -260,9 +217,9 @@ def guide_file(url_path, directory=ARTIFACTS):
 
     The page that explains the fewer-settings search is the same for every design, so it comes from docs/.
     """
-    if re.fullmatch(rf"(/guides/({'|'.join(FOLDERS.values())})/{NAME})?/{re.escape(EXPLANATION.name)}", url_path):
+    if re.fullmatch(rf"(/guides/({FOLDERS})/{NAME})?/{re.escape(EXPLANATION.name)}", url_path):
         return EXPLANATION
-    match = re.fullmatch(rf"/guides/({'|'.join(FOLDERS.values())})/({NAME})/\2-guide\.html", url_path)
+    match = re.fullmatch(rf"/guides/({FOLDERS})/({NAME})/\2-guide\.html", url_path)
     if not match:
         return None
     folder = Path(directory).resolve()

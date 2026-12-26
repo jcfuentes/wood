@@ -15,26 +15,22 @@ file), <name>-guide.md with <name>-cut-plan.svg and <name>-views.svg beside it, 
 """
 from __future__ import annotations
 
-import argparse
 import math
 import sys
 from dataclasses import dataclass, field
 from xml.sax.saxutils import escape
 
-from brand import sign_drawing
 from cutting_order import JIG_THICKNESS, JIG_WIDTH, add_cutting_order, stop_settings
-from fewer_settings import EXPLANATION, LIMIT, add_limit_option, add_suggestions, check_limit, limit_setting, suggest
-from guide_common import (design_folder, design_name, exact, fmt as f, require_millimetres,
-                          svg_document, write_files)
-from guide_document import Guide, to_markdown, to_page
-from guide_settings import SUFFIX, setting, settings_file, settings_rows
+from fewer_settings import add_suggestions
+from furniture import Model, Option, file_options, kerf_option, limit_option, trim_option
+from guide_common import fmt as f, require_millimetres, svg_document
+from guide_document import Guide
+from guide_settings import settings_rows
 
 VERSION = "1.4"              # of this design; docs/birdhouse.md says when to raise it
-MODEL = f"Birdhouse model {VERSION}"
 TITLE = "Birdhouse for tits: build and maintenance guide"
 S2 = math.sqrt(0.5)          # sin/cos of 45 degrees
 FLOOR_RECESS = 10.0          # mm: floor sits this far above the bottom edge of the walls
-ADJUSTABLE = {"height": "Wall height"}       # sizes that may change for fewer saw settings; boards are bought
 ROOF_OVERHANG = 20.0         # mm: roof overhang beyond the front and back walls
 FLAT_RISE = 30.0             # mm: back wall is this much higher than the front (flat roof)
 MIN_FLOOR = 120.0            # mm: smallest inside floor side for tits
@@ -84,6 +80,7 @@ class Design:
             require_millimetres(label, v, smallest)
         self.W, self.L, self.T, self.H = width, length, thickness, height
         self.roof = roof
+        self.warn = []
         self.kerf = kerf
         self.trim = trim
         self.entrance = entrance
@@ -503,22 +500,8 @@ def svg_views(d: Design) -> str:
 # --------------------------------------------------------------------------
 # Guide content
 # --------------------------------------------------------------------------
-def design_settings(d: Design, name: str, limit: float = LIMIT) -> list:
-    return [
-        setting("Board width", d.W, "mm"),
-        setting("Board length", d.L, "mm"),
-        setting("Board thickness", d.T, "mm"),
-        setting("Wall height", d.H, "mm"),
-        setting("Roof", d.roof),
-        setting("Entrance diameter", d.entrance, "mm"),
-        setting("Saw kerf", d.kerf, "mm"),
-        setting("End trim", d.trim, "mm"),
-        limit_setting(limit),
-        setting("Design name", name),
-    ]
-
-
-def guide_content(d: Design, name: str, suggestions=None) -> Guide:
+def guide_content(d: Design, args, suggestions=None) -> Guide:
+    name = args.name
     W, T, H, L = d.W, d.T, d.H, d.L
     F = d.floor_len
     screws = d.screws_total
@@ -537,12 +520,12 @@ def guide_content(d: Design, name: str, suggestions=None) -> Guide:
 
     g = Guide()
     g.heading(1, TITLE)
-    g.text(f"**{MODEL}**")
+    g.text(f"**{BIRDHOUSE.label}**")
     g.text(f"Generated for boards **{f(W)} mm wide, {f(T)} mm thick and {f(L)} mm long**. "
         f"Only crosscuts are needed, so every piece keeps the full {f(W)} mm width. "
         f"You need **{n_boards} board{'s' if n_boards != 1 else ''}**.")
     g.text("**Parameters given to the script**")
-    g.table(["Parameter", "Value"], settings_rows(design_settings(d, name, suggestions["limit"] if suggestions else LIMIT)))
+    g.table(["Parameter", "Value"], settings_rows(BIRDHOUSE.design_settings(d, args)))
     summary_rows = [
         ("Outside size", f"{f(W)} mm wide × {f(d.outer_d)} mm deep"),
         ("Wall height", f"{f(H)} mm" + (f" ({f(H + d.apex)} mm to the peak)" if d.gable else f" (back wall {f(H + d.rise)} mm)")),
@@ -677,65 +660,46 @@ def guide_content(d: Design, name: str, suggestions=None) -> Guide:
 
 
 # --------------------------------------------------------------------------
-# CLI
+# Model description: options, files and command line
 # --------------------------------------------------------------------------
-def parse_arguments(argv=None):
-    ap = argparse.ArgumentParser(
-        description="Generate a build guide in Markdown and HTML with SVG drawings for a tit nest box.")
-    ap.add_argument("-w", "--width", type=float, default=180.0, help="board width in mm (default 180)")
-    ap.add_argument("-l", "--length", type=float, default=1200.0, help="board length in mm (default 1200)")
-    ap.add_argument("-t", "--thickness", type=float, default=20.0, help="board thickness in mm (default 20)")
-    ap.add_argument("--height", type=float, default=240.0, help="wall height in mm (default 240)")
-    ap.add_argument("--roof", choices=["gable", "flat"], default="gable", help="roof type (default gable, 45 degrees)")
-    ap.add_argument("--entrance", type=float, default=28.0, help="entrance hole diameter in mm (default 28)")
-    ap.add_argument("--kerf", type=float, default=3.0, help="saw blade width in mm (default 3)")
-    ap.add_argument("--trim", type=float, default=10.0, help="mm cut off each board end first (default 10)")
-    add_limit_option(ap)
-    ap.add_argument("--name", type=design_name, default="birdhouse", help="design name, used for its folder and files (default birdhouse)")
-    ap.add_argument("-o", "--out", default=".artifacts", help="output folder; files go to <folder>/birdhouse/<name>/ (default .artifacts)")
-    a = ap.parse_args(argv)
-
-    for label, v in (("width", a.width), ("length", a.length), ("thickness", a.thickness), ("height", a.height)):
-        if v <= 0:
-            ap.error(f"--{label} must be positive")
-    check_limit(ap, a.limit)
-    return a
-
-
 def make_design(a) -> Design:
     """The birdhouse described by parsed arguments; raises ValueError when it cannot be built."""
     return Design(a.width, a.length, a.thickness, a.height, a.roof, a.kerf, a.trim, a.entrance)
 
 
-def suggest_sizes(a):
-    """Nearby sizes that need fewer length settings on the saw jig."""
-    return suggest(make_design, a, ADJUSTABLE, a.limit)
-
-
-def main(argv=None) -> int:
-    a = parse_arguments(argv)
-    try:
-        d = make_design(a)
-    except ValueError as e:
-        print("Cannot build this design:\n" + str(e), file=sys.stderr)
-        return 1
-
-    guide = guide_content(d, a.name, suggest_sizes(a))
-    files = {
-        f"{a.name}-cut-plan.svg": sign_drawing(svg_cut_plan(d), MODEL),
-        f"{a.name}-views.svg": sign_drawing(svg_views(d), MODEL),
-        f"{a.name}-guide.md": to_markdown(guide),
-        f"{a.name}-guide.html": to_page(guide, TITLE),
-        EXPLANATION.name: EXPLANATION.read_text(encoding="utf-8"),     # the guide links to it
-        a.name + SUFFIX: settings_file("birdhouse", VERSION, TITLE, a, design_settings(d, a.name, a.limit)),
-    }
-    try:
-        write_files(design_folder(a.out, "birdhouse", a.name), files)
-    except OSError as e:
-        print(f"Cannot write to the output folder: {e.strerror or e}: {e.filename or a.out}", file=sys.stderr)
-        return 1
-    print(f"{len(d.boards)} board(s) of {f(d.W)} x {f(d.L)} mm needed.")
-    return 0
+SECTION = "Design and materials"
+BIRDHOUSE = Model(
+    key="birdhouse",
+    name="Birdhouse",
+    version=VERSION,
+    script="birdhouse_guide.py",
+    description="Generate a build guide in Markdown and HTML with SVG drawings for a tit nest box.",
+    options=(
+        Option("width", "size", 180.0, "board width in mm", "Board width", "Width of the boards.",
+               SECTION, "mm", "-w", balloon="bird-width"),
+        Option("length", "size", 1200.0, "board length in mm", "Board length", "Length of each stock board.",
+               SECTION, "mm", "-l", balloon="board-length"),
+        Option("thickness", "size", 20.0, "board thickness in mm", "Board thickness", "Thickness of the boards.",
+               SECTION, "mm", "-t", balloon="bird-thickness"),
+        Option("height", "size", 240.0, "wall height in mm", "Wall height", "Wall height before the roof.",
+               SECTION, "mm", balloon="wall-height"),
+        Option("roof", "choice", "gable", "roof type, gable is 45 degrees", "Roof style", "Choose the roof construction.",
+               SECTION, choices={"gable": "Gable (45°)", "flat": "Flat, tilted"}, balloon="roof-style", saved_as="Roof"),
+        Option("entrance", "float", 28.0, "entrance hole diameter in mm", "Entrance diameter",
+               "Diameter of the entrance hole.", SECTION, "mm", balloon="entrance"),
+        kerf_option(SECTION),
+        trim_option(SECTION),
+        limit_option(SECTION),
+        *file_options("birdhouse"),
+    ),
+    board={"thickness": "thickness", "width": "width", "length": "length"},
+    make_design=make_design,
+    title=lambda design: TITLE,
+    guide=guide_content,
+    adjustable=lambda args: {"height": "Wall height"},      # the other sizes follow from the boards you buy
+    report=lambda d, args: f"{len(d.boards)} board(s) of {f(d.W)} x {f(d.L)} mm needed.",
+)
+parse_arguments, suggest_sizes, main = BIRDHOUSE.parse_arguments, BIRDHOUSE.suggest_sizes, BIRDHOUSE.main
 
 
 if __name__ == "__main__":

@@ -12,6 +12,7 @@ import shoe_shelf
 from cutting_order import cutting_order
 from fewer_settings import EXPLANATION, suggest
 from guide_common import warning_kinds
+from guide_document import to_markdown
 
 
 def shelf(*options):
@@ -60,8 +61,8 @@ class FewerSettingsTests(unittest.TestCase):
                     for join in s["joined"]:
                         self.assertIn(join["to"], s["settings"])
                         self.assertLessEqual(set(join["from"]), set(found["now"]["settings"]))
-                    self.assertLessEqual(warning_kinds(getattr(design, "warn", [])),
-                                         warning_kinds(getattr(before, "warn", [])))
+                    self.assertLessEqual(warning_kinds(design.warn),
+                                         warning_kinds(before.warn))
 
     def test_finds_as_few_settings_as_trying_every_size(self):
         cases = [(shoe_shelf, options, names, 12) for options, names in (
@@ -71,7 +72,7 @@ class FewerSettingsTests(unittest.TestCase):
                   for width in ("160", "180", "195", "220") for roof in ("gable", "flat")]
         for module, options, names, limit in cases:
             args = module.parse_arguments(options)
-            allowed = warning_kinds(getattr(module.make_design(args), "warn", []))
+            allowed = warning_kinds(module.make_design(args).warn)
             fewest = 99
             for step in itertools.product(range(-limit, limit + 1), repeat=len(names)):
                 tried = module.parse_arguments(options)
@@ -81,7 +82,7 @@ class FewerSettingsTests(unittest.TestCase):
                     design = module.make_design(tried)
                 except ValueError:
                     continue
-                if warning_kinds(getattr(design, "warn", [])) <= allowed:
+                if warning_kinds(design.warn) <= allowed:
                     fewest = min(fewest, len(cutting_order(design.board_pieces())))
             found = suggest(module.make_design, args, {name: name for name in names}, limit)
             best = min([len(found["now"]["settings"])] + [len(s["settings"]) for s in found["suggestions"]])
@@ -97,8 +98,8 @@ class FewerSettingsTests(unittest.TestCase):
     def test_guides_say_whether_fewer_settings_are_possible(self):
         for options, shown in (([], True), (["--depth", "311"], False)):
             args = shelf(*options)
-            guide, _ = shoe_shelf.build(shoe_shelf.make_design(args), args, shoe_shelf.suggest_sizes(args))
-            text = shoe_shelf.to_markdown(guide)
+            guide = shoe_shelf.build(shoe_shelf.make_design(args), args, shoe_shelf.suggest_sizes(args))
+            text = to_markdown(guide)
             self.assertEqual("Fewer settings are possible" in text, shown, options)
             self.assertEqual("Fewer settings are not possible within 30 mm" in text, not shown, options)
             self.assertIn("(fewer-settings.html)", text)
@@ -109,9 +110,9 @@ class FewerSettingsTests(unittest.TestCase):
                       "up to 30 mm more or less for each. It found no design with fewer than 4 settings", text)
 
         args = birdhouse_guide.parse_arguments(["-w", "160", "-l", "1500", "--roof", "flat"])
-        guide = birdhouse_guide.guide_content(birdhouse_guide.make_design(args), "box", birdhouse_guide.suggest_sizes(args))
+        guide = birdhouse_guide.guide_content(birdhouse_guide.make_design(args), args, birdhouse_guide.suggest_sizes(args))
         self.assertIn("other values for the wall height, up to 30 mm more or less. It found no design with fewer than 3",
-                      birdhouse_guide.to_markdown(guide))
+                      to_markdown(guide))
 
     def test_the_limit_can_be_set_for_each_design(self):
         self.assertEqual(changes(shoe_shelf.suggest_sizes(shelf("--limit", "5"))), [])

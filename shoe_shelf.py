@@ -11,54 +11,12 @@ The generated guide (Markdown and HTML) and SVG drawings are written to
 .artifacts/shoe-shelf/<name>/ by default. All dimensions are in millimetres.
 """
 
-import argparse
 import sys
 
-from brand import sign_drawing
-from fewer_settings import EXPLANATION, add_limit_option, check_limit, suggest
-from guide_common import design_folder, design_name, fmt, write_files
-from guide_document import to_markdown, to_page
-from guide_settings import SUFFIX, settings_file
+from furniture import Model, Option, file_options, kerf_option, limit_option, trim_option
+from guide_common import fmt
 from shoe_shelf_guide import build, design_settings, guide_title
-from shoe_shelf_model import MODEL, VERSION, Params, Shelf
-
-
-def parse_arguments(argv=None):
-    ap = argparse.ArgumentParser(
-        description="Generate a build guide in Markdown and HTML with SVG drawings for a shoe shelf with laminated legs.")
-    ap.add_argument("-w", "--width", type=float, default=1000.0, help="outer width in mm (default 1000)")
-    ap.add_argument("-d", "--depth", type=float, default=320.0, help="outer depth in mm (default 320)")
-    ap.add_argument("-n", "--levels", type=int, default=3, help="number of levels (default 3)")
-    ap.add_argument("--clear", type=float, default=250.0, help="clear height between levels in mm (default 250)")
-    ap.add_argument("--height", type=float, default=None, help="total height in mm (overrides --clear)")
-    ap.add_argument("--robot", type=float, default=120.0, help="floor to rail underside in mm (default 120)")
-    ap.add_argument("--robot-height", type=float, default=100.0, help="robot vacuum height in mm (default 100)")
-    ap.add_argument("-t", "--thickness", type=float, default=20.0, help="stock thickness in mm (default 20)")
-    ap.add_argument("--stock-width", type=float, default=50.0, help="stock width in mm (default 50)")
-    ap.add_argument("--slat-gap", type=float, default=10.0, help="minimum gap between slats in mm (default 10)")
-    ap.add_argument("--max-span", type=float, default=600.0, help="maximum span between rails in mm (default 600)")
-    ap.add_argument("-l", "--stock", type=float, default=2400.0, help="length of the boards you buy in mm (default 2400)")
-    ap.add_argument("--kerf", type=float, default=3.0, help="saw kerf in mm (default 3)")
-    ap.add_argument("--trim", type=float, default=10.0, help="mm cut off one end of each board first, 0 for none (default 10)")
-    ap.add_argument("--fit", type=float, default=1.0, help="rails are cut this much shorter than the pocket, mm (default 1)")
-    ap.add_argument("--load", type=float, default=15.0, help="kg per level for the sag check (default 15)")
-    add_limit_option(ap)
-    brace = ap.add_mutually_exclusive_group()
-    brace.add_argument("--diagonal", action="store_true", help="diagonal back brace (3 levels or more)")
-    brace.add_argument("--no-brace", action="store_true", help="leave out the back brace")
-    ap.add_argument("--name", type=design_name, default="shoe-shelf", help="design name, used for its folder and files (default shoe-shelf)")
-    ap.add_argument("-o", "--out", default=".artifacts", help="output folder; files go to <folder>/shoe-shelf/<name>/ (default .artifacts)")
-    ap.add_argument("--inline", action="store_true", help="embed the SVGs in the Markdown guide instead of writing separate files (the HTML guide always embeds them)")
-    a = ap.parse_args(argv)
-
-    for label, v in (("width", a.width), ("depth", a.depth), ("thickness", a.thickness),
-                     ("stock-width", a.stock_width), ("stock", a.stock)):
-        if v <= 0:
-            ap.error(f"--{label} must be positive")
-    if a.height is not None and a.height <= 0:
-        ap.error("--height must be positive")
-    check_limit(ap, a.limit)
-    return a
+from shoe_shelf_model import NAME, VERSION, Params, Shelf
 
 
 def make_design(a):
@@ -70,46 +28,80 @@ def make_design(a):
     return Shelf(p)
 
 
-def suggest_sizes(a):
-    """Nearby sizes that need fewer length settings on the saw jig."""
-    adjustable = {"width": "Width", "depth": "Depth"}
+def adjustable(a):
+    """Sizes that may change to need fewer length settings on the saw jig."""
+    sizes = {"width": "Width", "depth": "Depth"}
     if a.levels > 1 or a.height is None:          # otherwise it follows from the total height
-        adjustable["robot"] = "Robot clearance"
+        sizes["robot"] = "Robot clearance"
     if a.height is not None:                      # the clear height follows from it
-        adjustable["height"] = "Total height"
+        sizes["height"] = "Total height"
     elif a.levels > 1:
-        adjustable["clear"] = "Clear height between levels"
-    return suggest(make_design, a, adjustable, a.limit)
+        sizes["clear"] = "Clear height between levels"
+    return sizes
 
 
-def main(argv=None):
-    a = parse_arguments(argv)
-    try:
-        sh = make_design(a)
-        guide, figs = build(sh, a, suggest_sizes(a))
-    except ValueError as e:
-        print("Cannot build this design:\n" + str(e), file=sys.stderr)
-        return 1
+def report(sh, a):
+    return (f"{len(sh.packing())} board(s) of {fmt(a.stock)} mm needed. "
+            f"Shelf {fmt(sh.W)} x {fmt(sh.D)} x {fmt(sh.H)} mm, {sh.n} levels.")
 
-    files = {f"{a.name}-guide.md": to_markdown(guide, embed=a.inline),
-             f"{a.name}-guide.html": to_page(guide, guide_title(sh)),
-             EXPLANATION.name: EXPLANATION.read_text(encoding="utf-8"),      # the guide links to it
-             a.name + SUFFIX: settings_file("shoe-shelf", VERSION, guide_title(sh), a,
-                                           design_settings(sh, a))}
-    if not a.inline:
-        for key, fig in figs.items():
-            files[f"{a.name}-{key}.svg"] = sign_drawing(fig.render(), MODEL)
-    try:
-        write_files(design_folder(a.out, "shoe-shelf", a.name), files)
-    except OSError as e:
-        print(f"Cannot write to the output folder: {e.strerror or e}: {e.filename or a.out}", file=sys.stderr)
-        return 1
-    boards = sh.packing()
-    print(f"{len(boards)} board(s) of {fmt(a.stock)} mm needed. "
-          f"Shelf {fmt(sh.W)} x {fmt(sh.D)} x {fmt(sh.H)} mm, {sh.n} levels.")
-    for wv in sh.warn:
-        print("WARNING:", wv)
-    return 0
+
+SIZES, STOCK = "Shelf dimensions", "Stock and construction"
+SHOE_SHELF = Model(
+    key="shoe_shelf",
+    name=NAME,
+    version=VERSION,
+    script="shoe_shelf.py",
+    description="Generate a build guide in Markdown and HTML with SVG drawings for a shoe shelf with laminated legs.",
+    intro="All dimensions are in millimetres. Set total height to override the clear spacing.",
+    options=(
+        Option("width", "size", 1000.0, "outer width in mm", "Outer width", "Overall left-to-right width.",
+               SIZES, "mm", "-w", balloon="shelf-width"),
+        Option("depth", "size", 320.0, "outer depth in mm", "Outer depth", "Overall front-to-back depth.",
+               SIZES, "mm", "-d", balloon="shelf-depth"),
+        Option("levels", "int", 3, "number of levels", "Number of levels", "Number of slatted shelf surfaces.",
+               SIZES, short="-n", balloon="shelf-levels"),
+        Option("clear", "float", 250.0, "clear height between levels in mm", "Clear height",
+               "Space between levels; used unless total height is set.", SIZES, "mm", balloon="shelf-clear"),
+        Option("height", "optional_size", None, "total height in mm (overrides --clear)", "Total height",
+               "Optional; overrides clear height.", SIZES, "mm", balloon="shelf-height", placeholder="Use clear height"),
+        Option("robot", "float", 120.0, "floor to rail underside in mm", "Floor to lowest rail",
+               "Clearance below the first rail.", SIZES, "mm", balloon="shelf-robot"),
+        Option("robot_height", "float", 100.0, "robot vacuum height in mm", "Robot vacuum height",
+               "Used for the clearance warning.", SIZES, "mm", balloon="shelf-robot-height"),
+        Option("thickness", "size", 20.0, "stock thickness in mm", "Stock thickness", "Thickness of each timber piece.",
+               STOCK, "mm", "-t", balloon="shelf-thickness"),
+        Option("stock_width", "size", 50.0, "stock width in mm", "Stock width", "Width of the stock profile.",
+               STOCK, "mm", balloon="shelf-stock-width"),
+        Option("slat_gap", "float", 10.0, "minimum gap between slats in mm", "Minimum slat gap",
+               "Target minimum gap between slats.", STOCK, "mm", balloon="slat-gap"),
+        Option("max_span", "float", 600.0, "maximum span between rails in mm", "Maximum rail span",
+               "A wider shelf gets extra legs in between.", STOCK, "mm", balloon="rail-span"),
+        Option("stock", "size", 2400.0, "length of the boards you buy in mm", "Board length",
+               "Length of each purchased board.", STOCK, "mm", "-l", balloon="board-length"),
+        kerf_option(STOCK),
+        trim_option(STOCK),
+        Option("fit", "float", 1.0, "rails are cut this much shorter than the pocket, mm", "Rail fit tolerance",
+               "How much shorter rails are cut, so they slide in.", STOCK, "mm", balloon="rail-fit"),
+        Option("load", "float", 15.0, "kg per level for the sag check", "Load per level",
+               "Only used to check how far the slats bend.", STOCK, "kg", balloon="load"),
+        limit_option(STOCK),
+        Option("diagonal", "bool", False, "diagonal back brace (3 levels or more)", "Diagonal back brace",
+               section=STOCK, group="Back brace"),
+        Option("no_brace", "bool", False, "leave out the back brace", "Omit the back brace",
+               section=STOCK, group="Back brace", balloon="back-brace"),
+        *file_options("shoe-shelf"),
+        Option("inline", "bool", False, "embed the SVGs in the Markdown guide instead of writing separate files "
+               "(the HTML guide always embeds them)", "Embed drawings in the Markdown file", section=STOCK),
+    ),
+    board={"thickness": "thickness", "width": "stock_width", "length": "stock"},
+    make_design=make_design,
+    title=guide_title,
+    guide=build,
+    settings=design_settings,
+    adjustable=adjustable,
+    report=report,
+)
+parse_arguments, suggest_sizes, main = SHOE_SHELF.parse_arguments, SHOE_SHELF.suggest_sizes, SHOE_SHELF.main
 
 
 if __name__ == "__main__":

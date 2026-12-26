@@ -8,7 +8,7 @@ from fewer_settings import add_suggestions, limit_setting
 from guide_common import exact, fmt
 from guide_document import Guide
 from guide_settings import setting, settings_rows
-from shoe_shelf_model import MODEL, block_screws
+from shoe_shelf_model import NAME, VERSION, block_screws
 from shoe_shelf_views import (clamp_end_view, cutting_plan, flow_view, front_view, frame_view,
                               glue_guide, gauge_view, iso_view, leg_detail, leg_marking,
                               rear_view, side_view, stand_view, top_view)
@@ -84,7 +84,7 @@ def build(sh, args, suggestions=None):
 
     g = Guide()
     g.heading(1, guide_title(sh))
-    g.text(f"**{MODEL}**")
+    g.text(f"**{NAME} model {VERSION}**")
     g.text(f"Generated for a shelf of **{fmt(sh.W)} mm wide, {fmt(sh.D)} mm deep and {fmt(sh.H)} mm high** "
       f"with **{sh.n} levels**, built from one stock profile of **{fmt(sh.t)} x {fmt(sh.w)} mm** "
       f"(boards of {fmt(p.stock)} mm). You need **{len(boards)} boards**. All dimensions in mm.")
@@ -283,6 +283,6 @@ def build(sh, args, suggestions=None):
                  "Back brace on, wall anchors fitted",
                  "Edges eased, finish applied"]:
         g.check(f"{item}")
-    return g, figs
+    return g
 
 

@@ -11,6 +11,7 @@ import birdhouse_guide
 import shoe_shelf
 from fewer_settings import EXPLANATION
 from guide_common import fmt, markdown_table
+from guide_document import to_markdown
 from shoe_shelf_model import VERSION as SHELF_VERSION, Params, Shelf, block_screws
 from shoe_shelf_views import exploded_boxes, paint_order
 
@@ -164,12 +165,12 @@ class ShoeShelfGuideTests(unittest.TestCase):
 
         for trim, expected in (("12", "Cut 12 mm off one end of every board"), ("0", "no allowance for trimming")):
             args = shoe_shelf.parse_arguments(["--trim", trim])
-            guide, figures = shoe_shelf.build(shoe_shelf.make_design(args), args)
-            text = shoe_shelf.to_markdown(guide)
+            guide = shoe_shelf.build(shoe_shelf.make_design(args), args)
+            text = to_markdown(guide)
             self.assertIn(expected, text)
             self.assertIn(f"| End trim | {trim} mm |", text)
             self.assertIn(f" --trim {trim} ", text)
-            self.assertEqual("end trim" in figures["14_cutting_plan"].render(), trim != "0")
+            self.assertEqual("end trim" in guide.figures()["shoe-shelf-14_cutting_plan.svg"], trim != "0")
 
     def test_guide_text_uses_the_real_stock_and_clearance(self):
         with tempfile.TemporaryDirectory() as output:
@@ -189,6 +190,11 @@ class ShoeShelfGuideTests(unittest.TestCase):
                 self.assertTrue(0 < shelf.anchor_z < shelf.H)
 
 
+def birdhouse_text(*options):
+    args = birdhouse_guide.parse_arguments(options)
+    return to_markdown(birdhouse_guide.guide_content(birdhouse_guide.make_design(args), args))
+
+
 class BirdhouseGuideTests(unittest.TestCase):
     def test_rejects_impossible_values(self):
         for args in ((180, 1200, 20, 240, "gable", -1, 10, 28), (180, 1200, 20, 240, "gable", 3, -10, 28),
@@ -206,26 +212,25 @@ class BirdhouseGuideTests(unittest.TestCase):
         self.assertEqual(birdhouse_guide.svg_cut_plan(gable).count(">45°<"), 4)      # two panels, two slopes
         self.assertEqual(birdhouse_guide.svg_views(gable).count(">45°<"), 2)
         self.assertEqual(birdhouse_guide.svg_cut_plan(flat).count(">10.6° off square<"), 2)
-        for design, angle in ((gable, "45°"), (flat, "10.6°")):
-            text = birdhouse_guide.to_markdown(birdhouse_guide.guide_content(design, "box"))
+        for options, angle in (((), "45°"), (("-w", "160", "-l", "1500", "--roof", "flat"), "10.6°")):
+            text = birdhouse_text(*options)
             self.assertIn(f"Set it to **{angle}**", text)
             self.assertIn("KMA4100.html)", text)
             self.assertNotIn("too large for it", text)
-        wide = birdhouse_guide.Design(320, 2400, 20, 400, "gable", 3, 10, 28)
-        self.assertIn("too large for it", birdhouse_guide.to_markdown(birdhouse_guide.guide_content(wide, "box")))
+        self.assertIn("too large for it", birdhouse_text("-w", "320", "-l", "2400", "--height", "400"))
 
     def test_flat_roof_front_panel_is_bevelled_to_the_side_slope(self):
         flat = birdhouse_guide.Design(160, 1500, 20, 240, "flat", 3, 10, 28)
         self.assertAlmostEqual(flat.bevel, 3.75)
         self.assertAlmostEqual(flat.roof_angle, 10.62, places=2)
-        guide = birdhouse_guide.to_markdown(birdhouse_guide.guide_content(flat, "flat"))
+        guide = birdhouse_text("-w", "160", "-l", "1500", "--roof", "flat")
         self.assertIn("**Bevelled top edge (front panel):**", guide)
         self.assertIn("**10.6°**", guide)
         self.assertEqual([p.length for p in flat.pieces if p.key == "front"], [240])
 
         gable = birdhouse_guide.Design(180, 1200, 20, 240, "gable", 3, 10, 28)
         self.assertEqual(gable.bevel, 0)
-        self.assertNotIn("Bevelled", birdhouse_guide.to_markdown(birdhouse_guide.guide_content(gable, "gable")))
+        self.assertNotIn("Bevelled", birdhouse_text())
 
     def test_both_roofs_render_valid_svg_and_markdown_table(self):
         for roof, name in (("gable", "gable-house"), ("flat", "flat-house")):

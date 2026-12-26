@@ -2,9 +2,8 @@ import contextlib
 import io
 import unittest
 
-import birdhouse_guide
 import lumber
-import shoe_shelf
+from models import MODELS
 
 
 class LumberTests(unittest.TestCase):
@@ -12,17 +11,18 @@ class LumberTests(unittest.TestCase):
         return {(board["thickness"], board["width"]) for board in boards}
 
     def test_every_match_can_be_built_as_stated(self):
-        for generator, module, names in (
-            ("birdhouse", birdhouse_guide, ("--thickness", "--width", "--length")),
-            ("shoe_shelf", shoe_shelf, ("--thickness", "--stock-width", "--stock")),
+        for generator, names in (
+            ("birdhouse", ("--thickness", "--width", "--length")),
+            ("shoe_shelf", ("--thickness", "--stock-width", "--stock")),
         ):
+            model = MODELS[generator]
             found = lumber.find_boards(generator, [])
             self.assertTrue(found["matches"])
             for board in found["matches"]:
                 sizes = [board["thickness"], board["width"], board["length"]]
                 options = [text for name, size in zip(names, sizes) for text in (name, str(size))]
-                design = module.make_design(module.parse_arguments(options))
-                count = len(design.boards if generator == "birdhouse" else design.packing())
+                design = model.make_design(model.parse_arguments(options))
+                count = len(design.board_pieces())
                 self.assertEqual(board["count"], count)
                 self.assertAlmostEqual(board["total"], count * board["price"])
             self.assertEqual(self.sizes(found["matches"]) | self.sizes(found["rejected"]), set(lumber.BOARDS))

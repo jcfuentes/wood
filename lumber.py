@@ -13,9 +13,8 @@ warning that your own settings do not give.
 import json
 import sys
 
-import birdhouse_guide
-import shoe_shelf
 from guide_common import fmt, markdown_table, warning_kinds
+from models import MODELS
 
 SHOP = {
     "name": "Meine Holzhandlung: Fichte Glattkantbretter",
@@ -41,35 +40,22 @@ BOARDS = {
 SHARP_EDGED = {(18, 45)}
 
 
-def birdhouse(argv, board=None):
+def build(model, argv, board=None):
     """(number of boards, warnings) for the design, with its boards replaced if given."""
-    args = birdhouse_guide.parse_arguments(argv)
+    args = model.parse_arguments(argv)
     if board:
-        args.thickness, args.width, args.length = board
-        needed = birdhouse_guide.MIN_FLOOR + 2 * args.thickness
-        if args.width < needed:
-            raise ValueError(f"too narrow: a birdhouse needs at least {fmt(needed)} mm at this thickness")
-    return len(birdhouse_guide.make_design(args).boards), []
-
-
-def shelf(argv, board=None):
-    args = shoe_shelf.parse_arguments(argv)
-    if board:
-        args.thickness, args.stock_width, args.stock = board
-    design = shoe_shelf.make_design(args)
-    return len(design.packing()), design.warn
-
-
-GENERATORS = {"birdhouse": birdhouse, "shoe_shelf": shelf}
+        for size, value in zip(("thickness", "width", "length"), board):
+            setattr(args, model.board[size], value)
+    design = model.make_design(args)
+    return len(design.board_pieces()), design.warn
 
 
 def find_boards(generator, argv):
     """Matching boards, cheapest first, and the reason the other sizes do not match."""
-    build = GENERATORS[generator]
-
+    model = MODELS[generator]
     problem, accepted = None, set()
     try:
-        accepted = warning_kinds(build(argv)[1])
+        accepted = warning_kinds(build(model, argv)[1])
     except ValueError as error:                   # your own boards do not work; others still may
         problem = error
     matches, rejected = [], []
@@ -77,7 +63,7 @@ def find_boards(generator, argv):
         suitable, reason = False, ""
         for length, cents in lengths.items():
             try:
-                count, warnings = build(argv, (thickness, width, length))
+                count, warnings = build(model, argv, (thickness, width, length))
             except ValueError as error:
                 reason = str(error)
                 continue
@@ -114,8 +100,8 @@ def report(found):
 
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
-    if not argv or argv[0] not in GENERATORS:
-        print(f"usage: lumber.py {{{','.join(GENERATORS)}}} [--json] [generator options]", file=sys.stderr)
+    if not argv or argv[0] not in MODELS:
+        print(f"usage: lumber.py {{{','.join(MODELS)}}} [--json] [generator options]", file=sys.stderr)
         return 2
     generator, options = argv[0], argv[1:]
     as_json = options[:1] == ["--json"]
