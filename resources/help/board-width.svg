@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 210" width="360" height="210" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#20271f">
+  <title>Board width</title>
+  <rect width="360" height="210" fill="#fff"/>
+  <polygon points="50,120 240,120 310,62 120,62" fill="#faecd8" stroke="#a87f45"/>
+  <polygon points="50,120 240,120 240,142 50,142" fill="#f0d3a4" stroke="#a87f45"/>
+  <polygon points="240,120 310,62 310,84 240,142" fill="#f0d3a4" stroke="#a87f45"/>
+  <path d="M85 105H215M112 88H245M135 73H270" stroke="#d9b98a" fill="none"/>
+  <path d="M253 148L323 90M249.8 144.1L256.2 151.9M319.8 86.15L326.2 93.85" stroke="#c2410c" stroke-width="2" fill="none"/>
+  <text x="298" y="137" text-anchor="start" fill="#c2410c" font-weight="bold">width</text>
+</svg>

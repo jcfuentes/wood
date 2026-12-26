@@ -211,3 +211,14 @@ this and recommend a change to the parameters that brings the number of settings
 down, even if it gives up some of the original dimensions. Calculate it in the
 scripts. Show how far each suggestion moves from the chosen sizes, and never
 suggest a design that cannot be built or that gives a new warning.
+
+## ISSUE-022: Explain the stock and construction settings with drawings
+
+**Status: fixed.** A ? button beside each of these settings opens a balloon with
+a drawing. The drawings are in `resources/help/`.
+
+The stock and construction settings on the browser page are not always easy to
+understand. "Rail fit tolerance: amount rails are cut shorter than pockets", for
+example, does not say what a pocket is or why the rail must be shorter. Explain
+each setting in a balloon with an SVG drawing and plain words, for the shoe shelf
+and for the materials of the birdhouse.

@@ -2,9 +2,11 @@
 
 import http.client
 import json
+import re
 import tempfile
 import threading
 import unittest
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from unittest import mock
 
@@ -62,6 +64,17 @@ class GuiHttpTests(unittest.TestCase):
                 body = response.read()
                 self.assertEqual((response.status, response.headers["Content-Type"]), (200, kind))
                 self.assertTrue(body.startswith(start))
+
+    def test_every_balloon_drawing_is_served_and_used(self):
+        html = (gui_server.ROOT / "index.html").read_text(encoding="utf-8")
+        used = set(re.findall(r'<img src="(/help/[^"]+)"', html))
+        self.assertEqual(used, {path for path in gui_server.IMAGES if path.startswith("/help/")})
+        for path in sorted(used):
+            with self.subTest(path=path):
+                status, headers, text = self.request("GET", path)
+                self.assertEqual((status, headers["Content-Type"]), (200, "image/svg+xml"))
+                self.assertEqual(ET.fromstring(text).get("viewBox"), "0 0 360 210")
+        self.assertEqual(self.request("GET", "/help/../woodpecker.svg")[0], 404)
 
     def test_unknown_paths_are_not_found(self):
         self.assertEqual(self.request("GET", "/gui_server.py")[0], 404)

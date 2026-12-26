@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 210" width="360" height="210" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#20271f">
+  <title>End trim</title>
+  <rect width="360" height="210" fill="#fff"/>
+  <pattern id="off" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7" stroke="#c2410c" stroke-width="2"/></pattern>
+  <rect x="30" y="70" width="300" height="62" fill="#faecd8" stroke="#a87f45"/>
+  <rect x="30" y="70" width="26" height="62" fill="#fff"/>
+  <rect x="30" y="70" width="26" height="62" fill="url(#off)" stroke="#a87f45"/>
+  <rect x="56" y="70" width="5" height="62" fill="#c2410c"/>
+  <path d="M200 70L200 132" stroke="#a87f45" stroke-width="1.5"/>
+  <text x="130" y="105" text-anchor="middle">first piece</text>
+  <text x="265" y="105" text-anchor="middle">next piece</text>
+  <path d="M30 148L56 148M30 143L30 153M56 143L56 153" stroke="#c2410c" stroke-width="2" fill="none"/>
+  <text x="30" y="168" text-anchor="start" fill="#c2410c" font-weight="bold">trim: 10 mm cut off</text>
+  <text x="68" y="56" text-anchor="start">clean, square end: measure from here</text>
+  <path d="M66 52H61V68" stroke="#20271f" fill="none"/>
+  <text x="180" y="198" text-anchor="middle" font-size="11">Board seen from above, not to scale</text>
+</svg>

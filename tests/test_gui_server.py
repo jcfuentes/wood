@@ -97,6 +97,20 @@ class GuiServerTests(unittest.TestCase):
                 names = set(re.findall(r'\bname="([^"]+)"', form.group(1)))
                 self.assertEqual(names, set(parameters))
 
+    def test_stock_and_construction_settings_are_explained(self):
+        html = (Path(__file__).resolve().parents[1] / "index.html").read_text(encoding="utf-8")
+        balloons = re.findall(r'<div class="balloon" id="([^"]+)" popover', html)
+        self.assertEqual(len(balloons), len(set(balloons)))
+        self.assertEqual(set(re.findall(r'popovertarget="([^"]+)"', html)), set(balloons))
+        for title in ("Design and materials", "Stock and construction"):
+            section = re.search(rf'>{title}</h3>(.*?)<div class="divider">', html, re.DOTALL).group(1)
+            fields = section.split('<div class="field">')[1:]
+            self.assertEqual(len(fields), 8)
+            for field in fields:
+                with self.subTest(field=re.search(r'name="([^"]+)"', field).group(1)):
+                    self.assertIn('popovertarget="help-', field)
+        self.assertIn('popovertarget="help-back-brace"', html)
+
     def test_command_includes_numeric_and_boolean_options(self):
         command = build_command("shoe_shelf", {
             "width": 900,
