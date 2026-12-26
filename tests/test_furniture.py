@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from furniture import Option
+from common.furniture import Option
 from models import MODELS
 
 BIRDHOUSE = MODELS["birdhouse"]
@@ -28,7 +28,7 @@ class ModelTests(unittest.TestCase):
                 design = model.make_design(args)
                 self.assertEqual((len(design.outside), design.warn), (3, []))
                 self.assertLessEqual(set(model.adjustable(args)), {option.name for option in model.options})
-                self.assertTrue((Path(__file__).resolve().parents[1] / model.script).is_file())
+                self.assertTrue((Path(__file__).resolve().parents[1] / "src" / model.script).is_file())
 
     def test_an_incomplete_model_is_refused(self):
         extra = Option("width", "size", 1.0, "", "Width")

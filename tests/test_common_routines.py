@@ -2,10 +2,10 @@ import math
 import unittest
 import xml.etree.ElementTree as ET
 
-from boards import BoardPlan, Part, cut_list
-from drawing import INK, Isometric, Svg, cutting_plan, label_column
-from guide_common import check_sizes
-from strength import SCREW_LENGTHS, longest_screw, sag, shortest_screw
+from common.boards import BoardPlan, Part, cut_list
+from common.drawing import INK, Isometric, Svg, cutting_plan, label_column
+from common.guide_common import check_sizes
+from common.strength import SCREW_LENGTHS, longest_screw, sag, shortest_screw
 
 
 def parts(*lengths, code="S"):

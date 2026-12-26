@@ -5,7 +5,7 @@ from base64 import b64encode
 from pathlib import Path
 from xml.sax.saxutils import escape
 
-RESOURCES = Path(__file__).resolve().parent / "resources"
+RESOURCES = Path(__file__).resolve().parents[2] / "resources"
 ICON_SVG = RESOURCES / "woodpecker.svg"
 ICON_PNG = RESOURCES / "woodpecker.png"          # the same icon, for browsers without SVG tab icons
 STRIP = 34                                       # px added below a drawing for the mark

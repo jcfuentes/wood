@@ -2,10 +2,10 @@
 """Generate materials, cut lists, assembly instructions, and SVG drawings for a shoe shelf.
 
 Examples:
-    python3 shoe_shelf.py
-    python3 shoe_shelf.py -w 500 -n 4
-    python3 shoe_shelf.py --height 800
-    python3 shoe_shelf.py -o my_shelf --inline
+    python3 src/shoe_shelf.py
+    python3 src/shoe_shelf.py -w 500 -n 4
+    python3 src/shoe_shelf.py --height 800
+    python3 src/shoe_shelf.py -o my_shelf --inline
 
 The generated guide (Markdown and HTML) and SVG drawings are written to
 .artifacts/shoe-shelf/<name>/ by default. All dimensions are in millimetres.
@@ -13,10 +13,10 @@ The generated guide (Markdown and HTML) and SVG drawings are written to
 
 import sys
 
-from furniture import Model, Option, file_options, kerf_option, limit_option, trim_option
-from guide_common import fmt
-from shoe_shelf_guide import build, design_settings, guide_title
-from shoe_shelf_model import NAME, VERSION, Params, Shelf
+from common.furniture import Model, Option, file_options, kerf_option, limit_option, trim_option
+from common.guide_common import fmt
+from shelf.shoe_shelf_guide import build, design_settings, guide_title
+from shelf.shoe_shelf_model import NAME, VERSION, Params, Shelf
 
 
 def make_design(a):

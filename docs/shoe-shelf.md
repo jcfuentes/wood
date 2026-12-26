@@ -1,12 +1,12 @@
 # Shoe shelf
 
-`shoe_shelf.py` generates a build guide for a slatted shoe shelf with laminated
+`src/shoe_shelf.py` generates a build guide for a slatted shoe shelf with laminated
 legs, built from a single stock profile (20 x 50 mm by default).
 
 ```sh
-python3 shoe_shelf.py
-python3 shoe_shelf.py --width 500 --levels 4 --out my-shelf
-python3 shoe_shelf.py --inline
+python3 src/shoe_shelf.py
+python3 src/shoe_shelf.py --width 500 --levels 4 --out my-shelf
+python3 src/shoe_shelf.py --inline
 ```
 
 All dimensions are in millimetres.
@@ -45,7 +45,7 @@ Screw lengths follow the stock thickness: block and slat screws keep at least
 
 ## Model version
 
-`VERSION` in `shoe_shelf_model.py` is the version of this design. It is shown in
+`VERSION` in `src/shelf/shoe_shelf_model.py` is the version of this design. It is shown in
 the guides, below every separate drawing and in the settings file. Raise it in
 the same commit as a change to the design:
 
@@ -67,10 +67,10 @@ the same commit as a change to the design:
 
 | File | Responsibility |
 |---|---|
-| `shoe_shelf.py` | CLI options, input validation, and writing generated files |
-| `shoe_shelf_model.py` | Shelf geometry, parts and cut lists, board packing, hardware counts, and design checks |
-| `shoe_shelf_views.py` | SVG primitives and the shelf views, assembly drawings, and cutting plan |
-| `shoe_shelf_guide.py` | Describes the guide: its text, tables and which drawing goes where |
+| `src/shoe_shelf.py` | CLI options, input validation, and writing generated files |
+| `src/shelf/shoe_shelf_model.py` | Shelf geometry, parts and cut lists, board packing, hardware counts, and design checks |
+| `src/shelf/shoe_shelf_views.py` | SVG primitives and the shelf views, assembly drawings, and cutting plan |
+| `src/shelf/shoe_shelf_guide.py` | Describes the guide: its text, tables and which drawing goes where |
 
 In the exploded view, `exploded_boxes` sets how far the parts are pulled apart
 and `paint_order` decides which part is drawn in front.

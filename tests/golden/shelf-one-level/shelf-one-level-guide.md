@@ -35,7 +35,7 @@ Generated for a shelf of **500 mm wide, 320 mm deep and 160 mm high** with **1 l
 To generate this guide again, or to change a value:
 
 ```
-python3 shoe_shelf.py -w 500 -d 320 -n 1 --clear 250 --robot 120 --thickness 20 --stock-width 50 --robot-height 100 --slat-gap 10 --max-span 600 --stock 2400 --kerf 3 --trim 10 --fit 1 --load 15 --limit 30 --no-brace --name shelf-one-level
+python3 src/shoe_shelf.py -w 500 -d 320 -n 1 --clear 250 --robot 120 --thickness 20 --stock-width 50 --robot-height 100 --slat-gap 10 --max-span 600 --stock 2400 --kerf 3 --trim 10 --fit 1 --load 15 --limit 30 --no-brace --name shelf-one-level
 ```
 
 **Derived dimensions**

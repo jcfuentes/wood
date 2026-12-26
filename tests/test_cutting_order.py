@@ -1,9 +1,9 @@
 import unittest
 
 import birdhouse_guide
-from cutting_order import add_cutting_order, cutting_order, stop_settings
-from guide_document import Guide, to_markdown
-from shoe_shelf_model import Params, Shelf
+from common.cutting_order import add_cutting_order, cutting_order, stop_settings
+from common.guide_document import Guide, to_markdown
+from shelf.shoe_shelf_model import Params, Shelf
 
 
 def designs():

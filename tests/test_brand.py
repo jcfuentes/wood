@@ -1,9 +1,9 @@
 import unittest
 import xml.etree.ElementTree as ET
 
-from brand import STRIP, sign_drawing
-from guide_common import svg_document
-from guide_document import Guide, to_markdown, to_page
+from common.brand import STRIP, sign_drawing
+from common.guide_common import svg_document
+from common.guide_document import Guide, to_markdown, to_page
 
 SVG = "{http://www.w3.org/2000/svg}"
 

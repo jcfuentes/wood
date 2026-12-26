@@ -11,8 +11,8 @@ is literal, and to_html() escapes it.
 import re
 from html import escape
 
-from brand import icon_link, icon_markup
-from guide_common import markdown_table
+from common.brand import icon_link, icon_markup
+from common.guide_common import markdown_table
 
 STYLE = """
 :root { color: #20271f; background: #f3f3ed; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }

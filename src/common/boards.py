@@ -2,7 +2,7 @@
 
 from typing import NamedTuple
 
-from guide_common import fmt
+from common.guide_common import fmt
 
 
 class Part(NamedTuple):

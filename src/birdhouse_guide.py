@@ -6,9 +6,9 @@ so every piece keeps the full board width. All dimensions are in millimetres.
 
 Examples
 --------
-    python birdhouse_guide.py --width 180 --length 1200
-    python birdhouse_guide.py -w 190 -l 1500 --thickness 22 --roof flat
-    python birdhouse_guide.py -w 180 -l 1200 -o my_guide --name tit-box
+    python src/birdhouse_guide.py --width 180 --length 1200
+    python src/birdhouse_guide.py -w 190 -l 1500 --thickness 22 --roof flat
+    python src/birdhouse_guide.py -w 180 -l 1200 -o my_guide --name tit-box
 
 Output (in <output folder>/birdhouse/<name>/): <name>-guide.html (complete in one
 file), <name>-guide.md with <name>-cut-plan.svg and <name>-views.svg beside it, and <name>-settings.json.
@@ -20,13 +20,13 @@ import sys
 from dataclasses import dataclass, field
 from xml.sax.saxutils import escape
 
-from boards import pack
-from cutting_order import JIG_THICKNESS, JIG_WIDTH, add_cutting_order, stop_settings
+from common.boards import pack
+from common.cutting_order import JIG_THICKNESS, JIG_WIDTH, add_cutting_order, stop_settings
+from common.furniture import Model, Option, file_options, kerf_option, limit_option, trim_option
+from common.guide_common import check_sizes, fmt as f, svg_document
+from common.guide_document import Guide
+from common.guide_settings import settings_rows
 from fewer_settings import add_suggestions
-from furniture import Model, Option, file_options, kerf_option, limit_option, trim_option
-from guide_common import check_sizes, fmt as f, svg_document
-from guide_document import Guide
-from guide_settings import settings_rows
 
 VERSION = "1.4"              # of this design; docs/birdhouse.md says when to raise it
 TITLE = "Birdhouse for tits: build and maintenance guide"

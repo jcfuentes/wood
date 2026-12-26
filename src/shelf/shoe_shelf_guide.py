@@ -3,13 +3,13 @@
 import math
 import shlex
 
-from cutting_order import add_cutting_order
+from common.cutting_order import add_cutting_order
+from common.guide_common import exact, fmt
+from common.guide_document import Guide
+from common.guide_settings import setting, settings_rows
 from fewer_settings import add_suggestions, limit_setting
-from guide_common import exact, fmt
-from guide_document import Guide
-from guide_settings import setting, settings_rows
-from shoe_shelf_model import NAME, VERSION, block_screws
-from shoe_shelf_views import (clamp_end_view, cutting_plan, flow_view, front_view, frame_view,
+from shelf.shoe_shelf_model import NAME, VERSION, block_screws
+from shelf.shoe_shelf_views import (clamp_end_view, cutting_plan, flow_view, front_view, frame_view,
                               glue_guide, gauge_view, iso_view, leg_detail, leg_marking,
                               rear_view, side_view, stand_view, top_view)
 
@@ -98,7 +98,7 @@ def build(sh, args, suggestions=None):
     g.heading(2, "1. Parameters and derived dimensions")
     g.text("**Parameters given to the script**")
     g.table(["Parameter", "Value"], settings_rows(design_settings(sh, args)))
-    cmd = (f"python3 shoe_shelf.py -w {exact(p.width)} -d {exact(p.depth)} -n {sh.n} "
+    cmd = (f"python3 src/shoe_shelf.py -w {exact(p.width)} -d {exact(p.depth)} -n {sh.n} "
            + (f"--height {exact(p.height)}" if p.height is not None else f"--clear {exact(p.clear)}")
            + f" --robot {exact(p.robot)} --thickness {exact(p.t)} --stock-width {exact(p.w)}"
            + f" --robot-height {exact(p.robot_height)}"

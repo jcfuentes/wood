@@ -7,7 +7,7 @@ this never needs a piece from the middle of a board and wastes no extra wood.
 
 from collections import Counter
 
-from guide_common import fmt
+from common.guide_common import fmt
 
 JIG_NAME = "Kreg Crosscut Station KMA4100"
 JIG_URL = ("https://www.kregtool.com/de/produkte/saegesysteme/fuer-handkreissaegen/"

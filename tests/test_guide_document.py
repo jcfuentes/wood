@@ -1,7 +1,7 @@
 import unittest
 import xml.etree.ElementTree as ET
 
-from guide_document import Guide, to_html, to_markdown, to_page
+from common.guide_document import Guide, to_html, to_markdown, to_page
 
 SVG = '<?xml version="1.0"?>\n<svg xmlns="http://www.w3.org/2000/svg"><text>A</text></svg>'
 

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Find boards you can buy that a design can really be built from.
 
-    python3 lumber.py birdhouse --roof flat
-    python3 lumber.py shoe_shelf -w 800 -n 4
+    python3 src/lumber.py birdhouse --roof flat
+    python3 src/lumber.py shoe_shelf -w 800 -n 4
 
 Takes the same options as the generators. Your design is recalculated with every
 board on the list: its thickness, width and length replace your own, everything
@@ -13,7 +13,7 @@ warning that your own settings do not give.
 import json
 import sys
 
-from guide_common import fmt, markdown_table, warning_kinds
+from common.guide_common import fmt, markdown_table, warning_kinds
 from models import MODELS
 
 SHOP = {

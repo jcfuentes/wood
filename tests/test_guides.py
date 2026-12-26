@@ -8,13 +8,13 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import birdhouse_guide
-import shoe_shelf
-from drawing import paint_order
+from common.drawing import paint_order
+from common.guide_common import fmt, markdown_table
+from common.guide_document import to_markdown
 from fewer_settings import EXPLANATION
-from guide_common import fmt, markdown_table
-from guide_document import to_markdown
-from shoe_shelf_model import VERSION as SHELF_VERSION, Params, Shelf, block_screws
-from shoe_shelf_views import exploded_boxes
+from shelf.shoe_shelf_model import VERSION as SHELF_VERSION, Params, Shelf, block_screws
+from shelf.shoe_shelf_views import exploded_boxes
+import shoe_shelf
 
 
 class SharedHelperTests(unittest.TestCase):

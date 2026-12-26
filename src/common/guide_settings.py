@@ -7,7 +7,7 @@ data, so neither depends on how the other is worded.
 import json
 from pathlib import Path
 
-from guide_common import exact
+from common.guide_common import exact
 
 FORMAT = 1
 SUFFIX = "-settings.json"

@@ -1,25 +1,25 @@
 #!/usr/bin/env python3
 """Example of a furniture model: an open tray with a slatted bottom.
 
-It is here to be copied, and is not in the list in models.py. docs/new-model.md explains it.
+It is here to be copied, and is not in the list in src/models.py. docs/new-model.md explains it.
 All dimensions are in millimetres.
 """
 
 import sys
 
-from boards import BoardPlan, Part, cut_list
-from cutting_order import add_cutting_order
-from drawing import Isometric, Svg, cutting_plan, label_column
+from common.boards import BoardPlan, Part, cut_list
+from common.cutting_order import add_cutting_order
+from common.drawing import Isometric, Svg, cutting_plan, label_column
+from common.furniture import Model, Option, file_options, kerf_option, limit_option, trim_option
+from common.guide_common import check_sizes, fmt
+from common.guide_document import Guide
+from common.guide_settings import settings_rows
+from common.strength import GRAVITY, sag, shortest_screw
 from fewer_settings import add_suggestions
-from furniture import Model, Option, file_options, kerf_option, limit_option, trim_option
-from guide_common import check_sizes, fmt
-from guide_document import Guide
-from guide_settings import settings_rows
-from strength import GRAVITY, sag, shortest_screw
 
 VERSION = "1.0"          # raise it when the design changes
 NAMES = {"F": "Front and back", "E": "End", "B": "Bottom slat"}
-KINDS = {"F": "leg", "E": "rail", "B": "slat"}      # colours in the drawings, from KIND in drawing.py
+KINDS = {"F": "leg", "E": "rail", "B": "slat"}      # colours in the drawings, from KIND in src/common/drawing.py
 
 
 # ----------------------------------------------------------------------------

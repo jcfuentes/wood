@@ -1,6 +1,7 @@
 """Follow docs/new-model.md in a copy of the project, and use the new model everywhere."""
 
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -19,27 +20,25 @@ class NewModelTests(unittest.TestCase):
         folder = tempfile.TemporaryDirectory()
         cls.addClassCleanup(folder.cleanup)
         cls.project = Path(folder.name)
-        for path in ROOT.glob("*.py"):
-            shutil.copy(path, cls.project)
-        shutil.copy(ROOT / "index.html", cls.project)
-        for name in ("docs", "resources"):
+        for name in ("docs", "resources", "src"):
             shutil.copytree(ROOT / name, cls.project / name)
-        shutil.copy(ROOT / "examples" / "tray.py", cls.project)
+        shutil.copy(ROOT / "examples" / "tray.py", cls.project / "src")
 
-        models = (cls.project / "models.py").read_text(encoding="utf-8")
+        models = (cls.project / "src" / "models.py").read_text(encoding="utf-8")
         added = models.replace("\nMODELS", "from tray import TRAY\n\nMODELS").replace("    SHOE_SHELF,\n", "    SHOE_SHELF,\n    TRAY,\n")
         steps = (ROOT / "docs" / "new-model.md").read_text(encoding="utf-8").replace("\n   ", "\n")
         if added[added.index("from tray"):].strip() not in steps:
             raise AssertionError("docs/new-model.md shows another models.py")
-        (cls.project / "models.py").write_text(added, encoding="utf-8")
+        (cls.project / "src" / "models.py").write_text(added, encoding="utf-8")
 
     def run_python(self, *arguments, code=0):
-        result = subprocess.run([sys.executable, *arguments], cwd=self.project, capture_output=True, text=True, timeout=60)
+        result = subprocess.run([sys.executable, *arguments], cwd=self.project, capture_output=True, text=True, timeout=60,
+                                env={**os.environ, "PYTHONPATH": str(self.project / "src")})
         self.assertEqual(result.returncode, code, result.stderr)
         return result.stdout if code == 0 else result.stderr
 
     def test_the_command_writes_a_complete_guide(self):
-        self.assertIn("board(s) of 3000 mm needed", self.run_python("tray.py", "--name", "tea", "--depth", "320"))
+        self.assertIn("board(s) of 3000 mm needed", self.run_python("src/tray.py", "--name", "tea", "--depth", "320"))
         design = self.project / ".artifacts" / "tray" / "tea"
         self.assertEqual({path.name for path in design.iterdir()}, {
             "tea-guide.md", "tea-guide.html", "tea-settings.json", "fewer-settings.html",
@@ -51,13 +50,13 @@ class NewModelTests(unittest.TestCase):
             self.assertIn("Tray model 1.0", "".join(ET.parse(drawing).getroot().itertext()))
 
     def test_problems_are_explained(self):
-        self.assertIn("at least two slats", self.run_python("tray.py", "--depth", "150", code=1))
-        self.assertIn("--width must be positive", self.run_python("tray.py", "--width", "0", code=2))
+        self.assertIn("at least two slats", self.run_python("src/tray.py", "--depth", "150", code=1))
+        self.assertIn("--width must be positive", self.run_python("src/tray.py", "--width", "0", code=2))
 
     def test_the_board_finder_and_the_settings_search_know_it(self):
-        found = json.loads(self.run_python("lumber.py", "tray", "--json"))
+        found = json.loads(self.run_python("src/lumber.py", "tray", "--json"))
         self.assertIn((18, 93), {(board["thickness"], board["width"]) for board in found["matches"]})
-        found = json.loads(self.run_python("fewer_settings.py", "tray", "--json", "--limit", "250"))
+        found = json.loads(self.run_python("src/fewer_settings.py", "tray", "--json", "--limit", "250"))
         self.assertEqual((len(found["now"]["settings"]), len(found["suggestions"][0]["settings"])), (2, 1))
 
     def test_the_browser_page_has_a_form_for_it(self):
