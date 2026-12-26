@@ -47,6 +47,7 @@ PARAMETERS = {
         "max_span": ("--max-span", "float", 600.0),
         "stock": ("-l", "float", 2400.0),
         "kerf": ("--kerf", "float", 3.0),
+        "trim": ("--trim", "float", 10.0),
         "fit": ("--fit", "float", 1.0),
         "load": ("--load", "float", 15.0),
         "limit": ("--limit", "float", 30.0),

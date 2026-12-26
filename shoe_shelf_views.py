@@ -22,6 +22,7 @@ KIND = {
     "coral": ("#FAECE7", "#993C1D"),
     "white": ("#FFFFFF", "#5F5E5A"),
 }
+TRIM = "#C0392B"             # cut off the start of a board, as in the birdhouse plan
 CODE_KIND = {"L": "leg", "BL": "leg", "BM": "leg", "R": "rail", "S": "slat", "K": "gray"}
 
 
@@ -842,6 +843,9 @@ def cutting_plan(sh, boards):
     for i, b in enumerate(boards):
         svg.text(10, y + 11, f"Board {i + 1}", 12)
         x = 80.0
+        if sh.p.trim:
+            svg.rect(x, y, sh.board_start * sc, 22, fill=TRIM, stroke=TRIM, sw=0)
+            x += sh.board_start * sc
         for pid, code, L in b:
             wpx = L * sc
             svg.rect(x, y, wpx, 22, CODE_KIND[code], 0.8)
@@ -849,13 +853,15 @@ def cutting_plan(sh, boards):
                 svg.text(x + wpx / 2, y + 11, pid, 9, "middle")
             svg.text(x + wpx / 2, y + 30, settings[round(L, 2)], 10, "middle", "bold", MUTED)
             x += wpx + sh.p.kerf * sc
-        used = sum(q[2] for q in b) + sh.p.kerf * (len(b) - 1)
-        svg.text(10, y + 27, f"{fmt(stock - used)} mm free", 10, fill=MUTED)
+        svg.text(10, y + 27, f"{fmt(sh.free_length([q[2] for q in b]))} mm free", 10, fill=MUTED)
         y += rowh
     lx = 80
     for kind, label in (("leg", "L legs, BL/BM blocks"), ("rail", "R rails"), ("slat", "S slats"), ("gray", "K brace")):
         svg.swatch(lx, y + 6, kind, label)
         lx += 40 + 7.0 * len(label)
+    if sh.p.trim:
+        svg.rect(lx, y + 6, 12, 12, fill=TRIM, stroke=TRIM)
+        svg.text(lx + 20, y + 12, "end trim", 12)
     svg.text(80, y + 30, "Number under a part: its length setting. Cut all the 1s first, from every board, then the 2s.", 11, fill=MUTED)
     return svg
 

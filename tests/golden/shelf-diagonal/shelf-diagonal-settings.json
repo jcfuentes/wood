@@ -1,7 +1,7 @@
 {
   "format": 1,
   "generator": "shoe-shelf",
-  "model_version": "1.4",
+  "model_version": "1.5",
   "title": "Shoe shelf with laminated 20x50 legs: build guide",
   "name": "shelf-diagonal",
   "settings": [
@@ -66,6 +66,11 @@
       "unit": "mm"
     },
     {
+      "label": "End trim",
+      "value": 10.0,
+      "unit": "mm"
+    },
+    {
       "label": "Rail fit tolerance",
       "value": 1.0,
       "unit": "mm"
@@ -110,6 +115,7 @@
     "max_span": 600.0,
     "stock": 2400.0,
     "kerf": 3.0,
+    "trim": 10.0,
     "fit": 1.0,
     "load": 15.0,
     "limit": 30.0,

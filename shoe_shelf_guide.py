@@ -40,6 +40,7 @@ def design_settings(sh, args):
         setting("Maximum span between rails", p.max_span, "mm"),
         setting("Stock board length", p.stock, "mm"),
         setting("Saw kerf", p.kerf, "mm"),
+        setting("End trim", p.trim, "mm"),
         setting("Rail fit tolerance", p.fit, "mm"),
         setting("Load for the sag check", p.load, "kg per level"),
         limit_setting(args.limit),
@@ -101,7 +102,7 @@ def build(sh, args, suggestions=None):
            + f" --robot {exact(p.robot)} --thickness {exact(p.t)} --stock-width {exact(p.w)}"
            + f" --robot-height {exact(p.robot_height)}"
            + f" --slat-gap {exact(p.slat_gap)} --max-span {exact(p.max_span)} --stock {exact(p.stock)}"
-           + f" --kerf {exact(p.kerf)} --fit {exact(p.fit)} --load {exact(p.load)}"
+           + f" --kerf {exact(p.kerf)} --trim {exact(p.trim)} --fit {exact(p.fit)} --load {exact(p.load)}"
            + f" --limit {exact(args.limit)}"
            + (" --no-brace" if p.no_brace else (" --diagonal" if p.diagonal else ""))
            + (" --inline" if args.inline else "") + f" --name {shlex.quote(args.name)}")
@@ -138,7 +139,7 @@ def build(sh, args, suggestions=None):
             [(c, n_, fmt(l_, 2), q, ids) for c, n_, l_, q, ids in cl])
     g.bullet(f"Total length of all parts: **{fmt(total / 1000, 2)} m**.")
     g.bullet(f"Boards to buy ({fmt(p.stock)} mm each): **{len(boards)}** ({fmt(bought / 1000, 2)} m), "
-      f"offcut and kerf about {fmt(waste / 1000, 2)} m.")
+      f"offcut, {'trim ' if p.trim else ''}and kerf about {fmt(waste / 1000, 2)} m.")
     g.bullet(f"Rails are cut {fmt(p.fit)} mm shorter than the pocket ({fmt(sh.rail_nom)} mm) so they slide in.")
     if sh.diag:
         d = sh.diag
@@ -149,9 +150,10 @@ def build(sh, args, suggestions=None):
     g.heading(3, "Cutting order for the circular saw")
     add_cutting_order(g, sh.board_pieces(), width=sh.w, thickness=sh.t, kerf=p.kerf, angles=bool(sh.diag),
                       suggestions=lambda guide: add_suggestions(guide, suggestions),
-                      first="Check that one end of every board is square. The plan has no allowance for trimming it: "
+                      first=f"Cut {fmt(p.trim)} mm off one end of every board to get a clean square end. The plan has room for this cut."
+                      if p.trim else "Check that one end of every board is square. The plan has no allowance for trimming it: "
                       "the free length in the cutting plan is what each board can spare.")
-    if any(p.stock - sum(length for _, length in board) - p.kerf * (len(board) - 1) < 1e-6 for board in sh.board_pieces()):
+    if any(sh.free_length([length for _, length in board]) < 1e-6 for board in sh.board_pieces()):
         g.text("On a board with nothing free, the last piece already has its length and needs no cut.")
 
     uses = {}

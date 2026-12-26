@@ -6,7 +6,7 @@ from typing import Optional
 
 from guide_common import fmt, require_millimetres
 
-VERSION = "1.4"      # of this design; docs/shoe-shelf.md says when to raise it
+VERSION = "1.5"      # of this design; docs/shoe-shelf.md says when to raise it
 MODEL = f"Shoe shelf model {VERSION}"
 SCREW_LENGTHS = (16, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100, 120)   # mm, common 4 mm wood screws
 TIP_COVER = 4   # mm of wood left between a screw tip and the far face
@@ -44,6 +44,7 @@ class Params:
     max_span: float = 600.0    # max centre distance between rails
     stock: float = 2400.0      # length of the boards you buy
     kerf: float = 3.0          # saw kerf
+    trim: float = 10.0         # cut off one end of each board first; 0 for none
     fit: float = 1.0           # rails are cut this much shorter than the pocket
     load: float = 15.0         # kg per level for the sag check
     diagonal: bool = False
@@ -181,7 +182,7 @@ class Shelf:
         for name, v in (("total height", p.height), ("clear height", p.clear if p.height is None else None)):
             if v is not None:
                 require_millimetres(name, v, 50)
-        for name, v in (("slat gap", p.slat_gap), ("saw kerf", p.kerf), ("rail fit tolerance", p.fit),
+        for name, v in (("slat gap", p.slat_gap), ("saw kerf", p.kerf), ("end trim", p.trim), ("rail fit tolerance", p.fit),
                         ("load", p.load), ("robot height", p.robot_height)):
             if v < 0:
                 raise ValueError(f"{name} must not be negative")
@@ -263,16 +264,27 @@ class Shelf:
             rows.append((code, names[code], ps[0][2], len(ps), ids))
         return rows
 
+    @property
+    def board_start(self):
+        """mm lost at the start of each board: the end trim and the cut that removes it."""
+        return self.p.trim + self.p.kerf if self.p.trim else 0.0
+
+    def free_length(self, lengths):
+        """mm left on a board after cutting pieces of these lengths."""
+        return self.p.stock - self.board_start - sum(lengths) - self.p.kerf * (len(lengths) - 1)
+
     def packing(self):
         pieces = self.pieces()
         mx = max(p[2] for p in pieces)
-        if mx > self.p.stock + 1e-9:
-            raise ValueError(f"longest piece ({fmt(mx)} mm) is longer than the stock board ({fmt(self.p.stock)} mm)")
+        usable = self.p.stock - self.board_start
+        if mx > usable + 1e-9:
+            after = f", which leaves {fmt(usable)} mm after the end trim" if self.p.trim else ""
+            raise ValueError(f"longest piece ({fmt(mx)} mm) is longer than the stock board ({fmt(self.p.stock)} mm{after})")
         boards = []
         for pid, code, L in sorted(pieces, key=lambda q: -q[2]):
             for b in boards:
                 used = sum(x[2] for x in b) + self.p.kerf * len(b)
-                if used + L <= self.p.stock + 1e-9:
+                if used + L <= usable + 1e-9:
                     b.append((pid, code, L))
                     break
             else:

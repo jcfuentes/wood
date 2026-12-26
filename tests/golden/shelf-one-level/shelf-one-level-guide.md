@@ -2,7 +2,7 @@
 
 > Keep this file and the `.svg` files in the same folder so the images show up.
 
-**Shoe shelf model 1.4**
+**Shoe shelf model 1.5**
 
 Generated for a shelf of **500 mm wide, 320 mm deep and 160 mm high** with **1 levels**, built from one stock profile of **20 x 50 mm** (boards of 2400 mm). You need **2 boards**. All dimensions in mm.
 
@@ -24,6 +24,7 @@ Generated for a shelf of **500 mm wide, 320 mm deep and 160 mm high** with **1 l
 | Maximum span between rails | 600 mm |
 | Stock board length | 2400 mm |
 | Saw kerf | 3 mm |
+| End trim | 10 mm |
 | Rail fit tolerance | 1 mm |
 | Load for the sag check | 15 kg per level |
 | Largest size change for fewer saw settings | 30 mm |
@@ -34,7 +35,7 @@ Generated for a shelf of **500 mm wide, 320 mm deep and 160 mm high** with **1 l
 To generate this guide again, or to change a value:
 
 ```
-python3 shoe_shelf.py -w 500 -d 320 -n 1 --clear 250 --robot 120 --thickness 20 --stock-width 50 --robot-height 100 --slat-gap 10 --max-span 600 --stock 2400 --kerf 3 --fit 1 --load 15 --limit 30 --no-brace --name shelf-one-level
+python3 shoe_shelf.py -w 500 -d 320 -n 1 --clear 250 --robot 120 --thickness 20 --stock-width 50 --robot-height 100 --slat-gap 10 --max-span 600 --stock 2400 --kerf 3 --trim 10 --fit 1 --load 15 --limit 30 --no-brace --name shelf-one-level
 ```
 
 **Derived dimensions**
@@ -74,7 +75,7 @@ python3 shoe_shelf.py -w 500 -d 320 -n 1 --clear 250 --robot 120 --thickness 20 
 | S | Slat | 500 | 4 | S1.1 ... S1.4 |
 
 - Total length of all parts: **3.68 m**.
-- Boards to buy (2400 mm each): **2** (4.8 m), offcut and kerf about 1.12 m.
+- Boards to buy (2400 mm each): **2** (4.8 m), offcut, trim and kerf about 1.12 m.
 - Rails are cut 1 mm shorter than the pocket (280 mm) so they slide in.
 
 ![Cutting plan](shelf-one-level-14_cutting_plan.svg)
@@ -111,7 +112,7 @@ Your computer works this out with ordinary arithmetic when it makes the guide:
 **Before the first cut**
 
 1. Number the boards as in the cutting plan. The numbers under the pieces there are the settings below.
-2. Check that one end of every board is square. The plan has no allowance for trimming it: the free length in the cutting plan is what each board can spare.
+2. Cut 10 mm off one end of every board to get a clean square end. The plan has room for this cut.
 3. The Kreg manual shows no length stop, so clamp a straight block to the bench, or to a long board fixed in line with the jig, as the stop. Support long pieces along their whole length.
 
 **At every setting**

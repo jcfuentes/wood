@@ -32,6 +32,9 @@ files.
   leaves the brace out. They cannot be combined.
 - `--limit` sets how far a size may move in the search for fewer saw settings (30 mm
   by default).
+- `--trim` sets how much is cut off one end of every board before the first piece, to
+  start from a clean square end (10 mm by default). The cutting plan leaves room for it.
+  Use 0 if the ends are already square.
 - `--robot-height` sets the robot vacuum height used by the clearance warning.
 
 The guide warns about designs that can be built but may cause trouble, such as
@@ -58,6 +61,7 @@ the same commit as a change to the design:
 | 1.2 | Suggests sizes that need fewer length settings |
 | 1.3 | Says when fewer length settings are not possible, and explains how that is calculated |
 | 1.4 | The largest size change in the search for fewer length settings can be chosen |
+| 1.5 | End trim: a strip is cut off one end of every board first. The parts are the same, but some can come from another board |
 
 ## Code
 
