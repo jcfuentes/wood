@@ -188,6 +188,17 @@ def find_fewer_settings(script, params):
     return {"ok": True, **json.loads(result.stdout)}
 
 
+def check_golden_ratio(script, params):
+    """How the shape of the shelf on the form compares with the golden ratio, and sizes that come closer."""
+    python, _, *options = build_command(script, params)
+    if script != "shoe_shelf":
+        raise InvalidRequest("The golden ratio is only checked for the shoe shelf")
+    result = _run([python, str(ROOT / "golden_ratio.py"), "--json", *options])
+    if result.returncode != 0:
+        return {"ok": False, "message": failure_message(result.stderr)}
+    return {"ok": True, **json.loads(result.stdout)}
+
+
 def failure_message(stderr):
     """Turn a generator's stderr into something to show on the page."""
     text = stderr.strip()
@@ -320,7 +331,7 @@ class GuiHandler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         action = {"/generate": run_generator, "/boards": find_boards,
-                  "/settings": find_fewer_settings}.get(urlsplit(self.path).path)
+                  "/settings": find_fewer_settings, "/golden": check_golden_ratio}.get(urlsplit(self.path).path)
         if action is None:
             self._send(404, b"Not found", "text/plain; charset=utf-8")
             return
