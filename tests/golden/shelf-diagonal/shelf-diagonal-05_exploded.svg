@@ -3,7 +3,7 @@
 <title>Exploded view with part IDs</title>
 <desc>Exploded isometric view: glued legs pulled to the front and to the back, rails level with their pockets, slats lifted above the rails, back brace pulled backwards. Part IDs match the cut list.</desc>
 <defs><marker id="arrow-exploded-view-with-part-ids" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
-<rect width="767" height="646" fill="#FFFFFF"/>
+<rect shape-rendering="crispEdges" width="767" height="646" fill="#FFFFFF"/>
 <text x="288.3" y="26.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#2C2C2A" dominant-baseline="central">Exploded view with part IDs</text>
 <polygon points="542.08,299.52 546.69,296.86 546.69,282.58 542.08,285.25" fill="#D4D2CC" stroke="#5F5E5A" stroke-width="0.5" stroke-linejoin="round"/>
 <polygon points="196.08,254.25 542.08,299.52 542.08,285.25 196.08,239.97" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5" stroke-linejoin="round"/>
@@ -225,22 +225,22 @@
 <polygon points="364.46,335.00 376.00,341.66 380.61,339.00 369.08,332.34" fill="#FCF6EB" stroke="#854F0B" stroke-width="0.5" stroke-linejoin="round"/>
 <line x1="412.90" y1="560.07" x2="380.61" y2="578.71" stroke="#5F5E5A" stroke-width="0.8" stroke-dasharray="3 3"/>
 <line x1="477.49" y1="522.78" x2="509.78" y2="504.13" stroke="#5F5E5A" stroke-width="0.8" stroke-dasharray="3 3"/>
-<line x1="423.28" y1="521.45" x2="423.28" y2="551.41" stroke="#5F5E5A" stroke-width="0.8" stroke-dasharray="3 3"/>
-<line x1="467.11" y1="496.14" x2="467.11" y2="526.11" stroke="#5F5E5A" stroke-width="0.8" stroke-dasharray="3 3"/>
+<line shape-rendering="crispEdges" x1="423.28" y1="521.45" x2="423.28" y2="551.41" stroke="#5F5E5A" stroke-width="0.8" stroke-dasharray="3 3"/>
+<line shape-rendering="crispEdges" x1="467.11" y1="496.14" x2="467.11" y2="526.11" stroke="#5F5E5A" stroke-width="0.8" stroke-dasharray="3 3"/>
 <line x1="412.90" y1="482.83" x2="380.61" y2="501.47" stroke="#5F5E5A" stroke-width="0.8" stroke-dasharray="3 3"/>
 <line x1="477.49" y1="445.54" x2="509.78" y2="426.89" stroke="#5F5E5A" stroke-width="0.8" stroke-dasharray="3 3"/>
-<line x1="423.28" y1="444.20" x2="423.28" y2="474.17" stroke="#5F5E5A" stroke-width="0.8" stroke-dasharray="3 3"/>
-<line x1="467.11" y1="418.90" x2="467.11" y2="448.87" stroke="#5F5E5A" stroke-width="0.8" stroke-dasharray="3 3"/>
+<line shape-rendering="crispEdges" x1="423.28" y1="444.20" x2="423.28" y2="474.17" stroke="#5F5E5A" stroke-width="0.8" stroke-dasharray="3 3"/>
+<line shape-rendering="crispEdges" x1="467.11" y1="418.90" x2="467.11" y2="448.87" stroke="#5F5E5A" stroke-width="0.8" stroke-dasharray="3 3"/>
 <line x1="412.90" y1="405.58" x2="380.61" y2="424.23" stroke="#5F5E5A" stroke-width="0.8" stroke-dasharray="3 3"/>
 <line x1="477.49" y1="368.29" x2="509.78" y2="349.65" stroke="#5F5E5A" stroke-width="0.8" stroke-dasharray="3 3"/>
-<line x1="423.28" y1="366.96" x2="423.28" y2="396.93" stroke="#5F5E5A" stroke-width="0.8" stroke-dasharray="3 3"/>
-<line x1="467.11" y1="341.66" x2="467.11" y2="371.62" stroke="#5F5E5A" stroke-width="0.8" stroke-dasharray="3 3"/>
+<line shape-rendering="crispEdges" x1="423.28" y1="366.96" x2="423.28" y2="396.93" stroke="#5F5E5A" stroke-width="0.8" stroke-dasharray="3 3"/>
+<line shape-rendering="crispEdges" x1="467.11" y1="341.66" x2="467.11" y2="371.62" stroke="#5F5E5A" stroke-width="0.8" stroke-dasharray="3 3"/>
 <line x1="412.90" y1="328.34" x2="380.61" y2="346.99" stroke="#5F5E5A" stroke-width="0.8" stroke-dasharray="3 3"/>
 <line x1="477.49" y1="291.05" x2="509.78" y2="272.41" stroke="#5F5E5A" stroke-width="0.8" stroke-dasharray="3 3"/>
-<line x1="423.28" y1="289.72" x2="423.28" y2="319.69" stroke="#5F5E5A" stroke-width="0.8" stroke-dasharray="3 3"/>
-<line x1="467.11" y1="264.42" x2="467.11" y2="294.38" stroke="#5F5E5A" stroke-width="0.8" stroke-dasharray="3 3"/>
+<line shape-rendering="crispEdges" x1="423.28" y1="289.72" x2="423.28" y2="319.69" stroke="#5F5E5A" stroke-width="0.8" stroke-dasharray="3 3"/>
+<line shape-rendering="crispEdges" x1="467.11" y1="264.42" x2="467.11" y2="294.38" stroke="#5F5E5A" stroke-width="0.8" stroke-dasharray="3 3"/>
 <line x1="542.08" y1="292.39" x2="514.40" y2="308.37" stroke="#5F5E5A" stroke-width="0.8" stroke-dasharray="3 3"/>
-<line x1="423.28" y1="287.06" x2="568.69" y2="287.06" stroke="#5F5E5A" stroke-width="0.7"/>
+<line shape-rendering="crispEdges" x1="423.28" y1="287.06" x2="568.69" y2="287.06" stroke="#5F5E5A" stroke-width="0.7"/>
 <circle cx="423.28" cy="287.06" r="2" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
 <text x="572.7" y="287.1" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">S4.1 ... S4.4  slats</text>
 <line x1="544.38" y1="291.05" x2="568.69" y2="306.06" stroke="#5F5E5A" stroke-width="0.7"/>
@@ -249,28 +249,28 @@
 <line x1="445.20" y1="309.70" x2="568.69" y2="325.06" stroke="#5F5E5A" stroke-width="0.7"/>
 <circle cx="445.20" cy="309.70" r="2" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
 <text x="572.7" y="325.1" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">R4.1 ... R4.4  rails</text>
-<line x1="423.28" y1="364.30" x2="568.69" y2="364.30" stroke="#5F5E5A" stroke-width="0.7"/>
+<line shape-rendering="crispEdges" x1="423.28" y1="364.30" x2="568.69" y2="364.30" stroke="#5F5E5A" stroke-width="0.7"/>
 <circle cx="423.28" cy="364.30" r="2" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
 <text x="572.7" y="364.3" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">S3.1 ... S3.4  slats</text>
-<line x1="382.92" y1="384.28" x2="568.69" y2="384.28" stroke="#5F5E5A" stroke-width="0.7"/>
+<line shape-rendering="crispEdges" x1="382.92" y1="384.28" x2="568.69" y2="384.28" stroke="#5F5E5A" stroke-width="0.7"/>
 <circle cx="382.92" cy="384.28" r="2" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
 <text x="572.7" y="384.3" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">BL ledge / BM middle blocks</text>
 <line x1="445.20" y1="386.94" x2="568.69" y2="403.28" stroke="#5F5E5A" stroke-width="0.7"/>
 <circle cx="445.20" cy="386.94" r="2" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
 <text x="572.7" y="403.3" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">R3.1 ... R3.4  rails</text>
-<line x1="423.28" y1="441.54" x2="568.69" y2="441.54" stroke="#5F5E5A" stroke-width="0.7"/>
+<line shape-rendering="crispEdges" x1="423.28" y1="441.54" x2="568.69" y2="441.54" stroke="#5F5E5A" stroke-width="0.7"/>
 <circle cx="423.28" cy="441.54" r="2" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
 <text x="572.7" y="441.5" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">S2.1 ... S2.4  slats</text>
-<line x1="378.30" y1="463.78" x2="568.69" y2="463.78" stroke="#5F5E5A" stroke-width="0.7"/>
+<line shape-rendering="crispEdges" x1="378.30" y1="463.78" x2="568.69" y2="463.78" stroke="#5F5E5A" stroke-width="0.7"/>
 <circle cx="378.30" cy="463.78" r="2" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
 <text x="572.7" y="463.8" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L1 ... L8  legs</text>
 <line x1="445.20" y1="464.18" x2="568.69" y2="482.78" stroke="#5F5E5A" stroke-width="0.7"/>
 <circle cx="445.20" cy="464.18" r="2" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
 <text x="572.7" y="482.8" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">R2.1 ... R2.4  rails</text>
-<line x1="423.28" y1="518.78" x2="568.69" y2="518.78" stroke="#5F5E5A" stroke-width="0.7"/>
+<line shape-rendering="crispEdges" x1="423.28" y1="518.78" x2="568.69" y2="518.78" stroke="#5F5E5A" stroke-width="0.7"/>
 <circle cx="423.28" cy="518.78" r="2" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
 <text x="572.7" y="518.8" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">S1.1 ... S1.4  slats</text>
-<line x1="445.20" y1="541.42" x2="568.69" y2="541.42" stroke="#5F5E5A" stroke-width="0.7"/>
+<line shape-rendering="crispEdges" x1="445.20" y1="541.42" x2="568.69" y2="541.42" stroke="#5F5E5A" stroke-width="0.7"/>
 <circle cx="445.20" cy="541.42" r="2" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
 <text x="572.7" y="541.4" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">R1.1 ... R1.4  rails</text>
 <rect y="646" width="767" height="34" fill="#ffffff"/>

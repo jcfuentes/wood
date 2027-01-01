@@ -58,7 +58,7 @@
     .check { display: inline-flex; align-items: center; gap: 9px; min-height: 42px; padding: 9px 12px; border: 1px solid #ccd2c8; border-radius: 8px; font-size: 13px; font-weight: 650; cursor: pointer; }
     .check input { width: 16px; min-height: 16px; height: 16px; margin: 0; accent-color: var(--green); }
     .preview { margin: 0; padding: 22px 26px 0; text-align: center; }
-    .preview img { display: block; width: 100%; height: 440px; margin-bottom: 8px; object-fit: contain; }
+    .preview img { display: inline-block; max-width: 100%; height: auto; margin-bottom: 8px; }    /* full size: smaller, its thin lines blur */
     .preview.outdated img { opacity: .35; }
     .divider { height: 1px; margin: 22px 0; background: var(--line); }
     .actions { display: flex; align-items: center; gap: 14px; margin-top: 24px; }

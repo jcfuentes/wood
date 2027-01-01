@@ -16,7 +16,7 @@ from common.guide_common import markdown_table
 
 STYLE = """
 :root { color: #20271f; background: #f3f3ed; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
-body { max-width: 860px; margin: 0 auto; padding: 32px 24px 64px; background: #fff; }
+body { max-width: 880px; margin: 0 auto; padding: 32px 24px 64px; background: #fff; }
 .brand { display: flex; align-items: center; gap: 12px; color: #315d42; font-size: 20px; font-weight: 700; }
 h1, h2, h3 { line-height: 1.25; text-wrap: balance; break-after: avoid; }
 h1 { font-size: 30px; } h2 { margin-top: 40px; padding-top: 16px; border-top: 1px solid #e1e4dc; font-size: 22px; }

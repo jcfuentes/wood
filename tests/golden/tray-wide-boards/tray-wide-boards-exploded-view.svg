@@ -2,7 +2,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 481" width="680" height="481" font-family="Helvetica, Arial, sans-serif" role="img" style="max-width:100%;height:auto">
 <title>Exploded view</title>
 <defs><marker id="arrow-exploded-view" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
-<rect width="680" height="447" fill="#FFFFFF"/>
+<rect shape-rendering="crispEdges" width="680" height="447" fill="#FFFFFF"/>
 <text x="270.0" y="26.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#2C2C2A" dominant-baseline="central">Exploded view</text>
 <polygon points="428.64,346.28 477.46,318.10 477.46,309.64 428.64,337.83" fill="#C6D8D1" stroke="#0F6E56" stroke-width="0.5" stroke-linejoin="round"/>
 <polygon points="184.58,205.37 428.64,346.28 428.64,337.83 184.58,196.91" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5" stroke-linejoin="round"/>
@@ -25,16 +25,16 @@
 <polygon points="313.93,366.48 470.14,276.29 470.14,219.93 313.93,310.11" fill="#D1D1E0" stroke="#534AB7" stroke-width="0.5" stroke-linejoin="round"/>
 <polygon points="306.61,362.25 313.93,366.48 313.93,310.11 306.61,305.89" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5" stroke-linejoin="round"/>
 <polygon points="306.61,305.89 313.93,310.11 470.14,219.93 462.81,215.70" fill="#F6F5FE" stroke="#534AB7" stroke-width="0.5" stroke-linejoin="round"/>
-<line x1="506.34" y1="227.21" x2="532.00" y2="227.21" stroke="#5F5E5A" stroke-width="0.7"/>
+<line shape-rendering="crispEdges" x1="506.34" y1="227.21" x2="532.00" y2="227.21" stroke="#5F5E5A" stroke-width="0.7"/>
 <circle cx="506.34" cy="227.21" r="2" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
 <text x="536.0" y="227.2" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">F2  back</text>
-<line x1="392.03" y1="293.20" x2="532.00" y2="293.20" stroke="#5F5E5A" stroke-width="0.7"/>
+<line shape-rendering="crispEdges" x1="392.03" y1="293.20" x2="532.00" y2="293.20" stroke="#5F5E5A" stroke-width="0.7"/>
 <circle cx="392.03" cy="293.20" r="2" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
 <text x="536.0" y="293.2" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">E1, E2  ends</text>
-<line x1="277.73" y1="359.20" x2="532.00" y2="359.20" stroke="#5F5E5A" stroke-width="0.7"/>
+<line shape-rendering="crispEdges" x1="277.73" y1="359.20" x2="532.00" y2="359.20" stroke="#5F5E5A" stroke-width="0.7"/>
 <circle cx="277.73" cy="359.20" r="2" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
 <text x="536.0" y="359.2" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">F1  front</text>
-<line x1="331.02" y1="398.42" x2="532.00" y2="398.42" stroke="#5F5E5A" stroke-width="0.7"/>
+<line shape-rendering="crispEdges" x1="331.02" y1="398.42" x2="532.00" y2="398.42" stroke="#5F5E5A" stroke-width="0.7"/>
 <circle cx="331.02" cy="398.42" r="2" fill="#2C2C2A" stroke="none" stroke-width="1.0"/>
 <text x="536.0" y="398.4" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">B1 ... B3  bottom</text>
 <rect y="447" width="680" height="34" fill="#ffffff"/>
