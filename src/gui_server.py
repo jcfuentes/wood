@@ -248,6 +248,45 @@ def guide_file(url_path, directory=ARTIFACTS):
     return path if path.is_file() and path.resolve() == path else None
 
 
+def saved_guides(directory=ARTIFACTS):
+    """{model key: its guides that the page can open, newest first}, with the time each was made in ms."""
+    found = {}
+    for model in MODELS.values():
+        guides = []
+        for path in (Path(directory) / model.folder).glob("*/*-guide.html"):
+            address = f"/guides/{model.folder}/{path.parent.name}/{path.name}"
+            if guide_file(address, directory):
+                guides.append({"name": path.parent.name, "guide": address, "made": int(path.stat().st_mtime * 1000)})
+        found[model.key] = sorted(guides, key=lambda guide: (-guide["made"], guide["name"]))
+    return found
+
+
+def delete_guide(script, params):
+    """Delete the files Wood made for a saved design, and its folder unless other files are in it."""
+    name = params.get("name") if isinstance(params, dict) else None
+    if script not in MODELS or not isinstance(name, str):
+        raise InvalidRequest("Choose a saved guide to delete")
+    guide = guide_file(f"/guides/{MODELS[script].folder}/{name}/{name}-guide.html", ARTIFACTS)
+    if guide is None:
+        return {"ok": False, "message": f"{name} was not found. It may already be deleted."}
+    folder = guide.parent
+    shared = {path.name for path in EXPLANATION.parent.glob("*.html")}        # pages from docs/ that each design gets a copy of
+    made = {f"{name}-guide.md", guide.name, name + SUFFIX} | shared
+    files = [path for path in folder.iterdir() if path.is_file() and not path.is_symlink()
+             and (path.name in made or path.name.startswith(f"{name}-") and path.suffix == ".svg")]
+    try:
+        for path in sorted(files, key=lambda path: path == guide):            # the guide last: while it is there, you can try again
+            path.unlink()
+        others = sorted(path.name for path in folder.iterdir())
+        if not others:
+            folder.rmdir()
+    except OSError as error:
+        return {"ok": False, "message": f"{name} could not be deleted completely: {error.strerror or error}. "
+                                        "Close its files in other programs and try again."}
+    return {"ok": True, "message": f"{name} is deleted." + (
+        f" Its folder is still there, because it also holds {', '.join(others)}." if others else "")}
+
+
 class GuiHandler(BaseHTTPRequestHandler):
     server_version = "WoodGuideGUI/1.0"
 
@@ -293,6 +332,14 @@ class GuiHandler(BaseHTTPRequestHandler):
             self._send(200, body, f"text/{'html' if as_page else 'markdown'}; charset=utf-8",
                        GUIDE_POLICY if as_page else None)
             return
+        if request_path == "/guides.json":
+            try:
+                body = json.dumps(saved_guides(ARTIFACTS)).encode("utf-8")
+            except OSError as error:
+                self._send(500, f"Could not read saved guides: {error}".encode("utf-8"), "text/plain; charset=utf-8")
+                return
+            self._send(200, body, "application/json; charset=utf-8")
+            return
         if request_path in IMAGES:
             path, content_type = IMAGES[request_path]
             self._send(200, path.read_bytes(), content_type)
@@ -312,7 +359,7 @@ class GuiHandler(BaseHTTPRequestHandler):
     def do_POST(self):
         action = {"/generate": run_generator, "/boards": find_boards,
                   "/settings": find_fewer_settings, "/golden": check_golden_ratio,
-                  "/preview": draw_preview}.get(urlsplit(self.path).path)
+                  "/preview": draw_preview, "/delete": delete_guide}.get(urlsplit(self.path).path)
         if action is None:
             self._send(404, b"Not found", "text/plain; charset=utf-8")
             return

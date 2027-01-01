@@ -83,15 +83,20 @@ def panel(model, visible):
         <h2>{escape(model.name)}</h2>
         <p>{escape(model.intro)}</p>
       </div>
+      <nav class="saved-guides" data-script="{model.key}" aria-label="Your {name} guides" hidden>
+        <h3 class="section-title">Your {name} guides</h3>
+        <ul></ul>
+      </nav>
+      <p class="delete-status hint" role="status" hidden></p>
       <figure class="preview">
         <img src="/preview/{model.folder}.svg" alt="Drawing of the {name} with the sizes on the form">
         <figcaption class="hint" role="status">Drawn with the sizes below. It changes when you change them.</figcaption>
         <p class="preview-note" role="status"{"" if note else " hidden"}>{escape(note)}</p>
       </figure>
       <form data-script="{model.key}" data-name="{name}" data-board="{escape(json.dumps(model.board))}">
-{divider.join(_section(model, title, options) for title, options in sections.items())}        <div class="actions"><button type="submit">Generate {name} guide</button><span class="hint">Runs locally with {escape(model.script)}</span></div>
+{divider.join(_section(model, title, options) for title, options in sections.items())}        <div class="actions"><button type="submit">Generate {name} guide</button><label class="check"><input class="open-guide" type="checkbox" checked>Open it in a new tab</label><span class="hint">Runs locally with {escape(model.script)}</span></div>
       </form>
-      <div class="result" aria-live="polite"><p class="result-title"></p><a class="result-link" target="_blank" rel="noopener" hidden>Open the guide</a><pre></pre></div>
+      <div class="result" aria-live="polite"><p class="result-title"></p><a class="result-link new-tab" target="_blank" rel="noopener" hidden>Open the guide in a new tab</a><pre></pre></div>
     </section>
 '''
 

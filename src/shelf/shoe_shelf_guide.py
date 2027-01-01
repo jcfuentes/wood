@@ -98,6 +98,7 @@ def build(sh, args, suggestions=None):
     g.text(f"**Estimated maximum load**: {load_note(sh)} Section 5 has the details.")
     if sh.warn:
         g.note("Warnings", sh.warn)
+    g.index()
 
     coral = f"4x{sh.rail_screw}"
     if sh.brace and sh.brace_screw != sh.rail_screw:

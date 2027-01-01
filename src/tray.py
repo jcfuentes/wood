@@ -155,6 +155,7 @@ def guide(tray, args, suggestions=None):
     g = Guide()
     g.heading(1, title(tray))
     g.text(f"**{TRAY.label}**")
+    g.index()
     if tray.warn:
         g.note("Warnings", tray.warn)
     g.table(["Setting", "Value"], settings_rows(TRAY.design_settings(tray, args)))

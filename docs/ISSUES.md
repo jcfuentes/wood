@@ -81,6 +81,23 @@ The page had only forms, so you could not see what a design looks like before ge
 guide. Show a drawing of each design above its form, and draw it again when a size changes.
 When the sizes cannot be built, say why.
 
+## ISSUE-043: Open a new guide straight away
+
+**Status: fixed.** A new guide opens in a new tab, unless you switch that off beside the
+button that generates it. Links that open a new tab have an arrow.
+
+Opening a guide after generating it took another click, and the links to earlier guides did
+not look like something to press. If the browser blocks the new tab, the page says so and
+the button of ISSUE-039 is still there.
+
+## ISSUE-044: Delete a saved design from the browser page
+
+**Status: fixed.** Each guide in the list has a Delete button, which asks for confirmation.
+
+Trying out sizes leaves many designs behind, and they could only be removed by finding their
+folders in `.artifacts/`. Delete only the files that Wood made there: when you have put
+something else in the folder, keep that and say so.
+
 ## ISSUE-037: Estimate the maximum load of the shoe shelf
 
 **Status: fixed.** Shown below the drawing on the browser page, and at the top and in the checks of the guide.
@@ -89,6 +106,31 @@ When the sizes cannot be built, say why.
 The load per level was only an entered value for the bending check, so nothing said how much
 the shelf can carry. Estimate it from the sizes: what the slats, rails and legs can take, with
 a safety margin, for each level and for the whole shelf.
+
+## ISSUE-038: Add an index to the guides
+
+**Status: fixed.** Every guide starts with links to its sections, in the web page and in the
+Markdown file.
+
+The guides are long, above all the one for the shoe shelf, and there was no way to go
+straight to a section. List all sections at the top as links. The parts, drawings and
+instructions stay the same, so the model versions do too.
+
+## ISSUE-039: Make it easy to open a new guide in the browser
+
+**Status: fixed.** A button below the form opens the guide in a new tab.
+
+After generating a guide, the browser page only showed a small text link above the list of
+files, which was easy to miss. Show it as a button that says what it does. As before, it is
+only there for guides in `.artifacts/`, because the server opens no files elsewhere.
+
+## ISSUE-040: List the guides you already have on the browser page
+
+**Status: fixed.** Each tab starts with links to the guides made for that design, newest first.
+
+The button of ISSUE-039 is gone after a reload, and the links to earlier guides were far down
+the page, between long tables of settings. List them at the top of the tab, each opening in
+a new browser tab.
 
 ## ISSUE-036: Keep the drawings sharp on a normal screen
 

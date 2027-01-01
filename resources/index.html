@@ -57,6 +57,25 @@
     .toggle-grid { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
     .check { display: inline-flex; align-items: center; gap: 9px; min-height: 42px; padding: 9px 12px; border: 1px solid #ccd2c8; border-radius: 8px; font-size: 13px; font-weight: 650; cursor: pointer; }
     .check input { width: 16px; min-height: 16px; height: 16px; margin: 0; accent-color: var(--green); }
+    .saved-guides { margin: 20px 26px 0; padding: 16px 18px; border: 1px solid #bbd7c2; border-radius: 10px; background: #f2f8f3; }
+    .saved-guides .section-title { margin-bottom: 8px; }
+    .saved-guides ul { max-height: 220px; margin: 0; padding: 0; overflow-y: auto; list-style: none; }
+    .saved-guides li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; padding: 5px 0; font-size: 14px; }
+    .saved-guides a { padding: 7px 12px; border: 1px solid #b9c7bb; border-radius: 7px; background: white; color: var(--green-dark); font-weight: 700; text-decoration: none; overflow-wrap: anywhere; }
+    .saved-guides a:hover { border-color: var(--green); background: var(--green); color: white; }
+    .saved-guides a:focus-visible { outline: 3px solid #315d4255; outline-offset: -1px; }
+    .saved-guides li button, .delete-dialog button { padding: 7px 12px; border: 1px solid #ccd2c8; border-radius: 7px; background: white; color: #9a3324; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .saved-guides li button { margin-left: auto; }
+    .saved-guides li button:hover { border-color: #9a3324; background: #fff6f3; }
+    .delete-status { margin: 10px 26px 0; }
+    .delete-dialog { width: min(440px, calc(100vw - 32px)); padding: 22px 24px; border: 1px solid #e0e3da; border-radius: 14px; color: inherit; box-shadow: 0 14px 38px #20271f55; }
+    .delete-dialog::backdrop { background: #20271f66; }
+    .delete-dialog h2 { margin: 0 0 8px; font-size: 18px; overflow-wrap: anywhere; }
+    .delete-dialog p { margin: 0 0 18px; font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
+    .delete-dialog div { display: flex; justify-content: flex-end; gap: 10px; }
+    .delete-dialog button { min-height: 40px; padding: 0 16px; color: var(--green-dark); font-size: 14px; }
+    .delete-dialog button[value="delete"] { border-color: #9a3324; background: #9a3324; color: white; }
+    .new-tab::after { content: ""; display: inline-block; width: .8em; height: .8em; margin-left: .5em; background: currentColor; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 10 10 2M3.5 2H10v6.5' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E") center / contain no-repeat; }
     .preview { margin: 0; padding: 22px 26px 0; text-align: center; }
     .preview img { display: inline-block; max-width: 100%; height: auto; margin-bottom: 8px; }    /* full size: smaller, its thin lines blur */
     .preview.outdated img { opacity: .35; }
@@ -90,7 +109,9 @@
     .markdown-toolbar button, .boards button { padding: 8px 12px; border: 1px solid #ccd2c8; border-radius: 7px; background: white; color: var(--green-dark); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
     .markdown-toolbar button:hover, .boards button:hover { background: #f3f6f1; }
     .markdown-status { color: var(--muted); font-size: 12px; }
-    .result-link { display: inline-block; margin-bottom: 10px; color: var(--green-dark); font-size: 14px; font-weight: 700; }
+    .result-link { display: inline-block; margin: 4px 0 14px; padding: 11px 19px; border-radius: 8px; background: var(--green); color: white; font-size: 14px; font-weight: 750; text-decoration: none; }
+    .result-link:hover { background: var(--green-dark); }
+    .result-link:focus-visible { outline: 3px solid #315d4255; outline-offset: 2px; }
     .summary { overflow: auto; max-height: 520px; margin: 14px 26px 26px; padding: 4px 18px 18px; border: 1px solid var(--line); border-radius: 10px; background: #f7f8f5; overflow-wrap: anywhere; font-size: 13px; line-height: 1.5; }
     .summary h2 { margin: 24px 0 4px; font-size: 16px; }
     .summary p { margin: 8px 0; }
@@ -109,7 +130,7 @@
       .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       form, .panel-head { padding-right: 18px; padding-left: 18px; }
       .sourcing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-right: 18px; padding-left: 18px; }
-      .result { margin-right: 18px; margin-left: 18px; }
+      .result, .saved-guides { margin-right: 18px; margin-left: 18px; }
       .markdown-toolbar { padding-right: 18px; padding-left: 18px; }
       .summary { margin-right: 18px; margin-left: 18px; }
       .boards { padding-right: 18px; padding-left: 18px; }
@@ -231,6 +252,12 @@
       </div>
     </section>
   </main>
+
+  <dialog class="delete-dialog" id="delete-dialog" aria-labelledby="delete-title">
+    <h2 id="delete-title"></h2>
+    <p></p>
+    <div><button type="button" value="keep" autofocus>Keep it</button><button type="button" value="delete">Delete</button></div>
+  </dialog>
 
   <!-- Explanations opened by the ? buttons. Their drawings are in resources/help/. -->
   <div class="balloon" id="help-bird-width" popover role="dialog" aria-labelledby="help-bird-width-title">
@@ -430,12 +457,67 @@
       if (!response.ok) throw new Error(text || `Request failed (${response.status})`);
       return text;
     }
+    const deleteDialog = document.getElementById("delete-dialog");
+    deleteDialog.querySelectorAll("button").forEach((button) => button.addEventListener("click", () => deleteDialog.close(button.value)));
+    function askToDelete(script, name) {
+      deleteDialog.querySelector("h2").textContent = `Delete ${name}?`;
+      deleteDialog.querySelector("p").textContent =
+        `This deletes its guide, drawings and settings from .artifacts/${script.replaceAll("_", "-")}/${name}/. It cannot be undone.`;
+      deleteDialog.returnValue = "";         // also stays empty when the dialog is closed with Esc
+      deleteDialog.onclose = async () => {
+        if (deleteDialog.returnValue !== "delete") return;
+        const panel = document.querySelector(`.saved-guides[data-script="${script}"]`).closest(".panel");
+        const status = panel.querySelector(".delete-status");
+        try {
+          const response = await fetch("/delete", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ script, params: { name } }),
+          });
+          const data = await response.json();
+          status.textContent = data.message || data.error;
+          const link = panel.querySelector(".result-link");
+          if (data.ok && link.getAttribute("href")?.endsWith(`/${name}-guide.html`)) panel.querySelector(".result").classList.remove("visible");
+        } catch (error) {
+          status.textContent = `Could not delete ${name}: ${error.message}`;
+        }
+        status.hidden = false;
+        refreshConfigurations();
+      };
+      deleteDialog.showModal();
+    }
+    async function refreshGuides() {
+      const guides = JSON.parse(await load("/guides.json"));
+      for (const box of document.querySelectorAll(".saved-guides")) {
+        const saved = guides[box.dataset.script];
+        box.hidden = saved.length === 0;
+        box.querySelector("ul").replaceChildren(...saved.map(({ name, guide, made }) => {
+          const item = document.createElement("li");
+          const link = document.createElement("a");
+          link.href = guide;
+          link.target = "_blank";
+          link.rel = "noopener";
+          link.className = "new-tab";
+          link.textContent = name;
+          const time = document.createElement("span");
+          time.className = "hint";
+          time.textContent = `made ${new Date(made).toLocaleString([], { dateStyle: "medium", timeStyle: "short" })}`;
+          const remove = document.createElement("button");
+          remove.type = "button";
+          remove.textContent = "Delete";
+          remove.setAttribute("aria-label", `Delete ${name}`);
+          remove.addEventListener("click", () => askToDelete(box.dataset.script, name));
+          item.append(link, time, remove);
+          return item;
+        }));
+      }
+    }
     async function refreshConfigurations() {
       markdownStatus.textContent = "Loading saved guides…";
       try {
-        const [html, markdown] = await Promise.all([load("/configurations.html"), load("/configurations.md")]);
+        const [html, markdown] = await Promise.all([load("/configurations.html"), load("/configurations.md"), refreshGuides()]);
         summary.innerHTML = html;            // the server escapes all saved text
-        summary.querySelectorAll("a").forEach((link) => { link.target = "_blank"; link.rel = "noopener"; });
+        summary.querySelectorAll("a").forEach((link) => { link.target = "_blank"; link.rel = "noopener"; link.className = "new-tab"; });
         summaryMarkdown = markdown;
         markdownStatus.textContent = "Summary is up to date.";
       } catch (error) {
@@ -478,7 +560,7 @@
     async function send(address, form) {
       const params = {};
       for (const [key, value] of new FormData(form)) params[key] = value;
-      form.querySelectorAll('input[type="checkbox"]').forEach((input) => {
+      form.querySelectorAll('input[type="checkbox"][name]').forEach((input) => {
         params[input.name] = input.checked;
       });
       for (const input of form.querySelectorAll('input[type="number"]')) {
@@ -738,6 +820,7 @@
         title.textContent = "Generating guide…";
         output.textContent = "";
         guideLink.hidden = true;
+        panel.querySelector(".delete-status").hidden = true;
         try {
           const data = await send("/generate", form);
           resultBox.classList.add(data.ok ? "success" : "failure");
@@ -746,6 +829,9 @@
           if (data.guide) {
             guideLink.href = data.guide;
             guideLink.hidden = false;
+            if (form.querySelector(".open-guide").checked && !window.open(data.guide, "_blank")) {
+              title.textContent = "Guide generated. Your browser blocked the new tab, so open it here:";
+            }
           }
           if (data.ok) refreshConfigurations();
         } catch (error) {

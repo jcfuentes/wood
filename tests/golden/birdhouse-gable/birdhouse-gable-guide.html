@@ -19,6 +19,9 @@ figure { margin: 20px 0; overflow-x: auto; break-inside: avoid; } figure svg { m
 pre { overflow-x: auto; padding: 14px; border-radius: 8px; background: #f3f5f0; font-size: 13px; }
 aside { margin: 20px 0; padding: 12px 18px; border-left: 4px solid #c9803a; background: #fdf6ec; }
 aside p { margin: 0; } aside ul { margin: 6px 0 0; padding-left: 20px; }
+.index { margin: 24px 0; padding: 14px 20px; border: 1px solid #e1e4dc; border-radius: 8px; background: #f7f8f5; break-inside: avoid; }
+.index p { margin: 0 0 6px; } .index ul { margin: 0; padding-left: 0; list-style: none; } .index ul ul { padding-left: 22px; font-size: 14px; }
+.index > ul { columns: 2 280px; column-gap: 32px; } .index > ul > li { break-inside: avoid; } .index a { color: #244633; }
 .checklist { padding-left: 0; list-style: none; } .checklist input { margin-right: 10px; }
 @media print { :root, body { background: none; } body { max-width: none; padding: 0; font-size: 12px; } }
 </style>
@@ -31,9 +34,26 @@ aside p { margin: 0; } aside ul { margin: 6px 0 0; padding-left: 20px; }
 <path d="M44 20 62 29.500 45 34Z" fill="#e0a64a"/>
 <path d="M47 24C44 12 32 7 21 10L6 7l7 9-7 3 9 5c-1 5-1 9 1 13 4-9 12-14 31-13Z" fill="#d1432f"/>
 <circle cx="37" cy="28" r="3.400" fill="#20271f"/><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo1MmZhM2Y5NS0wYjgyLTRlOTYtYmY1Zi05ZWQyY2UzMTFkYjIAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaJFh7Ncom0N3F9TyHj0mr0EAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo5NGUxZTc5Yy1iNzlkLTQyN2MtODU2YS1jNjQ3OWMxZjg0OWVscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoU9Ux7a83AQR+7msfR344/QAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggoDUUB2iY/0BZ3NG1w8op+clcqvnCWK6Pf89xPOqyvIWkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaCIzHOm2V8jxTc5deYj8GrAAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIOdlp9QEbBVD+X4QGtaFBiHhzVVZ+2TcKC5P3pj6P+DYZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQJQZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjUyZmEzZjk1LTBiODItNGU5Ni1iZjVmLTllZDJjZTMxMWRiMi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjMxNmFiM2RmLTliZDUtNDc3Yy1hMzYxLTgwYzc2MTU2M2YwN3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCgNRQHaJj/QFnc0bXDyin5yVyq+cJYro9/z3E86rK8haJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg+AJVHPdvCr8trqbcB2FdzyML9HDtH5fWeuuYT8MnJfOiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgglmXdkDsp6obDz0hj8gT+r7Ba4ovHyo7Ys98OrxONLLt0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQCwCEzQg2ocby43Q0khXvkW64q5lOeDUskLKjga2lPcsKkbh6cxGUEyV9I/p9pEge4gDzOkQ4VcnuatBICkGghE=</c2pa:manifest></metadata></svg><span>Wood</span></div>
-<h1>Birdhouse for tits: build and maintenance guide</h1>
+<h1 id="birdhouse-for-tits-build-and-maintenance-guide">Birdhouse for tits: build and maintenance guide</h1>
 <p><strong>Birdhouse model 1.4</strong></p>
 <p>Generated for boards <strong>180 mm wide, 20 mm thick and 1200 mm long</strong>. Only crosscuts are needed, so every piece keeps the full 180 mm width. You need <strong>2 boards</strong>.</p>
+<nav class="index" aria-label="Contents">
+<p><strong>Contents</strong></p>
+<ul>
+<li><a href="#drawings">Drawings</a></li>
+<li><a href="#1-what-you-need">1. What you need</a></li>
+<li><a href="#2-cut-list">2. Cut list</a></li>
+<li><a href="#3-how-to-cut">3. How to cut</a><ul>
+<li><a href="#cutting-order-for-the-circular-saw">Cutting order for the circular saw</a></li>
+<li><a href="#without-a-jig">Without a jig</a></li>
+<li><a href="#angles-and-holes">Angles and holes</a></li>
+</ul>
+</li>
+<li><a href="#4-assembly">4. Assembly</a></li>
+<li><a href="#5-mounting">5. Mounting</a></li>
+<li><a href="#6-maintenance">6. Maintenance</a></li>
+</ul>
+</nav>
 <p><strong>Parameters given to the script</strong></p>
 <div class="table"><table><thead><tr><th>Parameter</th><th>Value</th></tr></thead><tbody>
 <tr><td>Board width</td><td>180 mm</td></tr>
@@ -55,7 +75,7 @@ aside p { margin: 0; } aside ul { margin: 6px 0 0; padding-left: 20px; }
 <tr><td>Floor to bottom of entrance</td><td>156 mm</td></tr>
 <tr><td>Roof</td><td>45° gable, two boards, one removable</td></tr>
 </tbody></table></div>
-<h2>Drawings</h2>
+<h2 id="drawings">Drawings</h2>
 <figure>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 606" width="820" height="606" font-family="Arial, Helvetica, sans-serif">
 <defs><pattern id="waste" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#c0392b" stroke-width="1.5"/></pattern><pattern id="scrap" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#999" stroke-width="1.5"/></pattern></defs>
@@ -200,13 +220,13 @@ aside p { margin: 0; } aside ul { margin: 6px 0 0; padding-left: 20px; }
 <text x="60" y="471" font-size="12" fill="#444">Inside floor 140 × 180 mm. The floor sits 10 mm above the bottom edge of the walls. Dashed line (left) = floor hidden behind the front panel.</text>
 </svg>
 </figure>
-<h2>1. What you need</h2>
+<h2 id="1-what-you-need">1. What you need</h2>
 <ul>
 <li><strong>Wood:</strong> 2 boards, 180 × 20 × 1200 mm, untreated. No preservative or paint inside.</li>
 <li><strong>Tools:</strong> hand circular saw, drill, hole saw or Forstner bit (28 mm), 3 mm bit (pilot holes), 5 and 6 mm bits, tape measure, square, pencil, clamps, a straightedge to guide the saw.</li>
 <li><strong>Hardware:</strong> about 32 exterior or stainless screws 4 × 40 mm (the build uses 28, the rest is spare) and 2 longer screws (5 × 60 mm) for hanging.</li>
 </ul>
-<h2>2. Cut list</h2>
+<h2 id="2-cut-list">2. Cut list</h2>
 <div class="table"><table><thead><tr><th>Piece</th><th>Qty</th><th>Length (mm)</th><th>Width (mm)</th><th>Board</th></tr></thead><tbody>
 <tr><td>Front</td><td>1</td><td>330</td><td>180</td><td>1</td></tr>
 <tr><td>Back</td><td>1</td><td>330</td><td>180</td><td>1</td></tr>
@@ -217,9 +237,9 @@ aside p { margin: 0; } aside ul { margin: 6px 0 0; padding-left: 20px; }
 </tbody></table></div>
 <p>Board 1 uses 1160 mm of 1200 mm; about 15 mm is left as scrap (after the saw kerf and the 10 mm trim).</p>
 <p>Board 2 uses 640 mm of 1200 mm; about 538 mm is left as scrap (after the saw kerf and the 10 mm trim).</p>
-<h2>3. How to cut</h2>
+<h2 id="3-how-to-cut">3. How to cut</h2>
 <p>The saw blade turns about <strong>3 mm</strong> of wood into sawdust at every cut. This is already counted in the plan, so you only have to place the blade correctly.</p>
-<h3>Cutting order for the circular saw</h3>
+<h3 id="cutting-order-for-the-circular-saw">Cutting order for the circular saw</h3>
 <p>For a hand circular saw in a crosscut jig, such as the Kreg Crosscut Station KMA4100. Set the length once, cut every piece of that length from all the boards, and only then set the next length. This design needs <strong>4 settings</strong>, longest first.</p>
 <div class="table"><table><thead><tr><th>Setting</th><th>Length (mm)</th><th>Pieces</th><th>From boards</th></tr></thead><tbody>
 <tr><td>1</td><td><strong>330</strong></td><td>2</td><td>1</td></tr>
@@ -274,14 +294,14 @@ aside p { margin: 0; } aside ul { margin: 6px 0 0; padding-left: 20px; }
 <li><label><input type="checkbox">Board 2: Floor</label></li>
 </ul>
 <p>Make the angled cuts last, when every piece has its length.</p>
-<h3>Without a jig</h3>
+<h3 id="without-a-jig">Without a jig</h3>
 <p>Keep the same order, and mark each piece by hand:</p>
 <ol>
 <li>Draw each cut line with the square.</li>
 <li>Clamp the straightedge so the blade runs just <strong>outside</strong> the line, on the side of the waste or of the next piece. The pencil line must stay on the piece you are keeping.</li>
 <li>After each cut the board has a fresh, square end. Measure the next piece from that new end, never from an old line, so the kerf does not add up.</li>
 </ol>
-<h3>Angles and holes</h3>
+<h3 id="angles-and-holes">Angles and holes</h3>
 <p><strong>Gable peaks (front and back panels):</strong></p>
 <ol>
 <li>On each of these two pieces, mark 240 mm from the bottom end on both long edges.</li>
@@ -299,7 +319,7 @@ aside p { margin: 0; } aside ul { margin: 6px 0 0; padding-left: 20px; }
 <li>Back: two 5 mm holes near the top for the hanging screws.</li>
 <li>No perch. Optional: scratch a few horizontal grooves below the entrance on the inside of the front, so fledglings can climb out.</li>
 </ul>
-<h2>4. Assembly</h2>
+<h2 id="4-assembly">4. Assembly</h2>
 <p>Always drill 3 mm pilot holes first so the wood does not split. Use 40 mm screws.</p>
 <ol>
 <li>Lay the back panel flat (hanging holes at the top). Stand the two side panels on their long edges against it, flush with the outer edges of the back. Screw through the back into each side edge, 3 screws per side.</li>
@@ -308,7 +328,7 @@ aside p { margin: 0; } aside ul { margin: 6px 0 0; padding-left: 20px; }
 <li><strong>Roof A (fixed):</strong> lay it on one slope with its top edge exactly at the peak. It overhangs the eave by about 37.3 mm and the front and back by 20 mm. Screw it down into the sloped edges of the front and back panels (2 screws at each end).</li>
 <li><strong>Roof B (lid):</strong> lay it on the other slope so its inner end rests on the top end of roof A and covers the seam. Screw it into the sloped edges of the front and back (2 screws at each end). These are the 4 screws you remove to open the house.</li>
 </ol>
-<h2>5. Mounting</h2>
+<h2 id="5-mounting">5. Mounting</h2>
 <ul>
 <li>Height of 2–4 m, on a tree trunk, wall or post.</li>
 <li>Entrance facing north-east to south-east, away from the prevailing wind and the strong afternoon sun.</li>
@@ -316,7 +336,7 @@ aside p { margin: 0; } aside ul { margin: 6px 0 0; padding-left: 20px; }
 <li>Fix it with screws through the hanging holes in the back. Avoid wire around a growing tree.</li>
 <li>Keep it out of reach of cats and away from feeders.</li>
 </ul>
-<h2>6. Maintenance</h2>
+<h2 id="6-maintenance">6. Maintenance</h2>
 <p><strong>When to clean:</strong> once a year, after the breeding season (late autumn to the end of winter). Do not open the house from spring to summer while birds may be nesting.</p>
 <p><strong>How to clean:</strong></p>
 <ol>

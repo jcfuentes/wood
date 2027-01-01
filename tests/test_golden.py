@@ -18,6 +18,7 @@ import birdhouse_guide
 import shoe_shelf
 import tray
 from fewer_settings import EXPLANATION
+from models import MODELS
 
 GOLDEN = Path(__file__).resolve().parent / "golden"
 CASES = {
@@ -61,6 +62,17 @@ class GoldenTests(unittest.TestCase):
                     self.assertNotRegex(text, r"\{\w+[.(]", "unformatted placeholder")
                     self.assertTrue(text == expected[name],
                                     f"{name} changed. If intended: python3 -m tests.test_golden --update")
+
+    def test_every_guide_has_a_working_index(self):
+        for model in MODELS.values():
+            with self.subTest(model=model.key), tempfile.TemporaryDirectory() as folder, contextlib.redirect_stdout(io.StringIO()):
+                model.main(["--out", folder])
+                page, = (text for name, text in read(folder).items() if name.endswith("-guide.html"))
+                names = re.findall(r'\sid="([^"]+)"', page)
+                self.assertEqual(len(names), len(set(names)))
+                links = re.findall(r'<a href="#([^"]+)"', page)
+                self.assertEqual(links, re.findall(r'<h[23] id="([^"]+)"', page))
+                self.assertGreater(len(links), 3)
 
     def test_embedded_drawings_have_unique_ids(self):
         with tempfile.TemporaryDirectory() as folder, contextlib.redirect_stdout(io.StringIO()):

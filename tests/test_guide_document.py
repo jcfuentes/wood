@@ -48,6 +48,23 @@ class GuideDocumentTests(unittest.TestCase):
             self.assertIn(expected, html)
         self.assertNotIn("<?xml", html)
 
+    def test_index_links_to_every_section(self):
+        guide = Guide()
+        guide.heading(1, "Box")
+        guide.index()
+        for level, text in ((2, "1. Parts & tools"), (3, "1.1 Top"), (3, "Top view"), (2, "Checks"), (2, "Checks")):
+            guide.heading(level, text)
+        self.assertIn("**Contents**\n\n- [1. Parts & tools](#1-parts--tools)\n  - [1.1 Top](#11-top)\n  - [Top view](#top-view)\n"
+                      "- [Checks](#checks)\n- [Checks](#checks-1)\n", to_markdown(guide))
+        page = ET.fromstring(f"<body>{to_html(guide)}</body>")
+        links = [(link.get("href"), link.text) for link in page.iterfind(".//nav//a")]
+        self.assertEqual(links, [("#" + h.get("id"), h.text) for h in page if h.tag in ("h2", "h3")])
+        self.assertEqual(len(page.findall("nav/ul/li")), 3)
+        self.assertEqual(len(page.findall("nav/ul/li/ul/li")), 2)
+
+    def test_no_names_without_an_index(self):
+        self.assertNotIn(" id=", to_html(sample()))
+
     def test_page_is_complete(self):
         page = to_page(sample(), "A & B")
         self.assertTrue(page.startswith("<!doctype html>"))

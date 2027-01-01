@@ -4,6 +4,13 @@
 
 **Tray model 1.0**
 
+**Contents**
+
+- [1. Cut list](#1-cut-list)
+- [2. What you need](#2-what-you-need)
+- [3. Assembly](#3-assembly)
+- [4. Checklist](#4-checklist)
+
 | Setting | Value |
 |---|---|
 | Outer width | 480 mm |

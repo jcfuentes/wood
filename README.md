@@ -73,6 +73,12 @@ Above each form is a drawing of the piece. It follows the sizes you enter, and s
 does the estimated maximum load below the shoe shelf. To get the
 same drawing without the page, run `python3 src/preview.py shoe_shelf > shelf.svg`.
 
+A guide opens in a new browser tab as soon as it is generated; clear "Open it in a new tab" if
+you do not want that. The first time, your browser may ask to allow it. This works for guides
+saved in `.artifacts/`, the standard folder. Each tab of the page also starts with links to
+all guides you made for that design, newest first. Delete removes a guide with its drawings
+and settings, after a confirmation. It cannot be undone, but your own files in that folder stay.
+
 The page also lists the settings of the designs saved in `.artifacts/`, opens
 their guides, and offers the list as Markdown to copy or download.
 
@@ -165,7 +171,7 @@ exploded view and the cutting plan.
   element, metadata, definitions, and optional XML header.
 
 `guide_document.py` holds a guide's content as a list of headings, text, tables
-and figures, and writes that list as Markdown or HTML. To change a guide's
+and figures, and writes that list as Markdown or HTML, with an index of the sections. To change a guide's
 wording, edit `guide_content` in `src/birdhouse_guide.py` or `build` in
 `src/shelf/shoe_shelf_guide.py`; both formats follow.
 

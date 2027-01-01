@@ -6,6 +6,19 @@
 
 Generated for boards **160 mm wide, 20 mm thick and 1500 mm long**. Only crosscuts are needed, so every piece keeps the full 160 mm width. You need **1 board**.
 
+**Contents**
+
+- [Drawings](#drawings)
+- [1. What you need](#1-what-you-need)
+- [2. Cut list](#2-cut-list)
+- [3. How to cut](#3-how-to-cut)
+  - [Cutting order for the circular saw](#cutting-order-for-the-circular-saw)
+  - [Without a jig](#without-a-jig)
+  - [Angles and holes](#angles-and-holes)
+- [4. Assembly](#4-assembly)
+- [5. Mounting](#5-mounting)
+- [6. Maintenance](#6-maintenance)
+
 **Parameters given to the script**
 
 | Parameter | Value |

@@ -28,6 +28,9 @@ figure { margin: 20px 0; overflow-x: auto; break-inside: avoid; } figure svg { m
 pre { overflow-x: auto; padding: 14px; border-radius: 8px; background: #f3f5f0; font-size: 13px; }
 aside { margin: 20px 0; padding: 12px 18px; border-left: 4px solid #c9803a; background: #fdf6ec; }
 aside p { margin: 0; } aside ul { margin: 6px 0 0; padding-left: 20px; }
+.index { margin: 24px 0; padding: 14px 20px; border: 1px solid #e1e4dc; border-radius: 8px; background: #f7f8f5; break-inside: avoid; }
+.index p { margin: 0 0 6px; } .index ul { margin: 0; padding-left: 0; list-style: none; } .index ul ul { padding-left: 22px; font-size: 14px; }
+.index > ul { columns: 2 280px; column-gap: 32px; } .index > ul > li { break-inside: avoid; } .index a { color: #244633; }
 .checklist { padding-left: 0; list-style: none; } .checklist input { margin-right: 10px; }
 @media print { :root, body { background: none; } body { max-width: none; padding: 0; font-size: 12px; } }
 """
@@ -46,6 +49,10 @@ class Guide:
 
     def heading(self, level, text):
         self.blocks.append(("heading", level, text))
+
+    def index(self):
+        """Put a list of links to all sections here, also those added later."""
+        self.blocks.append(("index",))
 
     def text(self, text):
         self.blocks.append(("text", text))
@@ -78,6 +85,28 @@ class Guide:
         """{file name: SVG text} of the drawings."""
         return {block[2]: block[3] for block in self.blocks if block[0] == "figure"}
 
+    def anchors(self):
+        """The name each heading can be linked by, in order.
+
+        These are the names GitHub and most Markdown viewers give headings: lower case, hyphens for
+        spaces, no other punctuation, and a number when a name was used before.
+        """
+        names = []
+        for block in self.blocks:
+            if block[0] == "heading":
+                name = base = re.sub(r"[^\w\- ]", "", block[2].lower()).replace(" ", "-")
+                number = 0
+                while name in names:
+                    number += 1
+                    name = f"{base}-{number}"
+                names.append(name)
+        return names
+
+    def sections(self):
+        """(level, text, anchor) of each heading below the title, for the index."""
+        headings = [block for block in self.blocks if block[0] == "heading"]
+        return [(level, text, anchor) for (_, level, text), anchor in zip(headings, self.anchors()) if level > 1]
+
 
 # ----------------------------------------------------------------------------
 # Markdown
@@ -89,6 +118,9 @@ def to_markdown(guide, embed=False):
         if kind == "heading":
             level, text = content
             out.append("#" * level + " " + text)
+        elif kind == "index":
+            out.append("**Contents**")
+            out.append("\n".join(f"{'  ' * (level - 2)}- [{text}](#{anchor})" for level, text, anchor in guide.sections()))
         elif kind == "text":
             out.append(content[0])
         elif kind in ("bullets", "steps", "checks"):
@@ -136,13 +168,32 @@ def _table_html(headers, rows):
     return f'<div class="table"><table>{head}<tbody>\n{body}</tbody></table></div>'
 
 
+def _index_html(sections):
+    """Links to the sections. The ones of a lower level go inside the item above them."""
+    out, depth = [], 1
+    for level, text, anchor in sections:
+        if level > depth:
+            out.append("<ul>\n" * (level - depth))
+        else:
+            out.append("</li>\n" + "</ul>\n</li>\n" * (depth - level))
+        out.append(f'<li><a href="#{escape(anchor)}">{_inline(text)}</a>')
+        depth = level
+    return ('<nav class="index" aria-label="Contents">\n<p><strong>Contents</strong></p>\n' + "".join(out)
+            + "</li>\n</ul>\n" * (depth - 1) + "</nav>")
+
+
 def to_html(guide, link_base=""):
     """HTML for the blocks only, for use inside a page."""
     out = []
+    indexed = ("index",) in guide.blocks          # without an index, no names that could clash with those of the page
+    anchors = iter(guide.anchors())
     for kind, *content in guide.blocks:
         if kind == "heading":
             level, text = content
-            out.append(f"<h{level}>{_inline(text)}</h{level}>")
+            anchor = f' id="{escape(next(anchors))}"' if indexed else ""
+            out.append(f"<h{level}{anchor}>{_inline(text)}</h{level}>")
+        elif kind == "index":
+            out.append(_index_html(guide.sections()))
         elif kind == "text":
             out.append(f"<p>{_inline(content[0])}</p>")
         elif kind in ("bullets", "steps"):

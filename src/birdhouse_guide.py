@@ -514,6 +514,7 @@ def guide_content(d: Design, args, suggestions=None) -> Guide:
     g.text(f"Generated for boards **{f(W)} mm wide, {f(T)} mm thick and {f(L)} mm long**. "
         f"Only crosscuts are needed, so every piece keeps the full {f(W)} mm width. "
         f"You need **{n_boards} board{'s' if n_boards != 1 else ''}**.")
+    g.index()
     g.text("**Parameters given to the script**")
     g.table(["Parameter", "Value"], settings_rows(BIRDHOUSE.design_settings(d, args)))
     summary_rows = [

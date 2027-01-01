@@ -2,6 +2,7 @@
 
 import http.client
 import json
+import os
 import re
 import tempfile
 import threading
@@ -53,6 +54,7 @@ class GuiHttpTests(unittest.TestCase):
         self.assertEqual(headers["Cache-Control"], "no-store")
         self.assertEqual(headers["X-Content-Type-Options"], "nosniff")
         self.assertIn('<form data-script="birdhouse"', text)
+        self.assertIn('target="_blank" rel="noopener" hidden>Open the guide in a new tab</a>', text)
 
     def test_serves_the_icon(self):
         connection = http.client.HTTPConnection("127.0.0.1", self.port, timeout=60)
@@ -160,6 +162,56 @@ class GuiHttpTests(unittest.TestCase):
                          "/guides/shoe-shelf/missing/missing-guide.html"):
                 with self.subTest(path=path):
                     self.assertEqual(self.request("GET", path)[0], 404)
+
+    def test_lists_saved_guides_newest_first(self):
+        for name, made in (("old", 1000), ("new_80", 2000)):
+            guide = self.out / "shoe-shelf" / name / f"{name}-guide.html"
+            guide.parent.mkdir(parents=True)
+            guide.write_text("")
+            os.utime(guide, (made, made))
+        (self.out / "shoe-shelf" / "old" / "other-guide.html").write_text("")
+        with mock.patch.object(gui_server, "ARTIFACTS", self.out):
+            status, _, text = self.request("GET", "/guides.json")
+        self.assertEqual((status, json.loads(text)), (200, {"birdhouse": [], "tray": [], "shoe_shelf": [
+            {"name": "new_80", "guide": "/guides/shoe-shelf/new_80/new_80-guide.html", "made": 2000000},
+            {"name": "old", "guide": "/guides/shoe-shelf/old/old-guide.html", "made": 1000000}]}))
+        page = self.request("GET", "/")[2]
+        for key in gui_server.MODELS:
+            self.assertIn(f'<nav class="saved-guides" data-script="{key}"', page)
+        self.assertEqual(page.count('<input class="open-guide" type="checkbox" checked>'), len(gui_server.MODELS))
+        self.assertEqual(gui_server.saved_guides(self.out / "missing"), {"birdhouse": [], "tray": [], "shoe_shelf": []})
+
+    def delete(self, script, name):
+        status, _, text = self.request("POST", "/delete", json.dumps({"script": script, "params": {"name": name}}),
+                                       {"Content-Type": "application/json"})
+        return status, json.loads(text)
+
+    def test_deletes_a_saved_guide_and_nothing_else(self):
+        for name in ("rack", "rack-2", "mine"):
+            self.generate({"script": "shoe_shelf", "params": {"name": name, "out": str(self.out)}})
+        shelves = self.out / "shoe-shelf"
+        (shelves / "mine" / "photo.jpg").write_text("")
+        (shelves / "mine" / "mine-notes.txt").write_text("")
+        with mock.patch.object(gui_server, "ARTIFACTS", self.out):
+            self.assertEqual(self.delete("shoe_shelf", "rack"), (200, {"ok": True, "message": "rack is deleted."}))
+            self.assertEqual(sorted(path.name for path in shelves.iterdir()), ["mine", "rack-2"])
+            self.assertTrue((shelves / "rack-2" / "rack-2-guide.html").is_file())
+            status, result = self.delete("shoe_shelf", "mine")
+            self.assertEqual((status, result["ok"]), (200, True))
+            self.assertIn("also holds mine-notes.txt, photo.jpg", result["message"])
+            self.assertEqual(sorted(path.name for path in (shelves / "mine").iterdir()), ["mine-notes.txt", "photo.jpg"])
+            before = sorted(self.out.rglob("*"))
+            for script, name, expected in (("shoe_shelf", "rack", 422), ("shoe_shelf", "../shoe-shelf/rack-2", 422),
+                                           ("tray", "rack-2", 422), ("table", "rack-2", 400), ("shoe_shelf", None, 400),
+                                           (["shoe_shelf"], "rack-2", 400)):
+                with self.subTest(script=script, name=name):
+                    self.assertEqual(self.delete(script, name)[0], expected)
+            self.assertEqual(self.request("POST", "/delete", "{}", {"Origin": "https://evil.example"})[0], 403)
+            with mock.patch.object(Path, "unlink", side_effect=PermissionError(13, "in use")):
+                status, result = self.delete("shoe_shelf", "rack-2")
+            self.assertEqual(status, 422)
+            self.assertIn("could not be deleted completely: in use", result["message"])
+            self.assertEqual(sorted(self.out.rglob("*")), before)
 
     def test_no_guide_link_for_other_folders(self):
         _, result = self.generate({"script": "birdhouse", "params": {"out": str(self.out)}})
@@ -281,7 +333,7 @@ class GuiHttpTests(unittest.TestCase):
                 run.assert_not_called()
 
     def test_other_host_names_cannot_read_anything(self):
-        for path in ("/", "/configurations.md", "/configurations.html"):
+        for path in ("/", "/configurations.md", "/configurations.html", "/guides.json"):
             with self.subTest(path=path):
                 self.assertEqual(self.request("GET", path, headers={"Host": "evil.example"})[0], 403)
                 self.assertEqual(self.request("GET", path, headers={"Host": f"localhost:{self.port}"})[0], 200)

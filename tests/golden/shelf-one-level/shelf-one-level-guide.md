@@ -8,6 +8,26 @@ Generated for a shelf of **500 mm wide, 320 mm deep and 160 mm high** with **1 l
 
 **Estimated maximum load**: about 85 kg per level, standing still and spread evenly. Do not sit or stand on it. Section 5 has the details.
 
+**Contents**
+
+- [1. Parameters and derived dimensions](#1-parameters-and-derived-dimensions)
+- [2. Part names](#2-part-names)
+- [3. Cut list](#3-cut-list)
+  - [Cutting order for the circular saw](#cutting-order-for-the-circular-saw)
+- [4. Hardware and glue](#4-hardware-and-glue)
+- [5. Checks](#5-checks)
+- [6. Views](#6-views)
+  - [6.1 Front view](#61-front-view)
+  - [6.2 Side view](#62-side-view)
+  - [6.3 Rear view](#63-rear-view)
+  - [6.4 Top view](#64-top-view)
+  - [6.5 Exploded view with part IDs](#65-exploded-view-with-part-ids)
+  - [6.6 Leg detail](#66-leg-detail)
+  - [6.7 Leg marking sheet](#67-leg-marking-sheet)
+- [7. Glue and clamping guide for the legs](#7-glue-and-clamping-guide-for-the-legs)
+- [8. Mounting strategy](#8-mounting-strategy)
+- [9. Checklist](#9-checklist)
+
 ## 1. Parameters and derived dimensions
 
 **Parameters given to the script**
