@@ -150,6 +150,14 @@ The clamps of the Kreg station may not hold pieces of 120 mm, and its manual giv
 length. Say how to find out, and describe a safe way to cut them with a hand circular saw and
 without the jig. Put other hints for cutting on a separate page that the guides link to.
 
+## ISSUE-045: Show the cutting setups in 3D, and how to use the Kreg station
+
+**Status: fixed.** `docs/cutting-hints.html` has a 3D drawing of the straight guide, and a section
+on the Kreg Crosscut Station with a 3D drawing and its steps.
+
+The view from above did not make clear how the straight guide lies on the board. The page also
+gave one blade depth for everything, while Kreg's manual asks for 2 inches in its station.
+
 ## ISSUE-036: Keep the drawings sharp on a normal screen
 
 **Status: fixed.** Drawings show at full size, with level and upright lines on whole pixels.
