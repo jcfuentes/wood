@@ -6,10 +6,11 @@ from typing import Optional
 
 from common.boards import BoardPlan, Part, cut_list
 from common.guide_common import check_sizes, fmt, require_millimetres
-from common.strength import GRAVITY, longest_screw, sag, shortest_screw
+from common.strength import GRAVITY, longest_screw, most_force, most_post_force, round_down, sag, shortest_screw
 
-VERSION = "1.5"      # of this design; docs/shoe-shelf.md says when to raise it
+VERSION = "1.6"      # of this design; docs/shoe-shelf.md says when to raise it
 NAME = "Shoe shelf"
+SCREW_HOLES = 8.0    # mm of a board's width lost where two 4 mm screws sit side by side
 
 
 def block_screws(length, spacing=120.0, edge=25.0):
@@ -278,6 +279,41 @@ class Shelf:
         slat_load = self.p.load * GRAVITY / self.ns / self.W
         return sag(span, slat_load, self.w, self.t)
 
+    def load_limits(self):
+        """{part: kg on one level, spread evenly, that this part can carry when every level has the same load}.
+
+        Counts on glued legs and a shelf that is fixed to the wall. Glue, screws and the wood's own weight are
+        not calculated: they matter little beside the margin in the strength of the wood.
+        """
+        t, w = self.t, self.w
+        bay = self.span / self.W                     # part of a level's load between two rails
+        # A slat over three or more rails presses harder on the middle ones: 5/4 of a bay. Over two, each gets half.
+        rail = 1.25 * bay if self.ncol > 2 else 0.5
+        slat_force = most_force(self.span / 8, 0.625, w, t, SCREW_HOLES) / bay
+        slat_sag = self.span / 300 / sag(self.span, 1 / self.W, w, t)[1]
+        # A rail rests on the blocks at its ends; the slats press on the part between the legs.
+        length = self.D - 3 * t
+        zone = self.zone if self.ns > 1 else w
+        rail_force = most_force(length / 4 - zone / 8, 0.5, w, t, SCREW_HOLES)
+        rail_sag = length / 300 / sag(length, 1 / zone, w, t)[1]
+        # Beside a rail only the long piece of the leg goes on. Count on that piece alone from rail to rail.
+        leg_force = most_post_force(max(self.robot + t, self.pitch), w, t)
+        newtons = {"slats": self.ns * min(slat_force, slat_sag),
+                   "rails": min(rail_force, rail_sag) / rail,
+                   "legs": 2 * leg_force / rail / self.n}
+        return {part: force / GRAVITY for part, force in newtons.items()}
+
+    @property
+    def max_load(self):
+        """Estimated most kg on one level, spread evenly, with the same load on every level."""
+        return round_down(min(self.load_limits().values()))
+
+    @property
+    def max_slat_load(self):
+        """Estimated most kg in the middle of a single slat, halfway between two rails."""
+        bends = 1.6 * sag(self.span, 1 / self.span, self.w, self.t)[1]      # 8/5 of the same load spread evenly
+        return round_down(min(most_force(self.span / 4, 1, self.w, self.t), self.span / 300 / bends) / GRAVITY)
+
     def check(self):
         p = self.p
         if self.n > 1 and self.clear < 150:
@@ -292,6 +328,9 @@ class Shelf:
         if dcr > lim:
             self.warn.append(f"Slat sag after creep ({fmt(dcr, 2)} mm) exceeds L/300 ({fmt(lim, 1)} mm): "
                              "lower the maximum span.")
+        if p.load > self.max_load:
+            self.warn.append(f"The load per level ({fmt(p.load)} kg) is more than the estimated maximum "
+                             f"({fmt(self.max_load)} kg): use thicker boards or a smaller maximum rail span.")
         if self.H > 3.5 * self.D:
             self.warn.append("Shelf is tall for its depth: wall anchor is mandatory.")
 

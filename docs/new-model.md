@@ -51,7 +51,8 @@ at the guide after each change. Start its version at 1.0.
 3. **The guide** puts headings, text, tables, steps and drawings into a `Guide`. Each
    drawing added with `figure` is also saved as a file.
 4. **The description**, a `Model`, lists the options and connects the other three. Its
-   `picture` names the drawing that the browser page shows above the form.
+   `picture` names the drawing that the browser page shows above the form, and
+   `note` can add a line below it.
 
 In the tray these are the class `Tray`, the functions from `top_view` to `exploded_view`, the
 function `guide`, and `TRAY`.
@@ -91,6 +92,7 @@ These are in `src/common/`, so import them with `from common.boards import Board
 | Cut list | `cut_list` | `boards.py` |
 | Screw lengths | `longest_screw`, `shortest_screw` | `strength.py` |
 | Bending under a load | `sag` | `strength.py` |
+| What a board or a post can carry | `most_force`, `most_post_force` | `strength.py` |
 | Rectangles, lines, text, dimensions | `Svg`, `legend` | `drawing.py` |
 | Exploded view | `Isometric`, `label_column` | `drawing.py` |
 | Drawing of the cutting plan | `cutting_plan` | `drawing.py` |

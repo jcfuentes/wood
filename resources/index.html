@@ -60,6 +60,7 @@
     .preview { margin: 0; padding: 22px 26px 0; text-align: center; }
     .preview img { display: inline-block; max-width: 100%; height: auto; margin-bottom: 8px; }    /* full size: smaller, its thin lines blur */
     .preview.outdated img { opacity: .35; }
+    .preview-note { margin: 8px 0 0; font-size: 14px; font-weight: 650; }
     .divider { height: 1px; margin: 22px 0; background: var(--line); }
     .actions { display: flex; align-items: center; gap: 14px; margin-top: 24px; }
     button[type="submit"] { min-height: 45px; padding: 0 19px; border: 0; border-radius: 8px; background: var(--green); color: white; font: inherit; font-weight: 750; cursor: pointer; }
@@ -336,6 +337,7 @@
     <h3 id="help-load-title">Load per level</h3>
     <img src="/help/load.svg" width="360" height="210" loading="lazy" alt="A slat resting on two rails. Arrows show 15 kg pressing down, and the slat bends in the middle.">
     <p>The weight you expect on one level, spread evenly. It is only used to check how far the slats bend, and it does not change any part. If they would bend too much, the guide warns you and suggests a smaller rail span.</p>
+    <p>It is not the most the shelf can carry. That estimate is below the drawing of the shelf. The guide warns you if you expect more than that.</p>
   </div>
   <div class="balloon" id="help-back-brace" popover role="dialog" aria-labelledby="help-back-brace-title">
     <h3 id="help-back-brace-title">Back brace</h3>
@@ -494,16 +496,19 @@
     const drawing = new WeakMap();
     async function drawPreview(form) {
       const figure = form.closest(".panel").querySelector(".preview");
+      const note = figure.querySelector(".preview-note");
       let problem = "";
       try {
         if (!form.checkValidity()) throw new Error("Some fields are empty or not valid.");
         const data = await send("/preview", form);
         if (!data.ok) throw new Error(data.message || data.error);
         figure.querySelector("img").src = `data:image/svg+xml,${encodeURIComponent(data.svg)}`;
+        note.textContent = data.note;
       } catch (error) {
         problem = error.message;
       }
       figure.classList.toggle("outdated", problem !== "");
+      note.hidden = problem !== "" || note.textContent === "";
       figure.querySelector("figcaption").textContent = problem ? `These sizes could not be drawn. ${problem}` : "Drawn with the sizes below.";
     }
     function refreshPreview(form) {

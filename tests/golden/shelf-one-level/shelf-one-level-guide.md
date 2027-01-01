@@ -2,7 +2,7 @@
 
 > Keep this file and the `.svg` files in the same folder so the images show up.
 
-**Shoe shelf model 1.5**
+**Shoe shelf model 1.6**
 
 Generated for a shelf of **500 mm wide, 320 mm deep and 160 mm high** with **1 levels**, built from one stock profile of **20 x 50 mm** (boards of 2400 mm). You need **2 boards**. All dimensions in mm.
 
@@ -156,8 +156,12 @@ Pilot holes 2.5 to 3 mm for every screw, countersink the heads. Slats are screwe
 ## 5. Checks
 
 - **Slat sag**, 15 kg per level, span 450 mm: about 0.13 mm, after years of creep about 0.26 mm (limit L/300 = 1.5 mm).
+- **Estimated maximum load**: about 85 kg per level, standing still and spread evenly. Do not sit or stand on it. The slats are the weakest part.
+- One heavy object in the middle of a single slat: at most about 10 kg. Put heavy things across several slats and close to the legs.
 - **Tipping**: with the load centred, the shelf tips at about 63 degrees. Fix it to the wall anyway.
 - **Robot**: clearance 120 mm under the rails, free gap between legs 400 mm.
+
+The maximum load is a calculation, not a test. It counts on sound softwood without large knots, legs glued as described here, and wall anchors. It includes a safety margin for a load that stays for years.
 
 ## 6. Views
 

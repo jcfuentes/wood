@@ -40,6 +40,23 @@ files.
 The guide warns about designs that can be built but may cause trouble, such as
 too much slat sag.
 
+## Estimated maximum load
+
+The guide and the browser page give the most weight for each level, spread evenly, and for
+the whole shelf. `load_limits` in `src/shelf/shoe_shelf_model.py` calculates what the slats,
+the rails and the legs can carry, and the weakest of them decides. For the standard shelf
+that is about 75 kg per level.
+
+- The wood counts as ordinary softwood (class C18 in EN 338), with the reductions of
+  [Eurocode 5](https://www.universityofgalway.ie/media/timberengineeringresearchgroup/Design-of-timber-structures_Volume2_Rules-and-formulas-according-to-Eurocode-5.pdf)
+  for a load that stays for years, differences between boards, and a heavier load than
+  planned. Together they leave less than a third of the wood's strength.
+- A board may not bend more than 1/300 of its length, also after years.
+- It counts on glued legs and wall anchors. It does not check the glue, the screws or the
+  anchors, and it is not for people who sit or stand on the shelf.
+- One heavy object on a single slat is a different case, with a much lower limit. The guide
+  gives that one too.
+
 Screw lengths follow the stock thickness: block and slat screws keep at least
 4 mm of wood over the tip, and rail screws reach 30 mm into the end grain.
 
@@ -62,6 +79,7 @@ the same commit as a change to the design:
 | 1.3 | Says when fewer length settings are not possible, and explains how that is calculated |
 | 1.4 | The largest size change in the search for fewer length settings can be chosen |
 | 1.5 | End trim: a strip is cut off one end of every board first. The parts are the same, but some can come from another board |
+| 1.6 | Estimated maximum load. The parts are the same |
 
 ## Code
 

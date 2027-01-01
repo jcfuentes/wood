@@ -197,6 +197,37 @@ def birdhouse_text(*options):
     return to_markdown(birdhouse_guide.guide_content(birdhouse_guide.make_design(args), args))
 
 
+class ShoeShelfLoadTests(unittest.TestCase):
+    @staticmethod
+    def shelf(*argv):
+        return shoe_shelf.make_design(shoe_shelf.parse_arguments(argv))
+
+    def test_standard_shelf(self):
+        shelf = self.shelf()
+        limits = shelf.load_limits()
+        # Middle rail: 5/8 of the level, 260 mm between its supports, slats on 240 mm, 42 of 50 mm without screw holes.
+        rail = 5.53846 * 42 * 400 / 6 / (260 / 4 - 240 / 8)
+        self.assertAlmostEqual(limits["rails"], rail / (1.25 * 475 / 1000) / 9.81, places=2)
+        self.assertEqual((min(limits, key=limits.get), shelf.max_load, shelf.max_slat_load), ("rails", 75, 10))
+
+    def test_the_slats_may_bend_up_to_the_limit(self):
+        shelf = self.shelf("--max-span", "1000")
+        most = shelf.load_limits()["slats"]
+        _, bent, limit = self.shelf("--max-span", "1000", "--load", str(most)).sag(shelf.span)
+        self.assertAlmostEqual(bent, limit)
+
+    def test_follows_the_design(self):
+        standard = self.shelf()
+        self.assertGreater(self.shelf("--thickness", "25").max_load, standard.max_load)
+        self.assertLess(self.shelf("--depth", "600").max_load, standard.max_load)
+        tall = self.shelf("--clear", "1500", "--levels", "2").load_limits()
+        self.assertEqual(min(tall, key=tall.get), "legs")
+
+    def test_warns_when_more_is_expected(self):
+        self.assertEqual(self.shelf("--load", "75").warn, [])
+        self.assertIn("estimated maximum (75 kg)", self.shelf("--load", "76").warn[0])
+
+
 class BirdhouseGuideTests(unittest.TestCase):
     def test_rejects_impossible_values(self):
         for args in ((180, 1200, 20, 240, "gable", -1, 10, 28), (180, 1200, 20, 240, "gable", 3, -10, 28),

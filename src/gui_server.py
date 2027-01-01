@@ -149,12 +149,12 @@ def find_fewer_settings(script, params):
 
 
 def draw_preview(script, params):
-    """A drawing of the design on the form."""
+    """A drawing of the design on the form, and the line below it."""
     python, _, *options = build_command(script, params)
-    result = _run([python, str(SCRIPTS / "preview.py"), script, *options])
+    result = _run([python, str(SCRIPTS / "preview.py"), script, "--json", *options])
     if result.returncode != 0:
         return {"ok": False, "message": failure_message(result.stderr)}
-    return {"ok": True, "svg": result.stdout}
+    return {"ok": True, **json.loads(result.stdout)}
 
 
 @cache
