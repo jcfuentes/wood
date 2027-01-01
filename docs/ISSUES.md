@@ -90,6 +90,23 @@ The load per level was only an entered value for the bending check, so nothing s
 the shelf can carry. Estimate it from the sizes: what the slats, rails and legs can take, with
 a safety margin, for each level and for the whole shelf.
 
+## ISSUE-038: Add an index to the guides
+
+**Status: fixed.** Every guide starts with links to its sections, in the web page and in the
+Markdown file.
+
+The guides are long, above all the one for the shoe shelf, and there was no way to go
+straight to a section. List all sections at the top as links. The parts, drawings and
+instructions stay the same, so the model versions do too.
+
+## ISSUE-039: Make it easy to open a new guide in the browser
+
+**Status: fixed.** A button below the form opens the guide in a new tab.
+
+After generating a guide, the browser page only showed a small text link above the list of
+files, which was easy to miss. Show it as a button that says what it does. As before, it is
+only there for guides in `.artifacts/`, because the server opens no files elsewhere.
+
 ## ISSUE-036: Keep the drawings sharp on a normal screen
 
 **Status: fixed.** Drawings show at full size, with level and upright lines on whole pixels.

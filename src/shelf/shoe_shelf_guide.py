@@ -97,6 +97,7 @@ def build(sh, args, suggestions=None):
       f"(boards of {fmt(p.stock)} mm). You need **{len(boards)} boards**. All dimensions in mm.")
     if sh.warn:
         g.note("Warnings", sh.warn)
+    g.index()
 
     coral = f"4x{sh.rail_screw}"
     if sh.brace and sh.brace_screw != sh.rail_screw:

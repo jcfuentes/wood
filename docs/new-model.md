@@ -49,7 +49,8 @@ at the guide after each change. Start its version at 1.0.
    - `warn`: a list of sentences about things that can be built but may not work well.
 2. **The drawings** each return an `Svg`.
 3. **The guide** puts headings, text, tables, steps and drawings into a `Guide`. Each
-   drawing added with `figure` is also saved as a file.
+   drawing added with `figure` is also saved as a file. `index` puts a list of links to all
+   sections where you call it, near the top.
 4. **The description**, a `Model`, lists the options and connects the other three. Its
    `picture` names the drawing that the browser page shows above the form, and
    `note` can add a line below it.

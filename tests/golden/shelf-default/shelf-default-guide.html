@@ -19,6 +19,9 @@ figure { margin: 20px 0; overflow-x: auto; break-inside: avoid; } figure svg { m
 pre { overflow-x: auto; padding: 14px; border-radius: 8px; background: #f3f5f0; font-size: 13px; }
 aside { margin: 20px 0; padding: 12px 18px; border-left: 4px solid #c9803a; background: #fdf6ec; }
 aside p { margin: 0; } aside ul { margin: 6px 0 0; padding-left: 20px; }
+.index { margin: 24px 0; padding: 14px 20px; border: 1px solid #e1e4dc; border-radius: 8px; background: #f7f8f5; break-inside: avoid; }
+.index p { margin: 0 0 6px; } .index ul { margin: 0; padding-left: 0; list-style: none; } .index ul ul { padding-left: 22px; font-size: 14px; }
+.index > ul { columns: 2 280px; column-gap: 32px; } .index > ul > li { break-inside: avoid; } .index a { color: #244633; }
 .checklist { padding-left: 0; list-style: none; } .checklist input { margin-right: 10px; }
 @media print { :root, body { background: none; } body { max-width: none; padding: 0; font-size: 12px; } }
 </style>
@@ -31,10 +34,36 @@ aside p { margin: 0; } aside ul { margin: 6px 0 0; padding-left: 20px; }
 <path d="M44 20 62 29.500 45 34Z" fill="#e0a64a"/>
 <path d="M47 24C44 12 32 7 21 10L6 7l7 9-7 3 9 5c-1 5-1 9 1 13 4-9 12-14 31-13Z" fill="#d1432f"/>
 <circle cx="37" cy="28" r="3.400" fill="#20271f"/><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo1MmZhM2Y5NS0wYjgyLTRlOTYtYmY1Zi05ZWQyY2UzMTFkYjIAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaJFh7Ncom0N3F9TyHj0mr0EAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo5NGUxZTc5Yy1iNzlkLTQyN2MtODU2YS1jNjQ3OWMxZjg0OWVscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoU9Ux7a83AQR+7msfR344/QAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggoDUUB2iY/0BZ3NG1w8op+clcqvnCWK6Pf89xPOqyvIWkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaCIzHOm2V8jxTc5deYj8GrAAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIOdlp9QEbBVD+X4QGtaFBiHhzVVZ+2TcKC5P3pj6P+DYZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQJQZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjUyZmEzZjk1LTBiODItNGU5Ni1iZjVmLTllZDJjZTMxMWRiMi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjMxNmFiM2RmLTliZDUtNDc3Yy1hMzYxLTgwYzc2MTU2M2YwN3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCgNRQHaJj/QFnc0bXDyin5yVyq+cJYro9/z3E86rK8haJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg+AJVHPdvCr8trqbcB2FdzyML9HDtH5fWeuuYT8MnJfOiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgglmXdkDsp6obDz0hj8gT+r7Ba4ovHyo7Ys98OrxONLLt0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQCwCEzQg2ocby43Q0khXvkW64q5lOeDUskLKjga2lPcsKkbh6cxGUEyV9I/p9pEge4gDzOkQ4VcnuatBICkGghE=</c2pa:manifest></metadata></svg><span>Wood</span></div>
-<h1>Shoe shelf with laminated 20x50 legs: build guide</h1>
+<h1 id="shoe-shelf-with-laminated-20x50-legs-build-guide">Shoe shelf with laminated 20x50 legs: build guide</h1>
 <p><strong>Shoe shelf model 1.6</strong></p>
 <p>Generated for a shelf of <strong>1000 mm wide, 320 mm deep and 740 mm high</strong> with <strong>3 levels</strong>, built from one stock profile of <strong>20 x 50 mm</strong> (boards of 2400 mm). You need <strong>11 boards</strong>. All dimensions in mm.</p>
-<h2>1. Parameters and derived dimensions</h2>
+<nav class="index" aria-label="Contents">
+<p><strong>Contents</strong></p>
+<ul>
+<li><a href="#1-parameters-and-derived-dimensions">1. Parameters and derived dimensions</a></li>
+<li><a href="#2-part-names">2. Part names</a></li>
+<li><a href="#3-cut-list">3. Cut list</a><ul>
+<li><a href="#cutting-order-for-the-circular-saw">Cutting order for the circular saw</a></li>
+</ul>
+</li>
+<li><a href="#4-hardware-and-glue">4. Hardware and glue</a></li>
+<li><a href="#5-checks">5. Checks</a></li>
+<li><a href="#6-views">6. Views</a><ul>
+<li><a href="#61-front-view">6.1 Front view</a></li>
+<li><a href="#62-side-view">6.2 Side view</a></li>
+<li><a href="#63-rear-view">6.3 Rear view</a></li>
+<li><a href="#64-top-view">6.4 Top view</a></li>
+<li><a href="#65-exploded-view-with-part-ids">6.5 Exploded view with part IDs</a></li>
+<li><a href="#66-leg-detail">6.6 Leg detail</a></li>
+<li><a href="#67-leg-marking-sheet">6.7 Leg marking sheet</a></li>
+</ul>
+</li>
+<li><a href="#7-glue-and-clamping-guide-for-the-legs">7. Glue and clamping guide for the legs</a></li>
+<li><a href="#8-mounting-strategy">8. Mounting strategy</a></li>
+<li><a href="#9-checklist">9. Checklist</a></li>
+</ul>
+</nav>
+<h2 id="1-parameters-and-derived-dimensions">1. Parameters and derived dimensions</h2>
 <p><strong>Parameters given to the script</strong></p>
 <div class="table"><table><thead><tr><th>Parameter</th><th>Value</th></tr></thead><tbody>
 <tr><td>Width (left to right)</td><td>1000 mm</td></tr>
@@ -71,7 +100,7 @@ aside p { margin: 0; } aside ul { margin: 6px 0 0; padding-left: 20px; }
 <tr><td>Edge strips (no slats)</td><td>40 each, front and back</td></tr>
 <tr><td>Rail length</td><td>279 (pocket 280 minus fit)</td></tr>
 </tbody></table></div>
-<h2>2. Part names</h2>
+<h2 id="2-part-names">2. Part names</h2>
 <div class="table"><table><thead><tr><th>Name</th><th>What it is</th></tr></thead><tbody>
 <tr><td>Leg (L)</td><td>one long 20x50 piece, full height, plus glued blocks</td></tr>
 <tr><td>Ledge block (BL)</td><td>block from the floor up to the lowest pocket; it carries the lowest rail</td></tr>
@@ -82,7 +111,7 @@ aside p { margin: 0; } aside ul { margin: 6px 0 0; padding-left: 20px; }
 <tr><td>Back brace (K)</td><td>piece on edge, screwed to the outside of the back legs</td></tr>
 <tr><td>Edge strip</td><td>the 40 mm at front and back that stays free of slats</td></tr>
 </tbody></table></div>
-<h2>3. Cut list</h2>
+<h2 id="3-cut-list">3. Cut list</h2>
 <div class="table"><table><thead><tr><th>Code</th><th>Part</th><th>Length (mm)</th><th>Qty</th><th>IDs</th></tr></thead><tbody>
 <tr><td>L</td><td>Leg, long piece</td><td>740</td><td>6</td><td>L1 ... L6</td></tr>
 <tr><td>BL</td><td>Ledge block (floor to lowest pocket)</td><td>120</td><td>6</td><td>L1.0 ... L6.0</td></tr>
@@ -287,7 +316,7 @@ aside p { margin: 0; } aside ul { margin: 6px 0 0; padding-left: 20px; }
 <text x="80.0" y="586.0" font-size="11" text-anchor="start" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">Number under a part: its length setting. Cut all the 1s first, from every board, then the 2s.</text>
 </svg>
 </figure>
-<h3>Cutting order for the circular saw</h3>
+<h3 id="cutting-order-for-the-circular-saw">Cutting order for the circular saw</h3>
 <p>For a hand circular saw in a crosscut jig, such as the Kreg Crosscut Station KMA4100. Set the length once, cut every piece of that length from all the boards, and only then set the next length. This design needs <strong>5 settings</strong>, longest first.</p>
 <div class="table"><table><thead><tr><th>Setting</th><th>Length (mm)</th><th>Pieces</th><th>From boards</th></tr></thead><tbody>
 <tr><td>1</td><td><strong>1000</strong></td><td>13</td><td>1, 2, 3, 4, 5, 6, 7</td></tr>
@@ -363,7 +392,7 @@ aside p { margin: 0; } aside ul { margin: 6px 0 0; padding-left: 20px; }
 <li><label><input type="checkbox">Board 10: L2.0</label></li>
 <li><label><input type="checkbox">Board 11: L3.0, L4.0, L5.0, L6.0</label></li>
 </ul>
-<h2>4. Hardware and glue</h2>
+<h2 id="4-hardware-and-glue">4. Hardware and glue</h2>
 <div class="table"><table><thead><tr><th>Item</th><th>Qty</th><th>Used for</th></tr></thead><tbody>
 <tr><td>Wood screw 4 x 35 mm, countersunk</td><td>117</td><td>45 block-to-leg, 72 slat-to-rail (2 per crossing)</td></tr>
 <tr><td>Wood screw 4 x 50 mm, countersunk</td><td>24</td><td>18 rail ends, 6 back brace</td></tr>
@@ -373,7 +402,7 @@ aside p { margin: 0; } aside ul { margin: 6px 0 0; padding-left: 20px; }
 <tr><td>Clamps (G or F, opening 60 mm or more)</td><td>4</td><td>move them along; two per block end</td></tr>
 </tbody></table></div>
 <p>Pilot holes 2.5 to 3 mm for every screw, countersink the heads. Slats are screwed, never glued, so the wood can move.</p>
-<h2>5. Checks</h2>
+<h2 id="5-checks">5. Checks</h2>
 <ul>
 <li><strong>Slat sag</strong>, 15 kg per level, span 475 mm: about 0.08 mm, after years of creep about 0.16 mm (limit L/300 = 1.6 mm).</li>
 <li>Without the centre legs the span would be 950 mm: 1.3 mm, 2.6 mm after creep.</li>
@@ -383,8 +412,8 @@ aside p { margin: 0; } aside ul { margin: 6px 0 0; padding-left: 20px; }
 <li><strong>Robot</strong>: clearance 120 mm under the rails, free gap between legs 425 mm.</li>
 </ul>
 <p>The maximum load is a calculation, not a test. It counts on sound softwood without large knots, legs glued as described here, and wall anchors. It includes a safety margin for a load that stays for years.</p>
-<h2>6. Views</h2>
-<h3>6.1 Front view</h3>
+<h2 id="6-views">6. Views</h2>
+<h3 id="61-front-view">6.1 Front view</h3>
 <figure>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 427" width="520" height="427" font-family="Helvetica, Arial, sans-serif" role="img" style="max-width:100%;height:auto">
 <title>Front view</title>
@@ -449,7 +478,7 @@ aside p { margin: 0; } aside ul { margin: 6px 0 0; padding-left: 20px; }
 <text x="194.5" y="403.4" font-size="12" text-anchor="middle" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">rail span 475 mm</text>
 </svg>
 </figure>
-<h3>6.2 Side view</h3>
+<h3 id="62-side-view">6.2 Side view</h3>
 <p>Dark screws are 4x35, coral screws 4x50, dashed lines are hidden slat screws.</p>
 <figure>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 477 436" width="477" height="436" font-family="Helvetica, Arial, sans-serif" role="img" style="max-width:100%;height:auto">
@@ -559,7 +588,7 @@ aside p { margin: 0; } aside ul { margin: 6px 0 0; padding-left: 20px; }
 <text x="157.0" y="60.0" font-size="11" text-anchor="end" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">740</text>
 </svg>
 </figure>
-<h3>6.3 Rear view</h3>
+<h3 id="63-rear-view">6.3 Rear view</h3>
 <figure>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 447" width="580" height="447" font-family="Helvetica, Arial, sans-serif" role="img" style="max-width:100%;height:auto">
 <title>Rear view</title>
@@ -630,7 +659,7 @@ aside p { margin: 0; } aside ul { margin: 6px 0 0; padding-left: 20px; }
 <text x="120.0" y="410.4" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">screw 4x50 (rail ends, brace)</text>
 </svg>
 </figure>
-<h3>6.4 Top view</h3>
+<h3 id="64-top-view">6.4 Top view</h3>
 <figure>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 464" width="720" height="464" font-family="Helvetica, Arial, sans-serif" role="img" style="max-width:100%;height:auto">
 <title>Top view</title>
@@ -683,7 +712,7 @@ aside p { margin: 0; } aside ul { margin: 6px 0 0; padding-left: 20px; }
 <text x="90.0" y="411.6" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">edge strip: the 40 mm at front and back that stays free of slats</text>
 </svg>
 </figure>
-<h3>6.5 Exploded view with part IDs</h3>
+<h3 id="65-exploded-view-with-part-ids">6.5 Exploded view with part IDs</h3>
 <p>Write the ID of every part in pencil on the piece right after cutting it.</p>
 <figure>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 770 626" width="770" height="626" font-family="Helvetica, Arial, sans-serif" role="img" style="max-width:100%;height:auto">
@@ -872,7 +901,7 @@ aside p { margin: 0; } aside ul { margin: 6px 0 0; padding-left: 20px; }
 <text x="576.0" y="498.6" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">R1.1 ... R1.3  rails</text>
 </svg>
 </figure>
-<h3>6.6 Leg detail</h3>
+<h3 id="66-leg-detail">6.6 Leg detail</h3>
 <figure>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 377" width="680" height="377" font-family="Helvetica, Arial, sans-serif" role="img" style="max-width:100%;height:auto">
 <title>Leg, exploded, and screw sections</title>
@@ -927,7 +956,7 @@ aside p { margin: 0; } aside ul { margin: 6px 0 0; padding-left: 20px; }
 <text x="80.0" y="340.8" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">purple slivers: spacers = rail offcut, removed after clamping</text>
 </svg>
 </figure>
-<h3>6.7 Leg marking sheet</h3>
+<h3 id="67-leg-marking-sheet">6.7 Leg marking sheet</h3>
 <figure>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 407" width="680" height="407" font-family="Helvetica, Arial, sans-serif" role="img" style="max-width:100%;height:auto">
 <title>Leg marking sheet</title>
@@ -991,7 +1020,7 @@ aside p { margin: 0; } aside ul { margin: 6px 0 0; padding-left: 20px; }
 </tbody></table></div>
 <p><strong>Leave out where the back brace sits</strong>: z 565 on L4, L5, L6. The brace covers these spots and its own screws go there. The hardware list already leaves them out.</p>
 <p><strong>Story stick</strong>: mark all these heights once on a spare piece of 20x50 and transfer them to every leg with a square.</p>
-<h2>7. Glue and clamping guide for the legs</h2>
+<h2 id="7-glue-and-clamping-guide-for-the-legs">7. Glue and clamping guide for the legs</h2>
 <figure>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 470" width="680" height="470" font-family="Helvetica, Arial, sans-serif" role="img" style="max-width:100%;height:auto">
 <title>Glue-up of one leg in four steps</title>
@@ -1114,7 +1143,7 @@ aside p { margin: 0; } aside ul { margin: 6px 0 0; padding-left: 20px; }
 <li><strong>Check.</strong> A rail offcut must slide into every pocket with light friction. If it is tight, take off 0.2 mm with a scraper or sandpaper; do not force it.</li>
 </ol>
 <p><strong>Common mistakes</strong>: glue in the pockets, blocks not tight to the spacers, screws too long (a 4x35 screw must not come out of a 40 mm stack), and blocks put on the wrong face of the long piece.</p>
-<h2>8. Mounting strategy</h2>
+<h2 id="8-mounting-strategy">8. Mounting strategy</h2>
 <figure>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 110" width="680" height="110" font-family="Helvetica, Arial, sans-serif" role="img" style="max-width:100%;height:auto">
 <title>Assembly sequence</title>
@@ -1230,7 +1259,7 @@ aside p { margin: 0; } aside ul { margin: 6px 0 0; padding-left: 20px; }
 </svg>
 </figure>
 <p><strong>Stage 4. Finish.</strong> Screw the back brace on while the shelf is square. Fit the wall anchors, oil or wax the wood, and put the rear weight low on the bottom level. Wait a full day before loading it.</p>
-<h2>9. Checklist</h2>
+<h2 id="9-checklist">9. Checklist</h2>
 <ul class="checklist">
 <li><label><input type="checkbox">All parts cut and labelled with their ID</label></li>
 <li><label><input type="checkbox">Pencil marks on all legs from the story stick</label></li>
