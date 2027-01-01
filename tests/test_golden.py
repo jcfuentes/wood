@@ -81,7 +81,7 @@ class GoldenTests(unittest.TestCase):
         for suffix in ("-guide.md", "-guide.html"):
             text, = (text for name, text in files.items() if name.endswith(suffix))
             ids = re.findall(r'<marker id="([^"]+)"', text)
-            self.assertEqual((len(ids), len(set(ids))), (14, 14), suffix)
+            self.assertEqual((len(ids), len(set(ids))), (15, 15), suffix)
 
 
 def update():

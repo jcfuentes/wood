@@ -50,7 +50,7 @@ class Outcome:
         boards = design.board_pieces()
         self.sizes = sizes
         self.lengths = {name: length for board in boards for name, length in board}
-        self.settings = [length for length, _ in cutting_order(boards)]
+        self.settings = [length for length, _ in cutting_order(boards, getattr(design, "cut_first", None))]
         self.boards = len(boards)
         self.warnings = warning_kinds(design.warn)
         self.outside = design.outside

@@ -94,7 +94,8 @@ class Model:
 
     make_design(args) returns the design, or raises ValueError with a readable reason when it cannot
     be built. A design needs three things: board_pieces(), the (name, length) pairs on each board, longest
-    first; outside, its width, depth and height in mm; and warn, a list of warnings.
+    first; outside, its width, depth and height in mm; and warn, a list of warnings. It can also have
+    cut_first, a length that lies before the longest one on the boards.
     """
     key: str                                     # such as shoe_shelf, on the command line and in requests
     name: str                                    # such as Shoe shelf

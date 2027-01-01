@@ -7,7 +7,7 @@ from common.drawing import cutting_plan as plan_drawing
 from common.guide_common import fmt
 from shelf.shoe_shelf_model import block_screws
 
-CODE_KIND = {"L": "leg", "BL": "leg", "BM": "leg", "R": "rail", "S": "slat", "K": "gray"}
+CODE_KIND = {"L": "leg", "BL": "leg", "BM": "leg", "R": "rail", "S": "slat", "K": "gray", "P": "coral"}
 
 
 def side_view(sh):
@@ -307,7 +307,7 @@ def leg_detail(sh):
     oy = 70
     Y = lambda z: oy + (H - z) * s
     svg = Svg(680, max(Y(0) + 70, 112 + 3 * t * 0.9 + 52 + 70 + 40), "Leg, exploded, and screw sections",
-              "One leg pulled apart: the long piece, the blocks and the rail-offcut spacers, plus two sections "
+              "One leg pulled apart: the long piece, the blocks and the spacers, plus two sections "
               f"showing the 4x{sh.block_screw} block screw and the 4x{sh.rail_screw} rail end screw.")
     svg.text(170, 26, "Leg, exploded", 15, "middle", "bold")
     svg.text(545, 26, "Screw sections", 15, "middle", "bold")
@@ -355,7 +355,7 @@ def leg_detail(sh):
     svg.path(f"M{xs_} {by + rail_h + t * k9 + 3}V{by + rail_h + t * k9 - sh.rail_screw * k9}", CORAL, 1.5)
     svg.path(f"M{xs_ - 3} {by + rail_h + t * k9 + 2}H{xs_ + 3}", CORAL, 3)
     svg.text(sx + w * k9 + 10, by + rail_h + t * k9 + 18, f"4x{sh.rail_screw} into the end grain", 12)
-    legend(svg, 60, Y(0) + 28, [("rail", "purple slivers: spacers = rail offcut, removed after clamping")])
+    legend(svg, 60, Y(0) + 28, [("rail", "purple: spacers, removed after clamping")])
     return svg
 
 
@@ -457,7 +457,7 @@ def glue_guide(sh):
         svg.rect(X(z0), ya + 1.5, (z1 - z0) * s, lh - 3, "leg", 0.6)
     for z0, z1 in pockets:
         svg.rect(X(z0), ya + 1.5, (z1 - z0) * s, lh - 3, "rail", 0.6)
-    svg.text(X(H) + 6, ya + lh / 2, "spacer: rail offcut", 11, fill=MUTED)
+    svg.text(X(H) + 6, ya + lh / 2, "spacer, on end", 11, fill=MUTED)
     y = ya + lh + 26
     # 4 clamp and screw
     svg.text(ox, y, "4  Clamp at both ends of every block, then drive the screws (zig-zag)", 12, "start", "bold")
@@ -510,6 +510,61 @@ def clamp_end_view(sh):
     svg.dim_h(ex, ex + 30 * k, 190, "30 mm overhang", below=True)
     svg.line(ex, 146, ex, 196, MUTED, 0.5, dash="3 3")
     svg.line(ex + 30 * k, 110, ex + 30 * k, 196, MUTED, 0.5, dash="3 3")
+    return svg
+
+
+# ---- spacer check ---------------------------------------------------------------
+def spacer_check(sh):
+    """One spacer with its sizes, a comparison with the boards, and a test pocket."""
+    t, w, length = sh.t, sh.w, sh.spacer_len
+    s = min(1.0, 150.0 / length, 60.0 / w, 60.0 / t)
+    svg = Svg(680, 330, "Spacer check",
+              "Three drawings: a spacer standing on end with its sizes, spacers and a board side by side under a "
+              "straight edge, and a test pocket of two blocks tight against a spacer.")
+    base = 262
+    for x, title in ((20, "1  The spacer"), (230, "2  Compare the thickness"), (450, "3  Test pocket")):
+        svg.text(x, 24, title, 14, "start", "bold")
+    # 1: on end, turned a little so that both the thickness and the width show
+    x0, top = 75, base - length * s
+    dx, dy = w * s * 0.75, w * s * 0.35
+    edge = KIND["rail"][1]
+    svg.poly([(x0, base), (x0 + t * s, base), (x0 + t * s, top), (x0, top)], "rail")
+    svg.poly([(x0 + t * s, base), (x0 + t * s + dx, base - dy), (x0 + t * s + dx, top - dy), (x0 + t * s, top)],
+             "rail", fill=mix(KIND["rail"][0], -0.12), stroke=edge)
+    svg.poly([(x0, top), (x0 + t * s, top), (x0 + t * s + dx, top - dy), (x0 + dx, top - dy)], "rail",
+             fill=mix(KIND["rail"][0], 0.45), stroke=edge)
+    svg.dim_v(x0 - 12, top, base, f"{fmt(length, 2)} mm", -1)
+    svg.line(x0, base + 5, x0, base + 12, MUTED)
+    svg.line(x0 + t * s, base + 5, x0 + t * s, base + 12, MUTED)
+    svg.text(x0 + t * s / 2, base + 22, f"{fmt(t, 2)} mm = the board's", 11, "middle", fill=MUTED)
+    svg.text(x0 + t * s / 2, base + 37, "own thickness: do not saw it", 11, "middle", fill=MUTED)
+    svg.text(x0 + t * s + dx / 2 + 10, base - dy / 2 + 8, f"{fmt(w, 2)} mm", 11, fill=MUTED)
+    # 2: seen along the length, lying flat
+    for x, y, heights, kind, color, verdict in (
+            (230, 120, (t, t, t), "good", "#2E7D4F", "good: level, or the board a hair lower"),
+            (230, 232, (t, t - 4, t), "bad", CORAL, "too thin: another layer of tape")):
+        for i, h in enumerate(heights):
+            px = x + i * 62
+            svg.rect(px, y - h * s, 54, h * s, "slat" if i == 2 else "rail")
+            svg.text(px + 27, y + 12, "board" if i == 2 else "spacer", 11, "middle", fill=MUTED)
+        svg.line(x - 6, y, x + 184, y, MUTED)
+        svg.rect(x - 4, y - t * s - 9, 186, 8, "gray", fill="#B4B2A9")
+        svg.text(x, y + 30, verdict, 11, fill=color)
+    svg.text(230, base + 37, "difference drawn larger than it is", 11, fill=MUTED)
+    # 3: the blocks lie on the bench, the spacer stands between them
+    px, half = 560, t * s / 2
+    for y, pulled in ((140, False), (base, True)):
+        svg.line(450, y, 670, y, MUTED)
+        svg.rect(px - half - 85, y - t * s, 85, t * s, "leg")
+        svg.rect(px + half, y - t * s, 85, t * s, "leg")
+        svg.text(px - half - 42, y - t * s / 2, "block", 11, "middle")
+        svg.text(px + half + 42, y - t * s / 2, "block", 11, "middle")
+        height = min(length * s, 80)
+        svg.rect(px - half, y - height, t * s, height, "slat" if pulled else "rail")
+        svg.text(px + half + 8, y - height + 8, "rail or board" if pulled else "spacer", 11, fill=MUTED)
+    svg.text(450, 156, "push the blocks tight, clamp them", 11, fill=MUTED)
+    svg.text(450, base + 22, "swap it for a board: it must slide in", 11, fill=MUTED)
+    svg.text(450, base + 37, "with light friction", 11, fill=MUTED)
     return svg
 
 
@@ -623,4 +678,5 @@ def flow_view(sh):
 
 
 def cutting_plan(sh, plan):
-    return plan_drawing(plan, CODE_KIND, (("leg", "L legs, BL/BM blocks"), ("rail", "R rails"), ("slat", "S slats"), ("gray", "K brace")))
+    return plan_drawing(plan, CODE_KIND, (("leg", "L, BL, BM legs"), ("rail", "R rails"), ("slat", "S slats"), ("gray", "K brace"),
+                                          *([("coral", "P spacers")] if sh.spacers else [])))

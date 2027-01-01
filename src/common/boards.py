@@ -2,6 +2,7 @@
 
 from typing import NamedTuple
 
+from common.cutting_order import first_then_longest
 from common.guide_common import fmt
 
 
@@ -30,9 +31,12 @@ def pack(pieces, room, kerf):
 
 
 class BoardPlan:
-    """The parts of a design on boards of one length: boards is a list of lists of parts."""
+    """The parts of a design on boards of one length: boards is a list of lists of parts.
 
-    def __init__(self, parts, stock, kerf, trim):
+    cut_first: a length whose parts lie at the start of their boards, to be cut before the longest ones.
+    """
+
+    def __init__(self, parts, stock, kerf, trim, cut_first=None):
         self.stock, self.kerf, self.trim = stock, kerf, trim
         self.start = trim + kerf if trim else 0.0          # lost at the start of each board: the end trim and its cut
         room = stock - self.start
@@ -40,7 +44,9 @@ class BoardPlan:
         if longest > room + 1e-9:
             after = f", which leaves {fmt(room)} mm after the end trim" if trim else ""
             raise ValueError(f"longest piece ({fmt(longest)} mm) is longer than the stock board ({fmt(stock)} mm{after})")
-        self.boards = pack(parts, room, kerf)
+        self.cut_first = cut_first
+        order = first_then_longest(cut_first)
+        self.boards = [sorted(board, key=lambda part: order(part.length)) for board in pack(parts, room, kerf)]
 
     def free(self, board):
         """mm left at the end of a board."""

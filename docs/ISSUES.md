@@ -115,6 +115,15 @@ The button of ISSUE-039 is gone after a reload, and the links to earlier guides 
 the page, between long tables of settings. List them at the top of the tab, each opening in
 a new browser tab.
 
+## ISSUE-041: Cut and check the spacers of the shoe shelf first
+
+**Status: fixed.** The spacers are in the cut list and come first in the cutting order, with a
+check before the rest is cut. `--spacer-sets` sets how many.
+
+The guide used spacers to glue the legs but never said to cut them. They are small, so they
+should be cut first, while the boards are long and easy to clamp. Show how to check that they
+are right, and allow more than one set to glue several legs at the same time.
+
 ## ISSUE-036: Keep the drawings sharp on a normal screen
 
 **Status: fixed.** Drawings show at full size, with level and upright lines on whole pixels.

@@ -53,7 +53,7 @@ class ShoeShelfGuideTests(unittest.TestCase):
             guide = files["test-shelf-guide.md"].read_text()
             self.assertIn("![Front view](test-shelf-01_front.svg)", guide)
             svg_names = [name for name in files if name.endswith(".svg")]
-            self.assertEqual(len(svg_names), 14)
+            self.assertEqual(len(svg_names), 15)
             for name in svg_names:
                 root = ET.parse(files[name]).getroot()
                 self.assertEqual(root.tag, "{http://www.w3.org/2000/svg}svg")

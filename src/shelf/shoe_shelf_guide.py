@@ -11,7 +11,7 @@ from fewer_settings import add_suggestions, limit_setting
 from shelf.shoe_shelf_model import NAME, VERSION, block_screws
 from shelf.shoe_shelf_views import (clamp_end_view, cutting_plan, flow_view, front_view, frame_view,
                               glue_guide, gauge_view, iso_view, leg_detail, leg_marking,
-                              rear_view, side_view, stand_view, top_view)
+                              rear_view, side_view, spacer_check, stand_view, top_view)
 
 # ----------------------------------------------------------------------------
 # content
@@ -42,6 +42,7 @@ def design_settings(sh, args):
         setting("Saw kerf", p.kerf, "mm"),
         setting("End trim", p.trim, "mm"),
         setting("Rail fit tolerance", p.fit, "mm"),
+        setting("Spacer sets", p.spacer_sets),
         setting("Load for the sag check", p.load, "kg per level"),
         limit_setting(args.limit),
         setting("Back brace", "none" if p.no_brace else "diagonal" if sh.diag else "horizontal"),
@@ -54,6 +55,43 @@ def load_note(sh):
     """The estimated maximum load, for the guide and the browser page."""
     total = f", {fmt(sh.max_load * sh.n)} kg on the whole shelf" if sh.n > 1 else ""
     return f"about {fmt(sh.max_load)} kg per level{total}, standing still and spread evenly. Do not sit or stand on it."
+
+
+def add_spacers(g, sh, plan, figure):
+    """How many spacers to cut, and how to check them before anything is glued."""
+    length, t, tape = fmt(sh.spacer_len, 2), fmt(sh.t, 2), "wrapped in packing tape"
+    g.text(f"A spacer stands in a pocket and holds it open while the leg is glued, where a rail goes later. One leg "
+           f"needs **{sh.n}**, one in each pocket, and they stay in until the clamps come off. "
+           "The top pocket is open above, so its spacer is mainly a spare.")
+    if sh.spacers:
+        sets = f"{sh.p.spacer_sets} sets" if sh.p.spacer_sets > 1 else "one set"
+        g.text(f"**Cut {sh.spacers} ({sets}), {length} mm long, before everything else.** To glue more legs at the same "
+               "time, generate the guide again with more spacer sets (`--spacer-sets`).")
+        extra = sh.boards_for_spacers()
+        if extra:
+            g.note("Extra wood for the spacers", [f"They do not fit in the leftovers, so this plan has {extra} more "
+                   f"board{'s' if extra > 1 else ''}. Spacers from another piece of the same stock work too: set the spacer sets to 0."])
+    else:
+        g.text(f"You chose not to cut any. Use the ones you have, or offcuts of the same {sh.profile} stock.")
+    g.note("Never saw a thin slice", [
+        f"The {t} mm that matters is the thickness of the board, so you only cut the length. The spacer then stands on its end.",
+        "A slice that thin cannot be clamped. Kreg's manual says not to cut pieces that are too small to be securely held or "
+        f"clamped. If your clamps cannot hold {length} mm beside the saw, cut the spacers longer or use a hand saw: "
+        "their length does not have to be exact."])
+    figure("15_spacer_check", "Spacer check")
+    rails = [str(i) for i, board in enumerate(plan.boards, 1) if any(part.code == "R" for part in board)]
+    g.text("**Check every spacer before you cut the rest**")
+    g.check(f"Number the spacers{f' P1 to P{sh.spacers}' if sh.spacers > 1 else ''} and sand off splinters, on the edges only.")
+    g.check("Wrap each one in one layer of packing tape, so glue does not bond it. This adds about 0.1 mm of thickness.")
+    g.check(f"Measure the thickness of the boards for the rails ({'board' if len(rails) == 1 else 'boards'} {', '.join(rails)}) "
+            "in a few places, with a caliper if you have one. Remember the thickest.")
+    g.check(f"Each spacer, {tape}, is as thick as that board or at most 0.2 mm thicker, at both ends. "
+            "Too thin: add a layer of tape. Too thick: cut a new one from the thickest of those boards.")
+    g.check("Lay the spacers and that board flat, side by side, with a straight edge across them. "
+            "The spacers are all level, the board is level with them or a hair lower, and nothing rocks.")
+    g.check("Stand each spacer on its end next to a square. It stands upright without rocking.")
+    g.check("Make a test pocket: push two pieces with square ends tight against the spacer and clamp them to the bench. Pull the spacer "
+            "out and push the end of the thickest board or a rail in. It must slide in with light friction, without force and without rattling.")
 
 
 def build(sh, args, suggestions=None):
@@ -78,6 +116,7 @@ def build(sh, args, suggestions=None):
         "12_stage_gauge": gauge_view(sh),
         "13_flow": flow_view(sh),
         "14_cutting_plan": cutting_plan(sh, plan),
+        "15_spacer_check": spacer_check(sh),
     }
     def figure(key, caption):
         g.figure(caption, f"{args.name}-{key}.svg", figs[key].render())
@@ -112,6 +151,7 @@ def build(sh, args, suggestions=None):
            + f" --robot-height {exact(p.robot_height)}"
            + f" --slat-gap {exact(p.slat_gap)} --max-span {exact(p.max_span)} --stock {exact(p.stock)}"
            + f" --kerf {exact(p.kerf)} --trim {exact(p.trim)} --fit {exact(p.fit)} --load {exact(p.load)}"
+           + f" --spacer-sets {p.spacer_sets}"
            + f" --limit {exact(args.limit)}"
            + (" --no-brace" if p.no_brace else (" --diagonal" if p.diagonal else ""))
            + (" --inline" if args.inline else "") + f" --name {shlex.quote(args.name)}")
@@ -136,7 +176,8 @@ def build(sh, args, suggestions=None):
         ("Leg (L)", f"one long {fmt(sh.t)}x{fmt(sh.w)} piece, full height, plus glued blocks"),
         ("Ledge block (BL)", "block from the floor up to the lowest pocket; it carries the lowest rail"),
         ("Block between rails (BM)", "block between two pockets"),
-        ("Pocket", f"the {fmt(sh.t)} mm gap between two blocks, sized by a rail offcut"),
+        ("Pocket", f"the {fmt(sh.t)} mm gap between two blocks, kept open by a spacer during gluing"),
+        ("Spacer (P)", "helper that stands in a pocket while the leg is glued; not part of the shelf"),
         ("Rail (R)", "flat piece in the pockets running front to back; it carries the slats"),
         ("Slat (S)", "flat piece on the rails running left to right; this is where shoes stand"),
         ("Back brace (K)", "piece on edge, screwed to the outside of the back legs"),
@@ -156,8 +197,14 @@ def build(sh, args, suggestions=None):
           f"distance between the cuts along the edge **{fmt(d['L'], 1)} mm**; buy for {fmt(d['stock_len'], 1)} mm.")
     figure("14_cutting_plan", "Cutting plan")
 
+    g.heading(3, "Spacers: cut and check these first")
+    add_spacers(g, sh, plan, figure)
+
     g.heading(3, "Cutting order for the circular saw")
     add_cutting_order(g, plan.board_pieces(), width=sh.w, thickness=sh.t, kerf=p.kerf, angles=bool(sh.diag),
+                      cut_first=sh.cut_first,
+                      after_first="**Stop here and check the spacers**, as described above. Go on when they are all good."
+                      if sh.spacers else "",
                       suggestions=lambda guide: add_suggestions(guide, suggestions),
                       first=f"Cut {fmt(p.trim)} mm off one end of every board to get a clean square end. The plan has room for this cut."
                       if p.trim else "Check that one end of every board is square. The plan has no allowance for trimming it: "
@@ -182,8 +229,9 @@ def build(sh, args, suggestions=None):
         *screw_rows,
         ("Wall anchor (tip-over protection)", scr["anchors"], "top of the outer back legs"),
         ("PVA wood glue, D3", f"about {fmt(glue_g, 0)} g", "legs and rail pockets (one small bottle)"),
-        ("Packing tape", "1 roll", "wrap the spacers so they do not stick"),
-        (f"Clamps (G or F, opening {fmt(2 * sh.t + 20)} mm or more)", 4, "move them along; two per block end"),
+        ("Packing tape", "1 roll", "wrap the spacers so they do not stick, and adjust their thickness"),
+        (f"Clamps (G or F, opening {fmt(2 * sh.t + 20)} mm or more)", 4 * max(1, p.spacer_sets),
+         "two on each block; 4 for each leg you glue at the same time, and move them along"),
     ])
     g.text("Pilot holes 2.5 to 3 mm for every screw, countersink the heads. Slats are screwed, never glued, "
       "so the wood can move.")
@@ -241,10 +289,11 @@ def build(sh, args, suggestions=None):
     g.text("**Before you start**")
     g.step("Sight along each long piece and pick the straight edge; put the best face up. All legs are identical.")
     g.step("Mark the heights from the marking sheet on the long piece, one line at each block end.")
-    g.step("Wrap every spacer (a rail offcut) in packing tape, so glue does not bond it.")
+    g.step(f"Take {sh.n} checked spacers for each leg, still in their packing tape (see section 3).")
     g.step("Work at 10 degrees or warmer. Keep a damp cloth ready.")
     g.text("**Steps**")
-    g.step("**Dry fit.** Lay the long piece flat, put the blocks and the spacers on it. Nothing may be loose or "
+    g.step("**Dry fit.** Lay the long piece flat, put the blocks on it, and stand a spacer on its end in every pocket, "
+      f"with its {fmt(sh.w, 2)} mm side across the leg. Nothing may be loose or "
       "stand proud. Fix problems now.")
     g.step("**Glue.** Run a thin zig-zag bead of PVA D3 on the long piece in the block zones only. Spread it with a "
       "stick to a thin even film up to the edges. No glue in the pockets. Work block by block; the open time is "
@@ -284,12 +333,19 @@ def build(sh, args, suggestions=None):
       f"4x{sh.block_screw} screws per rail "
       "crossing. Measure the diagonals once more.")
     figure("11_stage_stand", "Standing frames")
+    marks = ", ".join(fmt(d, 1) for d in sh.slat_d)
+    g.text("**These helpers are not in the cut list.** Use a leftover as the spacer stick, or mark the places of the legs on the "
+           "first slats."
+           + (f" Do not saw a gap gauge of {fmt(sh.gap, 2)} mm: a slice that thin cannot be clamped. Use something of that "
+              f"thickness, or mark the front edge of every slat on the rails, at {marks} mm from the front of the shelf."
+              if 0 < sh.gap < 100 else ""))
     figure("12_stage_gauge", "Slat gauges")
     g.text("**Stage 4. Finish.** Screw the back brace on while the shelf is square. Fit the wall anchors, oil or wax "
       "the wood, and put the rear weight low on the bottom level. Wait a full day before loading it.")
 
     g.heading(2, "9. Checklist")
     for item in ["All parts cut and labelled with their ID",
+                 "Spacers checked: thickness, square ends and test pocket",
                  "Pencil marks on all legs from the story stick",
                  "Legs glued, screwed and cured; spacer test passed in every pocket",
                  f"{sh.ncol} side frames square (diagonals equal)",

@@ -1,8 +1,9 @@
 """The order to cut in when a saw jig has a length stop: one setting per length, longest first.
 
 Moving the stop is the slow part, so every piece of one length is cut from all the
-boards before the stop moves. Both designs fill their boards longest piece first, so
-this never needs a piece from the middle of a board and wastes no extra wood.
+boards before the stop moves. The designs fill their boards longest piece first, so
+this never needs a piece from the middle of a board and wastes no extra wood. One length
+can go before all the others, for helpers that are checked before the rest is cut.
 """
 
 from collections import Counter
@@ -15,39 +16,49 @@ JIG_URL = ("https://www.kregtool.com/de/produkte/saegesysteme/fuer-handkreissaeg
 JIG_WIDTH, JIG_THICKNESS = 305, 38          # mm: square-cut limits on that page, read 2026-12-23
 
 
-def cutting_order(boards):
+def first_then_longest(first):
+    """Sort key for lengths: the length that is cut first, if there is one, and then the longest."""
+    return lambda length: (first is None or round(length, 2) != round(first, 2), -length)
+
+
+def cutting_order(boards, cut_first=None):
     """[(length, [(board number, [piece names])])], longest length first.
 
     boards: for each board, its (piece name, length) pairs in the order they lie on it.
+    cut_first: a length that goes before the longest one.
     """
+    order = first_then_longest(cut_first)
     stages = {}
     for number, pieces in enumerate(boards, 1):
         lengths = [length for _, length in pieces]
-        if lengths != sorted(lengths, reverse=True):
+        if lengths != sorted(lengths, key=order):
             raise ValueError(f"board {number} is not filled longest piece first")
         for name, length in pieces:
             stages.setdefault(round(length, 2), {}).setdefault(number, []).append(name)
-    return [(length, list(stages[length].items())) for length in sorted(stages, reverse=True)]
+    return [(length, list(stages[length].items())) for length in sorted(stages, key=order)]
 
 
-def stop_settings(boards):
+def stop_settings(boards, cut_first=None):
     """{length rounded to 0.01 mm: number of its stop setting}, for labelling drawings."""
-    return {length: number for number, (length, _) in enumerate(cutting_order(boards), 1)}
+    return {length: number for number, (length, _) in enumerate(cutting_order(boards, cut_first), 1)}
 
 
 def _names(names):
     return ", ".join(f"{count} × {name}" if count > 1 else name for name, count in Counter(names).items())
 
 
-def add_cutting_order(guide, boards, *, width, thickness, kerf, first, angles=False, suggestions=None):
+def add_cutting_order(guide, boards, *, width, thickness, kerf, first, angles=False, suggestions=None, cut_first=None,
+                      after_first=""):
     """Add the cutting order to a guide.
 
     first: how to prepare the board ends. suggestions: called with the guide to add ideas for fewer settings.
+    cut_first: a length that goes before the longest one. after_first: what to do once it is cut.
     """
-    stages = cutting_order(boards)
+    stages = cutting_order(boards, cut_first)
+    order = "longest first" if cut_first is None else f"the {fmt(cut_first, 2)} mm pieces first and then the longest"
     guide.text(f"For a hand circular saw in a crosscut jig, such as the {JIG_NAME}. Set the length once, cut every piece "
                "of that length from all the boards, and only then set the next length. "
-               f"This design needs **{len(stages)} setting{'s' if len(stages) != 1 else ''}**, longest first.")
+               f"This design needs **{len(stages)} setting{'s' if len(stages) != 1 else ''}**, {order}.")
     if width > JIG_WIDTH or thickness > JIG_THICKNESS:
         guide.text(f"**Your boards are {fmt(width)} × {fmt(thickness)} mm, too large for that jig** "
                    f"(at most {JIG_WIDTH} × {JIG_THICKNESS} mm). The order also works with another guide.")
@@ -70,12 +81,15 @@ def add_cutting_order(guide, boards, *, width, thickness, kerf, first, angles=Fa
                "Let the blade stop before you lift the saw.")
     guide.step("Measure the first piece. Correct the stop if needed before you cut the others.")
     guide.step("Write the name on each piece straight away. Push the fresh end of the board against the stop for the next one.")
-    guide.step("Put the rest of the board aside for the later settings. Do not cut a shorter piece early.")
+    guide.step("Put the rest of the board aside for the later settings. Do not cut a "
+               f"{'shorter piece' if cut_first is None else 'piece of a later setting'} early.")
 
     for number, (length, cuts) in enumerate(stages, 1):
         count = sum(len(names) for _, names in cuts)
         guide.text(f"**Setting {number}: {fmt(length, 2)} mm** ({count} piece{'s' if count != 1 else ''})")
         for board, names in cuts:
             guide.check(f"Board {board}: {_names(names)}")
+        if number == 1 and after_first:
+            guide.text(after_first)
     if angles:
         guide.text("Make the angled cuts last, when every piece has its length.")

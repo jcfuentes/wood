@@ -8,9 +8,11 @@ from common.boards import BoardPlan, Part, cut_list
 from common.guide_common import check_sizes, fmt, require_millimetres
 from common.strength import GRAVITY, longest_screw, most_force, most_post_force, round_down, sag, shortest_screw
 
-VERSION = "1.6"      # of this design; docs/shoe-shelf.md says when to raise it
+VERSION = "1.7"      # of this design; docs/shoe-shelf.md says when to raise it
 NAME = "Shoe shelf"
 SCREW_HOLES = 8.0    # mm of a board's width lost where two 4 mm screws sit side by side
+SPACER_LENGTHS = 100.0, 200.0    # mm: shorter is hard to clamp at the saw, longer falls over in a pocket
+SPACER_LENGTH = 120.0            # mm, when no other part has a length in that range
 
 
 def block_screws(length, spacing=120.0, edge=25.0):
@@ -40,6 +42,7 @@ class Params:
     trim: float = 10.0         # cut off one end of each board first; 0 for none
     fit: float = 1.0           # rails are cut this much shorter than the pocket
     load: float = 15.0         # kg per level for the sag check
+    spacer_sets: int = 1       # spacers to cut, in sets for one leg; 0 for none
     diagonal: bool = False
     no_brace: bool = False
 
@@ -121,6 +124,16 @@ class Shelf:
             for x in self.xs:
                 self.legs.append({"id": f"L{k}", "x": x, "row": row})
                 k += 1
+
+        # Spacers hold the pockets open while a leg is glued, one in each. They stand on end, so a board is
+        # exactly as thick as they must be, and their length is free: a length the saw is set to anyway saves a setting.
+        if not 0 <= p.spacer_sets <= len(self.legs):
+            raise ValueError(f"spacer sets must be from 0 to {len(self.legs)}, the number of legs")
+        shortest, longest = SPACER_LENGTHS
+        self.spacer_len = min((length for length in (self.robot, self.pitch - t, self.rail_len)
+                               if shortest <= length <= longest), default=SPACER_LENGTH)
+        self.spacers = p.spacer_sets * n
+        self.cut_first = self.spacer_len if self.spacers else None
 
         # brace
         self.brace = not p.no_brace
@@ -234,17 +247,24 @@ class Shelf:
                 P.append(Part(f"S{k + 1}.{i + 1}", "S", self.W))
         if self.brace:
             P.append(Part("K", "K", self.brace_len))
+        for k in range(self.spacers):
+            P.append(Part(f"P{k + 1}", "P", self.spacer_len))
         return P
 
     def cut_list(self):
-        names = {"L": "Leg, long piece", "BL": "Ledge block (floor to lowest pocket)",
+        names = {"P": "Spacer (a helper, not part of the shelf)", "L": "Leg, long piece", "BL": "Ledge block (floor to lowest pocket)",
                  "BM": "Block between rails", "R": "Rail", "S": "Slat",
                  "K": "Diagonal back brace" if self.diag else "Back brace (on edge)"}
         return cut_list(self.pieces(), names)
 
     def plan(self):
         """The parts laid out on boards; raises ValueError when one is longer than a board."""
-        return BoardPlan(self.pieces(), self.p.stock, self.p.kerf, self.p.trim)
+        return BoardPlan(self.pieces(), self.p.stock, self.p.kerf, self.p.trim, self.cut_first)
+
+    def boards_for_spacers(self):
+        """How many more boards the spacers need."""
+        parts = [part for part in self.pieces() if part.code != "P"]
+        return len(self.plan().boards) - len(BoardPlan(parts, self.p.stock, self.p.kerf, self.p.trim).boards)
 
     @property
     def outside(self):

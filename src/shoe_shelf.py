@@ -24,7 +24,8 @@ def make_design(a):
     p = Params(width=a.width, depth=a.depth, levels=a.levels, clear=a.clear, height=a.height,
                robot=a.robot, robot_height=a.robot_height, t=a.thickness, w=a.stock_width,
                slat_gap=a.slat_gap, max_span=a.max_span,
-               stock=a.stock, kerf=a.kerf, trim=a.trim, fit=a.fit, load=a.load, diagonal=a.diagonal, no_brace=a.no_brace)
+               stock=a.stock, kerf=a.kerf, trim=a.trim, fit=a.fit, load=a.load,
+               spacer_sets=a.spacer_sets, diagonal=a.diagonal, no_brace=a.no_brace)
     return Shelf(p)
 
 
@@ -84,6 +85,8 @@ SHOE_SHELF = Model(
                "How much shorter rails are cut, so they slide in.", STOCK, "mm", balloon="rail-fit"),
         Option("load", "float", 15.0, "kg per level for the sag check", "Load per level",
                "Only used for checks. The maximum is below the drawing.", STOCK, "kg", balloon="load"),
+        Option("spacer_sets", "int", 1, "sets of spacers to cut, one set for each leg glued at the same time, 0 for none",
+               "Spacer sets", "One set for each leg you glue at the same time; 0 for none.", STOCK, balloon="spacer-sets"),
         limit_option(STOCK),
         Option("diagonal", "bool", False, "diagonal back brace (3 levels or more)", "Diagonal back brace",
                section=STOCK, group="Back brace"),
