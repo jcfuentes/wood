@@ -12,6 +12,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from common.brand import ICON_PNG, ICON_SVG, RESOURCES
+from common.cutting_order import HINTS
 from common.guide_document import Guide, to_html, to_markdown
 from common.guide_settings import SUFFIX, load_settings
 from fewer_settings import EXPLANATION
@@ -236,10 +237,12 @@ def configuration_summary(directory=ARTIFACTS):
 def guide_file(url_path, directory=ARTIFACTS):
     """The saved HTML guide a /guides/ address stands for, or None. Nothing else can be read this way.
 
-    The page that explains the fewer-settings search is the same for every design, so it comes from docs/.
+    The pages that explain the fewer-settings search and give cutting hints are the same for every design, so
+    they come from docs/.
     """
-    if re.fullmatch(rf"(/guides/({FOLDERS})/{NAME})?/{re.escape(EXPLANATION.name)}", url_path):
-        return EXPLANATION
+    for shared in (EXPLANATION, HINTS):
+        if re.fullmatch(rf"(/guides/({FOLDERS})/{NAME})?/{re.escape(shared.name)}", url_path):
+            return shared
     match = re.fullmatch(rf"/guides/({FOLDERS})/({NAME})/\2-guide\.html", url_path)
     if not match:
         return None

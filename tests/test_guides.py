@@ -11,6 +11,7 @@ import birdhouse_guide
 from common.drawing import paint_order
 from common.guide_common import fmt, markdown_table
 from common.guide_document import to_markdown
+from common.cutting_order import HINTS
 from fewer_settings import EXPLANATION
 from shelf.shoe_shelf_model import VERSION as SHELF_VERSION, Params, Shelf, block_screws
 from shelf.shoe_shelf_views import exploded_boxes
@@ -53,7 +54,7 @@ class ShoeShelfGuideTests(unittest.TestCase):
             guide = files["test-shelf-guide.md"].read_text()
             self.assertIn("![Front view](test-shelf-01_front.svg)", guide)
             svg_names = [name for name in files if name.endswith(".svg")]
-            self.assertEqual(len(svg_names), 14)
+            self.assertEqual(len(svg_names), 15)
             for name in svg_names:
                 root = ET.parse(files[name]).getroot()
                 self.assertEqual(root.tag, "{http://www.w3.org/2000/svg}svg")
@@ -291,7 +292,7 @@ class ModelVersionTests(unittest.TestCase):
                 with contextlib.redirect_stdout(io.StringIO()):
                     self.assertEqual(main(["--name", "box", "--out", output]), 0)
                 for path in (path for path in Path(output).rglob("*") if path.is_file()):
-                    if path.name == EXPLANATION.name:           # not about one model
+                    if path.name in (EXPLANATION.name, HINTS.name):           # not about one model
                         continue
                     text = path.read_text(encoding="utf-8")
                     with self.subTest(file=path.name, model=label):

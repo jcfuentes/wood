@@ -80,7 +80,7 @@ class GoldenRatioTests(unittest.TestCase):
                     self.assertEqual(c["outside"], design.outside)
                     pair = new[c["change"]], new[c["keep"]]
                     self.assertAlmostEqual(max(pair) / min(pair) / GOLDEN, 1, delta=MARGIN)
-                    self.assertEqual((c["settings"], c["boards"]), (len(cutting_order(boards)), len(boards)))
+                    self.assertEqual((c["settings"], c["boards"]), (len(cutting_order(boards, design.cut_first)), len(boards)))
                     self.assertLessEqual(warning_kinds(design.warn), warning_kinds(before.warn))
 
     def test_impractical_changes_get_a_reason(self):

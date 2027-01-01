@@ -17,6 +17,7 @@ from pathlib import Path
 import birdhouse_guide
 import shoe_shelf
 import tray
+from common.cutting_order import HINTS
 from fewer_settings import EXPLANATION
 from models import MODELS
 
@@ -40,8 +41,9 @@ def generate(case, folder):
             raise RuntimeError(f"{case} could not be generated")
     design, = Path(folder).glob("*/" + case)
     files = read(design)
-    if files.pop(EXPLANATION.name) != EXPLANATION.read_text(encoding="utf-8"):     # the same for every design
-        raise RuntimeError(f"{case} has another copy of {EXPLANATION.name}")
+    for shared in (EXPLANATION, HINTS):                                            # the same for every design
+        if files.pop(shared.name) != shared.read_text(encoding="utf-8"):
+            raise RuntimeError(f"{case} has another copy of {shared.name}")
     return files
 
 
@@ -81,7 +83,7 @@ class GoldenTests(unittest.TestCase):
         for suffix in ("-guide.md", "-guide.html"):
             text, = (text for name, text in files.items() if name.endswith(suffix))
             ids = re.findall(r'<marker id="([^"]+)"', text)
-            self.assertEqual((len(ids), len(set(ids))), (14, 14), suffix)
+            self.assertEqual((len(ids), len(set(ids))), (15, 15), suffix)
 
 
 def update():

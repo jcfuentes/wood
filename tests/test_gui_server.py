@@ -120,7 +120,7 @@ class GuiServerTests(unittest.TestCase):
         self.assertEqual(len(balloons), len(set(balloons)))
         self.assertEqual(set(re.findall(r'popovertarget="([^"]+)"', html)), set(balloons))
         for script, title, count in (("birdhouse", "Design and materials", 9), ("shoe_shelf", "Shelf dimensions", 7),
-                                     ("shoe_shelf", "Stock and construction", 10), ("tray", "Tray dimensions", 3),
+                                     ("shoe_shelf", "Stock and construction", 11), ("tray", "Tray dimensions", 3),
                                      ("tray", "Stock and construction", 7)):
             form = html[html.index(f'<form data-script="{script}"'):]
             section = re.search(rf'>{title}</h3>(.*?)<div class="divider">', form, re.DOTALL).group(1)

@@ -26,9 +26,9 @@ def changes(found):
 class FewerSettingsTests(unittest.TestCase):
     def test_default_shelf_joins_the_rails_and_blocks(self):
         found = shoe_shelf.suggest_sizes(shelf())
-        self.assertEqual(found["now"]["settings"], [1000, 740, 279, 270, 120])
+        self.assertEqual(found["now"]["settings"], [120, 1000, 740, 279, 270])
         self.assertEqual(changes(found), [{"depth": 311}, {"clear": 259}])
-        self.assertEqual([s["settings"] for s in found["suggestions"]], [[1000, 740, 270, 120], [1000, 758, 279, 120]])
+        self.assertEqual([s["settings"] for s in found["suggestions"]], [[120, 1000, 740, 270], [120, 1000, 758, 279]])
 
     def test_a_set_total_height_is_changed_instead_of_the_ignored_clear_height(self):
         found = shoe_shelf.suggest_sizes(shelf("--height", "750"))
@@ -54,7 +54,7 @@ class FewerSettingsTests(unittest.TestCase):
                         setattr(changed, change["name"], change["to"])
                     design = module.make_design(changed)
                     boards = design.board_pieces()
-                    self.assertEqual([length for length, _ in cutting_order(boards)], s["settings"])
+                    self.assertEqual([length for length, _ in cutting_order(boards, getattr(design, "cut_first", None))], s["settings"])
                     self.assertLess(len(s["settings"]), len(found["now"]["settings"]))
                     self.assertEqual(len(boards), s["boards"])
                     self.assertTrue(s["joined"])
@@ -83,7 +83,7 @@ class FewerSettingsTests(unittest.TestCase):
                 except ValueError:
                     continue
                 if warning_kinds(design.warn) <= allowed:
-                    fewest = min(fewest, len(cutting_order(design.board_pieces())))
+                    fewest = min(fewest, len(cutting_order(design.board_pieces(), getattr(design, "cut_first", None))))
             found = suggest(module.make_design, args, {name: name for name in names}, limit)
             best = min([len(found["now"]["settings"])] + [len(s["settings"]) for s in found["suggestions"]])
             with self.subTest(options=options):

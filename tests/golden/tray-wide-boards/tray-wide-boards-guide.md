@@ -2,7 +2,7 @@
 
 > Keep this file and the `.svg` files in the same folder so the images show up.
 
-**Tray model 1.0**
+**Tray model 1.1**
 
 **Contents**
 
@@ -77,6 +77,8 @@ Your computer works this out with ordinary arithmetic when it makes the guide:
 3. Measure the first piece. Correct the stop if needed before you cut the others.
 4. Write the name on each piece straight away. Push the fresh end of the board against the stop for the next one.
 5. Put the rest of the board aside for the later settings. Do not cut a shorter piece early.
+
+[Cutting hints: short pieces, straight cuts and clean edges, with drawings](cutting-hints.html)
 
 **Setting 1: 600 mm** (5 pieces)
 

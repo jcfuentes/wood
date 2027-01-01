@@ -20,7 +20,7 @@ from common.guide_settings import settings_rows
 from common.strength import GRAVITY, sag, shortest_screw
 from fewer_settings import add_suggestions
 
-VERSION = "1.0"          # raise it when the design changes
+VERSION = "1.1"          # raise it when the design changes
 NAMES = {"F": "Front and back", "E": "End", "B": "Bottom slat"}
 KINDS = {"F": "leg", "E": "rail", "B": "slat"}      # colours in the drawings, from KIND in src/common/drawing.py
 MIN_THICKNESS = 12       # mm: thinner boards split when a 4 mm screw goes into their edge

@@ -27,6 +27,7 @@ In `.artifacts/tray/<name>/`:
 - `<name>-guide.md`: the same guide for Markdown readers: cut list, what you need, assembly, and checklist
 - `<name>-settings.json`: the settings and model version, for the browser summary
 - `fewer-settings.html`: how the suggestions for fewer saw settings are calculated, the same page for every design
+- `cutting-hints.html`: how to cut short pieces, straight lines and clean edges, the same page for every design
 - `<name>-exploded-view.svg`, `<name>-top-view.svg`, `<name>-side-view.svg` and `<name>-cutting-plan.svg`: the drawings
 
 ## What it checks
@@ -54,3 +55,4 @@ the design:
 | Version | Change |
 |---|---|
 | 1.0 | First version |
+| 1.1 | How to cut short pieces safely |

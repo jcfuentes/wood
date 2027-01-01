@@ -1,7 +1,7 @@
 {
   "format": 1,
   "generator": "shoe-shelf",
-  "model_version": "1.6",
+  "model_version": "1.7",
   "title": "Shoe shelf with laminated 20x50 legs: build guide",
   "name": "shelf-diagonal",
   "settings": [
@@ -76,6 +76,11 @@
       "unit": "mm"
     },
     {
+      "label": "Spacer sets",
+      "value": 1,
+      "unit": ""
+    },
+    {
       "label": "Load for the sag check",
       "value": 15.0,
       "unit": "kg per level"
@@ -118,6 +123,7 @@
     "trim": 10.0,
     "fit": 1.0,
     "load": 15.0,
+    "spacer_sets": 1,
     "limit": 30.0,
     "diagonal": true,
     "no_brace": false,

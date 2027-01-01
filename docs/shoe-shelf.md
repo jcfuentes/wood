@@ -19,7 +19,8 @@ In `.artifacts/shoe-shelf/<name>/`:
 - `<name>-guide.md`: the same guide for Markdown readers: parameters, cut list, hardware, checks, and assembly
 - `<name>-settings.json`: the settings and model version, for the browser summary
 - `fewer-settings.html`: how the suggestions for fewer saw settings are calculated, the same page for every design
-- `<name>-01_front.svg` to `<name>-14_cutting_plan.svg`: the drawings
+- `cutting-hints.html`: how to cut short pieces, straight lines and clean edges, the same page for every design
+- `<name>-01_front.svg` to `<name>-15_spacer_check.svg`: the drawings
 
 `--inline` embeds the drawings in the Markdown instead of writing separate SVG
 files.
@@ -35,6 +36,8 @@ files.
 - `--trim` sets how much is cut off one end of every board before the first piece, to
   start from a clean square end (10 mm by default). The cutting plan leaves room for it.
   Use 0 if the ends are already square.
+- `--spacer-sets` sets how many spacers are cut: one set for each leg you glue at the same
+  time (1 by default), with one spacer for each level. Use 0 if you already have them.
 - `--robot-height` sets the robot vacuum height used by the clearance warning.
 
 The guide warns about designs that can be built but may cause trouble, such as
@@ -60,6 +63,19 @@ that is about 75 kg per level.
 Screw lengths follow the stock thickness: block and slat screws keep at least
 4 mm of wood over the tip, and rail screws reach 30 mm into the end grain.
 
+## Spacers
+
+Spacers keep the pockets for the rails open while a leg is glued. They come first in the
+cutting order, and the guide shows how to check them before the rest is cut.
+
+- They are not thin slices. The board's own thickness is the size that matters, and the
+  spacer stands on its end, so only the length is cut.
+- The length is free. It is the shortest block or rail length between 100 and 200 mm, so the
+  saw needs no extra setting; parts of that length are then cut first too. Without such a
+  part it is 120 mm, with its own setting.
+- They are laid out on the boards like the other parts. The guide says so when they need
+  one more board.
+
 ## Model version
 
 `VERSION` in `src/shelf/shoe_shelf_model.py` is the version of this design. It is shown in
@@ -80,6 +96,7 @@ the same commit as a change to the design:
 | 1.4 | The largest size change in the search for fewer length settings can be chosen |
 | 1.5 | End trim: a strip is cut off one end of every board first. The parts are the same, but some can come from another board |
 | 1.6 | Estimated maximum load. The parts are the same |
+| 1.7 | Spacers in the cut list, cut first, a way to check them, and how to cut short pieces safely. The parts of the shelf are the same, but some can come from another board |
 
 ## Code
 

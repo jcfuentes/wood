@@ -10,7 +10,8 @@ The [tray](tray.md) is the smallest complete design, all in one file. Copy it an
 copy. These steps make a crate:
 
 1. Copy the file: `cp src/tray.py src/crate.py`.
-2. In `src/crate.py`, replace `TRAY` with `CRATE` everywhere, and change these four in the
+2. In `src/crate.py`, replace `TRAY` with `CRATE` everywhere, set `VERSION = "1.0"`
+   near the top, and change these four in the
    description at the end:
 
    ```python
@@ -38,7 +39,7 @@ copy. These steps make a crate:
 4. Run `python3 src/crate.py`, or start `python3 src/gui_server.py` and open the new tab.
 
 It still draws a tray. Now change the sizes, parts, drawings and text, one at a time, and look
-at the guide after each change. Start its version at 1.0.
+at the guide after each change.
 
 ## The four parts of a model
 

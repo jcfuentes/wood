@@ -247,6 +247,12 @@ class GuiHttpTests(unittest.TestCase):
             self.assertIn("How fewer saw settings are found", text)
         self.assertEqual(self.request("GET", "/guides/other/any-design/fewer-settings.html")[0], 404)
 
+    def test_gives_cutting_hints(self):
+        for address in ("/cutting-hints.html", "/guides/tray/any-design/cutting-hints.html"):
+            status, _, text = self.request("GET", address)
+            self.assertEqual(status, 200, address)
+            self.assertIn("Cutting hints", text)
+
     def test_suggests_sizes_for_the_form(self):
         for script, expected in (("birdhouse", {"height": 260}), ("shoe_shelf", {"depth": 311})):
             with self.subTest(script=script):

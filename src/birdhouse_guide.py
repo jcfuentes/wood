@@ -28,7 +28,7 @@ from common.guide_document import Guide
 from common.guide_settings import settings_rows
 from fewer_settings import add_suggestions
 
-VERSION = "1.4"              # of this design; docs/birdhouse.md says when to raise it
+VERSION = "1.5"              # of this design; docs/birdhouse.md says when to raise it
 TITLE = "Birdhouse for tits: build and maintenance guide"
 S2 = math.sqrt(0.5)          # sin/cos of 45 degrees
 FLOOR_RECESS = 10.0          # mm: floor sits this far above the bottom edge of the walls
