@@ -90,6 +90,14 @@ Opening a guide after generating it took another click, and the links to earlier
 not look like something to press. If the browser blocks the new tab, the page says so and
 the button of ISSUE-039 is still there.
 
+## ISSUE-044: Delete a saved design from the browser page
+
+**Status: fixed.** Each guide in the list has a Delete button, which asks for confirmation.
+
+Trying out sizes leaves many designs behind, and they could only be removed by finding their
+folders in `.artifacts/`. Delete only the files that Wood made there: when you have put
+something else in the folder, keep that and say so.
+
 ## ISSUE-037: Estimate the maximum load of the shoe shelf
 
 **Status: fixed.** Shown below the drawing on the browser page, and at the top and in the checks of the guide.
