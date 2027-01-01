@@ -76,7 +76,8 @@ same drawing without the page, run `python3 src/preview.py shoe_shelf > shelf.sv
 A guide opens in a new browser tab as soon as it is generated; clear "Open it in a new tab" if
 you do not want that. The first time, your browser may ask to allow it. This works for guides
 saved in `.artifacts/`, the standard folder. Each tab of the page also starts with links to
-all guides you made for that design, newest first.
+all guides you made for that design, newest first. Delete removes a guide with its drawings
+and settings, after a confirmation. It cannot be undone, but your own files in that folder stay.
 
 The page also lists the settings of the designs saved in `.artifacts/`, opens
 their guides, and offers the list as Markdown to copy or download.

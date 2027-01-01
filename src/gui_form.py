@@ -87,6 +87,7 @@ def panel(model, visible):
         <h3 class="section-title">Your {name} guides</h3>
         <ul></ul>
       </nav>
+      <p class="delete-status hint" role="status" hidden></p>
       <figure class="preview">
         <img src="/preview/{model.folder}.svg" alt="Drawing of the {name} with the sizes on the form">
         <figcaption class="hint" role="status">Drawn with the sizes below. It changes when you change them.</figcaption>

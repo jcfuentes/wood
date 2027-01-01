@@ -181,6 +181,38 @@ class GuiHttpTests(unittest.TestCase):
         self.assertEqual(page.count('<input class="open-guide" type="checkbox" checked>'), len(gui_server.MODELS))
         self.assertEqual(gui_server.saved_guides(self.out / "missing"), {"birdhouse": [], "tray": [], "shoe_shelf": []})
 
+    def delete(self, script, name):
+        status, _, text = self.request("POST", "/delete", json.dumps({"script": script, "params": {"name": name}}),
+                                       {"Content-Type": "application/json"})
+        return status, json.loads(text)
+
+    def test_deletes_a_saved_guide_and_nothing_else(self):
+        for name in ("rack", "rack-2", "mine"):
+            self.generate({"script": "shoe_shelf", "params": {"name": name, "out": str(self.out)}})
+        shelves = self.out / "shoe-shelf"
+        (shelves / "mine" / "photo.jpg").write_text("")
+        (shelves / "mine" / "mine-notes.txt").write_text("")
+        with mock.patch.object(gui_server, "ARTIFACTS", self.out):
+            self.assertEqual(self.delete("shoe_shelf", "rack"), (200, {"ok": True, "message": "rack is deleted."}))
+            self.assertEqual(sorted(path.name for path in shelves.iterdir()), ["mine", "rack-2"])
+            self.assertTrue((shelves / "rack-2" / "rack-2-guide.html").is_file())
+            status, result = self.delete("shoe_shelf", "mine")
+            self.assertEqual((status, result["ok"]), (200, True))
+            self.assertIn("also holds mine-notes.txt, photo.jpg", result["message"])
+            self.assertEqual(sorted(path.name for path in (shelves / "mine").iterdir()), ["mine-notes.txt", "photo.jpg"])
+            before = sorted(self.out.rglob("*"))
+            for script, name, expected in (("shoe_shelf", "rack", 422), ("shoe_shelf", "../shoe-shelf/rack-2", 422),
+                                           ("tray", "rack-2", 422), ("table", "rack-2", 400), ("shoe_shelf", None, 400),
+                                           (["shoe_shelf"], "rack-2", 400)):
+                with self.subTest(script=script, name=name):
+                    self.assertEqual(self.delete(script, name)[0], expected)
+            self.assertEqual(self.request("POST", "/delete", "{}", {"Origin": "https://evil.example"})[0], 403)
+            with mock.patch.object(Path, "unlink", side_effect=PermissionError(13, "in use")):
+                status, result = self.delete("shoe_shelf", "rack-2")
+            self.assertEqual(status, 422)
+            self.assertIn("could not be deleted completely: in use", result["message"])
+            self.assertEqual(sorted(self.out.rglob("*")), before)
+
     def test_no_guide_link_for_other_folders(self):
         _, result = self.generate({"script": "birdhouse", "params": {"out": str(self.out)}})
         self.assertNotIn("guide", result)
