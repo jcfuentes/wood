@@ -178,6 +178,7 @@ class GuiHttpTests(unittest.TestCase):
         page = self.request("GET", "/")[2]
         for key in gui_server.MODELS:
             self.assertIn(f'<nav class="saved-guides" data-script="{key}"', page)
+        self.assertEqual(page.count('<input class="open-guide" type="checkbox" checked>'), len(gui_server.MODELS))
         self.assertEqual(gui_server.saved_guides(self.out / "missing"), {"birdhouse": [], "tray": [], "shoe_shelf": []})
 
     def test_no_guide_link_for_other_folders(self):

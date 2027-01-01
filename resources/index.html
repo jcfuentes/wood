@@ -59,9 +59,12 @@
     .check input { width: 16px; min-height: 16px; height: 16px; margin: 0; accent-color: var(--green); }
     .saved-guides { margin: 20px 26px 0; padding: 16px 18px; border: 1px solid #bbd7c2; border-radius: 10px; background: #f2f8f3; }
     .saved-guides .section-title { margin-bottom: 8px; }
-    .saved-guides ul { max-height: 190px; margin: 0; padding: 0; overflow-y: auto; list-style: none; }
+    .saved-guides ul { max-height: 220px; margin: 0; padding: 0; overflow-y: auto; list-style: none; }
     .saved-guides li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; padding: 5px 0; font-size: 14px; }
-    .saved-guides a { color: var(--green-dark); font-weight: 700; overflow-wrap: anywhere; }
+    .saved-guides a { padding: 7px 12px; border: 1px solid #b9c7bb; border-radius: 7px; background: white; color: var(--green-dark); font-weight: 700; text-decoration: none; overflow-wrap: anywhere; }
+    .saved-guides a:hover { border-color: var(--green); background: var(--green); color: white; }
+    .saved-guides a:focus-visible { outline: 3px solid #315d4255; outline-offset: -1px; }
+    .new-tab::after { content: ""; display: inline-block; width: .8em; height: .8em; margin-left: .5em; background: currentColor; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 10 10 2M3.5 2H10v6.5' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E") center / contain no-repeat; }
     .preview { margin: 0; padding: 22px 26px 0; text-align: center; }
     .preview img { display: inline-block; max-width: 100%; height: auto; margin-bottom: 8px; }    /* full size: smaller, its thin lines blur */
     .preview.outdated img { opacity: .35; }
@@ -448,6 +451,7 @@
           link.href = guide;
           link.target = "_blank";
           link.rel = "noopener";
+          link.className = "new-tab";
           link.textContent = name;
           const time = document.createElement("span");
           time.className = "hint";
@@ -462,7 +466,7 @@
       try {
         const [html, markdown] = await Promise.all([load("/configurations.html"), load("/configurations.md"), refreshGuides()]);
         summary.innerHTML = html;            // the server escapes all saved text
-        summary.querySelectorAll("a").forEach((link) => { link.target = "_blank"; link.rel = "noopener"; });
+        summary.querySelectorAll("a").forEach((link) => { link.target = "_blank"; link.rel = "noopener"; link.className = "new-tab"; });
         summaryMarkdown = markdown;
         markdownStatus.textContent = "Summary is up to date.";
       } catch (error) {
@@ -505,7 +509,7 @@
     async function send(address, form) {
       const params = {};
       for (const [key, value] of new FormData(form)) params[key] = value;
-      form.querySelectorAll('input[type="checkbox"]').forEach((input) => {
+      form.querySelectorAll('input[type="checkbox"][name]').forEach((input) => {
         params[input.name] = input.checked;
       });
       for (const input of form.querySelectorAll('input[type="number"]')) {
@@ -773,6 +777,9 @@
           if (data.guide) {
             guideLink.href = data.guide;
             guideLink.hidden = false;
+            if (form.querySelector(".open-guide").checked && !window.open(data.guide, "_blank")) {
+              title.textContent = "Guide generated. Your browser blocked the new tab, so open it here:";
+            }
           }
           if (data.ok) refreshConfigurations();
         } catch (error) {

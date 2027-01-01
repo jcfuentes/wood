@@ -93,9 +93,9 @@ def panel(model, visible):
         <p class="preview-note" role="status"{"" if note else " hidden"}>{escape(note)}</p>
       </figure>
       <form data-script="{model.key}" data-name="{name}" data-board="{escape(json.dumps(model.board))}">
-{divider.join(_section(model, title, options) for title, options in sections.items())}        <div class="actions"><button type="submit">Generate {name} guide</button><span class="hint">Runs locally with {escape(model.script)}</span></div>
+{divider.join(_section(model, title, options) for title, options in sections.items())}        <div class="actions"><button type="submit">Generate {name} guide</button><label class="check"><input class="open-guide" type="checkbox" checked>Open it in a new tab</label><span class="hint">Runs locally with {escape(model.script)}</span></div>
       </form>
-      <div class="result" aria-live="polite"><p class="result-title"></p><a class="result-link" target="_blank" rel="noopener" hidden>Open the guide in a new tab</a><pre></pre></div>
+      <div class="result" aria-live="polite"><p class="result-title"></p><a class="result-link new-tab" target="_blank" rel="noopener" hidden>Open the guide in a new tab</a><pre></pre></div>
     </section>
 '''
 
