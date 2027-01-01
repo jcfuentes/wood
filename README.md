@@ -73,7 +73,8 @@ Above each form is a drawing of the piece. It follows the sizes you enter, and s
 does the estimated maximum load below the shoe shelf. To get the
 same drawing without the page, run `python3 src/preview.py shoe_shelf > shelf.svg`.
 
-After you generate a guide, a button opens it in a new browser tab. This works for guides
+A guide opens in a new browser tab as soon as it is generated; clear "Open it in a new tab" if
+you do not want that. The first time, your browser may ask to allow it. This works for guides
 saved in `.artifacts/`, the standard folder. Each tab of the page also starts with links to
 all guides you made for that design, newest first.
 

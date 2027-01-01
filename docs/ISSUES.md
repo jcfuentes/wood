@@ -81,6 +81,15 @@ The page had only forms, so you could not see what a design looks like before ge
 guide. Show a drawing of each design above its form, and draw it again when a size changes.
 When the sizes cannot be built, say why.
 
+## ISSUE-043: Open a new guide straight away
+
+**Status: fixed.** A new guide opens in a new tab, unless you switch that off beside the
+button that generates it. Links that open a new tab have an arrow.
+
+Opening a guide after generating it took another click, and the links to earlier guides did
+not look like something to press. If the browser blocks the new tab, the page says so and
+the button of ISSUE-039 is still there.
+
 ## ISSUE-037: Estimate the maximum load of the shoe shelf
 
 **Status: fixed.** Shown below the drawing on the browser page, and at the top and in the checks of the guide.
