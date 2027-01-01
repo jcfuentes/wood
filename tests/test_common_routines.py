@@ -5,7 +5,7 @@ import xml.etree.ElementTree as ET
 from common.boards import BoardPlan, Part, cut_list
 from common.drawing import INK, Isometric, Svg, cutting_plan, label_column
 from common.guide_common import check_sizes, svg_document
-from common.strength import SCREW_LENGTHS, longest_screw, sag, shortest_screw
+from common.strength import SCREW_LENGTHS, longest_screw, most_force, most_post_force, round_down, sag, shortest_screw
 
 
 def parts(*lengths, code="S"):
@@ -53,6 +53,16 @@ class CheckTests(unittest.TestCase):
         self.assertAlmostEqual(new, 5 * 0.05 * 600 ** 4 / (384 * 9000 * 50 * 8000 / 12))
         self.assertEqual((later, limit), (2 * new, 2))
         self.assertAlmostEqual(sag(1200, 0.05, 50, 20)[0], 16 * new)
+
+    def test_most_force(self):
+        # 5.538 N/mm2 (18 * 0.6 / 1.3 / 1.5) on 50 * 20^2 / 6 mm3, 1 m long with the load in the middle
+        self.assertAlmostEqual(most_force(250, 0.5, 50, 20), 5.53846 * 3333.333 / 250, places=2)
+        self.assertAlmostEqual(most_force(250, 0.5, 50, 20, holes=10), 0.8 * most_force(250, 0.5, 50, 20))
+        self.assertAlmostEqual(most_force(1, 0.5, 50, 20), 0.70092 * 1000 / 0.75, places=1)       # very short: shear
+        self.assertAlmostEqual(most_post_force(10, 50, 20), 5538, delta=10)                         # very short: crushed
+        self.assertAlmostEqual(most_post_force(3000, 50, 20), 3.14159 ** 2 * 1846.15 * 33333.3 / 9e6, delta=2)    # buckles
+        self.assertEqual(most_post_force(500, 50, 20), most_post_force(500, 20, 50))
+        self.assertEqual([round_down(kg) for kg in (0.9, 9.9, 10, 76.4, 80)], [0, 9, 10, 75, 80])
 
 
 class DrawingTests(unittest.TestCase):

@@ -77,6 +77,7 @@ def panel(model, visible):
     sections[FILES] = sections.pop(FILES)                    # always last
     divider = '        <div class="divider"></div>\n'
     name = escape(model.name.lower())
+    note = model.preview_note(model.parse_arguments([]))
     return f'''    <section class="panel" id="{model.folder}-panel" role="tabpanel" aria-labelledby="{model.folder}-tab"{"" if visible else " hidden"}>
       <div class="panel-head">
         <h2>{escape(model.name)}</h2>
@@ -85,6 +86,7 @@ def panel(model, visible):
       <figure class="preview">
         <img src="/preview/{model.folder}.svg" alt="Drawing of the {name} with the sizes on the form">
         <figcaption class="hint" role="status">Drawn with the sizes below. It changes when you change them.</figcaption>
+        <p class="preview-note" role="status"{"" if note else " hidden"}>{escape(note)}</p>
       </figure>
       <form data-script="{model.key}" data-name="{name}" data-board="{escape(json.dumps(model.board))}">
 {divider.join(_section(model, title, options) for title, options in sections.items())}        <div class="actions"><button type="submit">Generate {name} guide</button><span class="hint">Runs locally with {escape(model.script)}</span></div>

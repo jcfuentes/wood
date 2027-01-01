@@ -100,6 +100,10 @@ class GuiHttpTests(unittest.TestCase):
         self.assertEqual(status, 200)
         ET.fromstring(larger["svg"])
         self.assertNotEqual(larger["svg"], standard["svg"])
+        self.assertIn("about 75 kg per level, 225 kg on the whole shelf", standard["note"])
+        self.assertIn(standard["note"], self.request("GET", "/")[2])
+        self.assertIn("300 kg on the whole shelf", larger["note"])
+        self.assertEqual(gui_server.draw_preview("tray", {})["note"], "")
         flat = gui_server.draw_preview("birdhouse", {"roof": "flat"})["svg"]
         self.assertTrue(flat.isascii(), "other characters can break on Windows")
         self.assertIn("&#216;28 mm", flat)

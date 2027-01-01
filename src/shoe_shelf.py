@@ -15,7 +15,7 @@ import sys
 
 from common.furniture import Model, Option, file_options, kerf_option, limit_option, trim_option
 from common.guide_common import fmt
-from shelf.shoe_shelf_guide import build, design_settings, guide_title
+from shelf.shoe_shelf_guide import build, design_settings, guide_title, load_note
 from shelf.shoe_shelf_model import NAME, VERSION, Params, Shelf
 
 
@@ -83,7 +83,7 @@ SHOE_SHELF = Model(
         Option("fit", "float", 1.0, "rails are cut this much shorter than the pocket, mm", "Rail fit tolerance",
                "How much shorter rails are cut, so they slide in.", STOCK, "mm", balloon="rail-fit"),
         Option("load", "float", 15.0, "kg per level for the sag check", "Load per level",
-               "Only used to check how far the slats bend.", STOCK, "kg", balloon="load"),
+               "Only used for checks. The maximum is below the drawing.", STOCK, "kg", balloon="load"),
         limit_option(STOCK),
         Option("diagonal", "bool", False, "diagonal back brace (3 levels or more)", "Diagonal back brace",
                section=STOCK, group="Back brace"),
@@ -101,6 +101,7 @@ SHOE_SHELF = Model(
     adjustable=adjustable,
     report=report,
     picture="05_exploded",
+    note=lambda shelf: f"Estimated maximum load: {load_note(shelf)}",
 )
 parse_arguments, suggest_sizes, main = SHOE_SHELF.parse_arguments, SHOE_SHELF.suggest_sizes, SHOE_SHELF.main
 

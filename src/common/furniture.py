@@ -110,6 +110,7 @@ class Model:
     report: Callable                             # (design, args) -> one line for the terminal
     picture: str                                 # drawing of the whole piece for the browser page: its file name without <name>- and .svg
     settings: Optional[Callable] = None          # (design, args) -> settings to save; without it, all options
+    note: Optional[Callable] = None              # (design) -> one line below that drawing, such as what the piece can carry
     intro: str = "All dimensions are in millimetres."      # on the form
 
     def __post_init__(self):
@@ -162,6 +163,10 @@ class Model:
         """SVG text of the drawing that shows the whole piece."""
         figures = self.guide(self.make_design(args), args, None).figures()
         return figures[f"{args.name}-{self.picture}.svg"]
+
+    def preview_note(self, args):
+        """The line below that drawing, or nothing."""
+        return self.note(self.make_design(args)) if self.note else ""
 
     def files(self, args):
         """(design, {file name: text}) of everything a design consists of."""

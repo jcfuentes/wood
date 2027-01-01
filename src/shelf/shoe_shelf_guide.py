@@ -50,6 +50,12 @@ def design_settings(sh, args):
     ]
 
 
+def load_note(sh):
+    """The estimated maximum load, for the guide and the browser page."""
+    total = f", {fmt(sh.max_load * sh.n)} kg on the whole shelf" if sh.n > 1 else ""
+    return f"about {fmt(sh.max_load)} kg per level{total}, standing still and spread evenly. Do not sit or stand on it."
+
+
 def build(sh, args, suggestions=None):
     p = sh.p
     plan = sh.plan()
@@ -89,6 +95,7 @@ def build(sh, args, suggestions=None):
     g.text(f"Generated for a shelf of **{fmt(sh.W)} mm wide, {fmt(sh.D)} mm deep and {fmt(sh.H)} mm high** "
       f"with **{sh.n} levels**, built from one stock profile of **{fmt(sh.t)} x {fmt(sh.w)} mm** "
       f"(boards of {fmt(p.stock)} mm). You need **{len(boards)} boards**. All dimensions in mm.")
+    g.text(f"**Estimated maximum load**: {load_note(sh)} Section 5 has the details.")
     if sh.warn:
         g.note("Warnings", sh.warn)
 
@@ -187,9 +194,15 @@ def build(sh, args, suggestions=None):
         d0 = sh.sag(sh.W - sh.w)
         g.bullet(f"Without the centre legs the span would be {fmt(sh.W - sh.w)} mm: {fmt(d0[0], 2)} mm, "
           f"{fmt(d0[1], 2)} mm after creep.")
+    parts = sh.load_limits()
+    g.bullet(f"**Estimated maximum load**: {load_note(sh)} The {min(parts, key=parts.get)} are the weakest part.")
+    g.bullet(f"One heavy object in the middle of a single slat: at most about {fmt(sh.max_slat_load)} kg. "
+      "Put heavy things across several slats and close to the legs.")
     g.bullet(f"**Tipping**: with the load centred, the shelf tips at about {fmt(tilt, 0)} degrees. "
       "Fix it to the wall anyway.")
     g.bullet(f"**Robot**: clearance {fmt(sh.robot)} mm under the rails, free gap between legs {fmt(sh.bay)} mm.")
+    g.text("The maximum load is a calculation, not a test. It counts on sound softwood without large knots, legs glued as "
+      "described here, and wall anchors. It includes a safety margin for a load that stays for years.")
 
     g.heading(2, "6. Views")
     g.heading(3, "6.1 Front view")

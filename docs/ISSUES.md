@@ -81,6 +81,15 @@ The page had only forms, so you could not see what a design looks like before ge
 guide. Show a drawing of each design above its form, and draw it again when a size changes.
 When the sizes cannot be built, say why.
 
+## ISSUE-037: Estimate the maximum load of the shoe shelf
+
+**Status: fixed.** Shown below the drawing on the browser page, and at the top and in the checks of the guide.
+`docs/shoe-shelf.md` explains the calculation.
+
+The load per level was only an entered value for the bending check, so nothing said how much
+the shelf can carry. Estimate it from the sizes: what the slats, rails and legs can take, with
+a safety margin, for each level and for the whole shelf.
+
 ## ISSUE-036: Keep the drawings sharp on a normal screen
 
 **Status: fixed.** Drawings show at full size, with level and upright lines on whole pixels.

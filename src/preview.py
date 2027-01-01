@@ -7,6 +7,7 @@ Takes the same options as the generators. The browser page shows this drawing ab
 """
 
 import argparse
+import json
 import sys
 
 from models import MODELS
@@ -16,14 +17,17 @@ def main(argv=None):
     ap = argparse.ArgumentParser(allow_abbrev=False, epilog="All other options go to the generator.",
                                  description="Write a drawing of a design as SVG.")
     ap.add_argument("generator", choices=MODELS)
+    ap.add_argument("--json", action="store_true", help="write the drawing and the line below it as JSON")
     options, rest = ap.parse_known_args(argv)
     model = MODELS[options.generator]
     try:
-        drawing = model.preview(model.parse_arguments(rest))
+        args = model.parse_arguments(rest)
+        drawing, note = model.preview(args), model.preview_note(args)
     except ValueError as error:
         print(f"Cannot build this design:\n{error}", file=sys.stderr)
         return 1
-    print(drawing.encode("ascii", "xmlcharrefreplace").decode())      # × and ° survive any terminal encoding, also on Windows
+    drawing = drawing.encode("ascii", "xmlcharrefreplace").decode()      # × and ° survive any terminal encoding, also on Windows
+    print(json.dumps({"svg": drawing, "note": note}) if options.json else drawing)
     return 0
 
 
