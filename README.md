@@ -69,6 +69,9 @@ The ? buttons beside the size, material and construction settings explain each o
 drawing. The texts are at the end of `resources/index.html` and the drawings in
 `resources/help/`; they show the default sizes, so update them if a default changes.
 
+Above each form is a drawing of the piece. It follows the sizes you enter. To get the
+same drawing without the page, run `python3 src/preview.py shoe_shelf > shelf.svg`.
+
 The page also lists the settings of the designs saved in `.artifacts/`, opens
 their guides, and offers the list as Markdown to copy or download.
 

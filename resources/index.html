@@ -57,6 +57,9 @@
     .toggle-grid { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
     .check { display: inline-flex; align-items: center; gap: 9px; min-height: 42px; padding: 9px 12px; border: 1px solid #ccd2c8; border-radius: 8px; font-size: 13px; font-weight: 650; cursor: pointer; }
     .check input { width: 16px; min-height: 16px; height: 16px; margin: 0; accent-color: var(--green); }
+    .preview { margin: 0; padding: 22px 26px 0; text-align: center; }
+    .preview img { display: block; width: 100%; height: 440px; margin-bottom: 8px; object-fit: contain; }
+    .preview.outdated img { opacity: .35; }
     .divider { height: 1px; margin: 22px 0; background: var(--line); }
     .actions { display: flex; align-items: center; gap: 14px; margin-top: 24px; }
     button[type="submit"] { min-height: 45px; padding: 0 19px; border: 0; border-radius: 8px; background: var(--green); color: white; font: inherit; font-weight: 750; cursor: pointer; }
@@ -487,6 +490,49 @@
       return response.json();
     }
 
+    // The drawing follows the form, a moment after the last change. A form waits for one drawing before it asks for the next.
+    const drawing = new WeakMap();
+    async function drawPreview(form) {
+      const figure = form.closest(".panel").querySelector(".preview");
+      let problem = "";
+      try {
+        if (!form.checkValidity()) throw new Error("Some fields are empty or not valid.");
+        const data = await send("/preview", form);
+        if (!data.ok) throw new Error(data.message || data.error);
+        figure.querySelector("img").src = `data:image/svg+xml,${encodeURIComponent(data.svg)}`;
+      } catch (error) {
+        problem = error.message;
+      }
+      figure.classList.toggle("outdated", problem !== "");
+      figure.querySelector("figcaption").textContent = problem ? `These sizes could not be drawn. ${problem}` : "Drawn with the sizes below.";
+    }
+    function refreshPreview(form) {
+      const state = drawing.get(form) || { busy: false, again: false };
+      drawing.set(form, state);
+      clearTimeout(state.timer);
+      state.timer = setTimeout(async () => {
+        state.again = true;
+        if (state.busy) return;
+        state.busy = true;
+        while (state.again) {
+          state.again = false;
+          await drawPreview(form);
+        }
+        state.busy = false;
+      }, 500);
+    }
+
+    // After a reload or the back button, the browser may fill in earlier sizes again.
+    window.addEventListener("pageshow", () => {
+      for (const form of document.querySelectorAll("form[data-script]")) {
+        const changed = [...form.elements].some((field) =>
+          field.type === "checkbox" ? field.checked !== field.defaultChecked
+            : field.tagName === "SELECT" ? !field.selectedOptions[0].defaultSelected
+              : field.tagName === "INPUT" && field.value !== field.defaultValue);
+        if (changed) refreshPreview(form);
+      }
+    });
+
     const settingsButton = document.getElementById("find-settings");
     const settingsStatus = document.getElementById("settings-status");
     const settingsResult = document.getElementById("settings-result");
@@ -504,6 +550,7 @@
     });
     function applySizes(form, choice, status) {
       for (const change of choice.changes) form.elements[change.name].value = change.to;
+      refreshPreview(form);
       clearSettings();
       clearGolden();
       clearBoards();
@@ -618,6 +665,7 @@
     function applyBoard(form, board) {
       const fields = JSON.parse(form.dataset.board);
       for (const [key, name] of Object.entries(fields)) form.elements[name].value = board[key];
+      refreshPreview(form);
       boardsStatus.textContent = `The form now uses ${board.thickness} × ${board.width} × ${board.length} mm boards. Generate the guide to continue.`;
     }
     boardsButton.addEventListener("click", async () => {
@@ -668,6 +716,9 @@
       form.addEventListener("input", clearBoards);
       form.addEventListener("input", clearSettings);
       form.addEventListener("input", clearGolden);
+      form.addEventListener("input", (event) => {
+        if (!["name", "out"].includes(event.target.name)) refreshPreview(form);
+      });
       form.addEventListener("submit", async (event) => {
         event.preventDefault();
         const button = form.querySelector('button[type="submit"]');

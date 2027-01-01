@@ -100,6 +100,7 @@ SHOE_SHELF = Model(
     settings=design_settings,
     adjustable=adjustable,
     report=report,
+    picture="05_exploded",
 )
 parse_arguments, suggest_sizes, main = SHOE_SHELF.parse_arguments, SHOE_SHELF.suggest_sizes, SHOE_SHELF.main
 

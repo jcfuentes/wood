@@ -688,6 +688,7 @@ BIRDHOUSE = Model(
     guide=guide_content,
     adjustable=lambda args: {"height": "Wall height"},      # the other sizes follow from the boards you buy
     report=lambda d, args: f"{len(d.boards)} board(s) of {f(d.W)} x {f(d.L)} mm needed.",
+    picture="views",
 )
 parse_arguments, suggest_sizes, main = BIRDHOUSE.parse_arguments, BIRDHOUSE.suggest_sizes, BIRDHOUSE.main
 

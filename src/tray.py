@@ -246,6 +246,7 @@ TRAY = Model(
     guide=guide,
     adjustable=lambda args: {"width": "Outer width", "depth": "Outer depth"},
     report=lambda tray, args: f"{len(tray.plan.boards)} board(s) of {fmt(args.stock)} mm needed.",
+    picture="exploded-view",
 )
 
 if __name__ == "__main__":

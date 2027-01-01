@@ -108,6 +108,7 @@ class Model:
     guide: Callable                              # (design, args, suggestions) -> Guide
     adjustable: Callable                         # (args) -> {option name: label} of sizes that may change for fewer settings
     report: Callable                             # (design, args) -> one line for the terminal
+    picture: str                                 # drawing of the whole piece for the browser page: its file name without <name>- and .svg
     settings: Optional[Callable] = None          # (design, args) -> settings to save; without it, all options
     intro: str = "All dimensions are in millimetres."      # on the form
 
@@ -156,6 +157,11 @@ class Model:
         if self.settings:
             return self.settings(design, args)
         return [option_setting(option, getattr(args, option.name)) for option in self.options if option.name != "out"]
+
+    def preview(self, args):
+        """SVG text of the drawing that shows the whole piece."""
+        figures = self.guide(self.make_design(args), args, None).figures()
+        return figures[f"{args.name}-{self.picture}.svg"]
 
     def files(self, args):
         """(design, {file name: text}) of everything a design consists of."""

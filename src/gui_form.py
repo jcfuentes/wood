@@ -82,6 +82,10 @@ def panel(model, visible):
         <h2>{escape(model.name)}</h2>
         <p>{escape(model.intro)}</p>
       </div>
+      <figure class="preview">
+        <img src="/preview/{model.folder}.svg" alt="Drawing of the {name} with the sizes on the form">
+        <figcaption class="hint" role="status">Drawn with the sizes below. It changes when you change them.</figcaption>
+      </figure>
       <form data-script="{model.key}" data-name="{name}" data-board="{escape(json.dumps(model.board))}">
 {divider.join(_section(model, title, options) for title, options in sections.items())}        <div class="actions"><button type="submit">Generate {name} guide</button><span class="hint">Runs locally with {escape(model.script)}</span></div>
       </form>
