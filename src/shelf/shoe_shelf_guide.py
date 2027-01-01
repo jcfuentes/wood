@@ -95,6 +95,7 @@ def build(sh, args, suggestions=None):
     g.text(f"Generated for a shelf of **{fmt(sh.W)} mm wide, {fmt(sh.D)} mm deep and {fmt(sh.H)} mm high** "
       f"with **{sh.n} levels**, built from one stock profile of **{fmt(sh.t)} x {fmt(sh.w)} mm** "
       f"(boards of {fmt(p.stock)} mm). You need **{len(boards)} boards**. All dimensions in mm.")
+    g.text(f"**Estimated maximum load**: {load_note(sh)} Section 5 has the details.")
     if sh.warn:
         g.note("Warnings", sh.warn)
     g.index()

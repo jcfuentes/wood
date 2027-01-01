@@ -6,6 +6,8 @@
 
 Generated for a shelf of **1500 mm wide, 320 mm deep and 1030 mm high** with **4 levels**, built from one stock profile of **20 x 50 mm** (boards of 2400 mm). You need **21 boards**. All dimensions in mm.
 
+**Estimated maximum load**: about 110 kg per level, 440 kg on the whole shelf, standing still and spread evenly. Do not sit or stand on it. Section 5 has the details.
+
 **Contents**
 
 - [1. Parameters and derived dimensions](#1-parameters-and-derived-dimensions)

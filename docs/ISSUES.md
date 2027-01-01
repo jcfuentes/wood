@@ -83,7 +83,7 @@ When the sizes cannot be built, say why.
 
 ## ISSUE-037: Estimate the maximum load of the shoe shelf
 
-**Status: fixed.** Shown below the drawing on the browser page and in the checks of the guide.
+**Status: fixed.** Shown below the drawing on the browser page, and at the top and in the checks of the guide.
 `docs/shoe-shelf.md` explains the calculation.
 
 The load per level was only an entered value for the bending check, so nothing said how much
