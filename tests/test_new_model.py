@@ -11,6 +11,8 @@ import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+import tray
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -25,7 +27,7 @@ class NewModelTests(unittest.TestCase):
         steps = (ROOT / "docs" / "new-model.md").read_text(encoding="utf-8").replace("\n   ", "\n")
 
         crate = (ROOT / "src" / "tray.py").read_text(encoding="utf-8").replace("TRAY", "CRATE")
-        for old, new in (('key="tray"', 'key="crate"'), ('name="Tray"', 'name="Crate"'),
+        for old, new in ((f'VERSION = "{tray.VERSION}"', 'VERSION = "1.0"'), ('key="tray"', 'key="crate"'), ('name="Tray"', 'name="Crate"'),
                          ('script="tray.py"', 'script="crate.py"'), ('*file_options("tray")', '*file_options("crate")')):
             if crate.count(old) != 1 or new not in steps:
                 raise AssertionError(f"docs/new-model.md and src/tray.py do not agree about {old}")
