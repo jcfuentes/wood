@@ -19,6 +19,7 @@ In `.artifacts/shoe-shelf/<name>/`:
 - `<name>-guide.md`: the same guide for Markdown readers: parameters, cut list, hardware, checks, and assembly
 - `<name>-settings.json`: the settings and model version, for the browser summary
 - `fewer-settings.html`: how the suggestions for fewer saw settings are calculated, the same page for every design
+- `cutting-hints.html`: how to cut short pieces, straight lines and clean edges, the same page for every design
 - `<name>-01_front.svg` to `<name>-15_spacer_check.svg`: the drawings
 
 `--inline` embeds the drawings in the Markdown instead of writing separate SVG
@@ -95,7 +96,7 @@ the same commit as a change to the design:
 | 1.4 | The largest size change in the search for fewer length settings can be chosen |
 | 1.5 | End trim: a strip is cut off one end of every board first. The parts are the same, but some can come from another board |
 | 1.6 | Estimated maximum load. The parts are the same |
-| 1.7 | Spacers in the cut list, cut first, and a way to check them. The parts of the shelf are the same, but some can come from another board |
+| 1.7 | Spacers in the cut list, cut first, a way to check them, and how to cut short pieces safely. The parts of the shelf are the same, but some can come from another board |
 
 ## Code
 

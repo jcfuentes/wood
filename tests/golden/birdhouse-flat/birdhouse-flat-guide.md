@@ -2,7 +2,7 @@
 
 > Keep this file and the `.svg` files in the same folder so the images show up.
 
-**Birdhouse model 1.4**
+**Birdhouse model 1.5**
 
 Generated for boards **160 mm wide, 20 mm thick and 1500 mm long**. Only crosscuts are needed, so every piece keeps the full 160 mm width. You need **1 board**.
 
@@ -112,6 +112,14 @@ Your computer works this out with ordinary arithmetic when it makes the guide:
 3. Measure the first piece. Correct the stop if needed before you cut the others.
 4. Write the name on each piece straight away. Push the fresh end of the board against the stop for the next one.
 5. Put the rest of the board aside for the later settings. Do not cut a shorter piece early.
+
+> **Short pieces: setting 3 (120 mm)**
+>
+> - **Test the clamp first.** With the saw unplugged or its battery out, clamp a piece of this length in the jig and push it hard with your hand. Use the jig only if it does not move. Kreg says not to cut pieces that are too small to be securely held or clamped, and gives no smallest length.
+> - **If it moves, or the clamp cannot reach it, leave the jig.** The easiest way is a hand saw, in a mitre box if the board fits. With the circular saw: clamp only the long part of the board, let the short piece stick out over the edge of the bench, run the saw along a square clamped to the long part, and let the piece drop.
+> - **Never hold a short piece with your hand**, and use no stop when the piece must drop: it would be pinched between the stop and the blade.
+
+[Cutting hints: short pieces, straight cuts and clean edges, with drawings](cutting-hints.html)
 
 **Setting 1: 270 mm** (3 pieces)
 

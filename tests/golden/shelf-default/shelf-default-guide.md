@@ -117,7 +117,8 @@ A spacer stands in a pocket and holds it open while the leg is glued, where a ra
 > **Never saw a thin slice**
 >
 > - The 20 mm that matters is the thickness of the board, so you only cut the length. The spacer then stands on its end.
-> - A slice that thin cannot be clamped. Kreg's manual says not to cut pieces that are too small to be securely held or clamped. If your clamps cannot hold 120 mm beside the saw, cut the spacers longer or use a hand saw: their length does not have to be exact.
+> - A slice that thin cannot be clamped, and a loose piece can be thrown back at you.
+> - Test whether your clamps hold 120 mm in the jig. The cutting order below says how, and what to do if they do not. The length of a spacer does not have to be exact, so a hand saw is fine.
 
 ![Spacer check](shelf-default-15_spacer_check.svg)
 
@@ -178,6 +179,14 @@ In this design: change the depth from 320 to 311 mm, and the parts of 279 and 27
 3. Measure the first piece. Correct the stop if needed before you cut the others.
 4. Write the name on each piece straight away. Push the fresh end of the board against the stop for the next one.
 5. Put the rest of the board aside for the later settings. Do not cut a piece of a later setting early.
+
+> **Short pieces: setting 1 (120 mm)**
+>
+> - **Test the clamp first.** With the saw unplugged or its battery out, clamp a piece of this length in the jig and push it hard with your hand. Use the jig only if it does not move. Kreg says not to cut pieces that are too small to be securely held or clamped, and gives no smallest length.
+> - **If it moves, or the clamp cannot reach it, leave the jig.** The easiest way is a hand saw, in a mitre box if the board fits. With the circular saw: clamp only the long part of the board, let the short piece stick out over the edge of the bench, run the saw along a square clamped to the long part, and let the piece drop.
+> - **Never hold a short piece with your hand**, and use no stop when the piece must drop: it would be pinched between the stop and the blade.
+
+[Cutting hints: short pieces, straight cuts and clean edges, with drawings](cutting-hints.html)
 
 **Setting 1: 120 mm** (9 pieces)
 

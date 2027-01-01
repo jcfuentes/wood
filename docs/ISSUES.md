@@ -124,6 +124,15 @@ The guide used spacers to glue the legs but never said to cut them. They are sma
 should be cut first, while the boards are long and easy to clamp. Show how to check that they
 are right, and allow more than one set to glue several legs at the same time.
 
+## ISSUE-042: Cut short pieces safely, and give cutting hints
+
+**Status: fixed.** The cutting order of every guide says how to test the clamps for short pieces
+and what to do without the jig. `docs/cutting-hints.html` has more hints, with drawings.
+
+The clamps of the Kreg station may not hold pieces of 120 mm, and its manual gives no smallest
+length. Say how to find out, and describe a safe way to cut them with a hand circular saw and
+without the jig. Put other hints for cutting on a separate page that the guides link to.
+
 ## ISSUE-036: Keep the drawings sharp on a normal screen
 
 **Status: fixed.** Drawings show at full size, with level and upright lines on whole pixels.

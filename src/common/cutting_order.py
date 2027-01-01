@@ -7,12 +7,15 @@ can go before all the others, for helpers that are checked before the rest is cu
 """
 
 from collections import Counter
+from pathlib import Path
 
 from common.guide_common import fmt
 
 JIG_NAME = "Kreg Crosscut Station KMA4100"
 JIG_URL = ("https://www.kregtool.com/de/produkte/saegesysteme/fuer-handkreissaegen/"
            "mobile-kappstation/KMA4100.html")
+HINTS = Path(__file__).resolve().parents[2] / "docs" / "cutting-hints.html"     # the guides link to it
+SHORT = 200         # mm: below this a guide tells to check that the clamps hold the piece. Kreg gives no minimum.
 JIG_WIDTH, JIG_THICKNESS = 305, 38          # mm: square-cut limits on that page, read 2026-12-23
 
 
@@ -83,6 +86,19 @@ def add_cutting_order(guide, boards, *, width, thickness, kerf, first, angles=Fa
     guide.step("Write the name on each piece straight away. Push the fresh end of the board against the stop for the next one.")
     guide.step("Put the rest of the board aside for the later settings. Do not cut a "
                f"{'shorter piece' if cut_first is None else 'piece of a later setting'} early.")
+
+    short = [f"{number} ({fmt(length, 2)} mm)" for number, (length, _) in enumerate(stages, 1) if length < SHORT]
+    if short:
+        guide.note(f"Short pieces: setting{'s' if len(short) > 1 else ''} {', '.join(short)}", [
+            "**Test the clamp first.** With the saw unplugged or its battery out, clamp a piece of this length in the jig and push "
+            "it hard with your hand. Use the jig only if it does not move. Kreg says not to cut pieces that are too small to be "
+            "securely held or clamped, and gives no smallest length.",
+            "**If it moves, or the clamp cannot reach it, leave the jig.** The easiest way is a hand saw, in a mitre box if the board "
+            "fits. With the circular saw: clamp only the long part of the board, let the short piece stick out over the edge of the "
+            "bench, run the saw along a square clamped to the long part, and let the piece drop.",
+            "**Never hold a short piece with your hand**, and use no stop when the piece must drop: it would be pinched between the "
+            "stop and the blade."])
+    guide.link("Cutting hints: short pieces, straight cuts and clean edges, with drawings", HINTS.name)
 
     for number, (length, cuts) in enumerate(stages, 1):
         count = sum(len(names) for _, names in cuts)

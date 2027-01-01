@@ -62,6 +62,13 @@ class CuttingOrderTests(unittest.TestCase):
         self.assertIn("**Setting 2: 120.5 mm** (1 piece)\n\n- [ ] Board 1: Floor", text)
         self.assertIn("too large for that jig", text)
         self.assertNotIn("angled", text)
+        self.assertIn("Short pieces: setting 2 (120.5 mm)", text)
+        self.assertIn("(cutting-hints.html)", text)
+
+    def test_long_pieces_need_no_hint_about_short_ones(self):
+        guide = Guide()
+        add_cutting_order(guide, [[("Side", 500), ("End", 200)]], width=50, thickness=20, kerf=3, first="Square the ends.")
+        self.assertNotIn("Short pieces", to_markdown(guide).replace("Cutting hints: short pieces", ""))
 
 
 if __name__ == "__main__":

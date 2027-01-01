@@ -123,6 +123,9 @@ own lengths as the example.
 an example. Open it in a browser. Each design folder gets a copy, so the link in the
 guide keeps working when the folder is moved. Its numbers are checked by the tests.
 
+[docs/cutting-hints.html](docs/cutting-hints.html) has hints for sawing, with drawings: short
+pieces, straight cuts and clean edges. The guides link to it in the same way.
+
 ## Golden ratio
 
 `golden_ratio.py` compares the front, side and top of the shoe shelf with the golden ratio,

@@ -11,6 +11,7 @@ from dataclasses import dataclass, field
 from typing import Callable, Optional
 
 from common.brand import sign_drawing
+from common.cutting_order import HINTS
 from common.guide_common import design_folder, design_name, write_files
 from common.guide_document import to_markdown, to_page
 from common.guide_settings import SUFFIX, setting, settings_file
@@ -178,7 +179,8 @@ class Model:
         files = {
             f"{args.name}-guide.md": to_markdown(guide, embed=inline),
             f"{args.name}-guide.html": to_page(guide, title),
-            EXPLANATION.name: EXPLANATION.read_text(encoding="utf-8"),      # the guide links to it
+            EXPLANATION.name: EXPLANATION.read_text(encoding="utf-8"),      # the guide links to both
+            HINTS.name: HINTS.read_text(encoding="utf-8"),
             args.name + SUFFIX: settings_file(self.folder, self.version, title, args, self.design_settings(design, args)),
         }
         if not inline:

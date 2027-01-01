@@ -48,7 +48,7 @@ class NewModelTests(unittest.TestCase):
         self.assertIn("board(s) of 3000 mm needed", self.run_python("src/crate.py", "--name", "tea", "--depth", "320"))
         design = self.project / ".artifacts" / "crate" / "tea"
         self.assertEqual({path.name for path in design.iterdir()}, {
-            "tea-guide.md", "tea-guide.html", "tea-settings.json", "fewer-settings.html",
+            "tea-guide.md", "tea-guide.html", "tea-settings.json", "fewer-settings.html", "cutting-hints.html",
             "tea-exploded-view.svg", "tea-top-view.svg", "tea-side-view.svg", "tea-cutting-plan.svg"})
         guide = (design / "tea-guide.md").read_text(encoding="utf-8")
         for expected in ("| Outer depth | 320 mm |", "| E | End | 284 | 2 | E1 ... E2 |", "**How this is calculated**"):

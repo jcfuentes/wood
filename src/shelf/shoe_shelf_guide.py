@@ -75,9 +75,9 @@ def add_spacers(g, sh, plan, figure):
         g.text(f"You chose not to cut any. Use the ones you have, or offcuts of the same {sh.profile} stock.")
     g.note("Never saw a thin slice", [
         f"The {t} mm that matters is the thickness of the board, so you only cut the length. The spacer then stands on its end.",
-        "A slice that thin cannot be clamped. Kreg's manual says not to cut pieces that are too small to be securely held or "
-        f"clamped. If your clamps cannot hold {length} mm beside the saw, cut the spacers longer or use a hand saw: "
-        "their length does not have to be exact."])
+        "A slice that thin cannot be clamped, and a loose piece can be thrown back at you.",
+        f"Test whether your clamps hold {length} mm in the jig. The cutting order below says how, and what to do if they do not. "
+        "The length of a spacer does not have to be exact, so a hand saw is fine."])
     figure("15_spacer_check", "Spacer check")
     rails = [str(i) for i, board in enumerate(plan.boards, 1) if any(part.code == "R" for part in board)]
     g.text("**Check every spacer before you cut the rest**")
