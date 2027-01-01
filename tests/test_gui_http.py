@@ -2,6 +2,7 @@
 
 import http.client
 import json
+import os
 import re
 import tempfile
 import threading
@@ -162,6 +163,23 @@ class GuiHttpTests(unittest.TestCase):
                 with self.subTest(path=path):
                     self.assertEqual(self.request("GET", path)[0], 404)
 
+    def test_lists_saved_guides_newest_first(self):
+        for name, made in (("old", 1000), ("new_80", 2000)):
+            guide = self.out / "shoe-shelf" / name / f"{name}-guide.html"
+            guide.parent.mkdir(parents=True)
+            guide.write_text("")
+            os.utime(guide, (made, made))
+        (self.out / "shoe-shelf" / "old" / "other-guide.html").write_text("")
+        with mock.patch.object(gui_server, "ARTIFACTS", self.out):
+            status, _, text = self.request("GET", "/guides.json")
+        self.assertEqual((status, json.loads(text)), (200, {"birdhouse": [], "tray": [], "shoe_shelf": [
+            {"name": "new_80", "guide": "/guides/shoe-shelf/new_80/new_80-guide.html", "made": 2000000},
+            {"name": "old", "guide": "/guides/shoe-shelf/old/old-guide.html", "made": 1000000}]}))
+        page = self.request("GET", "/")[2]
+        for key in gui_server.MODELS:
+            self.assertIn(f'<nav class="saved-guides" data-script="{key}"', page)
+        self.assertEqual(gui_server.saved_guides(self.out / "missing"), {"birdhouse": [], "tray": [], "shoe_shelf": []})
+
     def test_no_guide_link_for_other_folders(self):
         _, result = self.generate({"script": "birdhouse", "params": {"out": str(self.out)}})
         self.assertNotIn("guide", result)
@@ -282,7 +300,7 @@ class GuiHttpTests(unittest.TestCase):
                 run.assert_not_called()
 
     def test_other_host_names_cannot_read_anything(self):
-        for path in ("/", "/configurations.md", "/configurations.html"):
+        for path in ("/", "/configurations.md", "/configurations.html", "/guides.json"):
             with self.subTest(path=path):
                 self.assertEqual(self.request("GET", path, headers={"Host": "evil.example"})[0], 403)
                 self.assertEqual(self.request("GET", path, headers={"Host": f"localhost:{self.port}"})[0], 200)

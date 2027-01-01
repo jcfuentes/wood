@@ -248,6 +248,19 @@ def guide_file(url_path, directory=ARTIFACTS):
     return path if path.is_file() and path.resolve() == path else None
 
 
+def saved_guides(directory=ARTIFACTS):
+    """{model key: its guides that the page can open, newest first}, with the time each was made in ms."""
+    found = {}
+    for model in MODELS.values():
+        guides = []
+        for path in (Path(directory) / model.folder).glob("*/*-guide.html"):
+            address = f"/guides/{model.folder}/{path.parent.name}/{path.name}"
+            if guide_file(address, directory):
+                guides.append({"name": path.parent.name, "guide": address, "made": int(path.stat().st_mtime * 1000)})
+        found[model.key] = sorted(guides, key=lambda guide: (-guide["made"], guide["name"]))
+    return found
+
+
 class GuiHandler(BaseHTTPRequestHandler):
     server_version = "WoodGuideGUI/1.0"
 
@@ -292,6 +305,14 @@ class GuiHandler(BaseHTTPRequestHandler):
                 return
             self._send(200, body, f"text/{'html' if as_page else 'markdown'}; charset=utf-8",
                        GUIDE_POLICY if as_page else None)
+            return
+        if request_path == "/guides.json":
+            try:
+                body = json.dumps(saved_guides(ARTIFACTS)).encode("utf-8")
+            except OSError as error:
+                self._send(500, f"Could not read saved guides: {error}".encode("utf-8"), "text/plain; charset=utf-8")
+                return
+            self._send(200, body, "application/json; charset=utf-8")
             return
         if request_path in IMAGES:
             path, content_type = IMAGES[request_path]

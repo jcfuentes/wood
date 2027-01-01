@@ -107,6 +107,14 @@ After generating a guide, the browser page only showed a small text link above t
 files, which was easy to miss. Show it as a button that says what it does. As before, it is
 only there for guides in `.artifacts/`, because the server opens no files elsewhere.
 
+## ISSUE-040: List the guides you already have on the browser page
+
+**Status: fixed.** Each tab starts with links to the guides made for that design, newest first.
+
+The button of ISSUE-039 is gone after a reload, and the links to earlier guides were far down
+the page, between long tables of settings. List them at the top of the tab, each opening in
+a new browser tab.
+
 ## ISSUE-036: Keep the drawings sharp on a normal screen
 
 **Status: fixed.** Drawings show at full size, with level and upright lines on whole pixels.

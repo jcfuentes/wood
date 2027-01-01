@@ -57,6 +57,11 @@
     .toggle-grid { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
     .check { display: inline-flex; align-items: center; gap: 9px; min-height: 42px; padding: 9px 12px; border: 1px solid #ccd2c8; border-radius: 8px; font-size: 13px; font-weight: 650; cursor: pointer; }
     .check input { width: 16px; min-height: 16px; height: 16px; margin: 0; accent-color: var(--green); }
+    .saved-guides { margin: 20px 26px 0; padding: 16px 18px; border: 1px solid #bbd7c2; border-radius: 10px; background: #f2f8f3; }
+    .saved-guides .section-title { margin-bottom: 8px; }
+    .saved-guides ul { max-height: 190px; margin: 0; padding: 0; overflow-y: auto; list-style: none; }
+    .saved-guides li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; padding: 5px 0; font-size: 14px; }
+    .saved-guides a { color: var(--green-dark); font-weight: 700; overflow-wrap: anywhere; }
     .preview { margin: 0; padding: 22px 26px 0; text-align: center; }
     .preview img { display: inline-block; max-width: 100%; height: auto; margin-bottom: 8px; }    /* full size: smaller, its thin lines blur */
     .preview.outdated img { opacity: .35; }
@@ -111,7 +116,7 @@
       .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       form, .panel-head { padding-right: 18px; padding-left: 18px; }
       .sourcing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-right: 18px; padding-left: 18px; }
-      .result { margin-right: 18px; margin-left: 18px; }
+      .result, .saved-guides { margin-right: 18px; margin-left: 18px; }
       .markdown-toolbar { padding-right: 18px; padding-left: 18px; }
       .summary { margin-right: 18px; margin-left: 18px; }
       .boards { padding-right: 18px; padding-left: 18px; }
@@ -432,10 +437,30 @@
       if (!response.ok) throw new Error(text || `Request failed (${response.status})`);
       return text;
     }
+    async function refreshGuides() {
+      const guides = JSON.parse(await load("/guides.json"));
+      for (const box of document.querySelectorAll(".saved-guides")) {
+        const saved = guides[box.dataset.script];
+        box.hidden = saved.length === 0;
+        box.querySelector("ul").replaceChildren(...saved.map(({ name, guide, made }) => {
+          const item = document.createElement("li");
+          const link = document.createElement("a");
+          link.href = guide;
+          link.target = "_blank";
+          link.rel = "noopener";
+          link.textContent = name;
+          const time = document.createElement("span");
+          time.className = "hint";
+          time.textContent = `made ${new Date(made).toLocaleString([], { dateStyle: "medium", timeStyle: "short" })}`;
+          item.append(link, time);
+          return item;
+        }));
+      }
+    }
     async function refreshConfigurations() {
       markdownStatus.textContent = "Loading saved guides…";
       try {
-        const [html, markdown] = await Promise.all([load("/configurations.html"), load("/configurations.md")]);
+        const [html, markdown] = await Promise.all([load("/configurations.html"), load("/configurations.md"), refreshGuides()]);
         summary.innerHTML = html;            // the server escapes all saved text
         summary.querySelectorAll("a").forEach((link) => { link.target = "_blank"; link.rel = "noopener"; });
         summaryMarkdown = markdown;
