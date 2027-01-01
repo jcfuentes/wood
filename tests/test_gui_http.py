@@ -76,6 +76,36 @@ class GuiHttpTests(unittest.TestCase):
                 self.assertEqual(ET.fromstring(text).get("viewBox"), "0 0 360 210")
         self.assertEqual(self.request("GET", "/help/../woodpecker.svg")[0], 404)
 
+    def test_shows_a_drawing_of_every_model(self):
+        page = self.request("GET", "/")[2]
+        for model in gui_server.MODELS.values():
+            with self.subTest(model=model.key):
+                address = f"/preview/{model.folder}.svg"
+                self.assertIn(f'<img src="{address}"', page)
+                status, headers, text = self.request("GET", address)
+                self.assertEqual((status, headers["Content-Type"]), (200, "image/svg+xml"))
+                ET.fromstring(text)
+        self.assertEqual(self.request("GET", "/preview/table.svg")[0], 404)
+
+    def test_the_drawing_follows_the_form(self):
+        def draw(params):
+            status, _, text = self.request("POST", "/preview", json.dumps({"script": "shoe_shelf", "params": params}),
+                                           {"Content-Type": "application/json"})
+            return status, json.loads(text)
+
+        status, standard = draw({"name": "rack"})
+        self.assertEqual((status, standard["svg"].strip()),
+                         (200, self.request("GET", "/preview/shoe-shelf.svg")[2].strip()))
+        status, larger = draw({"levels": 4})
+        self.assertEqual(status, 200)
+        ET.fromstring(larger["svg"])
+        self.assertNotEqual(larger["svg"], standard["svg"])
+        flat = gui_server.draw_preview("birdhouse", {"roof": "flat"})["svg"]
+        self.assertTrue(flat.isascii(), "other characters can break on Windows")
+        self.assertIn("&#216;28 mm", flat)
+        self.assertEqual(draw({"width": -3}), (422, {"ok": False, "message": "Width must be positive."}))
+        self.assertIn("longer than the stock", draw({"width": 9000})[1]["message"])
+
     def test_unknown_paths_are_not_found(self):
         self.assertEqual(self.request("GET", "/gui_server.py")[0], 404)
         self.assertEqual(self.request("GET", "/../README.md")[0], 404)

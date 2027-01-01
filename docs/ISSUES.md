@@ -73,6 +73,22 @@ with full assembly instructions, and use it as the example for more complex desi
 Its first version drilled the screws of the corners and of the bottom without a fixed place,
 and they could meet inside the ends. Their places are now calculated, drawn and tested.
 
+## ISSUE-035: Show what you can build on the browser page
+
+**Status: fixed.** Each tab opens with a drawing, made by `src/preview.py`.
+
+The page had only forms, so you could not see what a design looks like before generating a
+guide. Show a drawing of each design above its form, and draw it again when a size changes.
+When the sizes cannot be built, say why.
+
+## ISSUE-036: Keep the drawings sharp on a normal screen
+
+**Status: fixed.** Drawings show at full size, with level and upright lines on whole pixels.
+
+The browser page shrank the drawings, so on a screen without the high resolution of a Mac
+their thin lines and small texts became pale and uneven. Show them at full size there and in
+the guides, and let level and upright lines start on a whole pixel.
+
 ## ISSUE-005: Show roof cut angles and suggest a cutting jig
 
 **Status: fixed.** Both roof styles show their cut angles on the drawings and in

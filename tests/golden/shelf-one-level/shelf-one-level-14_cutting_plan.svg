@@ -3,65 +3,65 @@
 <title>Cutting plan</title>
 <desc>One bar per stock board with the parts to cut from it, in order. The number under a part is its length setting.</desc>
 <defs><marker id="arrow-cutting-plan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
-<rect width="680" height="222" fill="#FFFFFF"/>
+<rect shape-rendering="crispEdges" width="680" height="222" fill="#FFFFFF"/>
 <text x="340.0" y="24.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#2C2C2A" dominant-baseline="central">Cutting plan: 2 boards of 2400 mm</text>
 <text x="10.0" y="61.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">Board 1</text>
-<rect x="80.00" y="50.00" width="3.03" height="22.00" rx="0" fill="#C0392B" stroke="#C0392B" stroke-width="0"/>
-<rect x="83.03" y="50.00" width="116.67" height="22.00" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<rect shape-rendering="crispEdges" x="80.00" y="50.00" width="3.03" height="22.00" rx="0" fill="#C0392B" stroke="#C0392B" stroke-width="0"/>
+<rect shape-rendering="crispEdges" x="83.03" y="50.00" width="116.67" height="22.00" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
 <text x="141.4" y="61.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">S1.1</text>
 <text x="141.4" y="80.0" font-size="10" text-anchor="middle" font-weight="bold" fill="#5F5E5A" dominant-baseline="central">1</text>
-<rect x="200.40" y="50.00" width="116.67" height="22.00" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<rect shape-rendering="crispEdges" x="200.40" y="50.00" width="116.67" height="22.00" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
 <text x="258.7" y="61.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">S1.2</text>
 <text x="258.7" y="80.0" font-size="10" text-anchor="middle" font-weight="bold" fill="#5F5E5A" dominant-baseline="central">1</text>
-<rect x="317.77" y="50.00" width="116.67" height="22.00" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<rect shape-rendering="crispEdges" x="317.77" y="50.00" width="116.67" height="22.00" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
 <text x="376.1" y="61.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">S1.3</text>
 <text x="376.1" y="80.0" font-size="10" text-anchor="middle" font-weight="bold" fill="#5F5E5A" dominant-baseline="central">1</text>
-<rect x="435.13" y="50.00" width="116.67" height="22.00" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<rect shape-rendering="crispEdges" x="435.13" y="50.00" width="116.67" height="22.00" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
 <text x="493.5" y="61.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">S1.4</text>
 <text x="493.5" y="80.0" font-size="10" text-anchor="middle" font-weight="bold" fill="#5F5E5A" dominant-baseline="central">1</text>
-<rect x="552.50" y="50.00" width="65.10" height="22.00" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
+<rect shape-rendering="crispEdges" x="552.50" y="50.00" width="65.10" height="22.00" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
 <text x="585.0" y="61.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">R1.1</text>
 <text x="585.0" y="80.0" font-size="10" text-anchor="middle" font-weight="bold" fill="#5F5E5A" dominant-baseline="central">2</text>
 <text x="10.0" y="77.0" font-size="10" text-anchor="start" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">96 mm free</text>
 <text x="10.0" y="107.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">Board 2</text>
-<rect x="80.00" y="96.00" width="3.03" height="22.00" rx="0" fill="#C0392B" stroke="#C0392B" stroke-width="0"/>
-<rect x="83.03" y="96.00" width="65.10" height="22.00" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
+<rect shape-rendering="crispEdges" x="80.00" y="96.00" width="3.03" height="22.00" rx="0" fill="#C0392B" stroke="#C0392B" stroke-width="0"/>
+<rect shape-rendering="crispEdges" x="83.03" y="96.00" width="65.10" height="22.00" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
 <text x="115.6" y="107.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">R1.2</text>
 <text x="115.6" y="126.0" font-size="10" text-anchor="middle" font-weight="bold" fill="#5F5E5A" dominant-baseline="central">2</text>
-<rect x="148.83" y="96.00" width="37.33" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<rect shape-rendering="crispEdges" x="148.83" y="96.00" width="37.33" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
 <text x="167.5" y="107.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L1</text>
 <text x="167.5" y="126.0" font-size="10" text-anchor="middle" font-weight="bold" fill="#5F5E5A" dominant-baseline="central">3</text>
-<rect x="186.87" y="96.00" width="37.33" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<rect shape-rendering="crispEdges" x="186.87" y="96.00" width="37.33" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
 <text x="205.5" y="107.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L2</text>
 <text x="205.5" y="126.0" font-size="10" text-anchor="middle" font-weight="bold" fill="#5F5E5A" dominant-baseline="central">3</text>
-<rect x="224.90" y="96.00" width="37.33" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<rect shape-rendering="crispEdges" x="224.90" y="96.00" width="37.33" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
 <text x="243.6" y="107.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L3</text>
 <text x="243.6" y="126.0" font-size="10" text-anchor="middle" font-weight="bold" fill="#5F5E5A" dominant-baseline="central">3</text>
-<rect x="262.93" y="96.00" width="37.33" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<rect shape-rendering="crispEdges" x="262.93" y="96.00" width="37.33" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
 <text x="281.6" y="107.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L4</text>
 <text x="281.6" y="126.0" font-size="10" text-anchor="middle" font-weight="bold" fill="#5F5E5A" dominant-baseline="central">3</text>
-<rect x="300.97" y="96.00" width="28.00" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<rect shape-rendering="crispEdges" x="300.97" y="96.00" width="28.00" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
 <text x="315.0" y="107.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L1.0</text>
 <text x="315.0" y="126.0" font-size="10" text-anchor="middle" font-weight="bold" fill="#5F5E5A" dominant-baseline="central">4</text>
-<rect x="329.67" y="96.00" width="28.00" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<rect shape-rendering="crispEdges" x="329.67" y="96.00" width="28.00" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
 <text x="343.7" y="107.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L2.0</text>
 <text x="343.7" y="126.0" font-size="10" text-anchor="middle" font-weight="bold" fill="#5F5E5A" dominant-baseline="central">4</text>
-<rect x="358.37" y="96.00" width="28.00" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<rect shape-rendering="crispEdges" x="358.37" y="96.00" width="28.00" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
 <text x="372.4" y="107.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L3.0</text>
 <text x="372.4" y="126.0" font-size="10" text-anchor="middle" font-weight="bold" fill="#5F5E5A" dominant-baseline="central">4</text>
-<rect x="387.07" y="96.00" width="28.00" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<rect shape-rendering="crispEdges" x="387.07" y="96.00" width="28.00" height="22.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
 <text x="401.1" y="107.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L4.0</text>
 <text x="401.1" y="126.0" font-size="10" text-anchor="middle" font-weight="bold" fill="#5F5E5A" dominant-baseline="central">4</text>
 <text x="10.0" y="123.0" font-size="10" text-anchor="start" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">964 mm free</text>
-<rect x="80.00" y="148.00" width="12.00" height="12.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<rect shape-rendering="crispEdges" x="80.00" y="148.00" width="12.00" height="12.00" rx="0" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
 <text x="100.0" y="154.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">L legs, BL/BM blocks</text>
-<rect x="260.00" y="148.00" width="12.00" height="12.00" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
+<rect shape-rendering="crispEdges" x="260.00" y="148.00" width="12.00" height="12.00" rx="0" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
 <text x="280.0" y="154.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">R rails</text>
-<rect x="349.00" y="148.00" width="12.00" height="12.00" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<rect shape-rendering="crispEdges" x="349.00" y="148.00" width="12.00" height="12.00" rx="0" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
 <text x="369.0" y="154.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">S slats</text>
-<rect x="438.00" y="148.00" width="12.00" height="12.00" rx="0" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.8"/>
+<rect shape-rendering="crispEdges" x="438.00" y="148.00" width="12.00" height="12.00" rx="0" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.8"/>
 <text x="458.0" y="154.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">K brace</text>
-<rect x="527.00" y="148.00" width="12.00" height="12.00" rx="0" fill="#C0392B" stroke="#C0392B" stroke-width="0.8"/>
+<rect shape-rendering="crispEdges" x="527.00" y="148.00" width="12.00" height="12.00" rx="0" fill="#C0392B" stroke="#C0392B" stroke-width="0.8"/>
 <text x="547.0" y="154.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2C2C2A" dominant-baseline="central">end trim</text>
 <text x="80.0" y="172.0" font-size="11" text-anchor="start" font-weight="normal" fill="#5F5E5A" dominant-baseline="central">Number under a part: its length setting. Cut all the 1s first, from every board, then the 2s.</text>
 <rect y="222" width="680" height="34" fill="#ffffff"/>

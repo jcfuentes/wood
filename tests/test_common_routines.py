@@ -4,7 +4,7 @@ import xml.etree.ElementTree as ET
 
 from common.boards import BoardPlan, Part, cut_list
 from common.drawing import INK, Isometric, Svg, cutting_plan, label_column
-from common.guide_common import check_sizes
+from common.guide_common import check_sizes, svg_document
 from common.strength import SCREW_LENGTHS, longest_screw, sag, shortest_screw
 
 
@@ -83,6 +83,18 @@ class DrawingTests(unittest.TestCase):
         text = cutting_plan(plan, {"S": "slat"}, [("slat", "S slats")]).render()
         for shown in (">S1<", ">S2<", ">S3<", ">Board 2<", ">end trim<", ">S slats<"):
             self.assertIn(shown, text)
+
+
+class SharpDrawingTests(unittest.TestCase):
+    def test_only_level_and_upright_lines_are_drawn_on_whole_pixels(self):
+        def sharp(shape):
+            return "crispEdges" in svg_document(10, 10, shape)
+
+        self.assertTrue(sharp('<line x1="0" y1="2" x2="9" y2="2"/>'))
+        self.assertTrue(sharp('<line x1="2" y1="0" x2="2" y2="9"/>'))
+        self.assertTrue(sharp('<rect x="1" y="1" width="5" height="5" rx="0"/>'))
+        self.assertFalse(sharp('<line x1="0" y1="0" x2="9" y2="5"/>'))
+        self.assertFalse(sharp('<rect x="1" y="1" width="5" height="5" rx="2"/>'))
 
 
 if __name__ == "__main__":

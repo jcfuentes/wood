@@ -82,6 +82,21 @@ def write_files(folder, files):
         print("wrote", path)
 
 
+def sharp_edges(content):
+    """Draw level and upright lines on whole pixels, or they blur on a screen with normal resolution.
+
+    Sloping lines and round corners keep their smooth edges.
+    """
+    def sharpen(match):
+        shape = match[0]
+        at = dict(re.findall(r'(?<![\w-])(x1|y1|x2|y2|rx)="([^"]*)"', shape))
+        level = at.get("x1") == at.get("x2") or at.get("y1") == at.get("y2")
+        if not level or float(at.get("rx", 0)):
+            return shape
+        return shape.replace(" ", ' shape-rendering="crispEdges" ', 1)
+    return re.sub(r"<(?:line|rect)\s[^>]*>", sharpen, content)
+
+
 def svg_document(width, height, content, *, title="", desc="", definitions="",
                  font_family="Arial, Helvetica, sans-serif", header=True, attrs=""):
     """Wrap SVG body markup in a consistent, accessible SVG document."""
@@ -95,4 +110,4 @@ def svg_document(width, height, content, *, title="", desc="", definitions="",
     extra_attrs = f" {attrs}" if attrs else ""
     return (f'{xml}<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
             f'width="{width}" height="{height}" font-family="{font_family}"{extra_attrs}>\n'
-            f'{metadata}{defs}{content}\n</svg>')
+            f'{metadata}{defs}{sharp_edges(content)}\n</svg>')

@@ -50,7 +50,8 @@ at the guide after each change. Start its version at 1.0.
 2. **The drawings** each return an `Svg`.
 3. **The guide** puts headings, text, tables, steps and drawings into a `Guide`. Each
    drawing added with `figure` is also saved as a file.
-4. **The description**, a `Model`, lists the options and connects the other three.
+4. **The description**, a `Model`, lists the options and connects the other three. Its
+   `picture` names the drawing that the browser page shows above the form.
 
 In the tray these are the class `Tray`, the functions from `top_view` to `exploded_view`, the
 function `guide`, and `TRAY`.

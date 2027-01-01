@@ -6,6 +6,7 @@ import math
 import re
 import subprocess
 import sys
+from functools import cache
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -147,6 +148,24 @@ def find_fewer_settings(script, params):
     return {"ok": True, **json.loads(result.stdout)}
 
 
+def draw_preview(script, params):
+    """A drawing of the design on the form."""
+    python, _, *options = build_command(script, params)
+    result = _run([python, str(SCRIPTS / "preview.py"), script, *options])
+    if result.returncode != 0:
+        return {"ok": False, "message": failure_message(result.stderr)}
+    return {"ok": True, "svg": result.stdout}
+
+
+@cache
+def default_preview(url_path):
+    """The drawing of a model with its default sizes, which the page opens with, or None."""
+    for model in MODELS.values():
+        if url_path == f"/preview/{model.folder}.svg":
+            return model.preview(model.parse_arguments([])).encode("utf-8")
+    return None
+
+
 def check_golden_ratio(script, params):
     """How the shape of the shelf on the form compares with the golden ratio, and sizes that come closer."""
     python, _, *options = build_command(script, params)
@@ -278,6 +297,9 @@ class GuiHandler(BaseHTTPRequestHandler):
             path, content_type = IMAGES[request_path]
             self._send(200, path.read_bytes(), content_type)
             return
+        if request_path.startswith("/preview/") and (drawing := default_preview(request_path)):
+            self._send(200, drawing, "image/svg+xml")
+            return
         guide = guide_file(request_path)
         if guide:
             self._send(200, guide.read_bytes(), "text/html; charset=utf-8", GUIDE_POLICY)
@@ -289,7 +311,8 @@ class GuiHandler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         action = {"/generate": run_generator, "/boards": find_boards,
-                  "/settings": find_fewer_settings, "/golden": check_golden_ratio}.get(urlsplit(self.path).path)
+                  "/settings": find_fewer_settings, "/golden": check_golden_ratio,
+                  "/preview": draw_preview}.get(urlsplit(self.path).path)
         if action is None:
             self._send(404, b"Not found", "text/plain; charset=utf-8")
             return
