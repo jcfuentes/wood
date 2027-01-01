@@ -91,7 +91,7 @@ def panel(model, visible):
       <form data-script="{model.key}" data-name="{name}" data-board="{escape(json.dumps(model.board))}">
 {divider.join(_section(model, title, options) for title, options in sections.items())}        <div class="actions"><button type="submit">Generate {name} guide</button><span class="hint">Runs locally with {escape(model.script)}</span></div>
       </form>
-      <div class="result" aria-live="polite"><p class="result-title"></p><a class="result-link" target="_blank" rel="noopener" hidden>Open the guide</a><pre></pre></div>
+      <div class="result" aria-live="polite"><p class="result-title"></p><a class="result-link" target="_blank" rel="noopener" hidden>Open the guide in a new tab</a><pre></pre></div>
     </section>
 '''
 
