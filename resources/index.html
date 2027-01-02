@@ -28,6 +28,7 @@
     .eyebrow { color: var(--green); font-size: 12px; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; }
     h1 { margin: 8px 0; font-family: Georgia, serif; font-size: clamp(32px, 5vw, 48px); font-weight: 500; letter-spacing: -.04em; }
     header p { max-width: 620px; margin: 0; color: var(--muted); line-height: 1.6; }
+    .server-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
     .tabs { display: flex; gap: 8px; border-bottom: 1px solid #d7dcd2; margin-bottom: 22px; }
     .tab { padding: 12px 17px; border: 0; border-bottom: 3px solid transparent; background: transparent; color: var(--muted); font: inherit; font-weight: 700; cursor: pointer; }
     .tab[aria-selected="true"] { border-bottom-color: var(--green); color: var(--green-dark); }
@@ -106,8 +107,8 @@
     .boards .hint { line-height: 1.5; }
     .boards details { color: var(--muted); font-size: 12px; line-height: 1.5; }
     .table-scroll { overflow-x: auto; }
-    .markdown-toolbar button, .boards button { padding: 8px 12px; border: 1px solid #ccd2c8; border-radius: 7px; background: white; color: var(--green-dark); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
-    .markdown-toolbar button:hover, .boards button:hover { background: #f3f6f1; }
+    .markdown-toolbar button, .boards button, .server-tools button { padding: 8px 12px; border: 1px solid #ccd2c8; border-radius: 7px; background: white; color: var(--green-dark); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .markdown-toolbar button:hover, .boards button:hover, .server-tools button:hover { background: #f3f6f1; }
     .markdown-status { color: var(--muted); font-size: 12px; }
     .result-link { display: inline-block; margin: 4px 0 14px; padding: 11px 19px; border-radius: 8px; background: var(--green); color: white; font-size: 14px; font-weight: 750; text-decoration: none; }
     .result-link:hover { background: var(--green-dark); }
@@ -153,6 +154,10 @@
           <h1>Build guide generator</h1>
           <p>Choose a project, tune its dimensions and materials, then generate a build guide with drawings, as a web page and as Markdown.</p>
         </div>
+      </div>
+      <div class="server-tools">
+        <button id="restart-server" type="button">Restart server and load new code</button>
+        <span class="markdown-status" id="restart-status" role="status" aria-live="polite"></span>
       </div>
     </header>
 
@@ -543,6 +548,58 @@
     });
     refreshConfigurations();
 
+    const restartButton = document.getElementById("restart-server");
+    const restartStatus = document.getElementById("restart-status");
+    async function waitForNewServer(old) {
+      for (let attempt = 0; attempt < 60; attempt++) {
+        await new Promise((resolve) => setTimeout(resolve, 500));
+        try {
+          if (JSON.parse(await load("/server.json")).server !== old) return;
+        } catch { /* nothing answers while the server restarts */ }
+      }
+      throw new Error("The server did not come back. Look in its terminal, and start it there again.");
+    }
+    // The sizes you entered and the open tab survive the restart. Fields you did not change get the new code's defaults.
+    const isChanged = (field) => field.type === "checkbox" ? field.checked !== field.defaultChecked
+      : field.tagName === "SELECT" ? !field.selectedOptions[0].defaultSelected
+        : field.tagName === "INPUT" && field.value !== field.defaultValue;
+    const fieldKey = (field) => `${field.form.dataset.script} ${field.name || field.className}`;
+    const formFields = () => [...document.querySelectorAll("form[data-script]")].flatMap((form) => [...form.elements]);
+    function rememberForms() {
+      const fields = formFields().filter(isChanged).map((field) => [fieldKey(field), field.type === "checkbox" ? field.checked : field.value]);
+      sessionStorage.setItem("restart", JSON.stringify({ tab: document.querySelector('.tab[aria-selected="true"]').id, fields }));
+    }
+    function restoreForms() {
+      const saved = JSON.parse(sessionStorage.getItem("restart"));
+      if (!saved) return;
+      sessionStorage.removeItem("restart");
+      const values = new Map(saved.fields);
+      for (const field of formFields()) {
+        const value = values.get(fieldKey(field));
+        if (value === undefined) continue;
+        if (field.type === "checkbox") field.checked = value;
+        else if (field.tagName !== "SELECT" || [...field.options].some((option) => option.value === value)) field.value = value;
+      }
+      document.getElementById(saved.tab)?.click();
+      restartStatus.textContent = "Restarted. The new code is loaded.";
+    }
+    restartButton.addEventListener("click", async () => {
+      restartButton.disabled = true;
+      restartStatus.textContent = "Checking the new code…";
+      try {
+        const response = await fetch("/restart", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
+        const data = await response.json();
+        if (!data.ok) throw new Error(data.message || data.error);
+        restartStatus.textContent = "Restarting…";
+        await waitForNewServer(data.server);
+        rememberForms();
+        location.reload();
+      } catch (error) {
+        restartStatus.textContent = error.message;
+        restartButton.disabled = false;
+      }
+    });
+
     const tabs = [...document.querySelectorAll(".tab")];
     tabs.forEach((tab) => tab.addEventListener("click", () => {
       tabs.forEach((item) => {
@@ -618,11 +675,7 @@
     // After a reload or the back button, the browser may fill in earlier sizes again.
     window.addEventListener("pageshow", () => {
       for (const form of document.querySelectorAll("form[data-script]")) {
-        const changed = [...form.elements].some((field) =>
-          field.type === "checkbox" ? field.checked !== field.defaultChecked
-            : field.tagName === "SELECT" ? !field.selectedOptions[0].defaultSelected
-              : field.tagName === "INPUT" && field.value !== field.defaultValue);
-        if (changed) refreshPreview(form);
+        if ([...form.elements].some(isChanged)) refreshPreview(form);
       }
     });
 
@@ -802,6 +855,7 @@
       }
     });
 
+    restoreForms();
     clearBoards();
     clearSettings();
     clearGolden();
