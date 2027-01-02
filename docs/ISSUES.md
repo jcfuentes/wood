@@ -158,6 +158,14 @@ on the Kreg Crosscut Station with a 3D drawing and its steps.
 The view from above did not make clear how the straight guide lies on the board. The page also
 gave one blade depth for everything, while Kreg's manual asks for 2 inches in its station.
 
+## ISSUE-046: Restart the server from the browser page
+
+**Status: fixed.** "Restart server and load new code" is at the top of the page.
+
+The server keeps the code it started with, so after a change or a `git pull` it had to be
+stopped and started in its terminal. Restart it from the page, on Windows and on the Mac, and
+keep the sizes in the forms. If the new code has an error, say which and keep the old server.
+
 ## ISSUE-036: Keep the drawings sharp on a normal screen
 
 **Status: fixed.** Drawings show at full size, with level and upright lines on whole pixels.

@@ -65,6 +65,10 @@ Open <http://127.0.0.1:8765> and choose Birdhouse, Shoe shelf or Tray. The forms
 include all the generators' options. The server only listens on the local
 computer; stop it with Ctrl+C.
 
+After you change the code or run `git pull`, click "Restart server and load new code" at the top
+of the page. It does not download anything. The new code is tried first: if it has an error,
+the page shows it and the old server keeps running. The sizes you entered stay in the forms.
+
 The ? buttons beside the size, material and construction settings explain each one with a
 drawing. The texts are at the end of `resources/index.html` and the drawings in
 `resources/help/`; they show the default sizes, so update them if a default changes.

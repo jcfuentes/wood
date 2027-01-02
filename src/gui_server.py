@@ -4,8 +4,11 @@
 import json
 import math
 import re
+import secrets
+import signal
 import subprocess
 import sys
+import threading
 from functools import cache
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -24,6 +27,8 @@ SCRIPTS = Path(__file__).resolve().parent
 ROOT = SCRIPTS.parent                             # relative output folders start here
 ARTIFACTS = ROOT / ".artifacts"
 PORT = 8765
+SERVER_ID = secrets.token_hex(8)                  # new at every start, so the page can tell a restart worked
+RESTART = 75                                      # the server's exit code that asks main() to start it again
 FOLDERS = "|".join(re.escape(model.folder) for model in MODELS.values())
 IMAGES = {"/icon.svg": (ICON_SVG, "image/svg+xml"), "/icon.png": (ICON_PNG, "image/png")}
 IMAGES.update({f"/help/{path.name}": (path, "image/svg+xml") for path in (RESOURCES / "help").glob("*.svg")})
@@ -290,6 +295,19 @@ def delete_guide(script, params):
         f" Its folder is still there, because it also holds {', '.join(others)}." if others else "")}
 
 
+def check_new_code(script, params):
+    """Try the code on disk before a restart, so a mistake in it cannot leave you without a server."""
+    result = _run([sys.executable, str(Path(__file__).resolve()), "--check"])
+    if result.returncode != 0:
+        print(f"[gui] the new code does not start:\n{result.stderr}", file=sys.stderr)
+        reason = (result.stderr.strip().splitlines() or ["no explanation was given"])[-1].rstrip(".")
+        places = re.findall(r'File "([^"]+)", line (\d+)', result.stderr)
+        where = f" ({Path(places[-1][0]).name}, line {places[-1][1]})" if places else ""
+        return {"ok": False, "message": f"Not restarted, because the new code has an error: {reason}{where}. "
+                                        "The details are in the terminal running the GUI."}
+    return {"ok": True, "server": SERVER_ID}
+
+
 class GuiHandler(BaseHTTPRequestHandler):
     server_version = "WoodGuideGUI/1.0"
 
@@ -335,6 +353,9 @@ class GuiHandler(BaseHTTPRequestHandler):
             self._send(200, body, f"text/{'html' if as_page else 'markdown'}; charset=utf-8",
                        GUIDE_POLICY if as_page else None)
             return
+        if request_path == "/server.json":
+            self._send(200, json.dumps({"server": SERVER_ID}).encode("utf-8"), "application/json; charset=utf-8")
+            return
         if request_path == "/guides.json":
             try:
                 body = json.dumps(saved_guides(ARTIFACTS)).encode("utf-8")
@@ -362,7 +383,8 @@ class GuiHandler(BaseHTTPRequestHandler):
     def do_POST(self):
         action = {"/generate": run_generator, "/boards": find_boards,
                   "/settings": find_fewer_settings, "/golden": check_golden_ratio,
-                  "/preview": draw_preview, "/delete": delete_guide}.get(urlsplit(self.path).path)
+                  "/preview": draw_preview, "/delete": delete_guide,
+                  "/restart": check_new_code}.get(urlsplit(self.path).path)
         if action is None:
             self._send(404, b"Not found", "text/plain; charset=utf-8")
             return
@@ -386,6 +408,9 @@ class GuiHandler(BaseHTTPRequestHandler):
             result = action(payload.get("script"), payload.get("params", {}))
             body = json.dumps(result).encode("utf-8")
             self._send(200 if result["ok"] else 422, body, "application/json; charset=utf-8")
+            if action is check_new_code and result["ok"]:
+                self.server.restart = True
+                threading.Thread(target=self.server.shutdown).start()     # apart, so this answer is finished first
         except json.JSONDecodeError:
             self._send(400, b'{"error": "Request body is not valid JSON"}', "application/json; charset=utf-8")
         except (ValueError, TypeError, AttributeError) as error:
@@ -404,16 +429,50 @@ def make_server(port=PORT):
     return ThreadingHTTPServer(("127.0.0.1", port), GuiHandler)
 
 
-def main():
+def serve():
+    """Run the server until Ctrl+C (returns 0) or the restart button (returns RESTART)."""
     server = make_server()
-    print(f"Woodworking guide GUI: http://127.0.0.1:{PORT}")
+    server.restart = False
+    print(f"Woodworking guide GUI: http://127.0.0.1:{PORT}", flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:
         print("\nShutting down.")
     finally:
         server.server_close()
+    return RESTART if server.restart else 0
+
+
+def main():
+    """Run the server in a process of its own, and start a new one, with the code then on disk, when it asks.
+
+    Replacing the running process with os.execv would be shorter, but on Windows it lets go of the terminal,
+    and Ctrl+C would no longer stop the server.
+    """
+    if sys.argv[1:] == ["--check"]:
+        page()
+        return 0
+    if sys.argv[1:] == ["--serve"]:
+        return serve()
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(1))      # stops the server too, below
+    server = None
+    try:
+        while True:
+            server = subprocess.Popen([sys.executable, str(Path(__file__).resolve()), "--serve"])
+            code = server.wait()
+            if code != RESTART:
+                return code
+            print("[gui] restarting with the code now on disk", flush=True)
+    except KeyboardInterrupt:                                  # the server gets Ctrl+C as well, and stops itself
+        try:
+            server.wait(5)
+        except subprocess.TimeoutExpired:
+            pass
+        return 0
+    finally:
+        if server and server.poll() is None:
+            server.terminate()
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
